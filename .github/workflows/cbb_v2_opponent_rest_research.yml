@@ -42,8 +42,20 @@ jobs:
             args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
           done
           python cbb_v2_opponent_rest_research.py "${args[@]}" --out cbb_v2_report.json
+      - name: Freeze future games separately from historical results
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
+          done
+          python cbb_challenger_forward_freeze.py "${args[@]}" --out cbb_v2_pretip.json
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-v2-paired-research
-          path: cbb_v2_report.json
+          path: |
+            cbb_v2_report.json
+            cbb_v2_pretip.json
+          retention-days: 90
           if-no-files-found: error
