@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix
-from scipy.sparse.linalg import lsqr
+from scipy.sparse.linalg import cg, LinearOperator
 from cbb_game_engine_v0 import read_data,build_rows,box_data
 from cbb_probability_stress import elo_predict_all
 from cbb_v2_opponent_rest_research import (features,roster_features,schedule_graph_features,reverse,
@@ -37,9 +37,10 @@ def load_stints(paths):
                         None not in hp+ap and not set(hp)&set(ap) and
                         all(np.isfinite(v) and v>=0 for v in (sec,hs,as_))):
                     bad=True;break
-                if sec==0:
-                    if hs+as_>0:bad=True;break
-                    continue
+                # Dead-ball free throws can score without advancing game clock.
+                # Preserve their actual lineup and score; never divide by zero.
+                if sec==0 and hs+as_==0:continue
+                if sec==0:stats["zero_clock_scoring_segments"]+=1
                 pending.append((h,a,hp,ap,sec,hs,as_))
             if bad or not pending:stats["rejected_games"]+=1;continue
             if sum(x[4] for x in pending)<2399:stats["short_games"]+=1;continue
@@ -47,7 +48,15 @@ def load_stints(paths):
     return out,dict(stats)
 
 def fit_rates(past,today,season):
-    col={};ri=[];ci=[];va=[];y=[];support=defaultdict(float)
+    """Solve regularized exposure-weighted scoring moment equations.
+
+    For a row with clock exposure e, score y, lineup vector x and decay w,
+    information is w*e*x*x' and the score moment is w*x*(y-72*e).
+    Zero-clock scoring contributes only to the score moment. This preserves
+    scoring identity without inventing playing time or dividing by zero.
+    This is a descriptive clock-time rate model, not possession RAPM.
+    """
+    col={};ri=[];ci=[];va=[];exposure=[];moments=[];support=defaultdict(float)
     def add(i,k,v):
         if k not in col:col[k]=len(col)
         ri.append(i);ci.append(col[k]);va.append(v)
@@ -56,37 +65,41 @@ def fit_rates(past,today,season):
         age=max(0,today-d)
         decay=2**(-age/100) if sy==season else .25*2**(-max(0,age-200)/180)
         for h,a,hp,ap,sec,hs,as_ in stints:
-            exposure=sec/2400
-            w=np.sqrt(decay*exposure)
+            e=sec/2400
             for own,opp,op,dp,pts,home in ((h,a,hp,ap,hs,True),(a,h,ap,hp,as_,False)):
-                i=len(y)
-                # 72 points per 40 clock minutes is a fixed reference.
-                # Home indicator absorbs location instead of labeling it player skill.
-                y.append(w*(pts/exposure-72.))
-                add(i,("team_o",own),w);add(i,("team_d",opp),w)
-                add(i,("venue",0),w*(0 if neutral else (1 if home else -1)))
-                for pid in op:add(i,("player_o",pid),w/5)
-                for pid in dp:add(i,("player_d",pid),w/5)
+                i=len(exposure)
+                exposure.append(decay*e)
+                moments.append(decay*(pts-72.*e))
+                add(i,("team_o",own),1.);add(i,("team_d",opp),1.)
+                add(i,("venue",0),0. if neutral else (1. if home else -1.))
+                for pid in op:add(i,("player_o",pid),.2)
+                for pid in dp:add(i,("player_d",pid),.2)
             for pid in hp+ap:support[pid]+=decay*sec/60
-    if not y:return {},{}
-    off=len(y);n=len(col)
+    if not exposure:return {},{}
+    n=len(col)
+    x=coo_matrix((va,(ri,ci)),shape=(len(exposure),n)).tocsr()
+    w=np.asarray(exposure);z=np.asarray(moments)
+    ridge=np.empty(n)
     for k,j in col.items():
-        ri.append(off+j);ci.append(j)
-        va.append(np.sqrt(.5 if k[0]=="venue" else 4. if k[0].startswith("team") else 1.5))
-    matrix=coo_matrix((va,(ri,ci)),shape=(off+n,n)).tocsr()
-    coef=lsqr(matrix,np.r_[y,np.zeros(n)],atol=1e-5,btol=1e-5,iter_lim=150)[0]
+        ridge[j]=.5 if k[0]=="venue" else 4. if k[0].startswith("team") else 1.5
+    rhs=x.T@z
+    diagonal=ridge+x.power(2).T@w
+    operator=LinearOperator((n,n),matvec=lambda b:x.T@(w*(x@b))+ridge*b)
+    preconditioner=LinearOperator((n,n),matvec=lambda b:b/diagonal)
+    coef,info=cg(operator,rhs,M=preconditioner,rtol=1e-7,maxiter=200)
+    if info!=0 or not np.isfinite(coef).all():raise RuntimeError("lineup rate solver did not converge")
     return {k:float(coef[j]) for k,j in col.items()},dict(support)
 
 def lineup_features(rows,stints,base,detail):
     days=defaultdict(list)
     for r in rows:days[r["tip_utc"][:10]].append(r)
-    past=[];last=None;lastseason=None;fit={};support={};out={}
+    past=[];last=None;lastseason=None;fit={};support={};out={};diagnostics=defaultdict(int)
     def side(d):
         ps=d["players"]
         w=np.array([p["expected_minutes"]/200 for p in ps])
-        o=np.array([fit.get(("player_o",str(p["id"])),0.) for p in ps])
-        df=np.array([fit.get(("player_d",str(p["id"])),0.) for p in ps])
-        n=np.array([support.get(str(p["id"]),0.) for p in ps])
+        o=np.array([fit.get(("player_o",ident(p["id"])),0.) for p in ps])
+        df=np.array([fit.get(("player_d",ident(p["id"])),0.) for p in ps])
+        n=np.array([support.get(ident(p["id"]),0.) for p in ps])
         return [w@o,w@df,w@(o-df),w@np.log1p(n),w@(n>=100),
                 float(np.max(w*(o-df))) if len(w) else 0.,
                 float(np.min(w*(o-df))) if len(w) else 0.,float(w.sum())]
@@ -102,12 +115,16 @@ def lineup_features(rows,stints,base,detail):
             q=stints.get(ident(gid),[])
             if "y" not in r or not q:continue
             h,a=ident(r["home_team_id"]),ident(r["away_team_id"])
-            if any((z[0],z[1])!=(h,a) for z in q):continue
+            if any((z[0],z[1])!=(h,a) for z in q):
+                diagnostics["team_mismatch"]+=1;continue
             # Reconcile final against independent game score before admitting stints.
             margin,total=r["y"]
-            if abs(sum(z[5] for z in q)-(total+margin)/2)>1e-5 or abs(sum(z[6] for z in q)-(total-margin)/2)>1e-5:continue
+            if abs(sum(z[5] for z in q)-(total+margin)/2)>1e-5 or abs(sum(z[6] for z in q)-(total-margin)/2)>1e-5:
+                diagnostics["score_mismatch"]+=1;continue
+            diagnostics["admitted_games"]+=1
             updates.append((r["season"],today,bool(r["neutral_site"]),q))
         past.extend(updates)
+    print("LINEUP_JOIN_DIAGNOSTICS",json.dumps(dict(diagnostics),sort_keys=True),flush=True)
     return out
 
 def run(rows,boxes,players,stints,source_stats):
@@ -160,7 +177,13 @@ def self_test():
     b=lineup_features(rows,stints,base,detail)
     assert all(np.array_equal(a[k],b[k]) for k in a)
     v=np.stack(list(a.values()));assert np.allclose(reverse(reverse(v)),v)
-    print("PASS prior-day stints, score identity, neutral swap, no future lineup leakage",flush=True)
+    # Zero-clock scoring survives the exposure model without fake time.
+    pure=[(2027,date(2026,10,1).toordinal(),True,[("1","2",hp,ap,2400.,72.,72.)])]
+    extra=[(2027,date(2026,10,1).toordinal(),True,[("1","2",hp,ap,2400.,72.,72.),("1","2",hp,ap,0.,2.,0.)])]
+    f0,s0=fit_rates(pure,date(2026,10,2).toordinal(),2027)
+    f1,s1=fit_rates(extra,date(2026,10,2).toordinal(),2027)
+    assert s0==s1 and f1[("player_o",hp[0])]>f0[("player_o",hp[0])]
+    print("PASS prior-day stints, zero-clock scoring, score identity, neutral swap, no future lineup leakage",flush=True)
 def main():
     p=argparse.ArgumentParser()
     for n in ("team-box","player-box","schedule","lineups"):p.add_argument("--"+n,action="append")
