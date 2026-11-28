@@ -20,7 +20,7 @@ def miles(a,b):
     q=math.sin((lb-la)/2)**2+math.cos(la)*math.cos(lb)*math.sin((lob-lo)/2)**2
     return 3958.76*2*math.asin(min(1.,math.sqrt(q)))
 def geonames(path):
-    raw=pd.read_csv(path,sep="\t",header=None,dtype={1:str,4:str},usecols=[2,4,9,10],names=["city","state","lat","lon"],encoding="utf-8")
+    raw=pd.read_csv(path,sep="\t",header=None,names=["country","postal","city","state_name","state","county","county_code","admin3","admin3_code","lat","lon","accuracy"],dtype={"state":str,"postal":str},usecols=["city","state","lat","lon"],encoding="utf-8")
     raw=raw.dropna()
     groups=defaultdict(list)
     for r in raw.itertuples(index=False):
