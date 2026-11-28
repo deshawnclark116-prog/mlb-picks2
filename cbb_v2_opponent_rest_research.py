@@ -9,6 +9,8 @@ from datetime import date
 from pathlib import Path
 import numpy as np
 from scipy.special import ndtr
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import lsqr
 from sklearn.ensemble import HistGradientBoostingRegressor, HistGradientBoostingClassifier
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.linear_model import Ridge
@@ -131,6 +133,60 @@ def roster_features(rows, playerstats, base):
                 if len(c)==4: c.append(t)
                 c[0]+=v[0]; c[1]+=v[1]; c[2]=season; c[4]=t
                 prev_team[(t,season)][pid]+=v[0]
+    return out
+
+def schedule_graph_features(rows, boxes, base):
+    """Weekly as-of simultaneous adjusted offense/defense ratings.
+    All prior opponents are connected through a sparse regression; a fixed
+    ridge prior and temporal decay keep small/weakly connected samples stable.
+    The team universe itself is built from previously observed games only.
+    """
+    by_day=defaultdict(list)
+    for r in rows: by_day[r["tip_utc"][:10]].append(r)
+    past=[]; ratings={}; last=None; last_season=None; out={}
+    def fit_graph(today,season):
+        games=[g for g in past if season-1<=g[0]<=season]
+        if not games: return {}
+        ids=sorted({t for g in games for t in g[2:4]})
+        idx={t:i for i,t in enumerate(ids)}; n=len(ids)
+        rr=[]; cc=[]; vv=[]; target=[]; counts=np.zeros(n)
+        for sy,d,h,a,oh,oa in games:
+            age=max(0,today-d)
+            w=(2**(-age/70)) if sy==season else .18*2**(-max(0,age-200)/180)
+            q=np.sqrt(w); i,j=idx[h],idx[a]; k=len(target)
+            rr.extend([k,k,k+1,k+1]); cc.extend([i,n+j,j,n+i])
+            vv.extend([q,q,q,q]); target.extend([oh*q,oa*q])
+            counts[i]+=w; counts[j]+=w
+        mat=coo_matrix((vv,(rr,cc)),shape=(len(target),2*n)).tocsr()
+        coef=lsqr(mat,np.asarray(target),damp=np.sqrt(5.),atol=1e-6,btol=1e-6,iter_lim=250)[0]
+        # Opponent average rating uses the same time-decayed game weights.
+        sos=np.zeros(n)
+        for sy,d,h,a,_,_ in games:
+            age=max(0,today-d)
+            w=(2**(-age/70)) if sy==season else .18*2**(-max(0,age-200)/180)
+            i,j=idx[h],idx[a]
+            sos[i]+=w*(coef[j]-coef[n+j]); sos[j]+=w*(coef[i]-coef[n+i])
+        return {t:[coef[i],coef[n+i],counts[i],sos[i]/max(counts[i],1e-8)] for t,i in idx.items()}
+    for day,games in sorted(by_day.items()):
+        today=date.fromisoformat(day).toordinal(); season=games[0]["season"]
+        if last is None or today-last>=7 or season!=last_season:
+            ratings=fit_graph(today,season); last=today; last_season=season
+        pending=[]
+        for r in games:
+            h,a=r["home_team_id"],r["away_team_id"]; gid=r["game_id"]; x=base[gid]
+            half=(len(x)-22)//2
+            out[gid]=np.r_[x[:22],x[22:22+half],ratings.get(h,[0.]*4),
+                            x[22+half:],ratings.get(a,[0.]*4)]
+            if "y" not in r: continue
+            hb=boxes.get((gid,h)); ab=boxes.get((gid,a))
+            if hb is None or ab is None: continue
+            poss=(hb["poss"]+ab["poss"])/2
+            if not np.isfinite(poss) or poss<=0: continue
+            margin,total=r["y"]
+            adv=0 if r["neutral_site"] else 1.75*100/poss
+            pending.append((r["season"],today,h,a,(total+margin)*50/poss-105.-adv,
+                            (total-margin)*50/poss-105.+adv))
+        past.extend(pending)
     return out
 
 def reverse(x):
@@ -260,6 +316,7 @@ def run(rows,boxes,playerstats):
     ext0=causal_residual_features(rows,[])
     ext=features(rows,boxes)
     roster=roster_features(rows,playerstats,ext)
+    graph=schedule_graph_features(rows,boxes,roster)
     elo=elo_predict_all(rows)
     def old_margin(): return MultiOutputRegressor(HistGradientBoostingRegressor(max_iter=120,max_leaf_nodes=15,min_samples_leaf=80,l2_regularization=10.,random_state=17))
     def old_total(): return make_pipeline(StandardScaler(),Ridge(alpha=float(alpha)))
@@ -290,10 +347,16 @@ def run(rows,boxes,playerstats):
         blend=(cp+dp)/2
         rp=direct_predict(direct_model(fit,roster,elo),ev,roster,elo)
         rb=(cp+rp)/2
-        fixed=fixed_comparison(ev,inc,{"incumbent":ip,"v2_margin":cp,"direct":dp,"equal_blend":blend,"roster_direct":rp,"roster_blend":rb})
+        gp=direct_predict(direct_model(fit,graph,elo),ev,graph,elo)
+        graph_margin=predict(challenger(fit,graph),ev,graph)
+        if name=='development_2025': gs=scales(ev,graph_margin)
+        gmp=probabilities(ev,graph_margin,gs)
+        gb=(gp+gmp)/2
+        fixed=fixed_comparison(ev,inc,{"incumbent":ip,"v2_margin":cp,"direct":dp,"equal_blend":blend,"roster_direct":rp,"roster_blend":rb,"graph_direct":gp,"graph_margin":gmp,"graph_blend":gb})
         result["cohorts"][name]={"incumbent":a,"challenger":b,"direct":report(ev,cand,dp),
             "equal_blend":report(ev,cand,blend),"roster_direct":report(ev,cand,rp),
-            "roster_blend":report(ev,cand,rb),"fixed_comparison":fixed,
+            "roster_blend":report(ev,cand,rb),"graph_direct":report(ev,graph_margin,gp),
+            "graph_margin":report(ev,graph_margin,gmp),"graph_blend":report(ev,graph_margin,gb),"fixed_comparison":fixed,
             "paired_brier_delta":float(delta.mean()),
             "paired_neutral_brier_delta":float(delta[m].mean()) if m.any() else None}
         print(name,json.dumps({"fixed_comparison":fixed},sort_keys=True),flush=True)
@@ -320,6 +383,14 @@ def self_test():
     p[("3","a")]["z"]=(1.,0.,"Z")
     assert all(np.array_equal(v,roster_features(rows,p,x)[k]) for k,v in rx.items())
     assert np.allclose(reverse(reverse(np.stack(list(rx.values())))),np.stack(list(rx.values())))
+    future=dict(rows[2],game_id="4",tip_utc="2026-11-09T12:00:00+00:00")
+    gr=schedule_graph_features(rows+[future],dict(box,**{}),dict(rx,**{"4":rx["3"]}))
+    assert np.array_equal(gr["1"],gr["2"])
+    assert gr["4"][40]>0
+    altered=[dict(r) for r in rows]+[dict(future,y=np.array([100.,200.]))]
+    gr2=schedule_graph_features(altered,box,dict(rx,**{"4":rx["3"]}))
+    assert all(np.array_equal(v,gr2[k]) for k,v in gr.items())
+    assert np.allclose(reverse(reverse(np.stack(list(gr.values())))),np.stack(list(gr.values())))
     print("PASS: same-day isolation, future-outcome invariance, neutral swap involution",flush=True)
 
 def main():
