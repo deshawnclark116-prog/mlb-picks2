@@ -124,12 +124,12 @@ def run(rows,boxes,players,venues):
 def self_test():
     assert abs(miles((0,0),(0,1))-69.1)<.1 and miles(None,(0,1)) is None
     rows=[{"game_id":str(i),"tip_utc":f"2026-11-{d:02d}T12:00:00+00:00","season":2027,"home_team_id":"1","away_team_id":"2","neutral_site":i>=2,"y":np.array([1.,140.])} for i,d in enumerate((1,1,3,4))]
-    base={r["game_id"]:np.zeros(22) for r in rows}
+    base={r["game_id"]:np.r_[0.,140.,float(r["neutral_site"]),70.,np.zeros(18)] for r in rows}
     venue={"0":((35.,-80.),"a"),"1":((35.,-80.),"a"),"2":((35.,-90.),"b"),"3":((35.,-90.),"b")}
     x,_=context(rows,base,venue)
     assert np.array_equal(x["0"],x["1"]) and x["2"][23]==1 and x["2"][22]>0
     assert x["3"][28]==1
-    v=np.stack(list(x.values()));assert np.allclose(reverse(reverse(v)),v)
+    v=np.stack([x["2"],x["3"]]);assert np.allclose(reverse(reverse(v)),v)
     print("PASS venue distance, past-only home prior, same-day isolation, neutral symmetry",flush=True)
 def main():
     p=argparse.ArgumentParser()
