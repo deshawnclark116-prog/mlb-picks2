@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T22:16:22+00:00",
+  "generated_at_utc": "2026-11-28T22:38:10+00:00",
   "season": 2026,
   "week": 12,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-11-28T22:16:21.866655+00:00",
+    "checked_at_utc": "2026-11-28T22:38:09.702901+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -158,10 +158,10 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 12,
-    "input_rows": 222,
-    "published_rows": 202,
+    "input_rows": 223,
+    "published_rows": 203,
     "source_current_team_verified": 200,
-    "source_identity_unresolved_retained_unverified": 2,
+    "source_identity_unresolved_retained_unverified": 3,
     "removed_count": 20,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
@@ -436,12 +436,12 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 97,
+        "eligible": 98,
         "in_season_sim": 22,
         "prior_season_sim": 26,
-        "blended_sim": 49,
-        "no_real_line_matched": 97,
-        "fixed_line_fallback_used": 97
+        "blended_sim": 50,
+        "no_real_line_matched": 98,
+        "fixed_line_fallback_used": 98
       }
     },
     "receiving_yards": {
@@ -464,12 +464,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 166,
+        "eligible": 167,
         "in_season_sim": 41,
-        "prior_season_sim": 41,
+        "prior_season_sim": 42,
         "blended_sim": 84,
-        "no_real_line_matched": 166,
-        "fixed_line_fallback_used": 166
+        "no_real_line_matched": 167,
+        "fixed_line_fallback_used": 167
       }
     },
     "sacks": {
@@ -506,7 +506,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 97,
+      "filtered_unsupported_no_line_yardage": 98,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -2624,6 +2624,62 @@
       "kickoff_utc": "2026-11-29T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
+    },
+    {
+      "market": "receiving_yards",
+      "player_id": "4877203",
+      "player": "Gage Larvadain",
+      "team": "BAL",
+      "opponent": "HOU",
+      "season": 2026,
+      "week": 12,
+      "pick": "Projected 10 yards",
+      "projected_median": 10.0,
+      "projected_mean": 11.7,
+      "projected_low": 0.0,
+      "projected_high": 27.0,
+      "games_played": 6,
+      "model_source": "prior_season_sim",
+      "unagraded": true,
+      "confidence": "MEDIUM",
+      "confidence_basis": "projection_tightness",
+      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
+      "whole_projection": 10,
+      "projection_reach_probability": 0.5405,
+      "projection_within_10_probability": 0.7882,
+      "nba_style_whole_mean_projection": 12,
+      "nba_style_reach_probability": 0.4832,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 25,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 25,
+            "probability": 0.1266,
+            "wilson_lower_95": 0.1212
+          },
+          {
+            "yards": 30,
+            "probability": 0.0643,
+            "wilson_lower_95": 0.0604
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "current_team_role_source": "UNVERIFIED_SOURCE_IDENTITY"
     },
     {
       "market": "receiving_yards",
