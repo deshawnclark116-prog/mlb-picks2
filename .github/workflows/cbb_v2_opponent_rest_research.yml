@@ -4,7 +4,10 @@ on:
     branches: ['research/cbb-v2-opponent-rest']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: cbb-challenger-research-state
+  cancel-in-progress: false
 jobs:
   benchmark:
     runs-on: ubuntu-latest
@@ -19,7 +22,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
       - name: Leak and symmetry tests
-        run: python cbb_v2_opponent_rest_research.py --self-test
+        run: |
+          python cbb_v2_opponent_rest_research.py --self-test
+          python cbb_challenger_forward_grade.py --self-test
       - name: Download actual team player and schedule records
         shell: bash
         run: |
@@ -51,11 +56,26 @@ jobs:
             args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
           done
           python cbb_challenger_forward_freeze.py "${args[@]}" --out cbb_v2_pretip.json
+      - name: Save immutable first-seen predictions and grade completed games
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/cbb-challenger-state FETCH_HEAD
+          python cbb_challenger_forward_grade.py --root /tmp/cbb-challenger-state/cbb_challenger_forward --forecast cbb_v2_pretip.json --schedule /tmp/cbb/mbb_schedule_2027.parquet --out cbb_v2_forward_grade.json
+          cd /tmp/cbb-challenger-state
+          git add cbb_challenger_forward
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "CBB challenger: immutable pretip receipts and official final grades [skip ci]"
+          git push origin HEAD:refs/heads/cbb-challenger-forward-state
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-v2-paired-research
           path: |
             cbb_v2_report.json
             cbb_v2_pretip.json
+            cbb_v2_forward_grade.json
           retention-days: 90
           if-no-files-found: error
