@@ -1,0 +1,55 @@
+name: CBB paired lineup reconstruction coverage audit
+on:
+  push:
+    branches: ['research/cbb-lineup-reconstruction-v2']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2026, 2027]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy pyarrow
+      - run: python cbb_pbp_lineup_reconstruction_v2.py --self-test
+      - name: Paired coverage and independently checked minute error
+        env:
+          YEAR: ${{ matrix.year }}
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_${YEAR}.parquet" -o /tmp/pbp.parquet
+          curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_${YEAR}.parquet" -o /tmp/player.parquet
+          python cbb_pbp_lineup_reconstruction.py --pbp /tmp/pbp.parquet --players /tmp/player.parquet --out baseline.parquet --report baseline.json
+          python cbb_pbp_lineup_reconstruction_v2.py --pbp /tmp/pbp.parquet --players /tmp/player.parquet --out candidate.parquet --report candidate.json
+          python - <<'PY'
+          import json,pandas as pd
+          a=pd.read_parquet("baseline.parquet");b=pd.read_parquet("candidate.parquet")
+          a=a[a.full_game_minutes_qa];b=b[b.full_game_minutes_qa]
+          ag=set(a.game_id);bg=set(b.game_id)
+          common=ag&bg
+          cols=["game_id","period","home_team_id","away_team_id","home_lineup","away_lineup","seconds","home_points","away_points"]
+          def grouped(frame):
+              return {k:sorted(tuple(x) for x in q[cols].itertuples(index=False,name=None)) for k,q in frame[frame.game_id.isin(common)].groupby("game_id")}
+          ac=grouped(a);bc=grouped(b)
+          changed=sum(ac[g]!=bc[g] for g in common)
+          report={"baseline_games":len(ag),"candidate_games":len(bg),"new_games":len(bg-ag),"lost_games":len(ag-bg),"changed_common_games":changed,"baseline_segments":len(a),"candidate_segments":len(b),"pass_coverage_gate":len(bg)>len(ag) and not ag-bg and changed==0}
+          print("PAIRED_RECONSTRUCTION",json.dumps(report,sort_keys=True),flush=True)
+          with open("paired.json","w") as f:json.dump(report,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-reconstruction-${{ matrix.year }}
+          path: |
+            baseline.json
+            candidate.json
+            paired.json
+            candidate.parquet
+          if-no-files-found: error
