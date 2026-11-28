@@ -1,0 +1,219 @@
+"""CBB V2 independent opponent-adjusted efficiency/rest challenger.
+Research only. The incumbent remains unchanged. Historical cohorts already
+inspected; no production promotion from this experiment.
+"""
+import argparse
+import json
+from collections import defaultdict, deque
+from datetime import date
+from pathlib import Path
+import numpy as np
+from scipy.special import ndtr
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.multioutput import MultiOutputRegressor
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from cbb_game_engine_v0 import read_data, build_rows, box_data, fitted, causal_residual_features, assemble_hybrid
+from cbb_neutral_challenger import neutral_swap, symmetric_predict, combined_with_elo
+from cbb_probability_stress import elo_predict_all
+
+VERSION = "CBB_V2_OPPONENT_REST_SHADOW"
+# State: offense above 105, defense points conceded above 105, effective games,
+# season, last day, recent days, recent adjusted margin residuals.
+def features(rows, boxes):
+    states = {}
+    by_day = defaultdict(list)
+    for r in rows:
+        by_day[r["tip_utc"][:10]].append(r)
+    out = {}
+    for day, games in sorted(by_day.items()):
+        today = date.fromisoformat(day).toordinal()
+        def state(t, season):
+            if t not in states:
+                states[t] = [0.,0.,0.,season,None,deque(maxlen=8),deque(maxlen=8)]
+            s = states[t]
+            if s[3] != season:
+                gap = max(1, season-s[3])
+                s[:5] = [s[0]*.45**gap,s[1]*.45**gap,0.,season,None]
+                s[5].clear(); s[6].clear()
+            return s
+        def team(s):
+            rest = min(21,today-s[4]) if s[4] is not None else 21
+            return [s[0],s[1],s[2],rest,
+                    sum(0 < today-d <= 3 for d in s[5]),
+                    sum(0 < today-d <= 7 for d in s[5]),
+                    float(np.std(s[6])) if len(s[6])>=3 else 12.,
+                    float(np.mean(s[6])) if s[6] else 0.]
+        pending = defaultdict(list)
+        for r in games:
+            h,a = state(r["home_team_id"],r["season"]),state(r["away_team_id"],r["season"])
+            hh,aa = team(h),team(a)
+            out[r["game_id"]] = np.r_[r["x"],hh,aa]
+            if "y" not in r:
+                continue
+            gid=r["game_id"]
+            hb=boxes.get((gid,r["home_team_id"]))
+            ab=boxes.get((gid,r["away_team_id"]))
+            if hb is None or ab is None:
+                continue
+            poss=(hb["poss"]+ab["poss"])/2
+            if not np.isfinite(poss) or poss<=0: continue
+            margin,total=r["y"]
+            # Adjust home advantage in efficiency units, split equally.
+            adv=0. if r["neutral_site"] else 1.75*100/poss
+            obs_h=(total+margin)*50/poss-105.-adv
+            obs_a=(total-margin)*50/poss-105.+adv
+            eh=obs_h-h[0]-a[1]
+            ea=obs_a-a[0]-h[1]
+            residual=(eh-ea)*poss/100.
+            pending[r["home_team_id"]].append((eh,ea,residual,r["season"]))
+            pending[r["away_team_id"]].append((ea,eh,-residual,r["season"]))
+        # Day-batched updates; no same-day outcome can inform another forecast.
+        for t, changes in pending.items():
+            s=state(t,changes[0][3])
+            for eoff,edef,res,_ in changes:
+                k=.20/(1.+.035*s[2])
+                s[0]+=k*np.clip(eoff,-35,35)
+                s[1]+=k*np.clip(edef,-35,35)
+                s[2]+=1
+                s[4]=today
+                s[5].append(today); s[6].append(res)
+    return out
+
+def reverse(x):
+    a=np.asarray(x,float)
+    return np.concatenate([neutral_swap(a[:,:22]),a[:,30:38],a[:,22:30]],axis=1)
+
+def matrices(rows,ext):
+    return np.stack([ext[r["game_id"]] for r in rows])
+def targets(rows):
+    return np.stack([r["y"] for r in rows])
+def mask(rows):
+    return np.array([r["neutral_site"] for r in rows],bool)
+def challenger(train,ext):
+    x,y=matrices(train,ext),targets(train)
+    m=mask(train)
+    flip=y[m].copy(); flip[:,0]*=-1
+    x=np.concatenate([x,reverse(x[m])]); y=np.concatenate([y,flip])
+    return MultiOutputRegressor(HistGradientBoostingRegressor(
+        max_iter=180,max_leaf_nodes=15,min_samples_leaf=80,
+        l2_regularization=15.,random_state=71)).fit(x,y)
+def predict(model,rows,ext):
+    x=matrices(rows,ext); p=model.predict(x); m=mask(rows)
+    if m.any():
+        rev=model.predict(reverse(x[m]))
+        p[m,0]=(p[m,0]-rev[:,0])/2
+        p[m,1]=(p[m,1]+rev[:,1])/2
+    return p
+
+def scales(rows,pred):
+    e=pred-targets(rows)
+    pooled=np.maximum(np.std(e,axis=0,ddof=1),[7.,9.])
+    out={}
+    for neutral in (False,True):
+        q=e[mask(rows)==neutral]
+        # Fixed 150-game shrinkage, fit exclusively in 2025.
+        var=(np.sum(q*q,axis=0)+150*pooled**2)/(len(q)+150)
+        out[neutral]=np.maximum(np.sqrt(var),[7.,9.])
+    return out
+def probabilities(rows,pred,scale):
+    return ndtr(pred[:,0]/np.array([scale[bool(r["neutral_site"])][0] for r in rows]))
+def report(rows,pred,p):
+    y=targets(rows); win=y[:,0]>0; good=(p>=.5)==win
+    conf=np.maximum(p,1-p); neutral=mask(rows)
+    n=len(rows); comp=np.abs(pred[:,0])<=10
+    cohorts={"all":np.ones(n,bool),"neutral":neutral,"home_away":~neutral,
+             "competitive_projected_margin_le10":comp,
+             "both_5plus_prior_games":np.array([min(r["home_prior_games"],r["away_prior_games"])>=5 for r in rows]),
+             "early_november":np.array([r["tip_utc"][5:7]=="11" for r in rows]),
+             "neutral_november":neutral & np.array([r["tip_utc"][5:7]=="11" for r in rows])}
+    for low,high in ((.6,.7),(.7,.8),(.8,.9),(.9,1.00001)):
+        cohorts[f"confidence_{low:.1f}_{high:.1f}"]=(conf>=low)&(conf<high)
+    cohorts["60plus"]=conf>=.6
+    cohorts["neutral_60plus"]=neutral&(conf>=.6)
+    def stats(m):
+        return {"n":int(m.sum()),"wins":int(good[m].sum()),"accuracy":float(good[m].mean()),
+                "mean_confidence":float(conf[m].mean()),"brier":float(np.mean((p[m]-win[m])**2)),
+                "margin_mae":float(abs(pred[m,0]-y[m,0]).mean()),
+                "total_mae":float(abs(pred[m,1]-y[m,1]).mean())}
+    return {k:stats(m) for k,m in cohorts.items() if m.any()}
+
+def run(rows,boxes):
+    assert len({r["game_id"] for r in rows})==len(rows)
+    train=[r for r in rows if r["season"] in (2023,2024)]
+    val=[r for r in rows if r["season"]==2025]
+    test=[r for r in rows if r["season"]==2026]
+    current=[r for r in rows if r["season"]==2027 and r["tip_utc"]<"2026-11-27"]
+    assert min(len(train),len(val),len(test),len(current))>=200
+    assert max(r["tip_utc"] for r in train)<min(r["tip_utc"] for r in val)
+    assert max(r["tip_utc"] for r in val)<min(r["tip_utc"] for r in test)
+    assert max(r["tip_utc"] for r in test)<min(r["tip_utc"] for r in current)
+    # Frozen incumbent recipe, not a weaker original model.
+    def raw(rs): return np.stack([r["x"] for r in rs])
+    alpha=min((10,100,1000),key=lambda a:float(abs(fitted(train,a).predict(raw(val))-targets(val)).mean(axis=0).sum()))
+    ext0=causal_residual_features(rows,[])
+    ext=features(rows,boxes)
+    elo=elo_predict_all(rows)
+    def old_margin(): return MultiOutputRegressor(HistGradientBoostingRegressor(max_iter=120,max_leaf_nodes=15,min_samples_leaf=80,l2_regularization=10.,random_state=17))
+    def old_total(): return make_pipeline(StandardScaler(),Ridge(alpha=float(alpha)))
+    def oldx(rs): return matrices(rs,ext0)
+    def sd(p): return np.maximum(np.std(p-targets(val),axis=0,ddof=1),[7.,9.])
+    bs=sd(fitted(train,alpha).predict(raw(val)))
+    ms=sd(old_margin().fit(oldx(train),targets(train)).predict(oldx(val)))
+    ts=sd(old_total().fit(oldx(train),targets(train)).predict(oldx(val)))
+    vmodel=challenger(train,ext)
+    cs=scales(val,predict(vmodel,val,ext))
+    result={"version":VERSION,"promotion_allowed":False,"note":"2025 development, 2026 previously examined, 2027 reconstructed pre-Nov27. No prospective evidence or sportsbook lines.",
+            "candidate_scales":{str(k):v.tolist() for k,v in cs.items()},"cohorts":{}}
+    for name,fit,ev in (("development_2025",train,val),("historical_2026",train+val,test),("reconstructed_2027_pre_nov27",train+val+test,current)):
+        base=fitted(fit,alpha); original=base.predict(raw(ev)); m=mask(ev)
+        if m.any():
+            original[m]=combined_with_elo(symmetric_predict(base,raw(ev)[m]),
+                np.array([elo[str(r["game_id"])] for r in ev if r["neutral_site"]]),float(bs[0]))
+        inc,isc=assemble_hybrid(original,bs,old_margin().fit(oldx(fit),targets(fit)).predict(oldx(ev)),ms,
+                 old_total().fit(oldx(fit),targets(fit)).predict(oldx(ev)),ts,m)
+        ip=ndtr(inc[:,0]/isc[:,0])
+        cand=predict(challenger(fit,ext),ev,ext)
+        cp=probabilities(ev,cand,cs)
+        a,b=report(ev,inc,ip),report(ev,cand,cp)
+        # Paired all-game and neutral Brier; compare coverage separately.
+        truth=targets(ev)[:,0]>0
+        delta=(cp-truth)**2-(ip-truth)**2
+        result["cohorts"][name]={"incumbent":a,"challenger":b,
+            "paired_brier_delta":float(delta.mean()),
+            "paired_neutral_brier_delta":float(delta[m].mean()) if m.any() else None}
+        print(name,json.dumps(result["cohorts"][name],sort_keys=True),flush=True)
+    return result
+
+def self_test():
+    def row(i,day,score):
+        return {"game_id":str(i),"tip_utc":day+"T12:00:00+00:00","season":2027,
+                "home_team_id":"a","away_team_id":"b","neutral_site":True,
+                "x":np.r_[0.,140.,1.,70.,np.arange(18.)],"y":np.array(score,float)}
+    rows=[row(1,"2026-11-01",[20,140]),row(2,"2026-11-01",[-10,140]),row(3,"2026-11-02",[2,140])]
+    box={(r["game_id"],t):{"poss":70.} for r in rows for t in ("a","b")}
+    x=features(rows,box)
+    assert np.array_equal(x["1"],x["2"])
+    assert x["3"][24]==2 and x["3"][25]==1
+    changed=[dict(r) for r in rows]; changed[2]["y"]=np.array([60,180])
+    assert all(np.array_equal(v,features(changed,box)[k]) for k,v in x.items())
+    a=np.stack(list(x.values()))
+    assert np.allclose(reverse(reverse(a)),a)
+    print("PASS: same-day isolation, future-outcome invariance, neutral swap involution",flush=True)
+
+def main():
+    p=argparse.ArgumentParser()
+    for name in ("team-box","player-box","schedule"):
+        p.add_argument("--"+name,action="append")
+    p.add_argument("--out"); p.add_argument("--self-test",action="store_true")
+    a=p.parse_args()
+    self_test()
+    if a.self_test: return
+    if not all((a.team_box,a.player_box,a.schedule,a.out)): p.error("all source paths and --out required")
+    schedule=read_data(a.schedule); teams=read_data(a.team_box); players=read_data(a.player_box)
+    rows,_=build_rows(schedule,teams,players)
+    boxes,_=box_data(teams,players)
+    result=run(rows,boxes)
+    Path(a.out).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+if __name__=="__main__": main()
