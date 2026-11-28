@@ -89,7 +89,7 @@ def calibrate(p,neutral,t):
 def scores(rows,p):
     y=targets(rows)[:,0]>0
     return {"n":len(rows),"accuracy":float(np.mean((p>=.5)==y)),
-            "brier":float(np.mean((p-y)**2)),"logloss":float(np.mean(-y*np.log(np.clip(p,1e-8,1))-(~y)*np.log(np.clip(1-p,1e-8,1))))}
+            "brier":float(np.mean((p-y)**2)),"logloss":float(-np.mean(y*np.log(np.clip(p,1e-8,1))+(~y)*np.log(np.clip(1-p,1e-8,1))))}
 
 def day_ci(rows,p,q,subset):
     y=targets(rows)[:,0]>0
