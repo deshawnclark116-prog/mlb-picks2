@@ -19,6 +19,13 @@ def splice(normal,changed,home,away):
     return np.r_[normal[:22],(changed if home else normal)[22:22+half],
                  (changed if away else normal)[22+half:]]
 
+def canonical_id(value):
+    # Parquet integer identifiers can be represented as decimal-looking strings.
+    # Never match on a fuzzy name or coerce unrelated IDs.
+    import re
+    m=re.fullmatch(r"(\d+)(?:\.0+)?",str(value).strip())
+    return str(int(m.group(1))) if m else None
+
 def evidence_for_game(g,coverage,detail,now):
     """Use only source snapshots received before tip, matched by exact IDs."""
     tip=time(g["tip_utc"]);gid=str(g["game_id"]);ev={}
@@ -28,10 +35,18 @@ def evidence_for_game(g,coverage,detail,now):
         roster=r.get("season_roster",[]);src=r.get("season_roster_source",{})
         stamp=time(src.get("captured_utc"))
         if not stamp or not stamp<tip or stamp>now:roster=[]
-        ids={str(x["id"]) for x in roster}
+        ids={canonical_id(x["id"]) for x in roster}-{None}
         rd=detail[side]["players"]
         top=[x for x in rd if x["expected_minutes"]>=10]
-        mismatches=[{"id":x["id"],"name":x["name"],"minutes":x["expected_minutes"]} for x in top if ids and str(x["id"]) not in ids]
+        top_ids={canonical_id(x["id"]) for x in top}-{None}
+        overlap=len(top_ids&ids)
+        # A mismatched season, team, or ID namespace must not become mass absence evidence.
+        comparable=bool(ids and len(top_ids)>=3 and overlap/len(top_ids)>=.6)
+        mismatches=[{"id":x["id"],"name":x["name"],"minutes":x["expected_minutes"]} for x in top
+                    if comparable and canonical_id(x["id"]) not in ids]
+        diagnostic={"historical_key_ids":len(top_ids),"matched_ids":overlap,
+                    "coverage_state":"COMPARABLE" if comparable else "IDENTITY_OR_SAMPLE_UNRESOLVED",
+                    "raw_unmatched_count":len(top_ids-ids) if ids else None}
         reports=[]
         it=time(r.get("injury_source",{}).get("captured_utc"))
         for x in r.get("reported_injuries",[]):
@@ -43,7 +58,7 @@ def evidence_for_game(g,coverage,detail,now):
             side_ev=source_game.get("sides",{}).get(t,{})
             et=time(side_ev.get("source",{}).get("captured_utc"))
             if et and et<=now and et<tip:event=side_ev
-        ev[side]={"team_id":t,"season_roster_count":len(ids),"roster_mismatch_not_confirmed_out":mismatches,
+        ev[side]={"team_id":t,"season_roster_count":len(ids),"roster_mismatch_not_confirmed_out":mismatches,"roster_identity_diagnostic":diagnostic,
             "reported_injuries":reports,"event_roster_count":len(event.get("event_roster",[])),
             "event_roster_state":event.get("state","NOT_AVAILABLE"),
             "confirmed_lineup":False,"availability_state":"REPORTED_ENTRIES_ONLY" if reports else "UNVERIFIED"}
@@ -123,7 +138,7 @@ def run(schedule,teams,players,coverage,asof):
              "evidence":evidence[gid],"hypothetical_players":{s:top[(gid,s)] for s in ("home","away") if (gid,s) in top},
              "scenarios":scenarios,"home_win_range":[min(vals),max(vals)],
              "winner_changes_under_scenario":min(vals)<.5<=max(vals),
-             "unexpected_direction_flags":directions,"research_only":True,
+             "unexpected_direction_flags":directions,"scenario_validation":"DIRECTION_UNRESOLVED" if directions else "UNVALIDATED", "research_only":True,
              "lineup_confirmed":False,"official_pick":False})
     return {"schema":"cbb_availability_sensitivity_v1","captured_utc":captured.isoformat(),
        "note":"Counterfactual range is not a confidence interval; no scenario likelihood or causal injury impact validated. Never infer out from missing roster entry.",
@@ -139,7 +154,9 @@ def self_test():
     cov={"games":[],"teams":{"2":{"season_roster":[{"id":"9"}],"season_roster_source":{"captured_utc":now.isoformat()}}}}
     d={"home":{"players":[{"id":"8","name":"P","expected_minutes":30}]},"away":{"players":[]}}
     e=evidence_for_game(g,cov,d,now)
-    assert e["home"]["roster_mismatch_not_confirmed_out"][0]["id"]=="8"
+    assert not e["home"]["roster_mismatch_not_confirmed_out"]
+    assert e["home"]["roster_identity_diagnostic"]["coverage_state"]=="IDENTITY_OR_SAMPLE_UNRESOLVED"
+    assert canonical_id("123.0")==canonical_id("123")=="123"
     assert not e["home"]["reported_injuries"] and e["home"]["availability_state"]=="UNVERIFIED"
     assert not e["home"]["confirmed_lineup"]
     print("PASS sensitivity side isolation, no false availability confirmation",flush=True)
@@ -155,5 +172,7 @@ def main():
     print("SENSITIVITY_RESULT",json.dumps({"games":len(games),"winner_flips":sum(g["winner_changes_under_scenario"] for g in games),
       "roster_discrepancies":sum(len(e["roster_mismatch_not_confirmed_out"]) for g in games for e in g["evidence"].values()),
       "direction_flag_games":sum(bool(g["unexpected_direction_flags"]) for g in games),
+      "comparable_roster_sides":sum(e["roster_identity_diagnostic"]["coverage_state"]=="COMPARABLE" for g in games for e in g["evidence"].values()),
+      "unresolved_roster_sides":sum(e["roster_identity_diagnostic"]["coverage_state"]!="COMPARABLE" for g in games for e in g["evidence"].values()),
       "max_probability_range":max((g["home_win_range"][1]-g["home_win_range"][0] for g in games),default=0)},sort_keys=True),flush=True)
 if __name__=="__main__":main()
