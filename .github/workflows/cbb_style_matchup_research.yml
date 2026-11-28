@@ -1,0 +1,52 @@
+name: CBB style matchup challenger
+on:
+  push:
+    branches: ['research/cbb-style-matchups']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-style-research
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
+      - name: Leak and symmetry tests
+        run: python cbb_style_matchup_research.py --self-test
+      - name: Download actual team player and schedule records
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${year}.parquet"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+              test -s "/tmp/cbb/$file"
+            done
+          done
+      - name: Matched-cohort style comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
+          done
+          python cbb_style_matchup_research.py "${args[@]}" --out cbb_style_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-style-matchup-report
+          path: cbb_style_report.json
+          if-no-files-found: error
