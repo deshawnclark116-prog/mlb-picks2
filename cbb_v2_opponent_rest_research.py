@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 import numpy as np
 from scipy.special import ndtr
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor, HistGradientBoostingClassifier
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
@@ -139,6 +139,57 @@ def report(rows,pred,p):
                 "total_mae":float(abs(pred[m,1]-y[m,1]).mean())}
     return {k:stats(m) for k,m in cohorts.items() if m.any()}
 
+def direct_model(train, ext, elo):
+    x=np.column_stack([matrices(train,ext),[elo[str(r["game_id"])] for r in train]])
+    y=targets(train)[:,0]>0
+    m=mask(train)
+    rev=np.column_stack([reverse(x[m,:-1]),1-x[m,-1]])
+    return HistGradientBoostingClassifier(max_iter=160,max_leaf_nodes=15,
+        min_samples_leaf=100,l2_regularization=20.,random_state=31).fit(
+        np.concatenate([x,rev]),np.concatenate([y,~y[m]]))
+
+def direct_predict(model, rows, ext, elo):
+    x=np.column_stack([matrices(rows,ext),[elo[str(r["game_id"])] for r in rows]])
+    p=model.predict_proba(x)[:,1]; m=mask(rows)
+    if m.any():
+        rev=np.column_stack([reverse(x[m,:-1]),1-x[m,-1]])
+        p[m]=(p[m]+1-model.predict_proba(rev)[:,1])/2
+    return p
+
+def fixed_comparison(rows, reference, probabilities):
+    truth=targets(rows)[:,0]>0
+    neutral=mask(rows)
+    refp=probabilities["incumbent"]
+    refconf=np.maximum(refp,1-refp)
+    masks={"all":np.ones(len(rows),bool),"neutral":neutral,
+           "incumbent_competitive":np.abs(reference[:,0])<=10,
+           "incumbent_60plus":refconf>=.6,
+           "incumbent_neutral_60plus":neutral&(refconf>=.6),
+           "incumbent_60_to_80":(refconf>=.6)&(refconf<.8)}
+    out={}
+    for key,m in masks.items():
+        if not m.any(): continue
+        out[key]={}
+        for name,p in probabilities.items():
+            conf=np.maximum(p,1-p)
+            good=(p>=.5)==truth
+            out[key][name]={"n":int(m.sum()),"wins":int(good[m].sum()),
+                "accuracy":float(good[m].mean()),"mean_confidence":float(conf[m].mean()),
+                "brier":float(np.mean((p[m]-truth[m])**2))}
+    out["equal_coverage"]={}
+    for name,p in probabilities.items():
+        conf=np.maximum(p,1-p)
+        good=(p>=.5)==truth
+        out["equal_coverage"][name]={}
+        for key,eligible in (("all",masks["all"]),("neutral",neutral),("competitive",masks["incumbent_competitive"])):
+            k=int((eligible&(refconf>=.6)).sum())
+            if not k: continue
+            idx=np.flatnonzero(eligible)
+            idx=idx[np.argsort(-conf[idx],kind="stable")[:k]]
+            out["equal_coverage"][name][key]={"n":k,"wins":int(good[idx].sum()),
+                "accuracy":float(good[idx].mean()),"mean_confidence":float(conf[idx].mean())}
+    return out
+
 def run(rows,boxes):
     assert len({r["game_id"] for r in rows})==len(rows)
     train=[r for r in rows if r["season"] in (2023,2024)]
@@ -180,7 +231,11 @@ def run(rows,boxes):
         # Paired all-game and neutral Brier; compare coverage separately.
         truth=targets(ev)[:,0]>0
         delta=(cp-truth)**2-(ip-truth)**2
-        result["cohorts"][name]={"incumbent":a,"challenger":b,
+        dp=direct_predict(direct_model(fit,ext,elo),ev,ext,elo)
+        blend=(cp+dp)/2
+        fixed=fixed_comparison(ev,inc,{"incumbent":ip,"v2_margin":cp,"direct":dp,"equal_blend":blend})
+        result["cohorts"][name]={"incumbent":a,"challenger":b,"direct":report(ev,cand,dp),
+            "equal_blend":report(ev,cand,blend),"fixed_comparison":fixed,
             "paired_brier_delta":float(delta.mean()),
             "paired_neutral_brier_delta":float(delta[m].mean()) if m.any() else None}
         print(name,json.dumps(result["cohorts"][name],sort_keys=True),flush=True)
