@@ -22,7 +22,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
       - name: Leak and symmetry tests
-        run: python cbb_player_availability_research.py --self-test
+        run: |
+          python cbb_player_availability_research.py --self-test
+          python cbb_learned_minutes_research.py --self-test
       - name: Download actual team player and schedule records
         shell: bash
         run: |
@@ -45,10 +47,12 @@ jobs:
             args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
           done
           python cbb_player_availability_research.py "${args[@]}" --out cbb_rotation_report.json --live-out cbb_live_rotation.json
+          python cbb_learned_minutes_research.py "${args[@]}" --out cbb_learned_minutes.json
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-player-availability-report
           path: |
             cbb_rotation_report.json
             cbb_live_rotation.json
+            cbb_learned_minutes.json
           if-no-files-found: error
