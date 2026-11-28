@@ -1,0 +1,32 @@
+name: CBB play-by-play substitution audit
+on:
+  push:
+    branches: ['research/cbb-player-impact']
+    paths: ['cbb_pbp_lineup_audit.py','.github/workflows/cbb_pbp_lineup_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy pyarrow
+      - run: python cbb_pbp_lineup_audit.py --self-test
+      - name: Audit current and prior season play-by-play
+        run: |
+          set -euo pipefail
+          for year in 2026 2027; do
+            curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_${year}.parquet" -o /tmp/pbp.parquet
+            curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_${year}.parquet" -o /tmp/player.parquet
+            python cbb_pbp_lineup_audit.py --pbp /tmp/pbp.parquet --players /tmp/player.parquet --out "pbp_audit_${year}.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-pbp-substitution-evidence
+          path: pbp_audit_*.json
+          if-no-files-found: error
