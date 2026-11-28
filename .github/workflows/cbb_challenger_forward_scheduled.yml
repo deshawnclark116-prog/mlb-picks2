@@ -1,0 +1,94 @@
+name: CBB fixed nine research forward evaluation
+on:
+  schedule:
+    - cron: '41 1,13,19,23 * 10,11,12,1,2,3,4 *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: cbb-challenger-research-state
+  cancel-in-progress: false
+jobs:
+  forward:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4cb57c1c52f1af07f1c7596ed9593ce6fa2d67c4
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Validate immutable research grader
+        run: python cbb_challenger_forward_grade.py --self-test
+      - name: Download latest schedule and grade existing receipts first
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          curl -fLsS --retry 3 --max-time 240 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/cbb/mbb_schedule_2027.parquet
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/cbb-challenger-state FETCH_HEAD
+          python cbb_challenger_forward_grade.py --root /tmp/cbb-challenger-state/cbb_challenger_forward --schedule /tmp/cbb/mbb_schedule_2027.parquet --out /tmp/cbb/grade_before.json
+          cd /tmp/cbb-challenger-state
+          git add cbb_challenger_forward
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "CBB fixed nine: grade completed research receipts [skip ci]"
+            git push origin HEAD:refs/heads/cbb-challenger-forward-state
+          fi
+      - name: Capture future games using frozen research code
+        run: |
+          set -euo pipefail
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${year}.parquet"
+              test -s "/tmp/cbb/$file" || curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+            done
+          done
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cbb_challenger_forward_freeze import freeze
+          from cbb_game_engine_v0 import read_data
+          root=Path("/tmp/cbb")
+          def paths(stem):return [str(root/f"{stem}_{y}.parquet") for y in range(2023,2028)]
+          asof=datetime.now(timezone.utc)
+          try:
+              out=freeze(read_data(paths("mbb_schedule")),read_data(paths("team_box")),read_data(paths("player_box")),asof)
+          except ValueError as e:
+              if str(e) not in ("NO_UPCOMING_GAMES","ALL_TIPS_PASSED_DURING_FIT"):raise
+              out={"schema":"cbb_challenger_pretip_v1","research_only":True,"captured_utc":datetime.now(timezone.utc).isoformat(),"data_asof_utc":asof.isoformat(),"games":[]}
+          (root/"forecast.json").write_text(json.dumps(out,sort_keys=True,indent=2,allow_nan=False))
+          print("RESEARCH_FORECAST_GAMES",len(out["games"]),flush=True)
+          PY
+      - name: Persist first-seen predictions, never overwrite
+        run: |
+          set -euo pipefail
+          python cbb_challenger_forward_grade.py --root /tmp/cbb-challenger-state/cbb_challenger_forward --forecast /tmp/cbb/forecast.json --schedule /tmp/cbb/mbb_schedule_2027.parquet --out /tmp/cbb/grade_after.json
+          cd /tmp/cbb-challenger-state
+          git add cbb_challenger_forward
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "CBB fixed nine: immutable research forecasts [skip ci]"
+            git push origin HEAD:refs/heads/cbb-challenger-forward-state
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-fixed-nine-forward-evidence
+          path: |
+            /tmp/cbb/grade_before.json
+            /tmp/cbb/forecast.json
+            /tmp/cbb/grade_after.json
+          if-no-files-found: warn
+          retention-days: 90
