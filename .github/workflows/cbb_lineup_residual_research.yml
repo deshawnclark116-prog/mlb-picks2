@@ -27,6 +27,25 @@ jobs:
           pattern: lineup-season-*
           merge-multiple: true
           path: data/
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46201754997
+          pattern: paired-reconstruction-*
+          path: improved/
+      - name: Admit expanded lineup data only after paired QA
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          for year in (2026,2027):
+              root=Path("improved")/f"paired-reconstruction-{year}"
+              q=json.loads((root/"paired.json").read_text())
+              if not q["pass_coverage_gate"]:raise RuntimeError(f"coverage gate failed: {year}")
+              shutil.copyfile(root/"candidate.parquet",Path("data")/f"lineups_{year}.parquet")
+              print("ACCEPTED_EXPANDED_LINEUPS",year,q["candidate_games"],flush=True)
+          PY
       - name: Test chronological lineup residual correction
         run: |
           set -euo pipefail
