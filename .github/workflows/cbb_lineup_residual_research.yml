@@ -1,0 +1,47 @@
+name: CBB lineup residual correction research
+on:
+  push:
+    branches: ['research/cbb-lineup-residual']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy scipy scikit-learn pyarrow
+      - run: python cbb_lineup_residual_research.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46201630286
+          pattern: lineup-season-*
+          merge-multiple: true
+          path: data/
+      - name: Test chronological lineup residual correction
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${year}.parquet"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "data/$file"
+            done
+            args+=(--team-box "data/team_box_$year.parquet" --player-box "data/player_box_$year.parquet" --schedule "data/mbb_schedule_$year.parquet" --lineups "data/lineups_$year.parquet")
+          done
+          python cbb_lineup_residual_research.py "${args[@]}" --out cbb_lineup_residual.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-lineup-residual-report
+          path: cbb_lineup_residual.json
+          if-no-files-found: error
