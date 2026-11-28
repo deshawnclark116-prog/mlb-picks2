@@ -12,7 +12,24 @@ from scipy.special import ndtr
 from cbb_game_engine_v0 import read_data,build_rows,box_data
 from cbb_probability_stress import elo_predict_all
 from cbb_v2_opponent_rest_research import features,roster_features,schedule_graph_features,mask,targets,reverse,challenger,predict,scales,probabilities,direct_model,direct_predict,fixed_comparison
-from cbb_style_matchup_research import scores,day_ci
+def scores(rows,p):
+    y=targets(rows)[:,0]>0
+    return {"n":len(rows),"accuracy":float(np.mean((p>=.5)==y)),
+            "brier":float(np.mean((p-y)**2)),"logloss":float(-np.mean(y*np.log(np.clip(p,1e-8,1))+(~y)*np.log(np.clip(1-p,1e-8,1))))}
+
+def day_ci(rows,p,q,subset):
+    y=targets(rows)[:,0]>0
+    delta=(p-y)**2-(q-y)**2
+    groups=defaultdict(list)
+    for i,r in enumerate(rows):
+        if subset[i]:groups[r["tip_utc"][:10]].append(float(delta[i]))
+    if not groups:return None
+    ds=np.array([sum(g) for g in groups.values()]);ns=np.array([len(g) for g in groups.values()])
+    rng=np.random.default_rng(519);ix=rng.integers(0,len(ds),size=(1000,len(ds)))
+    vals=ds[ix].sum(axis=1)/ns[ix].sum(axis=1)
+    return [float(np.mean(delta[subset])),*map(float,np.quantile(vals,[.025,.975]))]
+
+
 
 # Fixed, research-only hyperparameters; no test-set optimization.
 INIT=np.array([144.,144.,36.])
