@@ -81,9 +81,63 @@ def features(rows, boxes):
                 s[5].append(today); s[6].append(res)
     return out
 
+def roster_features(rows, playerstats, base):
+    """Only past observed appearances; no current-game lineup or transfer leakage."""
+    history=defaultdict(lambda:deque(maxlen=5))
+    career=defaultdict(lambda:[0.,0.,None,None])
+    prev_team=defaultdict(lambda:defaultdict(float))
+    by_day=defaultdict(list)
+    for r in rows: by_day[r["tip_utc"][:10]].append(r)
+    out={}
+    def snapshot(t,season):
+        recent=[p for sy,p in history[t] if sy==season]
+        minutes=defaultdict(float)
+        for p in recent:
+            for pid,v in p.items(): minutes[pid]+=v[0]
+        total=sum(minutes.values())
+        prior=prev_team.get((t,season-1),{})
+        if not total:
+            return [0.,0.,0.,0.,0.,0.,0.,float(bool(prior))]
+        rates=0.; experience=0.; return_share=0.; transfer_share=0.; known=0.
+        for pid,mins in minutes.items():
+            w=mins/total
+            c=career[pid]
+            rates+=w*(c[1]+30.)/(c[0]+100.)
+            experience+=w*np.log1p(c[0])
+            if pid in prior: return_share+=w
+            if any(pid in prev_team.get((other,season-1),{}) for other in (c[3],) if other is not None and other!=t):
+                transfer_share+=w
+            if c[0]>=100: known+=w
+        prev_total=sum(prior.values())
+        continuity=sum(v for pid,v in prior.items() if pid in minutes)/prev_total if prev_total else 0.
+        return [rates,experience,return_share,transfer_share,known,continuity,
+                float(len(recent)),float(bool(prior))]
+    for day,games in sorted(by_day.items()):
+        updates=[]
+        for r in games:
+            h,a=r["home_team_id"],r["away_team_id"]
+            season=r["season"]; gid=r["game_id"]
+            x=base[gid]
+            out[gid]=np.r_[x[:22],x[22:30],snapshot(h,season),x[30:38],snapshot(a,season)]
+            if "y" in r:
+                for t in (h,a):
+                    p=playerstats.get((gid,t),{})
+                    if p: updates.append((t,season,p))
+        for t,season,p in updates:
+            history[t].append((season,p))
+            for pid,v in p.items():
+                c=career[pid]
+                if c[2] is not None and c[2]!=season: c[3]=c[4] if len(c)>4 else None
+                if len(c)==4: c.append(t)
+                c[0]+=v[0]; c[1]+=v[1]; c[2]=season; c[4]=t
+                prev_team[(t,season)][pid]+=v[0]
+    return out
+
 def reverse(x):
     a=np.asarray(x,float)
-    return np.concatenate([neutral_swap(a[:,:22]),a[:,30:38],a[:,22:30]],axis=1)
+    half=(a.shape[1]-22)//2
+    assert a.shape[1]==22+2*half
+    return np.concatenate([neutral_swap(a[:,:22]),a[:,22+half:],a[:,22:22+half]],axis=1)
 
 def matrices(rows,ext):
     return np.stack([ext[r["game_id"]] for r in rows])
@@ -190,7 +244,7 @@ def fixed_comparison(rows, reference, probabilities):
                 "accuracy":float(good[idx].mean()),"mean_confidence":float(conf[idx].mean())}
     return out
 
-def run(rows,boxes):
+def run(rows,boxes,playerstats):
     assert len({r["game_id"] for r in rows})==len(rows)
     train=[r for r in rows if r["season"] in (2023,2024)]
     val=[r for r in rows if r["season"]==2025]
@@ -205,6 +259,7 @@ def run(rows,boxes):
     alpha=min((10,100,1000),key=lambda a:float(abs(fitted(train,a).predict(raw(val))-targets(val)).mean(axis=0).sum()))
     ext0=causal_residual_features(rows,[])
     ext=features(rows,boxes)
+    roster=roster_features(rows,playerstats,ext)
     elo=elo_predict_all(rows)
     def old_margin(): return MultiOutputRegressor(HistGradientBoostingRegressor(max_iter=120,max_leaf_nodes=15,min_samples_leaf=80,l2_regularization=10.,random_state=17))
     def old_total(): return make_pipeline(StandardScaler(),Ridge(alpha=float(alpha)))
@@ -233,12 +288,15 @@ def run(rows,boxes):
         delta=(cp-truth)**2-(ip-truth)**2
         dp=direct_predict(direct_model(fit,ext,elo),ev,ext,elo)
         blend=(cp+dp)/2
-        fixed=fixed_comparison(ev,inc,{"incumbent":ip,"v2_margin":cp,"direct":dp,"equal_blend":blend})
+        rp=direct_predict(direct_model(fit,roster,elo),ev,roster,elo)
+        rb=(cp+rp)/2
+        fixed=fixed_comparison(ev,inc,{"incumbent":ip,"v2_margin":cp,"direct":dp,"equal_blend":blend,"roster_direct":rp,"roster_blend":rb})
         result["cohorts"][name]={"incumbent":a,"challenger":b,"direct":report(ev,cand,dp),
-            "equal_blend":report(ev,cand,blend),"fixed_comparison":fixed,
+            "equal_blend":report(ev,cand,blend),"roster_direct":report(ev,cand,rp),
+            "roster_blend":report(ev,cand,rb),"fixed_comparison":fixed,
             "paired_brier_delta":float(delta.mean()),
             "paired_neutral_brier_delta":float(delta[m].mean()) if m.any() else None}
-        print(name,json.dumps(result["cohorts"][name],sort_keys=True),flush=True)
+        print(name,json.dumps({"fixed_comparison":fixed},sort_keys=True),flush=True)
     return result
 
 def self_test():
@@ -255,6 +313,13 @@ def self_test():
     assert all(np.array_equal(v,features(changed,box)[k]) for k,v in x.items())
     a=np.stack(list(x.values()))
     assert np.allclose(reverse(reverse(a)),a)
+    p={("1","a"):{"p":(30.,10.,"P")},("2","a"):{"q":(20.,7.,"Q")},("3","a"):{"z":(40.,30.,"Z")}}
+    rx=roster_features(rows,p,x)
+    assert np.array_equal(rx["1"],rx["2"])
+    assert rx["1"][30]==0 and rx["3"][30]>0
+    p[("3","a")]["z"]=(1.,0.,"Z")
+    assert all(np.array_equal(v,roster_features(rows,p,x)[k]) for k,v in rx.items())
+    assert np.allclose(reverse(reverse(np.stack(list(rx.values())))),np.stack(list(rx.values())))
     print("PASS: same-day isolation, future-outcome invariance, neutral swap involution",flush=True)
 
 def main():
@@ -268,7 +333,7 @@ def main():
     if not all((a.team_box,a.player_box,a.schedule,a.out)): p.error("all source paths and --out required")
     schedule=read_data(a.schedule); teams=read_data(a.team_box); players=read_data(a.player_box)
     rows,_=build_rows(schedule,teams,players)
-    boxes,_=box_data(teams,players)
-    result=run(rows,boxes)
+    boxes,playerstats=box_data(teams,players)
+    result=run(rows,boxes,playerstats)
     Path(a.out).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
 if __name__=="__main__": main()
