@@ -1,0 +1,30 @@
+name: CBB pregame availability source coverage
+on:
+  push:
+    branches: ['research/cbb-availability-sources']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
+      - run: python cbb_availability_source_probe.py --self-test
+      - name: Fetch current season
+        run: |
+          mkdir -p /tmp/cbb
+          curl -fLsS --retry 3 --max-time 240 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/cbb/schedule.parquet
+          curl -fLsS --retry 3 --max-time 240 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_player_boxscores/player_box_2027.parquet -o /tmp/cbb/players.parquet
+      - name: Measure actual pregame coverage
+        run: python cbb_availability_source_probe.py --schedule /tmp/cbb/schedule.parquet --players /tmp/cbb/players.parquet --out cbb_availability_coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-pregame-availability-coverage
+          path: cbb_availability_coverage.json
+          if-no-files-found: error
