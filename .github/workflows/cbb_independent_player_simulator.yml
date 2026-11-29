@@ -2,7 +2,7 @@ name: CBB independent player event simulator
 on:
   push:
     branches: ['research/cbb-independent-player-simulator']
-    paths: ['cbb_independent_player_simulator.py','.github/workflows/cbb_independent_player_simulator.yml']
+    paths: ['cbb_independent_player_simulator.py','cbb_independent_simulator_benchmark.py','.github/workflows/cbb_independent_player_simulator.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,8 +46,19 @@ jobs:
             args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
           done
           python cbb_independent_player_simulator.py "${args[@]}" --out cbb_independent_player_simulator.json
+      - name: Independent matched-game evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
+          done
+          python cbb_independent_simulator_benchmark.py "${args[@]}" --independent cbb_independent_player_simulator.json --out cbb_independent_paired.json
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-independent-player-simulator-report
-          path: cbb_independent_player_simulator.json
+          path: |
+            cbb_independent_player_simulator.json
+            cbb_independent_paired.json
           if-no-files-found: error
