@@ -28,6 +28,8 @@ availability/coverage, calibration and error; no claims of betting ROI.
 | Timestamped depth-chart evidence | Expected QB1 identified actual leading passer in 2025 89.3% vs 80.4% prior-usage (542 paired team-games); 2026 92.5% vs 80.0% (335 paired team-games). Not official starter/inactive verification. |
 | Direct unit-matchup model | Shared-orientation ridge scoring plus paired out-of-sample residuals; 1,147 graded games. 2024 winner accuracy 65.8%, 2025 62.7%, 2026 59.9%. 2026 archived spread/total direction 56.5%/43.5%; not certified wagers. No promotion. |
 
+| Depth-aware paired whole-game scenarios | 178,989 verified player-market outcomes. Matched incumbent: 138 rushing rows, 31.29 vs 29.39; 240 receiving rows, 29.63 vs 27.62. Fails incumbent comparison. 2026 winner accuracy 59.9%. No promotion. |
+
 ## Reproducibility
 - Team backtest: research/nfl_clean_sheet/team_backtest.json
 - Raw player results: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46280605461
