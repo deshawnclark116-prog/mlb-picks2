@@ -2,9 +2,11 @@
 State directory must be on a dedicated research branch. Never modify live picks.
 """
 import argparse, hashlib, json, math, re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from collections import defaultdict
+from zoneinfo import ZoneInfo
+from cbb_exact_forward_audit import live_finals, final_key
 import pandas as pd
 from cbb_forward_receipts import finals_from_schedule
 
@@ -83,6 +85,10 @@ def run_grade(root,finals):
                 stats[name+"_"+suffix]={"n":len(m),"wins":sum(x["correct"] for x in m),
                     "accuracy":sum(x["correct"] for x in m)/len(m),"brier":sum(x["brier"] for x in m)/len(m),
                     "mean_confidence":sum(x["confidence"] for x in m)/len(m)}
+                score_rows=[g["score_models"][name] for g in selected if name in g["score_models"]]
+                if score_rows:
+                    stats[name+"_"+suffix]["margin_mae"]=sum(x["margin_error"] for x in score_rows)/len(score_rows)
+                    stats[name+"_"+suffix]["total_mae"]=sum(x["total_error"] for x in score_rows)/len(score_rows)
         result["cohorts"][label]=stats
     return result
 def self_test():
@@ -112,12 +118,26 @@ def self_test():
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--root");p.add_argument("--forecast");p.add_argument("--schedule");p.add_argument("--out")
-    p.add_argument("--self-test",action="store_true")
+    p.add_argument("--self-test",action="store_true");p.add_argument("--live-finals",action="store_true")
     a=p.parse_args();self_test()
     if a.self_test:return
     root=Path(a.root)/FAMILY
     if a.forecast:print("new_receipts",archive(json.loads(Path(a.forecast).read_text()),root))
-    report=run_grade(root,finals_from_schedule(pd.read_parquet(a.schedule)))
+    finals=finals_from_schedule(pd.read_parquet(a.schedule))
+    live_report={"enabled":a.live_finals,"dates":[],"errors":[],"conflicts":[],"finals":0}
+    if a.live_finals:
+        now=datetime.now(timezone.utc);est=ZoneInfo("America/New_York");dates=set()
+        for path in (root/"receipts").glob("*.json"):
+            row=json.loads(path.read_text());g=row["game"];tip=stamp(g["tip_utc"])
+            if str(g["game_id"]) not in finals and not (root/"grades"/path.name).exists() and tip<now-timedelta(hours=2):
+                dates.add(tip.astimezone(est).strftime("%Y%m%d"))
+        live,errors=live_finals(dates)
+        live_report.update(dates=sorted(dates),errors=errors,finals=len(live))
+        for gid,v in live.items():
+            if gid in finals and final_key(v)!=final_key(finals[gid]):
+                live_report["conflicts"].append(gid);finals.pop(gid);continue
+            finals[gid]=v
+    report=run_grade(root,finals);report["live_final_source"]=live_report
     Path(a.out).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     print("FORWARD_REPORT",json.dumps(report,sort_keys=True),flush=True)
 if __name__=="__main__":main()
