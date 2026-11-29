@@ -1,23 +1,23 @@
 {
   "schema": "TENNIS_FIRSTSEEN_PRODUCTION_TRUTH_AUDIT_V1",
   "status": "RETROSPECTIVE_AUDIT_OF_ORIGINAL_PREGAME_LEDGER_RESEARCH_NOT_VALIDATED_BETS",
-  "generated_at_utc": "2026-11-28T18:13:59.852372+00:00",
+  "generated_at_utc": "2026-11-29T18:40:49.938730+00:00",
   "ledger_firstseen_entries": 1546,
-  "scored": 1413,
+  "scored": 1414,
   "excluded_by_reason": {
     "ESPN_FINAL_PLAYERS_NOT_ORIGINAL_PICK_PLAYERS": 51,
     "FINAL_INCOMPLETE_RETIREMENT_OR_WALKOVER": 75,
-    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 7
+    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 6
   },
   "by_market": {
     "moneyline": {
-      "graded": 1000,
+      "graded": 1001,
       "wins": 643,
-      "losses": 357,
+      "losses": 358,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.3,
+      "hit_rate_ex_pushes_pct": 64.2,
       "mean_model_probability_pct": 66.6,
-      "brier_selected_outcome": 0.2286
+      "brier_selected_outcome": 0.2289
     },
     "total_games": {
       "graded": 181,
@@ -108,13 +108,13 @@
     },
     "wta": {
       "moneyline": {
-        "graded": 563,
+        "graded": 564,
         "wins": 351,
-        "losses": 212,
+        "losses": 213,
         "pushes": 0,
-        "hit_rate_ex_pushes_pct": 62.3,
+        "hit_rate_ex_pushes_pct": 62.2,
         "mean_model_probability_pct": 65.0,
-        "brier_selected_outcome": 0.2381
+        "brier_selected_outcome": 0.2387
       },
       "total_games": {
         "graded": 0,
@@ -137,15 +137,6 @@
     }
   },
   "recent_moneyline_by_match_date": {
-    "2026-11-13": {
-      "graded": 4,
-      "wins": 3,
-      "losses": 1,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 75.0,
-      "mean_model_probability_pct": 60.2,
-      "brier_selected_outcome": 0.2907
-    },
     "2026-11-14": {
       "graded": 4,
       "wins": 2,
@@ -262,31 +253,40 @@
       "hit_rate_ex_pushes_pct": 0.0,
       "mean_model_probability_pct": 62.4,
       "brier_selected_outcome": 0.3898
+    },
+    "2026-11-28": {
+      "graded": 1,
+      "wins": 0,
+      "losses": 1,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 0.0,
+      "mean_model_probability_pct": 74.8,
+      "brier_selected_outcome": 0.5598
     }
   },
   "moneyline_surface_evidence_coverage": {
-    "unverified_hard_fallback": 1000
+    "unverified_hard_fallback": 1001
   },
   "forward_overall_elo_challenger": {
     "status": "UNPROMOTED_RESEARCH_ONLY",
-    "same_match_pair_count": 445,
+    "same_match_pair_count": 446,
     "frozen_original": {
-      "graded": 445,
+      "graded": 446,
       "wins": 282,
-      "losses": 163,
+      "losses": 164,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 63.4,
-      "mean_model_probability_pct": 66.2,
-      "brier_selected_outcome": 0.2263
+      "hit_rate_ex_pushes_pct": 63.2,
+      "mean_model_probability_pct": 66.3,
+      "brier_selected_outcome": 0.227
     },
     "overall_only": {
-      "graded": 445,
+      "graded": 446,
       "wins": 291,
-      "losses": 154,
+      "losses": 155,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 65.4,
-      "mean_model_probability_pct": 66.5,
-      "brier_selected_outcome": 0.224
+      "hit_rate_ex_pushes_pct": 65.2,
+      "mean_model_probability_pct": 66.6,
+      "brier_selected_outcome": 0.2249
     },
     "different_winner_selections": 37
   },
@@ -294,6 +294,32 @@
   "method": "ESPN FINAL competition ID + strict ORIGINAL two-player identity, original pre-kickoff timestamp + saved original line and side. Outcomes only if final and complete. Unknown results excluded.",
   "caveat": "A published moneyline outcome without a matched historical bookmaker quote is not a certified bet. Model-projected total-games lines and exact-score model selections are NOT sportsbook wagers. Archived book quote does not establish real-time availability or settled profit.",
   "results": [
+    {
+      "competition_id": "186842",
+      "tour": "wta",
+      "tourney": "IEB+ Argentina Open",
+      "player1": "Julia Riera",
+      "player2": "Veronika Erjavec",
+      "pick": "Julia Riera ML",
+      "market": "moneyline",
+      "model_prob": 0.7482,
+      "logged_at": "2026-11-27T23:52:50Z",
+      "scheduled_start_original": "2026-11-28T17:00Z",
+      "provider_start_now": "2026-11-28T17:00Z",
+      "actual": "Veronika Erjavec 2-0 (20.0 games)",
+      "winner": "Veronika Erjavec",
+      "actual_games": 20.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "LOSS",
+      "overall_elo_research_challenger": {
+        "pick": "Julia Riera ML",
+        "model_prob": 0.8141,
+        "result": "LOSS"
+      }
+    },
     {
       "competition_id": "186829",
       "tour": "wta",
