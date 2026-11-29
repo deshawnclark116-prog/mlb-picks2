@@ -6,6 +6,9 @@ on:
       - 'research/nfl_clean_sheet/**'
       - '.github/workflows/nfl_clean_sheet_research.yml'
   workflow_dispatch:
+concurrency:
+  group: nfl-clean-sheet-raw-audit-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -32,8 +35,11 @@ jobs:
         run: |
           set -euo pipefail
           node research/nfl_clean_sheet/team_engine.cjs raw-nfl/games.csv > research-output/team-backtest.json
-          node --max-old-space-size=6144 research/nfl_clean_sheet/player_engine.cjs raw-nfl/games.csv raw-nfl/player_*.csv > research-output/player-backtest.json
+          node --max-old-space-size=6144 research/nfl_clean_sheet/player_engine.cjs raw-nfl/games.csv raw-nfl/player_*.csv --incumbent docs/nfl_numeric_forward_grade.json > research-output/player-backtest.json
           node -e 'const r=require("./research-output/player-backtest.json");if(r.graded<1000)throw Error("Player backtest insufficient");console.log(JSON.stringify({graded:r.graded,report:r.report,unverified_actual_count:r.unverified_actual_count},null,2))'
+      - name: Display high-usage and probability audits
+        run: |
+          node research/nfl_clean_sheet/report_audit.cjs research-output/player-backtest.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
