@@ -37,7 +37,6 @@ def feature_rows(rs):
                 if ps:
                     total=sum(m for m,v in ps.values())
                     if total>=185:actual={p:m*200/total for p,(m,v) in ps.items()}
-                if not actual:continue
                 w=.78**np.arange(len(old)-1,-1,-1)
                 feats=[];raw=[];y=[]
                 for p in ids:
@@ -57,13 +56,14 @@ def feature_rows(rs):
                 out.append({"game":r["id"],"team":t,"season":sy,"day":day,"ids":ids,
                     "x":np.asarray(feats,float).reshape(-1,18),"baseline":dict(zip(ids,raw)),
                     "actual":actual,"y":np.array(y),"unknown":unknown,"n_history":len(old)})
-                pending.append((t,sy,actual))
+                if actual:pending.append((t,sy,actual))
         for t,sy,actual in pending:
             hist[t].append((sy,today,actual))
             for p,m in actual.items():career[p].append((sy,today,t,m))
     return out
 
 def fit(rows):
+    rows=[r for r in rows if r["actual"]]
     valid=[r for r in rows if len(r["ids"])]
     x=np.concatenate([r["x"] for r in valid]);y=np.concatenate([r["y"] for r in valid])
     # Hurdle: absence probability and conditional active-player workload.
@@ -101,7 +101,7 @@ def run(rows):
             for q in r:
                 baseline=q["baseline"];new=forecast(q,model)
                 predictions[q["game"],q["team"]]=new
-                if q["n_history"]>=3:
+                if q["actual"] and q["n_history"]>=3:
                     a=metrics(q,baseline);b=metrics(q,new);m.append(np.stack([a,b]));byday[q["day"]].append(float(b[0]-a[0]))
             m=np.stack(m);s=np.array([sum(v) for v in byday.values()]);n=np.array([len(v) for v in byday.values()])
             ix=np.random.default_rng(51).integers(0,len(n),(1000,len(n)))
