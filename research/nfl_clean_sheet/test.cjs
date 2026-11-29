@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const {playerEngine,readCSV,normalizePlayer}=require('./player_engine.cjs');
+assert.equal(readCSV('a,b\n"x,y",2\n')[0].a,'x,y');
+const rows=[];for(let week=1;week<=9;week++)for(let p=0;p<80;p++)rows.push({season:2024,week,player_id:'p'+p,team:'A',position:'RB',opponent:'B',rushing_yards:(p%10)*9+week,carries:p%10+1});
+const prefix=rows.filter(r=>r.week<=7);const out=playerEngine(prefix,[{season:2024,week:8,home:'A',away:'B',completed:false}]);assert(out.graded>0);assert(out.forecast_unconfirmed.length>0);for(const r of out.forecast_unconfirmed){assert(r.p10<=r.median&&r.median<=r.p90);assert(Math.abs(r.cdf.reduce((s,p)=>s+p[1],0)-1)<1e-9);assert.equal(r.actual,null);assert.equal(r.availability,'UNKNOWN_NOT_CONFIRMED');}
+assert.throws(()=>playerEngine([...prefix,prefix[0]]),/duplicate/);const missing=normalizePlayer({season:'2024',week:'1',player_id:'a',team:'A',position:'RB'});assert.equal(missing.rushing_yards,null);assert.equal(missing.anytime_touchdowns,null);console.log('Synthetic player integrity checks passed; not evidence of predictive performance.');
