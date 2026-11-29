@@ -30,6 +30,8 @@ availability/coverage, calibration and error; no claims of betting ROI.
 
 | Depth-aware paired whole-game scenarios | 178,989 verified player-market outcomes. Matched incumbent: 138 rushing rows, 31.29 vs 29.39; 240 receiving rows, 29.63 vs 27.62. Fails incumbent comparison. 2026 winner accuracy 59.9%. No promotion. |
 
+| Ordered raw-play event neural network | 209,531 plays; 793 train games (2021–23), 712 evaluation games (2024–26). Winner accuracy 53.3%, 53.9%, 51.5%; nearly constant home-win output. Matched rushing error 34.98 vs incumbent 29.25 (140), receiving 32.00 vs 28.00 (278). Rejected; no rescue tuning on these seasons. |
+
 ## Reproducibility
 - Team backtest: research/nfl_clean_sheet/team_backtest.json
 - Raw player results: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46280605461
@@ -37,6 +39,8 @@ availability/coverage, calibration and error; no claims of betting ROI.
 - Whole-game scenario validation: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281023988
 - Timestamped lineup audit: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281416363
 - Unit-matchup model: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281701233
+- Raw event network failed test: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46283016111
+- FTN manual tactical charting information-value experiment: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46284132824 (not yet validated at registry update)
 - Depth-aware scenario and matched audit: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281890028
 
 ## Boundaries
