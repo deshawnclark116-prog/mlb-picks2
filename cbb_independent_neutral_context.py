@@ -129,6 +129,8 @@ def adjust(f,z,coef):
     return np.clip(f+np.clip(delta,-.45,.45),-4,4)
 def run(rs,ctx):
     days=defaultdict(list);e=Engine();past=[];context_past=[];part=Counter();out={k:[] for k in ("raw","geo","neutral_local")}
+    for r in rs:days[r["tip"][:10]].append(r)
+    assert days, "empty chronological event input"
     last=None;lastsy=None;clast=None;csy=None;coefs={};audit=Counter()
     for d,rows in sorted(days.items()):
         day=date.fromisoformat(d).toordinal();sy=rows[0]["season"]
@@ -159,13 +161,18 @@ def run(rs,ctx):
                 n,den=counts(b);off,_,_=player_offset(e,t,sy,day,lp);past.append((sy,day,t,o,g,og,n,den,v,off))
         for r in rows:part[sy,r["h"]]+=1;part[sy,r["a"]]+=1
         e.update_day(rows,day)
+    assert audit["predicted"]>=1 and all(len(v)==audit["predicted"] for v in out.values()), "empty or mismatched forecasts"
     return out,dict(audit)
 def self_test():
     assert abs(miles((0,0),(0,1))-69.1)<.1
     z=vector({"neutral":True},"1","2",np.ones(11),np.zeros(11),3,3)
     assert ("neutral_o","1") in z and ("neutral_d","2") in z
     assert np.allclose(adjust(np.zeros(7),z,{}),0)
-    print("PASS geography and neutral adjustment guards",flush=True)
+    b=np.array([35,18,22,8,18,13,12,9,24],float)
+    games=[{"id":str(s),"h":"1","a":"2","season":s,"tip":f"{s-1}-11-01T12:00:00+00:00","neutral":True,"box":[b,b.copy()],"score":[73,70],"pace":69.,"players":[{},{}]} for s in (2023,2024,2025)]
+    ctx={r["id"]:(np.zeros(11),np.zeros(11)) for r in games}
+    out,audit=run(games,ctx);assert audit["predicted"]==1 and len(out["geo"])==1
+    print("PASS geography, neutral adjustment and chronological forecast generation",flush=True)
 def main():
     p=argparse.ArgumentParser()
     for n in ("team-box","player-box","schedule"):p.add_argument("--"+n,action="append")
