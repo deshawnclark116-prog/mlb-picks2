@@ -4,11 +4,13 @@ not independent draws from each player's average. Strictly chronological week-st
 features, pre-week role assignment, and actual-dependent scoring only after prediction.
 Research: player outcomes conditional on verified historical participation, not bets.
 """
-import argparse, json, math, hashlib
+import argparse, json, math, hashlib, sys
 from collections import defaultdict, deque
 from pathlib import Path
 import numpy as np
 import pandas as pd
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"nfl_lineup_lab"))
+from lineup_evidence import load_depth, before, qb_expected, normalize_roles, kickoff, team as depth_team
 
 MARKETS = {
     "rushing_yards": "rushing_yards", "receiving_yards": "receiving_yards",
@@ -113,8 +115,24 @@ def allowed(pos,m):
     if m in {"passing_yards","passing_tds"}:return pos=="QB"
     return True
 
-def role_map(team,latest,hist,season,week):
+def role_map(team,latest,hist,season,week,snapshot=None):
     groups=defaultdict(list)
+    if snapshot is not None:
+        expected_qb,_=qb_expected(snapshot)
+        for pid,info in normalize_roles(snapshot).items():
+            pos=POSITION.get(info["position"])
+            if pos is None:continue
+            if pos=="QB" and pid!=expected_qb:continue
+            past=list(hist[pid])[-4:]
+            u=[usage(x) for x in past if x.get("position")==pos and finite(usage(x))]
+            volume=float(np.mean(u)) if u else np.nan
+            groups[pos].append((float(info["rank"]),-volume if finite(volume) else 0.,pid,info,past,volume))
+        mapped={}
+        for pos,group in groups.items():
+            for i,(_,__,pid,info,past,volume) in enumerate(sorted(group,key=lambda z:(z[0],z[1],z[2])),1):
+                role=f"{pos}{i}"
+                if role in ROLE_ORDER:mapped[role]={"id":pid,"u":volume,"pos":pos,"name":info["name"],"past":past,"source":"TIMESTAMPED_DEPTH_EXPECTED_NOT_CONFIRMED"}
+        return mapped
     for pid,r in latest.items():
         if r["team"]!=team:continue
         if int(r["season"])==season and week-int(r["week"])>3:continue
@@ -152,16 +170,27 @@ def summarize_scores(h,a,w):
             "margin_p10":weighted_quantile(diff,w,.1),"margin_p90":weighted_quantile(diff,w,.9),
             "total_p10":weighted_quantile(total,w,.1),"total_p90":weighted_quantile(total,w,.9)}
 
-def model(schedule,units,players):
+def model(schedule,units,players,depth=None,incumbent=None,now=None):
     team_hist=defaultdict(lambda:deque(maxlen=12));hist=defaultdict(lambda:deque(maxlen=8));latest={}
     library=[];team_rows=[];player_rows=[];future=[];unverified=defaultdict(int)
+    now=pd.Timestamp.now(tz="UTC") if now is None else now
+    old_map={};paired=[];threshold=[];volume=[];role_evidence=defaultdict(int)
+    for r in incumbent or []:
+        k=(int(r["season"]),int(r["week"]),str(r["player_id"]),team_name(r["team"]),r["market"])
+        old_map[k]=r if k not in old_map else None
+    grids={"rushing_yards":[25,50,75,100],"receiving_yards":[25,50,75,100],"passing_yards":[150,200,250,300],
+           "receptions":[2,4,6,8],"rushing_tds":[1],"receiving_tds":[1],"passing_tds":[1,2,3],
+           "anytime_touchdowns":[1],"sacks":[.5,1,2],"tackles":[3,5,7,9],"interceptions":[1]}
     schedule=schedule.sort_values(["season","week","gameday","game_id"])
     for (season,week),batch in schedule.groupby(["season","week"],sort=True):
         season,week=int(season),int(week);pending=[]
         # Compute all preweek contexts and forecasts before ingesting any result in this week.
         for g in batch.to_dict("records"):
             h,a=team_name(g["home_team"]),team_name(g["away_team"]);gid=str(g["game_id"])
-            roles=[role_map(t,latest,hist,season,week) for t in [h,a]]
+            ko=kickoff(g)
+            snapshots=[before(depth,depth_team(t),min(ko-pd.Timedelta(minutes=90),now)) if depth and ko is not None else None for t in [h,a]]
+            roles=[role_map(t,latest,hist,season,week,snapshots[i]) for i,t in enumerate([h,a])]
+            for snap in snapshots:role_evidence["TIMESTAMPED" if snap else "PRIOR_USAGE_ONLY"]+=1
             f1,f2=fingerprint(h,roles[0],team_hist),fingerprint(a,roles[1],team_hist)
             if f1 is None or f2 is None:continue
             f=np.r_[f1,f2,number(g.get("home_rest"))-number(g.get("away_rest")),float(g.get("location")=="Neutral")]
@@ -210,8 +239,8 @@ def model(schedule,units,players):
                             actual_r=actual[side].get(info["id"],{})
                             av=actual_r.get(source)
                             baseline_vals=[float(r[source]) for r in info["past"][-3:] if finite(r.get(source))]
-                            if not baseline_vals:continue
                             if finite(hs) and finite(as_):
+                                if not baseline_vals:unverified["NO_INDEPENDENT_PLAYER_BASELINE"]+=1;continue
                                 if not finite(av):unverified["MISSING_VERIFIED_PLAYER_ACTUAL"]+=1;continue
                                 val=float(av);base=float(np.median(baseline_vals))
                                 player_rows.append({"season":season,"week":week,"market":m,
@@ -220,14 +249,29 @@ def model(schedule,units,players):
                                     "coverage80":float(p10<=val<=p90),
                                     "within10":float(abs(mid-val)<=10),
                                     "brier_ge1":(float(w@(v>=1))-float(val>=1))**2})
+                                team_id=[h,a][side];old=old_map.get((season,week,info["id"],team_id,m))
+                                if old and finite(old.get("median_original")) and finite(old.get("actual")) and float(old["actual"])==val:
+                                    paired.append({"season":season,"week":week,"game_id":gid,"player_id":info["id"],"team":team_id,
+                                                   "market":m,"actual":val,"model":mid,"incumbent":float(old["median_original"]),
+                                                   "model_abs":abs(mid-val),"incumbent_abs":abs(float(old["median_original"])-val)})
+                                u=info["u"];high=finite(u) and ((m=="passing_yards" and u>=20) or (m in {"receiving_yards","receptions"} and info["pos"] in {"WR","TE"} and u>=5) or (m=="rushing_yards" and info["pos"]=="RB" and u>=8))
+                                if high:volume.append({"season":season,"market":m,"model_abs":abs(mid-val),"baseline_abs":abs(base-val)})
+                                for t in grids[m]:
+                                    pp=float(w@(v>=t));bp=(sum(x>=t for x in baseline_vals)+1)/(len(baseline_vals)+2);hit=float(val>=t)
+                                    threshold.append({"season":season,"market":m,"threshold":t,"bin":min(90,int(pp*10)*10),
+                                                      "p":pp,"hit":hit,"brier":(pp-hit)**2,"baseline_brier":(bp-hit)**2})
                             else:
                                 unique=np.unique(v)
                                 row["player_distributions"].append({"id":info["id"],"player":info["name"],"role":role,"team":[h,a][side],
-                                    "market":m,"median":mid,"mean":float(w@v),"p10":p10,"p90":p90,
+                                    "market":m,"median":mid,"mean":float(w@v),"p10":p10,"p90":p90,"role_source":info.get("source","PRIOR_USAGE_ONLY"),
                                     "p_at_least_one":float(w@(v>=1)),"role_scenario_coverage":coverage,
                                     "effective_scenario_n":effective_n,
                                     "mass":[[float(z),float(w[v==z].sum())] for z in unique]})
-                if not finite(hs) or not finite(as_):future.append(row)
+                if not finite(hs) or not finite(as_):
+                    score_mass=defaultdict(float)
+                    for s1,s2,ww in zip(hh,aa,weights):score_mass[(int(s1),int(s2))]+=float(ww)
+                    row["team_distribution"]["joint_score_mass"]=[[s1,s2,p] for (s1,s2),p in sorted(score_mass.items())]
+                    future.append(row)
             if finite(hs) and finite(as_):
                 mapped=[]
                 for side in range(2):
@@ -255,18 +299,23 @@ def model(schedule,units,players):
             "team_results":aggregate(team_rows,["season"]),"player_results":aggregate(player_rows,["season","market"]),
             "verified_team_rows":len(team_rows),"verified_player_market_rows":len(player_rows),
             "scenario_library_size":len(library),"unverified":dict(unverified),
-            "forecast_unconfirmed":future}
+            "forecast_unconfirmed":future,"role_evidence":dict(role_evidence),
+            "matched_incumbent":aggregate(paired,["market"]),"paired_rows":paired,
+            "high_usage":aggregate(volume,["season","market"]),
+            "threshold_calibration":aggregate(threshold,["season","market","threshold","bin"])}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--schedule",required=True);p.add_argument("--pbp",nargs="+",required=True);p.add_argument("--players",nargs="+",required=True);p.add_argument("--out",required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--schedule",required=True);p.add_argument("--pbp",nargs="+",required=True);p.add_argument("--players",nargs="+",required=True);p.add_argument("--out",required=True);p.add_argument("--depth",nargs="+");p.add_argument("--incumbent");args=p.parse_args()
     schedule=pd.read_csv(args.schedule,low_memory=False)
     schedule=schedule[schedule.game_type.eq("REG")&schedule.season.ge(2021)&schedule.season.le(2026)].copy()
     units=pbp_units(args.pbp);players,audit=load_players(args.players)
     if len(units)<3000 or audit["source_rows"]<40000:raise ValueError("inadequate raw data")
-    result=model(schedule,units,players);result["input_audit"]=audit;result["pbp_team_game_rows"]=len(units)
+    depth=load_depth(args.depth) if args.depth else None
+    incumbent=json.loads(Path(args.incumbent).read_text())["results"] if args.incumbent else None
+    result=model(schedule,units,players,depth,incumbent);result["input_audit"]=audit;result["pbp_team_game_rows"]=len(units)
     if result["verified_team_rows"]<500 or result["verified_player_market_rows"]<5000:raise ValueError("inadequate forecast coverage")
-    result["source_hashes"]={str(x):hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in [args.schedule,*args.pbp,*args.players]}
+    result["source_hashes"]={str(x):hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in [args.schedule,*args.pbp,*args.players,*(args.depth or [])]}
     Path(args.out).write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
-    print(json.dumps({k:result[k] for k in ["status","verified_team_rows","verified_player_market_rows","team_results","player_results","input_audit","unverified"]},indent=2))
+    print(json.dumps({k:result[k] for k in ["status","verified_team_rows","verified_player_market_rows","team_results","player_results","input_audit","unverified","role_evidence","matched_incumbent","high_usage"]},indent=2))
 
 if __name__=="__main__":main()
