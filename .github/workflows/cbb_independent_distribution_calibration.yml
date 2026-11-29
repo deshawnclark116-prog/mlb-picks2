@@ -1,0 +1,35 @@
+name: CBB independent distribution calibration
+on:
+  push:
+    branches: ['research/cbb-independent-distribution-calibration']
+    paths: ['cbb_independent_distribution_calibration.py','.github/workflows/cbb_independent_distribution_calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-population-priors-report
+          run-id: 46212292614
+          github-token: ${{ github.token }}
+          path: input
+      - run: python cbb_independent_distribution_calibration.py --self-test
+      - run: python cbb_independent_distribution_calibration.py --input input/cbb_independent_population_priors.json --out cbb_distribution_calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-independent-distribution-calibration-report
+          path: cbb_distribution_calibration.json
+          if-no-files-found: error
