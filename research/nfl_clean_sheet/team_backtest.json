@@ -1,0 +1,1207 @@
+{
+  "design": "Independent opponent-adjusted online scoring state, Elo comparison and paired empirical joint score distribution",
+  "data_rows": 6495,
+  "selection": "minimum 2019-2023 Brier; no test results used to select",
+  "chosen": "state-elo",
+  "evals": {
+    "state-fast": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6293494704992436,
+        "brier": 0.22543387446631555,
+        "logloss": 0.6453726843826197,
+        "score_mae": 7.556509141206468,
+        "margin_mae": 10.269402345831049,
+        "total_mae": 10.904028545522516,
+        "margin_80_coverage": 0.8048229088168802,
+        "confidence": {
+          "50": {
+            "n": 536,
+            "wins": 285,
+            "average_probability": 0.5510289132540291
+          },
+          "60": {
+            "n": 410,
+            "wins": 269,
+            "average_probability": 0.6454090743070492
+          },
+          "70": {
+            "n": 267,
+            "wins": 191,
+            "average_probability": 0.7441841624757737
+          },
+          "80": {
+            "n": 99,
+            "wins": 80,
+            "average_probability": 0.8400645388998134
+          },
+          "90": {
+            "n": 10,
+            "wins": 7,
+            "average_probability": 0.9220465890183028
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6691176470588235,
+        "brier": 0.21564236547371302,
+        "logloss": 0.6206629307456799,
+        "score_mae": 7.400193644144167,
+        "margin_mae": 10.128636814150365,
+        "total_mae": 10.082150131671098,
+        "margin_80_coverage": 0.8161764705882353,
+        "confidence": {
+          "50": {
+            "n": 111,
+            "wins": 65,
+            "average_probability": 0.5489087256974111
+          },
+          "60": {
+            "n": 90,
+            "wins": 65,
+            "average_probability": 0.650009243852838
+          },
+          "70": {
+            "n": 49,
+            "wins": 32,
+            "average_probability": 0.745560120886957
+          },
+          "80": {
+            "n": 18,
+            "wins": 16,
+            "average_probability": 0.8414910334627472
+          },
+          "90": {
+            "n": 4,
+            "wins": 4,
+            "average_probability": 0.9149334442595674
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6273062730627307,
+        "brier": 0.22349778868336628,
+        "logloss": 0.6383441131393875,
+        "score_mae": 7.418658910692827,
+        "margin_mae": 10.257952144708526,
+        "total_mae": 10.689963712161603,
+        "margin_80_coverage": 0.8088235294117647,
+        "confidence": {
+          "50": {
+            "n": 108,
+            "wins": 59,
+            "average_probability": 0.5444937449929133
+          },
+          "60": {
+            "n": 78,
+            "wins": 46,
+            "average_probability": 0.6462199752549166
+          },
+          "70": {
+            "n": 55,
+            "wins": 42,
+            "average_probability": 0.7452579034941764
+          },
+          "80": {
+            "n": 27,
+            "wins": 20,
+            "average_probability": 0.8363838047698281
+          },
+          "90": {
+            "n": 3,
+            "wins": 3,
+            "average_probability": 0.9151414309484193
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6347305389221557,
+        "brier": 0.214674620225304,
+        "logloss": 0.6194977659107991,
+        "score_mae": 7.616780468250953,
+        "margin_mae": 9.66829497295728,
+        "total_mae": 11.315358298424918,
+        "margin_80_coverage": 0.8035714285714286,
+        "confidence": {
+          "50": {
+            "n": 58,
+            "wins": 30,
+            "average_probability": 0.5528788226519021
+          },
+          "60": {
+            "n": 66,
+            "wins": 40,
+            "average_probability": 0.6466306156405992
+          },
+          "70": {
+            "n": 26,
+            "wins": 20,
+            "average_probability": 0.7420485088954307
+          },
+          "80": {
+            "n": 17,
+            "wins": 16,
+            "average_probability": 0.8199569345208967
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    },
+    "state-slow": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6278366111951589,
+        "brier": 0.2260627063420194,
+        "logloss": 0.6458482242892727,
+        "score_mae": 7.551609526872945,
+        "margin_mae": 10.302310151920144,
+        "total_mae": 10.861150679410043,
+        "margin_80_coverage": 0.8003014318010551,
+        "confidence": {
+          "50": {
+            "n": 612,
+            "wins": 331,
+            "average_probability": 0.5498868987417491
+          },
+          "60": {
+            "n": 413,
+            "wins": 284,
+            "average_probability": 0.6438029031517288
+          },
+          "70": {
+            "n": 244,
+            "wins": 172,
+            "average_probability": 0.7390534218924741
+          },
+          "80": {
+            "n": 52,
+            "wins": 43,
+            "average_probability": 0.8315147830538844
+          },
+          "90": {
+            "n": 1,
+            "wins": 0,
+            "average_probability": 0.9105657237936772
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6580882352941176,
+        "brier": 0.2195224212022163,
+        "logloss": 0.6288877570547712,
+        "score_mae": 7.383701215734124,
+        "margin_mae": 10.255607093211824,
+        "total_mae": 9.995654892814262,
+        "margin_80_coverage": 0.8125,
+        "confidence": {
+          "50": {
+            "n": 130,
+            "wins": 76,
+            "average_probability": 0.5468322027390247
+          },
+          "60": {
+            "n": 97,
+            "wins": 68,
+            "average_probability": 0.6483995745921743
+          },
+          "70": {
+            "n": 35,
+            "wins": 26,
+            "average_probability": 0.7426907535060613
+          },
+          "80": {
+            "n": 10,
+            "wins": 9,
+            "average_probability": 0.8456738768718802
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6088560885608856,
+        "brier": 0.22570004394143747,
+        "logloss": 0.6438693589762864,
+        "score_mae": 7.455793982319703,
+        "margin_mae": 10.322384337988392,
+        "total_mae": 10.644879348419538,
+        "margin_80_coverage": 0.7867647058823529,
+        "confidence": {
+          "50": {
+            "n": 122,
+            "wins": 63,
+            "average_probability": 0.5495212896538558
+          },
+          "60": {
+            "n": 84,
+            "wins": 53,
+            "average_probability": 0.6445012281118772
+          },
+          "70": {
+            "n": 50,
+            "wins": 35,
+            "average_probability": 0.7407903494176372
+          },
+          "80": {
+            "n": 15,
+            "wins": 14,
+            "average_probability": 0.8349694952856351
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6467065868263473,
+        "brier": 0.21448486697849667,
+        "logloss": 0.620339063997189,
+        "score_mae": 7.626011761980052,
+        "margin_mae": 9.692364886428386,
+        "total_mae": 11.263353201409934,
+        "margin_80_coverage": 0.7976190476190477,
+        "confidence": {
+          "50": {
+            "n": 70,
+            "wins": 38,
+            "average_probability": 0.5472308057998574
+          },
+          "60": {
+            "n": 61,
+            "wins": 39,
+            "average_probability": 0.6455770437249393
+          },
+          "70": {
+            "n": 28,
+            "wins": 24,
+            "average_probability": 0.7414576895650107
+          },
+          "80": {
+            "n": 8,
+            "wins": 7,
+            "average_probability": 0.8112520798668885
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    },
+    "state-elo": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6384266263237519,
+        "brier": 0.22491292874030286,
+        "logloss": 0.6434324688944344,
+        "score_mae": 7.555309029993916,
+        "margin_mae": 10.262556416573531,
+        "total_mae": 10.870111158816343,
+        "margin_80_coverage": 0.7995478522984175,
+        "confidence": {
+          "50": {
+            "n": 620,
+            "wins": 348,
+            "average_probability": 0.549255944393752
+          },
+          "60": {
+            "n": 447,
+            "wins": 307,
+            "average_probability": 0.6452342665281953
+          },
+          "70": {
+            "n": 208,
+            "wins": 150,
+            "average_probability": 0.7410605721233844
+          },
+          "80": {
+            "n": 47,
+            "wins": 39,
+            "average_probability": 0.8274861047190853
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6691176470588235,
+        "brier": 0.21661685649769377,
+        "logloss": 0.6227608994388153,
+        "score_mae": 7.373476581259161,
+        "margin_mae": 10.186954100240243,
+        "total_mae": 10.02509222168967,
+        "margin_80_coverage": 0.8088235294117647,
+        "confidence": {
+          "50": {
+            "n": 132,
+            "wins": 81,
+            "average_probability": 0.5480921948268038
+          },
+          "60": {
+            "n": 92,
+            "wins": 62,
+            "average_probability": 0.6463231570570791
+          },
+          "70": {
+            "n": 36,
+            "wins": 29,
+            "average_probability": 0.7348863006100942
+          },
+          "80": {
+            "n": 12,
+            "wins": 10,
+            "average_probability": 0.839468940654465
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6088560885608856,
+        "brier": 0.22457302294168288,
+        "logloss": 0.6411993604983242,
+        "score_mae": 7.439403570776686,
+        "margin_mae": 10.278677545346952,
+        "total_mae": 10.644975342637194,
+        "margin_80_coverage": 0.7904411764705882,
+        "confidence": {
+          "50": {
+            "n": 126,
+            "wins": 65,
+            "average_probability": 0.5487118030795235
+          },
+          "60": {
+            "n": 82,
+            "wins": 51,
+            "average_probability": 0.6477263503916235
+          },
+          "70": {
+            "n": 49,
+            "wins": 36,
+            "average_probability": 0.7411966450473699
+          },
+          "80": {
+            "n": 14,
+            "wins": 13,
+            "average_probability": 0.8400285238887568
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6407185628742516,
+        "brier": 0.21402860040267774,
+        "logloss": 0.6191072806978851,
+        "score_mae": 7.636547023913248,
+        "margin_mae": 9.660924099934173,
+        "total_mae": 11.277658228324567,
+        "margin_80_coverage": 0.7976190476190477,
+        "confidence": {
+          "50": {
+            "n": 67,
+            "wins": 36,
+            "average_probability": 0.5458191571261827
+          },
+          "60": {
+            "n": 66,
+            "wins": 41,
+            "average_probability": 0.6410401855493371
+          },
+          "70": {
+            "n": 29,
+            "wins": 25,
+            "average_probability": 0.7476762866486888
+          },
+          "80": {
+            "n": 5,
+            "wins": 5,
+            "average_probability": 0.8182196339434278
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    },
+    "state-neutral": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6376701966717095,
+        "brier": 0.22497378854017272,
+        "logloss": 0.6436917831172577,
+        "score_mae": 7.550246130515246,
+        "margin_mae": 10.236770178113265,
+        "total_mae": 10.869924831156483,
+        "margin_80_coverage": 0.8010550113036925,
+        "confidence": {
+          "50": {
+            "n": 630,
+            "wins": 356,
+            "average_probability": 0.5490036447191192
+          },
+          "60": {
+            "n": 413,
+            "wins": 282,
+            "average_probability": 0.6460167275686602
+          },
+          "70": {
+            "n": 224,
+            "wins": 161,
+            "average_probability": 0.7392515450439742
+          },
+          "80": {
+            "n": 55,
+            "wins": 44,
+            "average_probability": 0.8292391468764182
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6764705882352942,
+        "brier": 0.2156792191393517,
+        "logloss": 0.6210435704940812,
+        "score_mae": 7.411688692740976,
+        "margin_mae": 10.127249892440634,
+        "total_mae": 10.025493401245974,
+        "margin_80_coverage": 0.8088235294117647,
+        "confidence": {
+          "50": {
+            "n": 130,
+            "wins": 78,
+            "average_probability": 0.5486272878535774
+          },
+          "60": {
+            "n": 91,
+            "wins": 66,
+            "average_probability": 0.6463174928233165
+          },
+          "70": {
+            "n": 39,
+            "wins": 30,
+            "average_probability": 0.7361555527112933
+          },
+          "80": {
+            "n": 12,
+            "wins": 10,
+            "average_probability": 0.8423807542983915
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6236162361623616,
+        "brier": 0.223882749560209,
+        "logloss": 0.6398728414901915,
+        "score_mae": 7.454627325487446,
+        "margin_mae": 10.293808263181544,
+        "total_mae": 10.645026047376502,
+        "margin_80_coverage": 0.7941176470588235,
+        "confidence": {
+          "50": {
+            "n": 120,
+            "wins": 66,
+            "average_probability": 0.5470153910149748
+          },
+          "60": {
+            "n": 88,
+            "wins": 56,
+            "average_probability": 0.6471694902435337
+          },
+          "70": {
+            "n": 48,
+            "wins": 34,
+            "average_probability": 0.7416805324459235
+          },
+          "80": {
+            "n": 15,
+            "wins": 13,
+            "average_probability": 0.8375207986688852
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6467065868263473,
+        "brier": 0.2171375964194055,
+        "logloss": 0.625880833427807,
+        "score_mae": 7.622526609772633,
+        "margin_mae": 9.596225887159205,
+        "total_mae": 11.27775576808174,
+        "margin_80_coverage": 0.7976190476190477,
+        "confidence": {
+          "50": {
+            "n": 64,
+            "wins": 38,
+            "average_probability": 0.5481619176372713
+          },
+          "60": {
+            "n": 68,
+            "wins": 40,
+            "average_probability": 0.6420487912303025
+          },
+          "70": {
+            "n": 30,
+            "wins": 26,
+            "average_probability": 0.7462562396006654
+          },
+          "80": {
+            "n": 5,
+            "wins": 4,
+            "average_probability": 0.8183028286189684
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    },
+    "elo": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6346444780635401,
+        "brier": 0.22625539211815643,
+        "logloss": 0.6463757335042357,
+        "score_mae": 7.593045937045227,
+        "margin_mae": 10.351006753477192,
+        "total_mae": 10.870068559861574,
+        "margin_80_coverage": 0.8010550113036925,
+        "confidence": {
+          "50": {
+            "n": 702,
+            "wins": 396,
+            "average_probability": 0.5500880536238276
+          },
+          "60": {
+            "n": 446,
+            "wins": 312,
+            "average_probability": 0.6427954530192576
+          },
+          "70": {
+            "n": 160,
+            "wins": 121,
+            "average_probability": 0.7402324251247923
+          },
+          "80": {
+            "n": 14,
+            "wins": 10,
+            "average_probability": 0.8184276206322795
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6654411764705882,
+        "brier": 0.21696111370571403,
+        "logloss": 0.6240139544261449,
+        "score_mae": 7.391628073436808,
+        "margin_mae": 10.234350661135672,
+        "total_mae": 10.024576321373459,
+        "margin_80_coverage": 0.8014705882352942,
+        "confidence": {
+          "50": {
+            "n": 151,
+            "wins": 92,
+            "average_probability": 0.5497294795649633
+          },
+          "60": {
+            "n": 84,
+            "wins": 56,
+            "average_probability": 0.6420895729339988
+          },
+          "70": {
+            "n": 30,
+            "wins": 27,
+            "average_probability": 0.7293815862451467
+          },
+          "80": {
+            "n": 7,
+            "wins": 6,
+            "average_probability": 0.834917993819824
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6383763837638377,
+        "brier": 0.2261403756505869,
+        "logloss": 0.6450283078163216,
+        "score_mae": 7.478008977705912,
+        "margin_mae": 10.34688891150074,
+        "total_mae": 10.644921777594902,
+        "margin_80_coverage": 0.7941176470588235,
+        "confidence": {
+          "50": {
+            "n": 133,
+            "wins": 76,
+            "average_probability": 0.5482716775299314
+          },
+          "60": {
+            "n": 102,
+            "wins": 70,
+            "average_probability": 0.6488246712994683
+          },
+          "70": {
+            "n": 29,
+            "wins": 20,
+            "average_probability": 0.7522233059842792
+          },
+          "80": {
+            "n": 7,
+            "wins": 7,
+            "average_probability": 0.8313525077252198
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6347305389221557,
+        "brier": 0.2190329669943038,
+        "logloss": 0.6304277225454308,
+        "score_mae": 7.700620073726753,
+        "margin_mae": 9.783047547706248,
+        "total_mae": 11.277652340135303,
+        "margin_80_coverage": 0.7976190476190477,
+        "confidence": {
+          "50": {
+            "n": 81,
+            "wins": 44,
+            "average_probability": 0.5489975555144716
+          },
+          "60": {
+            "n": 63,
+            "wins": 41,
+            "average_probability": 0.6478488233895885
+          },
+          "70": {
+            "n": 22,
+            "wins": 20,
+            "average_probability": 0.7458591741037665
+          },
+          "80": {
+            "n": 1,
+            "wins": 1,
+            "average_probability": 0.8377703826955075
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    },
+    "last-five": {
+      "validation": {
+        "n": 1327,
+        "non_ties": 1322,
+        "accuracy": 0.6127080181543116,
+        "brier": 0.23244551436036784,
+        "logloss": 0.6599023903241379,
+        "score_mae": 7.703183873398641,
+        "margin_mae": 10.500816377794518,
+        "total_mae": 11.146897764380798,
+        "margin_80_coverage": 0.8078372268274303,
+        "confidence": {
+          "50": {
+            "n": 535,
+            "wins": 293,
+            "average_probability": 0.5503397763851521
+          },
+          "60": {
+            "n": 461,
+            "wins": 289,
+            "average_probability": 0.643478331486568
+          },
+          "70": {
+            "n": 220,
+            "wins": 147,
+            "average_probability": 0.7412664498562999
+          },
+          "80": {
+            "n": 96,
+            "wins": 72,
+            "average_probability": 0.8344599278979482
+          },
+          "90": {
+            "n": 10,
+            "wins": 9,
+            "average_probability": 0.9158069883527455
+          }
+        }
+      },
+      "test_2024": {
+        "n": 272,
+        "non_ties": 272,
+        "accuracy": 0.6066176470588235,
+        "brier": 0.2325347372835184,
+        "logloss": 0.6591657426489048,
+        "score_mae": 7.575245098039214,
+        "margin_mae": 10.47677696078431,
+        "total_mae": 10.296017156862744,
+        "margin_80_coverage": 0.8161764705882353,
+        "confidence": {
+          "50": {
+            "n": 108,
+            "wins": 56,
+            "average_probability": 0.5498744376656188
+          },
+          "60": {
+            "n": 94,
+            "wins": 57,
+            "average_probability": 0.6528746415548552
+          },
+          "70": {
+            "n": 51,
+            "wins": 40,
+            "average_probability": 0.7415826563570519
+          },
+          "80": {
+            "n": 18,
+            "wins": 11,
+            "average_probability": 0.8389720835644296
+          },
+          "90": {
+            "n": 1,
+            "wins": 1,
+            "average_probability": 0.9055740432612313
+          }
+        }
+      },
+      "test_2025": {
+        "n": 272,
+        "non_ties": 271,
+        "accuracy": 0.6494464944649446,
+        "brier": 0.2128183811406864,
+        "logloss": 0.614652809178961,
+        "score_mae": 7.565471813725484,
+        "margin_mae": 10.173223039215678,
+        "total_mae": 11.02316176470588,
+        "margin_80_coverage": 0.8382352941176471,
+        "confidence": {
+          "50": {
+            "n": 97,
+            "wins": 51,
+            "average_probability": 0.5504485651062662
+          },
+          "60": {
+            "n": 89,
+            "wins": 54,
+            "average_probability": 0.64977378526426
+          },
+          "70": {
+            "n": 54,
+            "wins": 45,
+            "average_probability": 0.7522108214703889
+          },
+          "80": {
+            "n": 30,
+            "wins": 25,
+            "average_probability": 0.8380892956184138
+          },
+          "90": {
+            "n": 1,
+            "wins": 1,
+            "average_probability": 0.9193011647254575
+          }
+        }
+      },
+      "test_2026": {
+        "n": 168,
+        "non_ties": 167,
+        "accuracy": 0.6227544910179641,
+        "brier": 0.22567767286378335,
+        "logloss": 0.6433403667276734,
+        "score_mae": 7.875248015873014,
+        "margin_mae": 9.967956349206352,
+        "total_mae": 11.802976190476194,
+        "margin_80_coverage": 0.8095238095238095,
+        "confidence": {
+          "50": {
+            "n": 67,
+            "wins": 37,
+            "average_probability": 0.5450927558546701
+          },
+          "60": {
+            "n": 52,
+            "wins": 31,
+            "average_probability": 0.6503023806476386
+          },
+          "70": {
+            "n": 29,
+            "wins": 19,
+            "average_probability": 0.74076252223306
+          },
+          "80": {
+            "n": 19,
+            "wins": 17,
+            "average_probability": 0.8328881688414046
+          },
+          "90": {
+            "n": 0,
+            "wins": 0,
+            "average_probability": null
+          }
+        }
+      }
+    }
+  },
+  "upcoming": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "MIN",
+      "away": "ATL",
+      "home_points": 21.78755941377316,
+      "away_points": 15.644739622703604,
+      "home_win": 0.6889,
+      "away_win": 0.3111,
+      "tie_probability": 0.03666666666666667,
+      "home_regulation_or_final_win": 0.6708333333333333,
+      "away_regulation_or_final_win": 0.2925,
+      "expected_margin": 6.142819791069556,
+      "expected_total": 37.43229903647676,
+      "over_probability": 0.3625,
+      "cover_probability": 0.46416666666666667,
+      "margin_interval": [
+        -10,
+        23
+      ],
+      "total_interval": [
+        22,
+        56
+      ]
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "HOU",
+      "away": "BAL",
+      "home_points": 26.76935976579664,
+      "away_points": 20.671266108448574,
+      "home_win": 0.6872,
+      "away_win": 0.3128,
+      "tie_probability": 0.03666666666666667,
+      "home_regulation_or_final_win": 0.6691666666666667,
+      "away_regulation_or_final_win": 0.2941666666666667,
+      "expected_margin": 6.098093657348066,
+      "expected_total": 47.440625874245214,
+      "over_probability": 0.4791666666666667,
+      "cover_probability": 0.4608333333333333,
+      "margin_interval": [
+        -10,
+        24
+      ],
+      "total_interval": [
+        32,
+        66
+      ]
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "CLE",
+      "away": "LV",
+      "home_points": 25.25569332283957,
+      "away_points": 20.273681076236493,
+      "home_win": 0.6518,
+      "away_win": 0.3482,
+      "tie_probability": 0.034166666666666665,
+      "home_regulation_or_final_win": 0.635,
+      "away_regulation_or_final_win": 0.3308333333333333,
+      "expected_margin": 4.982012246603077,
+      "expected_total": 45.52937439907606,
+      "over_probability": 0.6983333333333334,
+      "cover_probability": 0.42833333333333334,
+      "margin_interval": [
+        -11,
+        23
+      ],
+      "total_interval": [
+        30,
+        64
+      ]
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "LAC",
+      "away": "NE",
+      "home_points": 21.17056706084938,
+      "away_points": 24.141485415512896,
+      "home_win": 0.3748,
+      "away_win": 0.6252,
+      "tie_probability": 0.04083333333333333,
+      "home_regulation_or_final_win": 0.3541666666666667,
+      "away_regulation_or_final_win": 0.605,
+      "expected_margin": -2.9709183546635174,
+      "expected_total": 45.312052476362275,
+      "over_probability": 0.7433333333333333,
+      "cover_probability": 0.465,
+      "margin_interval": [
+        -19,
+        15
+      ],
+      "total_interval": [
+        29,
+        64
+      ]
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "CIN",
+      "away": "NO",
+      "home_points": 29.159775666931218,
+      "away_points": 21.12762419986567,
+      "home_win": 0.7454,
+      "away_win": 0.2546,
+      "tie_probability": 0.028333333333333332,
+      "home_regulation_or_final_win": 0.7316666666666667,
+      "away_regulation_or_final_win": 0.24,
+      "expected_margin": 8.032151467065546,
+      "expected_total": 50.28739986679689,
+      "over_probability": 0.5375,
+      "cover_probability": 0.42833333333333334,
+      "margin_interval": [
+        -8,
+        26
+      ],
+      "total_interval": [
+        34,
+        69
+      ]
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "IND",
+      "away": "NYG",
+      "home_points": 23.216126907299692,
+      "away_points": 23.428146136252654,
+      "home_win": 0.4721,
+      "away_win": 0.5279,
+      "tie_probability": 0.030833333333333334,
+      "home_regulation_or_final_win": 0.45666666666666667,
+      "away_regulation_or_final_win": 0.5125,
+      "expected_margin": -0.21201922895296121,
+      "expected_total": 46.644273043552346,
+      "over_probability": 0.635,
+      "cover_probability": 0.6275,
+      "margin_interval": [
+        -17,
+        18
+      ],
+      "total_interval": [
+        31,
+        65
+      ]
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "MIA",
+      "away": "NYJ",
+      "home_points": 23.110833791595017,
+      "away_points": 20.032861713043243,
+      "home_win": 0.5899,
+      "away_win": 0.4101,
+      "tie_probability": 0.03,
+      "home_regulation_or_final_win": 0.575,
+      "away_regulation_or_final_win": 0.395,
+      "expected_margin": 3.077972078551774,
+      "expected_total": 43.14369550463826,
+      "over_probability": 0.5933333333333334,
+      "cover_probability": 0.7625,
+      "margin_interval": [
+        -13,
+        21
+      ],
+      "total_interval": [
+        27,
+        61
+      ]
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "SF",
+      "away": "SEA",
+      "home_points": 24.211191988920305,
+      "away_points": 22.2095343297854,
+      "home_win": 0.5478,
+      "away_win": 0.4522,
+      "tie_probability": 0.04083333333333333,
+      "home_regulation_or_final_win": 0.5275,
+      "away_regulation_or_final_win": 0.43166666666666664,
+      "expected_margin": 2.0016576591349065,
+      "expected_total": 46.420726318705704,
+      "over_probability": 0.6308333333333334,
+      "cover_probability": 0.6083333333333333,
+      "margin_interval": [
+        -14,
+        20
+      ],
+      "total_interval": [
+        30,
+        65
+      ]
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "JAX",
+      "away": "TEN",
+      "home_points": 31.79925848117116,
+      "away_points": 17.442800897605128,
+      "home_win": 0.8744,
+      "away_win": 0.1256,
+      "tie_probability": 0.013333333333333334,
+      "home_regulation_or_final_win": 0.8683333333333333,
+      "away_regulation_or_final_win": 0.11833333333333333,
+      "expected_margin": 14.356457583566034,
+      "expected_total": 49.24205937877629,
+      "over_probability": 0.54,
+      "cover_probability": 0.5016666666666667,
+      "margin_interval": [
+        -2,
+        32
+      ],
+      "total_interval": [
+        33,
+        67
+      ]
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "season": 2026,
+      "week": 12,
+      "date": "2026-11-29",
+      "home": "ARI",
+      "away": "WAS",
+      "home_points": 22.325406736886073,
+      "away_points": 24.45849948106453,
+      "home_win": 0.4081,
+      "away_win": 0.5919,
+      "tie_probability": 0.04083333333333333,
+      "home_regulation_or_final_win": 0.3875,
+      "away_regulation_or_final_win": 0.5716666666666667,
+      "expected_margin": -2.1330927441784553,
+      "expected_total": 46.7839062179506,
+      "over_probability": 0.64,
+      "cover_probability": 0.6308333333333334,
+      "margin_interval": [
+        -19,
+        15
+      ],
+      "total_interval": [
+        31,
+        65
+      ]
+    }
+  ],
+  "source": "nflverse/nfldata data/games.csv",
+  "source_blob": "c3ee32d9f2e41fe71223720058f71e0bc43d243f",
+  "status": "RESEARCH_NOT_PROMOTED"
+}
