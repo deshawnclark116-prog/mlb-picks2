@@ -1,0 +1,68 @@
+name: CBB independent possession outcome engine
+on:
+  push:
+    branches: ['research/cbb-independent-possession-outcomes']
+    paths: ['cbb_independent_possession_outcomes.py','cbb_independent_possession_hazards.py','.github/workflows/cbb_independent_possession_outcomes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-independent-possession-outcomes
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
+      - name: Possession grammar and distribution tests
+        run: |
+          python cbb_independent_possession_outcomes.py --self-test
+          python cbb_independent_possession_hazards.py --self-test
+      - name: Download raw event and independent box records
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule" "espn_mens_college_basketball_pbp play_by_play"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${year}.parquet"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+              test -s "/tmp/cbb/$file"
+            done
+          done
+      - name: Validate possession reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --pbp "/tmp/cbb/play_by_play_$year.parquet")
+          done
+          python cbb_independent_possession_outcomes.py "${args[@]}" --out cbb_possession_source.json
+      - name: Independent possession value benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for year in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb/team_box_$year.parquet" --player-box "/tmp/cbb/player_box_$year.parquet" --schedule "/tmp/cbb/mbb_schedule_$year.parquet")
+          done
+          python cbb_independent_possession_hazards.py "${args[@]}" --possession-source cbb_possession_source.json --out cbb_possession_forecasts.json
+          if python -c 'import json,sys;sys.exit(json.load(open("cbb_possession_forecasts.json"))["state"]!="RESEARCH_ONLY")'; then
+            python cbb_independent_simulator_benchmark.py "${args[@]}" --independent cbb_possession_forecasts.json --out cbb_possession_paired.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-independent-possession-report
+          path: cbb_possession_*.json
+          if-no-files-found: warn
