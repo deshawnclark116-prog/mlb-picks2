@@ -1,0 +1,54 @@
+name: NFL independent unit-matchup validation
+on:
+  push:
+    branches: ['research/nfl-clean-sheet-2026-11-29']
+    paths:
+      - 'research/nfl_unit_lab/**'
+      - '.github/workflows/nfl_unit_research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-unit-matchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/nfl_unit_lab
+            research/nfl_scenario_lab
+            research/nfl_lineup_lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3
+      - name: Independent historical source download
+        run: |
+          set -euo pipefail
+          mkdir -p raw-nfl research-output
+          curl --fail --retry 3 -LsS https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o raw-nfl/games.csv
+          for y in 2021 2022 2023 2024 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${y}.csv" -o "raw-nfl/player_${y}.csv" &
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${y}.csv.gz" -o "raw-nfl/pbp_${y}.csv.gz" &
+          done
+          for y in 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${y}.csv.gz" -o "raw-nfl/depth_${y}.csv.gz" &
+          done
+          wait
+          for y in 2021 2022 2023 2024 2025 2026; do
+            test -s "raw-nfl/player_${y}.csv"
+            test -s "raw-nfl/pbp_${y}.csv.gz"
+          done
+          test -s raw-nfl/depth_2025.csv.gz
+          test -s raw-nfl/depth_2026.csv.gz
+          sha256sum raw-nfl/* > research-output/input-sha256.txt
+      - name: Chronological unit-matchup validation
+        run: |
+          python -m py_compile research/nfl_unit_lab/unit_matchup_engine.py
+          python -u research/nfl_unit_lab/unit_matchup_engine.py --schedule raw-nfl/games.csv --pbp raw-nfl/pbp_*.csv.gz --players raw-nfl/player_*.csv --depth raw-nfl/depth_*.csv.gz --out research-output/unit-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-independent-unit-matchup-results
+          path: research-output/
