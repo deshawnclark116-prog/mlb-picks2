@@ -58,7 +58,8 @@ jobs:
             done
           done
           python cbb_independent_forward_freeze.py "${args[@]}" --out /tmp/cbb/independent_forecast.json
-          python -c 'import json,subprocess; p="/tmp/cbb/independent_forecast.json"; d=json.load(open(p)); d["model_commit"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); open(p,"w").write(json.dumps(d,sort_keys=True,indent=2)+"\\n")'
+          python -c 'import json,subprocess; p="/tmp/cbb/independent_forecast.json"; d=json.load(open(p)); d["model_commit"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); open(p,"w").write(json.dumps(d,sort_keys=True,indent=2)+chr(10))'
+          python -m json.tool /tmp/cbb/independent_forecast.json > /dev/null
       - name: Persist original forecasts without replacing any receipts
         run: |
           set -euo pipefail
