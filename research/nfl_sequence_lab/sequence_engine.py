@@ -174,6 +174,7 @@ def make_examples(schedule,events,players,depth,now):
                     for p in by:
                         # Candidate roster ordering only, not predictive features.
                         by[p].sort(key=lambda x:(-len(ph[x[0]]),x[0]))
+                        by[p]=[(pid,name,min(9,j+1),k) for j,(pid,name,_,k) in enumerate(by[p])]
                 roster=[(p,*r) for p in sorted(by) for r in by[p][:QUOTAS[p]]][:MAX_PLAYER]
                 for ix,(p,pid,name,rnk,k) in enumerate(roster):
                     ids[side].append(pid);names[side].append(name);pos[side,ix]=p;role[side,ix]=rnk;known[side,ix]=k
@@ -214,9 +215,10 @@ class Games(Dataset):
 class EventEncoder(nn.Module):
     def __init__(self,width):
         super().__init__();self.input=nn.Linear(DIM,width);self.conv=nn.Sequential(nn.Conv1d(width,width,5,padding=2),nn.GELU(),nn.Conv1d(width,width,3,padding=1),nn.GELU())
-        self.score=nn.Linear(width,1);self.norm=nn.LayerNorm(width);self.empty=nn.Parameter(torch.zeros(width))
+        self.score=nn.Linear(width,1);self.norm=nn.LayerNorm(width);self.empty=nn.Parameter(torch.zeros(width));self.recency=nn.Linear(2,width,bias=False)
     def forward(self,x,mask):
-        x=self.input(x)*mask.unsqueeze(-1)
+        pos=torch.linspace(-1.,1.,x.shape[1],device=x.device);pos=torch.stack([pos,pos.square()],dim=-1)
+        x=(self.input(x)+self.recency(pos)[None])*mask.unsqueeze(-1)
         y=self.conv(x.transpose(1,2)).transpose(1,2);z=self.norm(x+y)
         # learned attention pooling plus recent order, not a box-score average
         weight=self.score(z).squeeze(-1).masked_fill(~mask,-1e4).softmax(-1)
@@ -226,7 +228,7 @@ class EventEncoder(nn.Module):
 class Network(nn.Module):
     def __init__(self,width=48):
         super().__init__();self.width=width;self.te=EventEncoder(width);self.pe=EventEncoder(width)
-        self.stream=nn.Embedding(4,width);self.position=nn.Embedding(8,width);self.role=nn.Embedding(10,width);self.known=nn.Embedding(2,width)
+        self.stream=nn.Embedding(4,width);self.position=nn.Embedding(8,width);self.role=nn.Embedding(10,width)
         self.side=nn.Embedding(2,width)
         self.cross=nn.MultiheadAttention(width,4,batch_first=True)
         self.team_norm=nn.LayerNorm(width);self.player_cross=nn.MultiheadAttention(width,4,batch_first=True)
@@ -241,7 +243,7 @@ class Network(nn.Module):
         flat=t.reshape(B,-1)
         P=2*MAX_PLAYER
         x=self.pe(b["player"].reshape(-1,N_PLAYER,DIM),b["player_mask"].reshape(-1,N_PLAYER)).reshape(B,P,w)
-        x=x+self.position(b["position"].reshape(B,P))+self.role(b["role"].reshape(B,P))+self.known(b["known"].reshape(B,P))
+        x=x+self.position(b["position"].reshape(B,P))+self.role(b["role"].reshape(B,P))
         side=torch.arange(2,device=x.device).repeat_interleave(MAX_PLAYER)
         x=x+self.side(side)[None]
         y,_=self.player_cross(x,t,t,need_weights=False);x=self.player_norm(x+y).reshape(B,2,MAX_PLAYER,w)
@@ -308,7 +310,7 @@ def evaluate(model,rows,incumbent,emit_forecasts=False):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--schedule",required=True);p.add_argument("--pbp",nargs="+",required=True);p.add_argument("--players",nargs="+",required=True);p.add_argument("--depth",nargs="+",required=True);p.add_argument("--incumbent",required=True);p.add_argument("--out",required=True);a=p.parse_args()
-    random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);torch.set_num_threads(3)
+    random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED);torch.set_num_threads(2)
     g=pd.read_csv(a.schedule,low_memory=False);g=g[g.game_type.eq("REG")&g.season.between(2021,2026)]
     events,ea=read_events(a.pbp);players,pa=read_players(a.players);depth=load_depth(a.depth)
     rows,coverage=make_examples(g,events,players,depth,pd.Timestamp.now(tz="UTC"))
