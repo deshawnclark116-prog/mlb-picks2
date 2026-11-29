@@ -54,13 +54,16 @@ def fit_players(past,sy,day):
                 delta=np.clip((np.bincount(ix,weights=g,minlength=size)-pen*v)/(np.bincount(ix,weights=h,minlength=size)+pen),-.5,.5)
                 coef[k][:,j]+=delta;eta+=delta[ix]
     return intercept,home,[{key:coef[i][j] for j,key in enumerate(keys)} for i,keys in enumerate(ids)],coef[3],coef[4]
-def player_logits(engine,r,day,fit,t,o,gt,go,sign,base):
+def player_logits(engine,r,day,fit,t,o,gt,go,sign,base,rotation=None):
     mu,venue,params,pop_o,pop_d=fit;sy=r["season"]
     games=[x for s,x in engine.rotation[t] if s==sy]
     ids=sorted({p for g in games for p in g})
     w=.78**np.arange(len(games)-1,-1,-1)
     mins={p:float(w@np.array([g.get(p,0.) for g in games])/w.sum()) for p in ids}
     scale=200/max(200,sum(mins.values()));mins={p:min(40.,m*scale) for p,m in mins.items()}
+    if rotation is not None:
+        mins=rotation
+        assert sum(mins.values())<=200+1e-6 and all(0<=m<=40+1e-6 for m in mins.values())
     unknown=max(0.,200-sum(mins.values()))
     z=mu+sign*venue+params[1].get(t,0.)+params[2].get(o,0.)+pop_o[gt]+pop_d[go]
     def raw(logits,m):
@@ -78,7 +81,8 @@ def player_logits(engine,r,day,fit,t,o,gt,go,sign,base):
     share=known/200
     out=share*logit(p)+(1-share)*base
     return out,share
-def run(rs):
+def run(rs,rotation_forecasts=None):
+    rotation_forecasts=rotation_forecasts or {}
     days=defaultdict(list)
     for r in rs:days[r["tip"][:10]].append(r)
     engine=Engine();past=[];tpast=[];participation=Counter();out={"player_primary":[],"player_team_half":[]};audit=Counter();last=None;lastsy=None
@@ -94,8 +98,8 @@ def run(rs):
             h,a=r["h"],r["a"];gh=group(participation[sy-1,h]);ga=group(participation[sy-1,a]);sign=0 if r["neutral"] else 1
             if ev:
                 tf=team_forecast(engine,r,today,tfit,gh,ga)
-                hl,hc=player_logits(engine,r,today,params,h,a,gh,ga,sign,tf[0])
-                al,ac=player_logits(engine,r,today,params,a,h,ga,gh,-sign,tf[1])
+                hl,hc=player_logits(engine,r,today,params,h,a,gh,ga,sign,tf[0],rotation_forecasts.get((r["id"],h)))
+                al,ac=player_logits(engine,r,today,params,a,h,ga,gh,-sign,tf[1],rotation_forecasts.get((r["id"],a)))
                 for key,w in (("player_primary",1.),("player_team_half",.5)):
                     f=(w*hl+(1-w)*tf[0],w*al+(1-w)*tf[1],*tf[2:])
                     p=simulate(r,f)
@@ -125,14 +129,19 @@ def self_test():
 def main():
     p=argparse.ArgumentParser()
     for n in ("team-box","player-box","schedule"):p.add_argument("--"+n,action="append")
-    p.add_argument("--out");p.add_argument("--self-test",action="store_true");a=p.parse_args();self_test()
+    p.add_argument("--rotation-forecasts");p.add_argument("--out");p.add_argument("--self-test",action="store_true");a=p.parse_args();self_test()
     if a.self_test:return
     teams=parse_team(read(a.team_box));players=parse_players(read(a.player_box));rs,source=events(read(a.schedule),teams,players)
-    variants,audit=run(rs);print("PLAYER_LIKELIHOOD_COVERAGE",json.dumps(audit,sort_keys=True),flush=True)
+    rotations=None
+    if a.rotation_forecasts:
+        q=json.loads(Path(a.rotation_forecasts).read_text())["forecasts"]
+        rotations={(v["game_id"],v["team_id"]):v["minutes"] for v in q}
+        assert len(rotations)==len(q)
+    variants,audit=run(rs,rotations);print("PLAYER_LIKELIHOOD_COVERAGE",json.dumps(audit,sort_keys=True),flush=True)
     for key,rows in variants.items():
         for sy in (2025,2026,2027):
             q=[r for r in rows if r["season"]==sy]
             print("PLAYER_LIKELIHOOD_RESULT",key,sy,json.dumps(summarize(q),sort_keys=True),flush=True)
         path=Path(a.out).with_name(Path(a.out).stem+"_"+key+".json")
-        path.write_text(json.dumps({"architecture":"independent_bottom_up_"+key,"promotion_allowed":False,"source":source,"coverage":audit,"simulations_per_game":N,"forecasts":rows},allow_nan=False)+"\n")
+        path.write_text(json.dumps({"architecture":("independent_rotation_states_" if rotations is not None else "independent_bottom_up_")+key,"promotion_allowed":False,"source":source,"coverage":audit,"simulations_per_game":N,"forecasts":rows},allow_nan=False)+"\n")
 if __name__=="__main__":main()
