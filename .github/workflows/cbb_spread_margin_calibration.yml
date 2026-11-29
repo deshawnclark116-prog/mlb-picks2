@@ -1,0 +1,67 @@
+name: CBB spread margin calibration
+on:
+  push:
+    branches: ['research/cbb-spread-margin-calibration']
+    paths: ['cbb_spread_margin_calibration.py','.github/workflows/cbb_spread_margin_calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scipy scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-population-priors-report
+          run-id: 46212292614
+          github-token: ${{ github.token }}
+          path: v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-joint-game-uncertainty-report
+          run-id: 46214090215
+          github-token: ${{ github.token }}
+          path: joint
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-nonlinear-event-matchups-report
+          run-id: 46213857610
+          github-token: ${{ github.token }}
+          path: nonlinear
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-hierarchical-score-report
+          run-id: 46215210772
+          github-token: ${{ github.token }}
+          path: score
+      - name: Download pinned public odds archive and raw schedules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          curl -fLsS --retry 2 --max-time 180 https://raw.githubusercontent.com/JDSB123/ncaam-historical-data/b8c207c4a663c7a4378ebd4b6f2a245549f05198/odds/canonical/spreads/fg/spreads_fg_all.csv -o /tmp/cbb/external.csv
+          head -c 600 /tmp/cbb/external.csv
+          echo
+          args=()
+          for y in 2025 2026 2027; do
+            file="mbb_schedule_${y}.parquet"
+            curl -fLsS --retry 3 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/$file" -o "/tmp/cbb/$file"
+            args+=(--schedule "/tmp/cbb/$file")
+          done
+          curl -fLsS --retry 3 --max-time 180 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_2027.parquet -o /tmp/cbb/pbp.parquet
+          python cbb_spread_margin_calibration.py "${args[@]}" --external /tmp/cbb/external.csv --pbp /tmp/cbb/pbp.parquet --forecast v3=v3/cbb_independent_population_priors.json --forecast joint=joint/cbb_independent_joint_game_uncertainty_joint.json --forecast nonlinear=nonlinear/cbb_independent_nonlinear_event_matchups.json --forecast score_team=score/cbb_independent_hierarchical_score_score_team.json --forecast score_player=score/cbb_independent_hierarchical_score_score_player.json --out spread_calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-spread-margin-calibration-report
+          path: spread_calibration.json
+          if-no-files-found: error
