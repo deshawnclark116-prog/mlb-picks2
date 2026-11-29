@@ -1,0 +1,33 @@
+name: CBB exact champion forward audit
+on:
+  push:
+    branches: ['research/cbb-dynamic-state']
+    paths: ['cbb_exact_forward_audit.py','.github/workflows/cbb_exact_forward_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow
+      - run: python cbb_exact_forward_audit.py --self-test
+      - name: Read immutable archives and current official finals
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin cbb-forward-state
+          git worktree add --detach /tmp/champion FETCH_HEAD
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/challengers FETCH_HEAD
+          curl -fLsS --retry 3 --max-time 120 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/schedule.parquet
+          python cbb_exact_forward_audit.py --champion /tmp/champion/cbb_forward/champion_v1/originals --challenger /tmp/challengers/cbb_challenger_forward/v4_fixed_nine --schedule /tmp/schedule.parquet --out cbb_exact_forward_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-exact-forward-audit
+          path: cbb_exact_forward_report.json
+          if-no-files-found: error
