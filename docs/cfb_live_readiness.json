@@ -6,11 +6,11 @@
   "anytime_touchdowns",
   "moneyline"
  ],
- "board_generated_at_utc": "2026-11-29T02:44:38+00:00",
+ "board_generated_at_utc": "2026-11-29T03:48:41+00:00",
  "board_prediction_counts_by_market": {
   "anytime_touchdowns": 1,
-  "moneyline": 2,
-  "passing_touchdowns": 4
+  "moneyline": 1,
+  "passing_touchdowns": 1
  },
  "calibration_check": {
   "champion_growing_pools": {
@@ -82,21 +82,21 @@
   "note": "served probabilities come from the context-v2 production models (Platt calibrated once on the completed 2025 season); the champion growing-pool Platt is computed but overridden when the context models load",
   "ok": true
  },
- "checked_at_utc": "2026-11-29T02:44:51Z",
+ "checked_at_utc": "2026-11-29T03:48:59Z",
  "data_freshness": {
-  "board_generated_at_utc": "2026-11-29T02:44:38+00:00",
+  "board_generated_at_utc": "2026-11-29T03:48:41+00:00",
   "calibration_pool": "context Platt: completed 2025 season only; champion growing pool adds 2026 weeks < target week (rows with week < target only)",
   "cfbfastr_note": "historical 2018-2025 data from cfbfastR-data (not real time); 2026 from ESPN box scores (same-day for COMPLETED games only)",
-  "current_player_data_refreshed_utc": "2026-11-29T02:44:35+00:00",
+  "current_player_data_refreshed_utc": "2026-11-29T03:48:37+00:00",
   "historical_player_data_last_game_date": "2025-12-13",
-  "latest_2026_player_game_date": "2026-11-28",
+  "latest_2026_player_game_date": "2026-11-29",
   "max_roster_age_hours": 30.0,
   "max_schedule_age_hours": 8.0,
   "ok": true,
-  "roster_age_hours": 0.005,
-  "roster_snapshot_completed_utc": "2026-11-29T02:44:35+00:00",
-  "schedule_age_hours": 0.005,
-  "schedule_scan_completed_utc": "2026-11-29T02:44:35+00:00"
+  "roster_age_hours": 0.006,
+  "roster_snapshot_completed_utc": "2026-11-29T03:48:37+00:00",
+  "schedule_age_hours": 0.006,
+  "schedule_scan_completed_utc": "2026-11-29T03:48:37+00:00"
  },
  "evidence_labels": {
   "forward_evidence": "picks first logged in the pregame ledger strictly before kickoff (original timestamp + original probability)",
@@ -104,20 +104,20 @@
   "not_forward_evidence": "any pick generated at/after kickoff (now excluded from board and ledger); games completed before the readiness patch are historical/graded only"
  },
  "failing_checks": [],
- "future_games": 2,
+ "future_games": 1,
  "leakage_check": {
   "mismatches": [],
   "n_mismatches": 0,
   "note": "features are recomputed by the builder from rows with week < target week only; the recount above must agree exactly",
   "ok": true,
-  "picks_recounted": 7,
-  "target_or_later_week_player_rows_in_db": 732
+  "picks_recounted": 3,
+  "target_or_later_week_player_rows_in_db": 786
  },
  "ledger_check": {
   "append_only_note": "the builder only appends; an existing key is never rewritten, so the ledger keeps the ORIGINAL independent probability and timestamp",
   "board_picks_logged_at_or_after_kickoff": [],
   "board_picks_missing_from_ledger": [],
-  "board_picks_whose_current_prob_differs_from_original_logged_prob": 4,
+  "board_picks_whose_current_prob_differs_from_original_logged_prob": 1,
   "duplicate_keys": [],
   "entries_total": 3346,
   "historical_duplicate_game_keys_informational": 12,
@@ -174,8 +174,8 @@
   "candidates_not_on_roster_snapshot": [],
   "injury_inactive_knowledge": "NONE: the roster snapshot lists names only; injuries / inactives are NOT represented anywhere in the CFB system and are not fabricated here",
   "label_counts": {
-   "NOT_APPLICABLE_TEAM_MARKET": 2,
-   "ON_CURRENT_ROSTER_SNAPSHOT": 5
+   "NOT_APPLICABLE_TEAM_MARKET": 1,
+   "ON_CURRENT_ROSTER_SNAPSHOT": 2
   },
   "n_not_on_roster": 0,
   "ok": true,
@@ -187,8 +187,8 @@
  "schedule_check": {
   "duplicate_game_ids": [],
   "duplicate_team_pairs": [],
-  "earliest_future_kickoff_utc": "2026-11-29T03:00Z",
-  "future_games": 2,
+  "earliest_future_kickoff_utc": "2026-11-29T04:00Z",
+  "future_games": 1,
   "issues": [],
   "live_schedule_comparison": {
    "compared": true,
@@ -204,16 +204,16 @@
   "n_issues": 0,
   "n_week_games": 62,
   "ok": true,
-  "started_or_final_games": 60
+  "started_or_final_games": 61
  },
  "season": 2026,
  "started_game_filter_check": {
   "board_filter_present": true,
-  "checked_at_utc": "2026-11-29T02:44:51Z",
+  "checked_at_utc": "2026-11-29T03:48:59Z",
   "duplicate_player_market_game": [],
-  "generated_at_utc": "2026-11-29T02:44:38+00:00",
+  "generated_at_utc": "2026-11-29T03:48:41+00:00",
   "n_not_future": 0,
-  "n_picks": 7,
+  "n_picks": 3,
   "ok": true,
   "picks_not_strictly_future": []
  },
@@ -253,7 +253,7 @@
    "home": "Eastern Michigan Eagles",
    "kickoff_utc": "2026-11-25T00:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:19+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:16+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -266,7 +266,7 @@
    "home": "Western Michigan Broncos",
    "kickoff_utc": "2026-11-25T00:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:19+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:16+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -279,7 +279,7 @@
    "home": "Texas Tech Red Raiders",
    "kickoff_utc": "2026-11-27T01:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:17+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -292,7 +292,7 @@
    "home": "Ole Miss Rebels",
    "kickoff_utc": "2026-11-27T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -305,7 +305,7 @@
    "home": "Akron Zips",
    "kickoff_utc": "2026-11-27T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -318,7 +318,7 @@
    "home": "Ohio Bobcats",
    "kickoff_utc": "2026-11-27T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -331,7 +331,7 @@
    "home": "Iowa Hawkeyes",
    "kickoff_utc": "2026-11-27T17:08Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -344,7 +344,7 @@
    "home": "South Alabama Jaguars",
    "kickoff_utc": "2026-11-27T20:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -357,7 +357,7 @@
    "home": "Florida State Seminoles",
    "kickoff_utc": "2026-11-27T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -370,7 +370,7 @@
    "home": "San Jos\u00e9 State Spartans",
    "kickoff_utc": "2026-11-27T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -383,7 +383,7 @@
    "home": "New Mexico Lobos",
    "kickoff_utc": "2026-11-27T21:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -396,7 +396,7 @@
    "home": "Texas A&M Aggies",
    "kickoff_utc": "2026-11-28T00:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -409,7 +409,7 @@
    "home": "Wisconsin Badgers",
    "kickoff_utc": "2026-11-28T00:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -422,7 +422,7 @@
    "home": "Utah Utes",
    "kickoff_utc": "2026-11-28T02:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:20+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:18+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -435,7 +435,7 @@
    "home": "Kentucky Wildcats",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -448,7 +448,7 @@
    "home": "Miami Hurricanes",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -461,7 +461,7 @@
    "home": "North Carolina Tar Heels",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -474,7 +474,7 @@
    "home": "Syracuse Orange",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -487,7 +487,7 @@
    "home": "Ohio State Buckeyes",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -500,7 +500,7 @@
    "home": "Wyoming Cowboys",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -513,7 +513,7 @@
    "home": "Ball State Cardinals",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -526,7 +526,7 @@
    "home": "Georgia Southern Eagles",
    "kickoff_utc": "2026-11-28T17:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -539,7 +539,7 @@
    "home": "Northwestern Wildcats",
    "kickoff_utc": "2026-11-28T17:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -552,7 +552,7 @@
    "home": "Arkansas Razorbacks",
    "kickoff_utc": "2026-11-28T17:45Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -565,7 +565,7 @@
    "home": "Western Kentucky Hilltoppers",
    "kickoff_utc": "2026-11-28T18:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -578,7 +578,7 @@
    "home": "UL Monroe Warhawks",
    "kickoff_utc": "2026-11-28T18:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -591,7 +591,7 @@
    "home": "Old Dominion Monarchs",
    "kickoff_utc": "2026-11-28T18:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -604,7 +604,7 @@
    "home": "Colorado Buffaloes",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -617,7 +617,7 @@
    "home": "Iowa State Cyclones",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -630,7 +630,7 @@
    "home": "James Madison Dukes",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -643,7 +643,7 @@
    "home": "Georgia State Panthers",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -656,7 +656,7 @@
    "home": "Missouri State Bears",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -669,7 +669,7 @@
    "home": "Florida International Panthers",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -682,7 +682,7 @@
    "home": "Middle Tennessee Blue Raiders",
    "kickoff_utc": "2026-11-28T19:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -695,7 +695,7 @@
    "home": "Virginia Tech Hokies",
    "kickoff_utc": "2026-11-28T20:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -708,7 +708,7 @@
    "home": "Arkansas State Red Wolves",
    "kickoff_utc": "2026-11-28T20:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -721,7 +721,7 @@
    "home": "Clemson Tigers",
    "kickoff_utc": "2026-11-28T20:10Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -734,7 +734,7 @@
    "home": "Georgia Bulldogs",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -747,7 +747,7 @@
    "home": "BYU Cougars",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -760,7 +760,7 @@
    "home": "Wake Forest Demon Deacons",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -773,7 +773,7 @@
    "home": "Stanford Cardinal",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -786,7 +786,7 @@
    "home": "Maryland Terrapins",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -799,7 +799,7 @@
    "home": "UCLA Bruins",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -812,7 +812,7 @@
    "home": "Northern Illinois Huskies",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -825,7 +825,7 @@
    "home": "Bowling Green Falcons",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -838,7 +838,7 @@
    "home": "Delaware Blue Hens",
    "kickoff_utc": "2026-11-28T20:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -851,7 +851,7 @@
    "home": "Missouri Tigers",
    "kickoff_utc": "2026-11-28T21:15Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -864,7 +864,7 @@
    "home": "Rutgers Scarlet Knights",
    "kickoff_utc": "2026-11-28T21:15Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
@@ -877,72 +877,72 @@
    "home": "Colorado State Rams",
    "kickoff_utc": "2026-11-28T23:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "post"
   },
   {
    "away": "Kansas Jayhawks",
-   "espn_status": "STATUS_IN_PROGRESS",
-   "final": false,
+   "espn_status": "STATUS_FINAL",
+   "final": true,
    "future": false,
    "game_id": "401856877",
    "home": "Oklahoma State Cowboys",
    "kickoff_utc": "2026-11-28T23:15Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
-   "status": "in"
+   "status": "post"
   },
   {
    "away": "San Diego State Aztecs",
-   "espn_status": "STATUS_IN_PROGRESS",
-   "final": false,
+   "espn_status": "STATUS_FINAL",
+   "final": true,
    "future": false,
    "game_id": "401860929",
    "home": "Washington State Cougars",
    "kickoff_utc": "2026-11-28T23:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
-   "status": "in"
+   "status": "post"
   },
   {
    "away": "Tennessee Volunteers",
-   "espn_status": "STATUS_IN_PROGRESS",
-   "final": false,
+   "espn_status": "STATUS_FINAL",
+   "final": true,
    "future": false,
    "game_id": "401856765",
    "home": "Vanderbilt Commodores",
    "kickoff_utc": "2026-11-29T00:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
-   "status": "in"
+   "status": "post"
   },
   {
    "away": "Purdue Boilermakers",
-   "espn_status": "STATUS_IN_PROGRESS",
-   "final": false,
+   "espn_status": "STATUS_FINAL",
+   "final": true,
    "future": false,
    "game_id": "401858538",
    "home": "Indiana Hoosiers",
    "kickoff_utc": "2026-11-29T00:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
-   "status": "in"
+   "status": "post"
   },
   {
    "away": "Auburn Tigers",
-   "espn_status": "STATUS_HALFTIME",
+   "espn_status": "STATUS_IN_PROGRESS",
    "final": false,
    "future": false,
    "game_id": "401856757",
    "home": "Alabama Crimson Tide",
    "kickoff_utc": "2026-11-29T00:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -955,7 +955,7 @@
    "home": "California Golden Bears",
    "kickoff_utc": "2026-11-29T00:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -968,7 +968,7 @@
    "home": "Oregon Ducks",
    "kickoff_utc": "2026-11-29T00:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -981,7 +981,7 @@
    "home": "Arizona Wildcats",
    "kickoff_utc": "2026-11-29T02:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -994,7 +994,7 @@
    "home": "UNLV Rebels",
    "kickoff_utc": "2026-11-29T02:00Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -1007,7 +1007,7 @@
    "home": "Houston Cougars",
    "kickoff_utc": "2026-11-29T02:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
@@ -1020,22 +1020,22 @@
    "home": "Utah State Aggies",
    "kickoff_utc": "2026-11-29T02:30Z",
    "not_future_reason": "kickoff_reached_or_passed",
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "in"
   },
   {
    "away": "Oregon State Beavers",
-   "espn_status": "STATUS_SCHEDULED",
+   "espn_status": "STATUS_IN_PROGRESS",
    "final": false,
-   "future": true,
+   "future": false,
    "game_id": "401860927",
    "home": "Fresno State Bulldogs",
    "kickoff_utc": "2026-11-29T03:00Z",
-   "not_future_reason": null,
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "not_future_reason": "kickoff_reached_or_passed",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
-   "status": "pre"
+   "status": "in"
   },
   {
    "away": "Sacramento State Hornets",
@@ -1046,7 +1046,7 @@
    "home": "Hawai'i Rainbow Warriors",
    "kickoff_utc": "2026-11-29T04:00Z",
    "not_future_reason": null,
-   "schedule_retrieved_at_utc": "2026-11-29T02:44:23+00:00",
+   "schedule_retrieved_at_utc": "2026-11-29T03:48:22+00:00",
    "source": "ESPN site API scoreboard (cfb_espn_live_foundation_a.py)",
    "status": "pre"
   }
