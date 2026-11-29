@@ -1,0 +1,48 @@
+name: CBB historical spread audit
+on:
+  push:
+    branches: ['research/cbb-historical-spread-audit']
+    paths: ['cbb_historical_spread_audit.py','.github/workflows/cbb_historical_spread_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scipy
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-population-priors-report
+          run-id: 46212292614
+          github-token: ${{ github.token }}
+          path: v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: cbb-independent-joint-game-uncertainty-report
+          run-id: 46214090215
+          github-token: ${{ github.token }}
+          path: joint
+      - name: Historical point spread and final-margin audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/spreads
+          args=()
+          for y in 2025 2026 2027; do
+            file="play_by_play_${y}.parquet"
+            curl -fLsS --retry 3 --max-time 300 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/$file" -o "/tmp/spreads/$file"
+            args+=(--pbp "$y=/tmp/spreads/$file")
+          done
+          python cbb_historical_spread_audit.py "${args[@]}" --forecast v3=v3/cbb_independent_population_priors.json --forecast joint=joint/cbb_independent_joint_game_uncertainty_joint.json --forecast joint_mean=joint/cbb_independent_joint_game_uncertainty_joint_mean.json --out spread_audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-historical-spread-audit
+          path: spread_audit.json
+          if-no-files-found: error
