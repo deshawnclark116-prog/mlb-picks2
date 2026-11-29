@@ -1,0 +1,60 @@
+name: NFL raw event sequence independent architecture
+on:
+  push:
+    branches: ['research/nfl-clean-sheet-2026-11-29']
+    paths:
+      - 'research/nfl_sequence_lab/**'
+      - '.github/workflows/nfl_sequence_research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nfl-event-sequence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sequence-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/nfl_sequence_lab
+            docs/nfl_numeric_forward_grade.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU sequence learning dependencies
+        run: |
+          pip install numpy==2.2.6 pandas==2.2.3
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Fetch raw independent source data
+        run: |
+          set -euo pipefail
+          mkdir -p raw-nfl research-output
+          curl --fail --retry 3 -LsS https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o raw-nfl/games.csv
+          for y in 2021 2022 2023 2024 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${y}.csv" -o "raw-nfl/player_${y}.csv" &
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${y}.csv.gz" -o "raw-nfl/pbp_${y}.csv.gz" &
+          done
+          for y in 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${y}.csv.gz" -o "raw-nfl/depth_${y}.csv.gz" &
+          done
+          wait
+          for y in 2021 2022 2023 2024 2025 2026; do
+            test -s "raw-nfl/player_${y}.csv"
+            test -s "raw-nfl/pbp_${y}.csv.gz"
+          done
+          test -s raw-nfl/depth_2025.csv.gz
+          test -s raw-nfl/depth_2026.csv.gz
+          sha256sum raw-nfl/* > research-output/input-sha256.txt
+      - name: Train on 2021–2023 only and evaluate frozen network on 2024–2026
+        run: |
+          python -m py_compile research/nfl_sequence_lab/sequence_engine.py
+          python -u research/nfl_sequence_lab/sequence_engine.py --schedule raw-nfl/games.csv --pbp raw-nfl/pbp_*.csv.gz --players raw-nfl/player_*.csv --depth raw-nfl/depth_*.csv.gz --incumbent docs/nfl_numeric_forward_grade.json --out research-output/sequence-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-raw-sequence-results
+          path: research-output/
