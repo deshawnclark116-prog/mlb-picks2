@@ -6,6 +6,9 @@ on:
       - 'research/nfl_scenario_lab/**'
       - '.github/workflows/nfl_scenario_research.yml'
   workflow_dispatch:
+concurrency:
+  group: nfl-clean-sheet-scenario-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -15,7 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: research/nfl_scenario_lab
+          sparse-checkout: |
+            research/nfl_scenario_lab
+            research/nfl_lineup_lab
+            docs/nfl_numeric_forward_grade.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,7 +37,12 @@ jobs:
             curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${year}.csv" -o "raw-nfl/player_${year}.csv" &
             curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${year}.csv.gz" -o "raw-nfl/pbp_${year}.csv.gz" &
           done
+          for y in 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${y}.csv.gz" -o "raw-nfl/depth_${y}.csv.gz" &
+          done
           wait
+          test -s raw-nfl/depth_2025.csv.gz
+          test -s raw-nfl/depth_2026.csv.gz
           for year in 2021 2022 2023 2024 2025 2026; do
             test -s "raw-nfl/player_${year}.csv"
             test -s "raw-nfl/pbp_${year}.csv.gz"
@@ -38,7 +50,7 @@ jobs:
       - name: Validate and execute independent football event model
         run: |
           python -m py_compile research/nfl_scenario_lab/scenario_engine.py
-          python -u research/nfl_scenario_lab/scenario_engine.py --schedule raw-nfl/games.csv --pbp raw-nfl/pbp_*.csv.gz --players raw-nfl/player_*.csv --out research-output/scenario-results.json
+          python -u research/nfl_scenario_lab/scenario_engine.py --schedule raw-nfl/games.csv --pbp raw-nfl/pbp_*.csv.gz --players raw-nfl/player_*.csv --depth raw-nfl/depth_*.csv.gz --incumbent docs/nfl_numeric_forward_grade.json --out research-output/scenario-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
