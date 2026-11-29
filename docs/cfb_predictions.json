@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T03:48:41+00:00",
+  "generated_at_utc": "2026-11-29T04:01:21+00:00",
   "season": 2026,
   "week": 13,
   "builder": "CFB_SERVING_BUILDER_A",
@@ -45,14 +45,14 @@
         "CFB_PASSING_TOUCHDOWNS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "sim_projected": 0,
-      "on_live_board": 1
+      "on_live_board": 0
     },
     "anytime_touchdowns": {
       "eligible": 8,
       "no_real_under_market": 97,
       "platt": {
-        "a": 1.2179008279368357,
-        "b": 0.10199876161408199
+        "a": 1.2179008279368355,
+        "b": 0.10199876161408196
       },
       "calibration_pool": {
         "policy": "growing",
@@ -66,17 +66,17 @@
         "CFB_ANYTIME_TOUCHDOWNS_CHAMPION_PASSES_GATE_READY_FOR_STABILITY_CONFIRMATION",
         "CFB_ANYTIME_TOUCHDOWNS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
-      "on_live_board": 1
+      "on_live_board": 0
     },
     "moneyline": {
       "eligible": 62,
       "platt_home": {
         "a": 0.8923028658719824,
-        "b": -0.04760293110034799
+        "b": -0.047602931100347995
       },
       "platt_away": {
         "a": 0.9074324353176565,
-        "b": 0.04591849504811653
+        "b": 0.045918495048116514
       },
       "calibration_pool": {
         "policy": "growing",
@@ -92,7 +92,7 @@
         "CFB_MONEYLINE_CHAMPION_PASSES_GATE_READY_FOR_STABILITY_CONFIRMATION",
         "CFB_MONEYLINE_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
-      "on_live_board": 1
+      "on_live_board": 0
     },
     "rushing_yards_early_season": {
       "eligible": 0,
@@ -121,102 +121,24 @@
   },
   "board_filter": {
     "rule": "live board and pregame ledger include a pick only when generated_at < authoritative kickoff_utc (strict; no grace) and ESPN state is pre",
-    "generated_at_utc": "2026-11-29T03:48:41+00:00",
+    "generated_at_utc": "2026-11-29T04:01:21+00:00",
     "dropped_from_board": {
-      "kickoff_reached_or_passed": 46
+      "kickoff_reached_or_passed": 49
     },
     "not_logged_post_kickoff": {
-      "kickoff_reached_or_passed": 391
+      "kickoff_reached_or_passed": 394
     }
   },
   "data_freshness": {
     "games_in_snapshot": "827",
     "latest_player_game_date": "2026-11-29",
     "roster_players": "12200",
-    "roster_snapshot_completed_utc": "2026-11-29T03:48:37+00:00",
+    "roster_snapshot_completed_utc": "2026-11-29T04:01:17+00:00",
     "roster_teams": "122",
     "scan_window": "2026-08-20..2026-12-06",
-    "schedule_scan_completed_utc": "2026-11-29T03:48:37+00:00",
-    "schedule_scan_started_utc": "2026-11-29T03:38:49+00:00"
+    "schedule_scan_completed_utc": "2026-11-29T04:01:18+00:00",
+    "schedule_scan_started_utc": "2026-11-29T03:53:03+00:00"
   },
   "note": "predictions-first: no odds. Eligibility is stats-based and cannot see injuries/inactives. cfbfastR-data updates 1-2x/day, not real-time.",
-  "picks": [
-    {
-      "market": "moneyline",
-      "player_id": null,
-      "player": "Hawai'i Rainbow Warriors",
-      "team": "Hawai'i Rainbow Warriors",
-      "opponent": "Sacramento State Hornets",
-      "season": 2026,
-      "week": 13,
-      "pick": "Hawai'i Rainbow Warriors ML",
-      "model_prob": 0.8709,
-      "raw_prob": 0.7912,
-      "is_home": 1.0,
-      "is_neutral_site": 0.0,
-      "team_games_played": 11,
-      "opp_games_played": 9,
-      "probability_provenance": {
-        "schema": "CFB_MONEYLINE_PREPAIR_POSTPAIR_PROVENANCE_V1",
-        "pre_pair_calibrated_team_probability": 0.8566998,
-        "pre_pair_calibrated_opponent_probability": 0.1270229,
-        "pre_pair_sum": 0.9837226,
-        "pair_normalization_shift": 0.0141756,
-        "published_probability": 0.8708753,
-        "note": "Platt calibration preceding a nonlinear two-team rescale does not by itself certify calibration of the final served probability",
-        "model_changed": false
-      },
-      "game_id": "401864547",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-11-29T04:00Z",
-      "schedule_retrieval_utc": "2026-11-29T03:48:22+00:00",
-      "last_player_data_update_utc": "2026-11-29T03:48:37+00:00",
-      "team_last_completed_game_date": "2026-11-22",
-      "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "5101124",
-      "player": "Micah Alejado",
-      "team": "Hawai'i Rainbow Warriors",
-      "opponent": "Sacramento State Hornets",
-      "season": 2026,
-      "week": 13,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.5252,
-      "prob_over": 0.4748,
-      "raw_prob_over": 0.4823,
-      "games_played": 11,
-      "game_id": "401864547",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-11-29T04:00Z",
-      "schedule_retrieval_utc": "2026-11-29T03:48:22+00:00",
-      "last_player_data_update_utc": "2026-11-29T03:48:37+00:00",
-      "team_last_completed_game_date": "2026-11-22",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "5148777",
-      "player": "Titan Lacaden",
-      "team": "Hawai'i Rainbow Warriors",
-      "opponent": "Sacramento State Hornets",
-      "season": 2026,
-      "week": 13,
-      "line": 0.5,
-      "pick": "OVER 0.5",
-      "model_prob": 0.5018,
-      "prob_over": 0.5018,
-      "raw_prob_over": 0.3726,
-      "games_played": 11,
-      "game_id": "401864547",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-11-29T04:00Z",
-      "schedule_retrieval_utc": "2026-11-29T03:48:22+00:00",
-      "last_player_data_update_utc": "2026-11-29T03:48:37+00:00",
-      "team_last_completed_game_date": "2026-11-22",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    }
-  ]
+  "picks": []
 }
