@@ -1,0 +1,82 @@
+name: CBB independent event models scheduled forward evaluation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cbb_independent_forward_scheduled.yml']
+  schedule:
+    - cron: '31 2,14,20,0 * 10,11,12,1,2,3,4 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cbb-challenger-research-state
+  cancel-in-progress: false
+jobs:
+  forward:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aa6a9541dd6750aa708897a1c13d5453a027e130
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scipy scikit-learn
+      - run: python cbb_independent_forward_grade.py --self-test
+      - name: Fetch final scores and preserve existing grades first
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          curl -fLsS --retry 3 --max-time 240 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/cbb/mbb_schedule_2027.parquet
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/cbb-challenger-state FETCH_HEAD
+          python cbb_independent_forward_grade.py --root /tmp/cbb-challenger-state/cbb_challenger_forward --schedule /tmp/cbb/mbb_schedule_2027.parquet --live-finals --out /tmp/cbb/grade_before.json
+          cd /tmp/cbb-challenger-state
+          git add cbb_challenger_forward
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "CBB independent models: grade original forecasts [skip ci]"
+            git push origin HEAD:refs/heads/cbb-challenger-forward-state
+          fi
+      - name: Generate prospective forecasts
+        run: |
+          set -euo pipefail
+          args=()
+          for y in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box team-box" "espn_mens_college_basketball_player_boxscores player_box player-box" "espn_mens_college_basketball_schedules mbb_schedule schedule"; do
+              read -r tag stem arg <<< "$spec"
+              file="${stem}_${y}.parquet"
+              test -s "/tmp/cbb/$file" || curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+              args+=(--"$arg" "/tmp/cbb/$file")
+            done
+          done
+          python cbb_independent_forward_freeze.py "${args[@]}" --out /tmp/cbb/independent_forecast.json
+          python -c 'import json,subprocess; p="/tmp/cbb/independent_forecast.json"; d=json.load(open(p)); d["model_commit"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(); open(p,"w").write(json.dumps(d,sort_keys=True,indent=2)+"\\n")'
+      - name: Persist original forecasts without replacing any receipts
+        run: |
+          set -euo pipefail
+          python cbb_independent_forward_grade.py --root /tmp/cbb-challenger-state/cbb_challenger_forward --forecast /tmp/cbb/independent_forecast.json --schedule /tmp/cbb/mbb_schedule_2027.parquet --live-finals --out /tmp/cbb/grade_after.json
+          cd /tmp/cbb-challenger-state
+          git add cbb_challenger_forward
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "CBB independent event models: prospective receipts [skip ci]"
+            git push origin HEAD:refs/heads/cbb-challenger-forward-state
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-independent-forward
+          path: |
+            /tmp/cbb/grade_before.json
+            /tmp/cbb/independent_forecast.json
+            /tmp/cbb/grade_after.json
+          if-no-files-found: warn
