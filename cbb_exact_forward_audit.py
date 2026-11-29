@@ -77,18 +77,20 @@ def aggregate(rows):
         report[name]={"all":stats(rows),"60plus":stats([r for r in rows if max(r["models"][name],1-r["models"][name])>=.6])}
     return report
 def report(ch,ca,finals):
-    rows=[];audit=Counter();unmatched=[]
+    rows=[];standalone=[];audit=Counter()
     for gid,c in ch.items():
         g=c["game"];a=ca.get(gid)
-        if a is None:audit["no_champion_receipt"]+=1;continue
-        if identity(g)!=identity(a) or stamp(g["tip_utc"])!=stamp(a["tip_utc"]):
-            audit["identity_conflict"]+=1;continue
         f=finals.get(gid)
         if not f:audit["pending_final"]+=1;continue
         if identity(g)!=identity(f):audit["final_identity_conflict"]+=1;continue
         h,aw=float(f["home_score"]),float(f["away_score"])
         if not math.isfinite(h+aw) or min(h,aw)<0 or h==aw:audit["invalid_final"]+=1;continue
         p={k:float(v["p_home_win"]) for k,v in g["models"].items()}
+        standalone.append({"game_id":gid,"home_won":h>aw,"neutral":g["neutral_site"],"models":p.copy()})
+        audit["challenger_graded"]+=1
+        if a is None:audit["no_champion_receipt"]+=1;continue
+        if identity(g)!=identity(a) or stamp(g["tip_utc"])!=stamp(a["tip_utc"]):
+            audit["identity_conflict"]+=1;continue
         p["actual_champion_t24"]=float(a["probabilities"]["home_win"])
         if any(not 0<=v<=1 for v in p.values()):raise ValueError("invalid probability")
         rows.append({"game_id":gid,"tip_utc":g["tip_utc"],"home":g["home"],"away":g["away"],
@@ -102,7 +104,7 @@ def report(ch,ca,finals):
         "champion_60_to_80":aggregate([r for r in rows if .6<=confidence(r)<.8]),
         "champion_60plus":aggregate([r for r in rows if confidence(r)>=.6])}
     comparable=[r for r in rows if abs(r["capture_difference_minutes"])<=90]
-    return {"audit":dict(audit),"all_paired":subset(rows),"matched_capture_90min":subset(comparable),
+    return {"audit":dict(audit),"challenger_only":aggregate(standalone),"all_paired":subset(rows),"matched_capture_90min":subset(comparable),
        "games":rows,"note":"Exact original champion T24 vs immutable challenger first capture. Report 90-minute subset separately; no equal information assumption."}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--challenger");p.add_argument("--champion");p.add_argument("--schedule");p.add_argument("--out");p.add_argument("--self-test",action="store_true");a=p.parse_args()
