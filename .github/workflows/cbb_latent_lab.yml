@@ -1,0 +1,83 @@
+name: CBB joint latent player team lab and first-seen research
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['cbb_latent_lab.py', '.github/workflows/cbb_latent_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scikit-learn
+      - run: python cbb_latent_lab.py --self-test
+      - name: Download identical historical sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb_data
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${year}.parquet"
+              curl --fail --location --silent --show-error --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb_data/$file"
+              test -s "/tmp/cbb_data/$file"
+            done
+          done
+      - name: Run chronological research
+        run: |
+          set -euo pipefail
+          args=()
+          for y in 2023 2024 2025 2026 2027; do
+            args+=(--team-box "/tmp/cbb_data/team_box_$y.parquet" --player-box "/tmp/cbb_data/player_box_$y.parquet" --schedule "/tmp/cbb_data/mbb_schedule_$y.parquet")
+          done
+          python -u cbb_latent_lab.py "${args[@]}"
+      - name: Persist independent first-seen receipts, not production
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin cbb-independent-research-state
+          git worktree add --detach /tmp/cbb-research-state FETCH_HEAD
+          python - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          from datetime import datetime,timezone,timedelta
+          now=datetime.now(timezone.utc)
+          root=Path('/tmp/cbb-research-state/cbb_independent_research/originals')
+          root.mkdir(parents=True,exist_ok=True)
+          count=0
+          for r in json.load(open('cbb_research_receipts.json')):
+              if datetime.fromisoformat(r['tip_utc'])<=now+timedelta(minutes=10):continue
+              assert r['game_id'].isdigit()
+              r['model_commit']=os.environ['GITHUB_SHA']
+              r['persisted_utc']=now.isoformat()
+              r['receipt_sha256']=hashlib.sha256(json.dumps(r,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+              path=root/(r['game_id']+'.json')
+              if path.exists():continue
+              with path.open('x') as f:json.dump(r,f,indent=2,sort_keys=True)
+              count+=1
+          print('FROZEN_NEW_RESEARCH_GAMES',count)
+          PY
+          cd /tmp/cbb-research-state
+          git add cbb_independent_research
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "CBB independent research first-seen probabilities [skip ci]"
+          git push origin HEAD:refs/heads/cbb-independent-research-state
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-latent-lab-report
+          path: |
+            cbb_latent_lab_report.json
+            cbb_research_receipts.json
+          if-no-files-found: warn
