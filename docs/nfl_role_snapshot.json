@@ -3,8 +3,8 @@
   "status": "PREGAME_RESEARCH_ROLE_SNAPSHOT",
   "season": 2026,
   "week": 13,
-  "forecast_generated_at_utc": "2026-12-02T17:01:21+00:00",
-  "captured_at_utc": "2026-12-02T17:01:21.428798Z",
+  "forecast_generated_at_utc": "2026-12-02T18:06:13+00:00",
+  "captured_at_utc": "2026-12-02T18:06:13.956377Z",
   "roster_source_status": {
     "ARI": "ROSTER_CAPTURED",
     "ATL": "ROSTER_CAPTURED",
@@ -3151,7 +3151,7 @@
       "published_model_median": 25.4,
       "published_model_source": "v2_context",
       "independent_league_injury_status": null,
-      "roster_status": "ROSTER_LISTED_NOT_STARTER_VERIFIED",
+      "roster_status": "INJURY_CAUTION_NOT_CONFIRMED_ACTIVE",
       "recent_opportunities_per_observed_game": 6.0,
       "recent_team_share": 0.1866,
       "role_share_volume_weighted": 0.18,
@@ -3191,8 +3191,10 @@
       "missing_team_game_stat_row_is_unknown_not_DNP": true,
       "observed_stat_rows": 3,
       "role_status": "RECENT_OPPORTUNITIES_EXPANDING",
-      "role_evidence_complete_for_showcase": true,
-      "warnings": [],
+      "role_evidence_complete_for_showcase": false,
+      "warnings": [
+        "PLAYER_CURRENT_ROSTER_STATUS_UNCERTAIN"
+      ],
       "has_verified_starting_role": false,
       "has_calibrated_book_bet_probability": false
     },
@@ -3305,63 +3307,6 @@
       "role_status": "RECENT_OPPORTUNITIES_OBSERVED_NO_STARTER_PROOF",
       "role_evidence_complete_for_showcase": true,
       "warnings": [],
-      "has_verified_starting_role": false,
-      "has_calibrated_book_bet_probability": false
-    },
-    {
-      "player": "Antonio Williams",
-      "team": "WAS",
-      "opponent": "TEN",
-      "market": "receiving_yards",
-      "kickoff_utc": "2026-12-06T18:00:00Z",
-      "player_id": "00-0041040",
-      "published_model_median": 41.0,
-      "published_model_source": "v2_context",
-      "independent_league_injury_status": null,
-      "roster_status": "INJURY_CAUTION_NOT_CONFIRMED_ACTIVE",
-      "recent_opportunities_per_observed_game": 5.67,
-      "recent_team_share": 0.1792,
-      "role_share_volume_weighted": 0.1789,
-      "role_share_game_to_game_range": 0.2831,
-      "role_share_sample_games": 3,
-      "player_observed_opportunities_total": 17.0,
-      "team_observed_opportunities_total": 95.0,
-      "recent_team_game_observations": [
-        {
-          "season": 2026,
-          "week": 10,
-          "game_id": "2026_10_WAS_NYG",
-          "stat_row_observed": true,
-          "opportunities_when_observed": 2.0,
-          "team_observed_opportunities": 33.0,
-          "share_when_observed": 0.06060606060606061
-        },
-        {
-          "season": 2026,
-          "week": 11,
-          "game_id": "2026_11_CIN_WAS",
-          "stat_row_observed": true,
-          "opportunities_when_observed": 11.0,
-          "team_observed_opportunities": 32.0,
-          "share_when_observed": 0.34375
-        },
-        {
-          "season": 2026,
-          "week": 12,
-          "game_id": "2026_12_WAS_ARI",
-          "stat_row_observed": true,
-          "opportunities_when_observed": 4.0,
-          "team_observed_opportunities": 30.0,
-          "share_when_observed": 0.13333333333333333
-        }
-      ],
-      "missing_team_game_stat_row_is_unknown_not_DNP": true,
-      "observed_stat_rows": 3,
-      "role_status": "RECENT_OPPORTUNITIES_OBSERVED_NO_STARTER_PROOF",
-      "role_evidence_complete_for_showcase": false,
-      "warnings": [
-        "PLAYER_CURRENT_ROSTER_STATUS_UNCERTAIN"
-      ],
       "has_verified_starting_role": false,
       "has_calibrated_book_bet_probability": false
     },
@@ -6103,7 +6048,7 @@
       "market": "receiving_yards",
       "kickoff_utc": "2026-12-07T01:20:00Z",
       "player_id": "00-0041489",
-      "published_model_median": 33.5,
+      "published_model_median": 33.2,
       "published_model_source": "v2_context",
       "independent_league_injury_status": null,
       "roster_status": "ROSTER_LISTED_NOT_STARTER_VERIFIED",
@@ -6213,7 +6158,7 @@
       "market": "receiving_yards",
       "kickoff_utc": "2026-12-07T01:20:00Z",
       "player_id": "00-0038618",
-      "published_model_median": 28.3,
+      "published_model_median": 28.2,
       "published_model_source": "v2_context",
       "independent_league_injury_status": null,
       "roster_status": "ROSTER_LISTED_NOT_STARTER_VERIFIED",
@@ -6325,7 +6270,7 @@
       "market": "receiving_yards",
       "kickoff_utc": "2026-12-07T01:20:00Z",
       "player_id": "4047650",
-      "published_model_median": 40.7,
+      "published_model_median": 40.4,
       "published_model_source": "v2_context",
       "independent_league_injury_status": null,
       "roster_status": "ROSTER_LISTED_NOT_STARTER_VERIFIED",
@@ -6817,8 +6762,8 @@
       "has_calibrated_book_bet_probability": false
     }
   ],
-  "n_forecast_rows": 122,
-  "n_with_complete_historical_role_evidence": 92,
+  "n_forecast_rows": 121,
+  "n_with_complete_historical_role_evidence": 91,
   "raw_role_uncertainty_added": true,
   "source_team_game_observation_policy": "Missing player game stat row is UNKNOWN, never inferred active/inactive",
   "volume_weighted_share_basis": "Sum(player observed opportunities) / sum(team observed opportunities) on SAME known player game rows",
