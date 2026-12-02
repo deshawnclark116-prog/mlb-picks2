@@ -1,0 +1,36 @@
+name: CBB independent first-seen research grader
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['cbb_independent_research_grade.py', '.github/workflows/cbb_independent_research_grade.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cbb-independent-research-state-writer
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas pyarrow
+      - run: python cbb_independent_research_grade.py --self-test
+      - name: Grade official finals
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet" -o /tmp/cbb_schedule.parquet
+          git fetch --no-tags --depth 1 origin cbb-independent-research-state
+          git worktree add --detach /tmp/cbb-grade-state FETCH_HEAD
+          python cbb_independent_research_grade.py --state /tmp/cbb-grade-state --schedule /tmp/cbb_schedule.parquet
+          cd /tmp/cbb-grade-state
+          git add cbb_independent_research
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "CBB independent research: immutable official grades [skip ci]"
+          git push origin HEAD:refs/heads/cbb-independent-research-state
