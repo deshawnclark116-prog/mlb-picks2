@@ -1,29 +1,30 @@
 {
  "counts_by_state": {
   "DONE": 173,
-  "FAILED": 12,
+  "FAILED": 14,
   "MISSED_REAL_CUTOFF": 87,
   "PLANNED": 186
  },
- "last_invocation_utc": "2026-12-01T05:32:42.001569Z",
+ "last_invocation_utc": "2026-12-02T00:13:55.119895Z",
  "last_operational_event": {
-  "at": "2026-12-01T05:32:25.930463Z",
+  "at": "2026-12-02T00:13:55.116987Z",
+  "error": "MISSED_CUTOFF: overdue or failed ledger keys; never backfilled",
   "scheduler_version": "phase1e-scheduler-4",
-  "status": "OK",
+  "status": "FAILED",
   "summary": {
    "done": 0,
-   "expired": 0,
+   "expired": 2,
    "failed": 0,
    "missed": 0,
-   "now": "2026-12-01T05:32:25.542245Z",
-   "planned": 0,
+   "now": "2026-12-02T00:13:54.899510Z",
+   "planned": 2,
    "started": 0,
    "waiting": 186
   }
  },
- "last_schedule_probe_utc": "2026-12-01T05:32:25.542245Z",
+ "last_schedule_probe_utc": "2026-12-02T00:13:54.899510Z",
  "last_successful_provider_retrieval_utc": "2026-11-30T23:41:13.365546Z",
- "last_successful_schedule_capture_utc": "2026-12-01T05:32:25.542245Z",
+ "last_successful_schedule_capture_utc": "2026-12-02T00:13:54.899510Z",
  "last_successful_source_audit_utc": "2026-10-09T18:47:05.806073Z",
  "next_cutoffs": [
   {
@@ -88,13 +89,13 @@
   }
  ],
  "ops_version": "phase1e-ops-1",
- "planned_keys": 458,
- "prefit": "none_needed",
+ "planned_keys": 460,
  "readiness": {
   "READY": false,
-  "checked_at": "2026-12-01T05:32:42.001569Z",
+  "checked_at": "2026-12-02T00:13:55.119895Z",
   "failing": [
-   "frozen_v2_ready"
+   "frozen_v2_ready",
+   "fresh_successful_schedule_capture"
   ]
  },
  "scheduler_version": "phase1e-scheduler-4"
