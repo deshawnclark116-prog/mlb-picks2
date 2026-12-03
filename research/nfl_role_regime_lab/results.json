@@ -1,0 +1,321 @@
+{
+  "schema": "NFL_ROLE_REGIME_MIXTURE_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 1874,
+      "test": 1145,
+      "regime_train_counts": {
+        "1": 1177,
+        "2": 343,
+        "0": 354
+      },
+      "regime_test_counts": {
+        "0": 238,
+        "1": 686,
+        "2": 221
+      },
+      "all": {
+        "n": 1145,
+        "direct_l1_mae": 17.773989857035144,
+        "regime_accuracy": 0.6034934497816594,
+        "regime_brier": 0.5183114215940412,
+        "regime_base_accuracy": 0.5991266375545852,
+        "direct_cdf": {
+          "mae": 17.824454148471617,
+          "grid_brier": 0.06080956844691025,
+          "grid_logloss": 0.19863957754491487
+        },
+        "regime_mixture": {
+          "mae": 17.616593886462883,
+          "grid_brier": 0.06087261394228663,
+          "grid_logloss": 0.19834277169377393
+        },
+        "actual_regime_oracle": {
+          "mae": 13.45240174672489,
+          "grid_brier": 0.04602730671945251,
+          "grid_logloss": 0.15377262449456075
+        }
+      },
+      "high_prior_usage": {
+        "n": 401,
+        "direct_l1_mae": 27.782716458670027,
+        "regime_accuracy": 0.5586034912718204,
+        "regime_brier": 0.5729986176190218,
+        "regime_base_accuracy": 0.5785536159600998,
+        "direct_cdf": {
+          "mae": 28.246882793017456,
+          "grid_brier": 0.09713159681347963,
+          "grid_logloss": 0.31085008566507866
+        },
+        "regime_mixture": {
+          "mae": 27.8428927680798,
+          "grid_brier": 0.09691811191022133,
+          "grid_logloss": 0.311378765331252
+        },
+        "actual_regime_oracle": {
+          "mae": 21.93765586034913,
+          "grid_brier": 0.07629781806099034,
+          "grid_logloss": 0.2523031937766698
+        }
+      },
+      "matched": {
+        "n": 386,
+        "direct_l1_mae": 23.943035745627814,
+        "regime_accuracy": 0.5466321243523317,
+        "regime_brier": 0.569746111223116,
+        "regime_base_accuracy": 0.5362694300518135,
+        "direct_cdf": {
+          "mae": 24.183937823834196,
+          "grid_brier": 0.08324949927697722,
+          "grid_logloss": 0.2684241506421467
+        },
+        "regime_mixture": {
+          "mae": 23.76683937823834,
+          "grid_brier": 0.0824826738977787,
+          "grid_logloss": 0.26677350136896394
+        },
+        "actual_regime_oracle": {
+          "mae": 17.808290155440414,
+          "grid_brier": 0.06117327903675543,
+          "grid_logloss": 0.20226480486683
+        },
+        "incumbent_mae": 23.493523316062177
+      },
+      "by_realized_regime": {
+        "0": {
+          "n": 238,
+          "direct_l1_mae": 18.01737043753099,
+          "regime_accuracy": 0.2605042016806723,
+          "regime_brier": 0.8820705240707725,
+          "regime_base_accuracy": 0.0,
+          "direct_cdf": {
+            "mae": 15.768907563025211,
+            "grid_brier": 0.05756756963264467,
+            "grid_logloss": 0.18594304493210964
+          },
+          "regime_mixture": {
+            "mae": 15.390756302521009,
+            "grid_brier": 0.05612203832748151,
+            "grid_logloss": 0.18187277689061915
+          },
+          "actual_regime_oracle": {
+            "mae": 7.743697478991597,
+            "grid_brier": 0.026142408972860257,
+            "grid_logloss": 0.08776028893496117
+          }
+        },
+        "1": {
+          "n": 686,
+          "direct_l1_mae": 13.718700989419442,
+          "regime_accuracy": 0.8644314868804664,
+          "regime_brier": 0.2346957258112989,
+          "regime_base_accuracy": 1.0,
+          "direct_cdf": {
+            "mae": 13.800291545189504,
+            "grid_brier": 0.0475659656901981,
+            "grid_logloss": 0.16180128554597753
+          },
+          "regime_mixture": {
+            "mae": 13.720116618075801,
+            "grid_brier": 0.04843067492549633,
+            "grid_logloss": 0.1632474744865838
+          },
+          "actual_regime_oracle": {
+            "mae": 13.240524781341108,
+            "grid_brier": 0.045392322323844145,
+            "grid_logloss": 0.1527359801751454
+          }
+        },
+        "2": {
+          "n": 221,
+          "direct_l1_mae": 30.099797934077486,
+          "regime_accuracy": 0.16289592760180996,
+          "regime_brier": 1.0069345026686984,
+          "regime_base_accuracy": 0.0,
+          "direct_cdf": {
+            "mae": 32.529411764705884,
+            "grid_brier": 0.10541005355505392,
+            "grid_logloss": 0.32666149190291793
+          },
+          "regime_mixture": {
+            "mae": 32.10859728506787,
+            "grid_brier": 0.10460929793252083,
+            "grid_logloss": 0.3250180325412096
+          },
+          "actual_regime_oracle": {
+            "mae": 20.257918552036198,
+            "grid_brier": 0.06941284952070272,
+            "grid_logloss": 0.22808065103892106
+          }
+        }
+      }
+    },
+    "receiving_yards": {
+      "train": 3831,
+      "test": 2466,
+      "regime_train_counts": {
+        "0": 840,
+        "2": 769,
+        "1": 2222
+      },
+      "regime_test_counts": {
+        "1": 1368,
+        "0": 584,
+        "2": 514
+      },
+      "all": {
+        "n": 2466,
+        "direct_l1_mae": 19.057116612296415,
+        "regime_accuracy": 0.559610705596107,
+        "regime_brier": 0.5458376435994159,
+        "regime_base_accuracy": 0.5547445255474452,
+        "direct_cdf": {
+          "mae": 19.048256285482562,
+          "grid_brier": 0.06476345575763845,
+          "grid_logloss": 0.21075984183637608
+        },
+        "regime_mixture": {
+          "mae": 18.908353609083537,
+          "grid_brier": 0.06444305437994231,
+          "grid_logloss": 0.21004667049454454
+        },
+        "actual_regime_oracle": {
+          "mae": 14.978102189781023,
+          "grid_brier": 0.051126339756852254,
+          "grid_logloss": 0.16983372498079097
+        }
+      },
+      "high_prior_usage": {
+        "n": 789,
+        "direct_l1_mae": 27.3344864176847,
+        "regime_accuracy": 0.5335868187579215,
+        "regime_brier": 0.5800490004492094,
+        "regime_base_accuracy": 0.5107731305449936,
+        "direct_cdf": {
+          "mae": 27.44106463878327,
+          "grid_brier": 0.09446627549361254,
+          "grid_logloss": 0.3041088034090318
+        },
+        "regime_mixture": {
+          "mae": 27.254752851711025,
+          "grid_brier": 0.09413964472807392,
+          "grid_logloss": 0.30472409462335553
+        },
+        "actual_regime_oracle": {
+          "mae": 21.90367553865653,
+          "grid_brier": 0.07626952214809762,
+          "grid_logloss": 0.25265237914110145
+        }
+      },
+      "matched": {
+        "n": 625,
+        "direct_l1_mae": 23.469592442413536,
+        "regime_accuracy": 0.5136,
+        "regime_brier": 0.5995304171585402,
+        "regime_base_accuracy": 0.504,
+        "direct_cdf": {
+          "mae": 23.328,
+          "grid_brier": 0.08041615900530841,
+          "grid_logloss": 0.25994218962360505
+        },
+        "regime_mixture": {
+          "mae": 23.2592,
+          "grid_brier": 0.0800886201031085,
+          "grid_logloss": 0.25960848117124624
+        },
+        "actual_regime_oracle": {
+          "mae": 19.096,
+          "grid_brier": 0.0656220177274046,
+          "grid_logloss": 0.21618769488118805
+        },
+        "incumbent_mae": 22.99568
+      },
+      "by_realized_regime": {
+        "0": {
+          "n": 584,
+          "direct_l1_mae": 16.954263921549316,
+          "regime_accuracy": 0.2722602739726027,
+          "regime_brier": 0.765408230021256,
+          "regime_base_accuracy": 0.0,
+          "direct_cdf": {
+            "mae": 15.794520547945206,
+            "grid_brier": 0.056012446148381176,
+            "grid_logloss": 0.18207021014611566
+          },
+          "regime_mixture": {
+            "mae": 15.23972602739726,
+            "grid_brier": 0.05447058605874527,
+            "grid_logloss": 0.1778641498250064
+          },
+          "actual_regime_oracle": {
+            "mae": 10.414383561643836,
+            "grid_brier": 0.03526562950121234,
+            "grid_logloss": 0.12187754125351297
+          }
+        },
+        "1": {
+          "n": 1368,
+          "direct_l1_mae": 15.000852633675496,
+          "regime_accuracy": 0.8530701754385965,
+          "regime_brier": 0.2918806693760475,
+          "regime_base_accuracy": 1.0,
+          "direct_cdf": {
+            "mae": 14.864766081871345,
+            "grid_brier": 0.05080741051147768,
+            "grid_logloss": 0.17010868122639272
+          },
+          "regime_mixture": {
+            "mae": 14.784356725146198,
+            "grid_brier": 0.05088508657007924,
+            "grid_logloss": 0.16963623361270308
+          },
+          "actual_regime_oracle": {
+            "mae": 13.94078947368421,
+            "grid_brier": 0.04793478810858613,
+            "grid_logloss": 0.15972209627972328
+          }
+        },
+        "2": {
+          "n": 514,
+          "direct_l1_mae": 32.24200979157603,
+          "regime_accuracy": 0.10505836575875487,
+          "regime_brier": 0.9722655001504139,
+          "regime_base_accuracy": 0.0,
+          "direct_cdf": {
+            "mae": 33.87937743190661,
+            "grid_brier": 0.11184995285599288,
+            "grid_logloss": 0.3515488158083006
+          },
+          "regime_mixture": {
+            "mae": 34.052529182879375,
+            "grid_brier": 0.11185788212988737,
+            "grid_logloss": 0.3541635376645239
+          },
+          "actual_regime_oracle": {
+            "mae": 22.924124513618676,
+            "grid_brier": 0.07764131532907359,
+            "grid_logloss": 0.2512327898831079
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "2025 training and consulted 2026 retrospective test, not untouched holdout",
+    "Regimes are realized opportunity deviations, not confirmed coaching decisions",
+    "Actual regime only a diagnostic oracle, never live input",
+    "Prior-appearance candidate cohort, no confirmed availability, missing rows not inferred zero",
+    "Fixed 5-yard survival grid, median rounded downward to grid and floored at zero",
+    "Brier over fixed targets, not incumbent probability or top-four comparison"
+  ]
+}
