@@ -1,0 +1,155 @@
+{
+  "schema": "NFL_SNAP_INFORMATION_LAB_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 1874,
+      "test": 1145,
+      "all": {
+        "n": 1145,
+        "opportunity_mae": {
+          "prior": 3.2595342066957786,
+          "depth": 3.0766021932447596,
+          "depth_plus_snaps": 3.0541253058855906,
+          "predicted_snap_mediator": 3.031189529590992,
+          "actual_snap_oracle": 2.316897841263382
+        },
+        "yardage_mae": {
+          "depth": 17.801272198200735,
+          "depth_plus_snaps": 17.65643225202533,
+          "actual_snap_oracle": 15.564501687248848
+        }
+      },
+      "high_prior_usage": {
+        "n": 401,
+        "opportunity_mae": {
+          "prior": 4.806733167082294,
+          "depth": 4.502564757497206,
+          "depth_plus_snaps": 4.501584458521911,
+          "predicted_snap_mediator": 4.465686555425356,
+          "actual_snap_oracle": 3.223105705684071
+        },
+        "yardage_mae": {
+          "depth": 27.922633349725977,
+          "depth_plus_snaps": 27.518847369115747,
+          "actual_snap_oracle": 23.723174606077343
+        }
+      },
+      "snap_oracle_matched_cohort": {
+        "n": 1145,
+        "opportunity_mae": {
+          "prior": 3.2595342066957786,
+          "depth": 3.0766021932447596,
+          "depth_plus_snaps": 3.0541253058855906,
+          "predicted_snap_mediator": 3.031189529590992,
+          "actual_snap_oracle": 2.316897841263382
+        },
+        "yardage_mae": {
+          "depth": 17.801272198200735,
+          "depth_plus_snaps": 17.65643225202533,
+          "actual_snap_oracle": 15.564501687248848
+        }
+      },
+      "matched": {
+        "n": 386,
+        "opportunity_mae": {
+          "prior": 4.266407599309154,
+          "depth": 4.098501649177497,
+          "depth_plus_snaps": 4.054878067037328,
+          "predicted_snap_mediator": 4.0815000904254015,
+          "actual_snap_oracle": 2.966020929880402
+        },
+        "yardage_mae": {
+          "depth": 23.95972926434499,
+          "depth_plus_snaps": 23.940461657225406,
+          "actual_snap_oracle": 20.66652390426253
+        },
+        "incumbent_mae": 23.493523316062177
+      },
+      "snap_prediction_mae": 8.882125223850732
+    },
+    "receiving_yards": {
+      "train": 3831,
+      "test": 2466,
+      "all": {
+        "n": 2466,
+        "opportunity_mae": {
+          "prior": 1.9797242497972425,
+          "depth": 1.8365333199246625,
+          "depth_plus_snaps": 1.8227034939899047,
+          "predicted_snap_mediator": 1.8338347722475012,
+          "actual_snap_oracle": 1.5712387287006018
+        },
+        "yardage_mae": {
+          "depth": 19.023984160947666,
+          "depth_plus_snaps": 19.056372153109844,
+          "actual_snap_oracle": 17.977817972574822
+        }
+      },
+      "high_prior_usage": {
+        "n": 789,
+        "opportunity_mae": {
+          "prior": 2.681242078580482,
+          "depth": 2.3871300611531754,
+          "depth_plus_snaps": 2.3928602239602084,
+          "predicted_snap_mediator": 2.4002736136934293,
+          "actual_snap_oracle": 2.1013974516432876
+        },
+        "yardage_mae": {
+          "depth": 27.176527247539152,
+          "depth_plus_snaps": 27.424347097721434,
+          "actual_snap_oracle": 26.23534734762893
+        }
+      },
+      "snap_oracle_matched_cohort": {
+        "n": 2466,
+        "opportunity_mae": {
+          "prior": 1.9797242497972425,
+          "depth": 1.8365333199246625,
+          "depth_plus_snaps": 1.8227034939899047,
+          "predicted_snap_mediator": 1.8338347722475012,
+          "actual_snap_oracle": 1.5712387287006018
+        },
+        "yardage_mae": {
+          "depth": 19.023984160947666,
+          "depth_plus_snaps": 19.056372153109844,
+          "actual_snap_oracle": 17.977817972574822
+        }
+      },
+      "matched": {
+        "n": 625,
+        "opportunity_mae": {
+          "prior": 2.3186666666666667,
+          "depth": 2.1280976777305516,
+          "depth_plus_snaps": 2.0932248618835554,
+          "predicted_snap_mediator": 2.1194410090139733,
+          "actual_snap_oracle": 1.766118041153466
+        },
+        "yardage_mae": {
+          "depth": 23.452444120434,
+          "depth_plus_snaps": 23.50095109465882,
+          "actual_snap_oracle": 21.880076556912044
+        },
+        "incumbent_mae": 22.99568
+      },
+      "snap_prediction_mae": 9.296019208426891
+    }
+  },
+  "limits": [
+    "New information ablation, not rescue tuning of previous failed models",
+    "2025 train, 2026 consulted retrospective evaluation",
+    "Exact unique PFR to GSIS mapping; missing snap rows not interpreted as zeros",
+    "Current snap count only a diagnostic oracle; prior snaps strictly earlier week",
+    "Current static player ID mapping used for identity only",
+    "No confirmed active status or prospective promotion claim"
+  ]
+}
