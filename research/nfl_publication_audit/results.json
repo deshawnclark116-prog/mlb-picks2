@@ -1,0 +1,157 @@
+{
+  "schema": "NFL_PUBLICATION_REVISION_AUDIT_V1",
+  "production_effect": "NONE",
+  "publication_commits": 200,
+  "publication_errors": {},
+  "injury_commits": 15,
+  "injury_errors": {
+    "source_after_commit": 11
+  },
+  "graded_rows": 1211,
+  "missing_latest_match": 908,
+  "markets": {
+    "rushing_yards": {
+      "all_matched": {
+        "n": 119,
+        "first_mae": 25.189075630252102,
+        "latest_mae": 24.894117647058824,
+        "mean_revision": -0.0680672268907567,
+        "changed": 66,
+        "latest_improved": 34,
+        "latest_worse": 32,
+        "first_bias": -7.515126050420168,
+        "latest_bias": -7.583193277310925
+      },
+      "last_90_minutes": {
+        "n": 51,
+        "first_mae": 26.717647058823527,
+        "latest_mae": 26.83921568627451,
+        "mean_revision": -0.16470588235294173,
+        "changed": 31,
+        "latest_improved": 14,
+        "latest_worse": 17,
+        "first_bias": -11.470588235294118,
+        "latest_bias": -11.635294117647058
+      },
+      "last_6_hours": {
+        "n": 57,
+        "first_mae": 27.0,
+        "latest_mae": 26.798245614035086,
+        "mean_revision": -0.2964912280701759,
+        "changed": 36,
+        "latest_improved": 18,
+        "latest_worse": 18,
+        "first_bias": -8.157894736842104,
+        "latest_bias": -8.45438596491228
+      },
+      "verified_starter": {
+        "n": 0
+      },
+      "weekly": {
+        "11": {
+          "n": 66,
+          "first_mae": 21.63030303030303,
+          "latest_mae": 21.643939393939394,
+          "mean_revision": -0.09242424242424281,
+          "changed": 33,
+          "latest_improved": 18,
+          "latest_worse": 15,
+          "first_bias": -1.9999999999999998,
+          "latest_bias": -2.0924242424242427
+        },
+        "12": {
+          "n": 53,
+          "first_mae": 29.620754716981132,
+          "latest_mae": 28.941509433962263,
+          "mean_revision": -0.037735849056604175,
+          "changed": 33,
+          "latest_improved": 16,
+          "latest_worse": 17,
+          "first_bias": -14.383018867924529,
+          "latest_bias": -14.420754716981133
+        }
+      }
+    },
+    "receiving_yards": {
+      "all_matched": {
+        "n": 184,
+        "first_mae": 22.781521739130437,
+        "latest_mae": 22.951630434782608,
+        "mean_revision": -0.13097826086956516,
+        "changed": 95,
+        "latest_improved": 46,
+        "latest_worse": 49,
+        "first_bias": -7.506521739130434,
+        "latest_bias": -7.6375
+      },
+      "last_90_minutes": {
+        "n": 68,
+        "first_mae": 24.058823529411764,
+        "latest_mae": 24.030882352941177,
+        "mean_revision": -0.3573529411764705,
+        "changed": 41,
+        "latest_improved": 21,
+        "latest_worse": 20,
+        "first_bias": -3.655882352941177,
+        "latest_bias": -4.0132352941176475
+      },
+      "last_6_hours": {
+        "n": 77,
+        "first_mae": 23.772727272727273,
+        "latest_mae": 23.92987012987013,
+        "mean_revision": -0.268831168831169,
+        "changed": 47,
+        "latest_improved": 24,
+        "latest_worse": 23,
+        "first_bias": -3.8870129870129873,
+        "latest_bias": -4.155844155844156
+      },
+      "verified_starter": {
+        "n": 0
+      },
+      "weekly": {
+        "11": {
+          "n": 108,
+          "first_mae": 20.039814814814815,
+          "latest_mae": 20.225925925925925,
+          "mean_revision": 0.024999999999999932,
+          "changed": 41,
+          "latest_improved": 15,
+          "latest_worse": 26,
+          "first_bias": -5.2935185185185185,
+          "latest_bias": -5.268518518518519
+        },
+        "12": {
+          "n": 76,
+          "first_mae": 26.67763157894737,
+          "latest_mae": 26.825,
+          "mean_revision": -0.35263157894736813,
+          "changed": 54,
+          "latest_improved": 31,
+          "latest_worse": 23,
+          "first_bias": -10.651315789473685,
+          "latest_bias": -11.003947368421052
+        }
+      }
+    }
+  },
+  "injury_team_game_coverage": {
+    "total": 201,
+    "covered_at_T90": 36,
+    "weeks": {
+      "9": 28,
+      "10": 2,
+      "11": 2,
+      "12": 4
+    }
+  },
+  "limitations": [
+    "No new forecast records, aggregate diagnostics only",
+    "Last available GitHub publication before kickoff is not necessarily final active-confirmed prediction",
+    "Only exact source player id, team, season/week/market and kickoff matches",
+    "First seen timing may differ from source generation; latest source must not precede first-seen by more than five minutes",
+    "Two pages of historical production commits, not necessarily exhaustive",
+    "Injury records are actual observation receipts, not official inactive lists or historical issuance dates",
+    "No causal injury effect estimate or tuning"
+  ]
+}
