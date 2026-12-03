@@ -1,0 +1,345 @@
+{
+  "schema": "NFL_SITUATIONAL_WORKLOAD_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "pbp_audit": {
+    "2022": {
+      "rushing_yards": 14347,
+      "receiving_yards": 17306
+    },
+    "2023": {
+      "rushing_yards": 14178,
+      "receiving_yards": 17483
+    },
+    "2024": {
+      "rushing_yards": 14282,
+      "receiving_yards": 17013
+    },
+    "2025": {
+      "rushing_yards": 14168,
+      "receiving_yards": 16609
+    },
+    "2026": {
+      "rushing_yards": 9387,
+      "receiving_yards": 11173
+    }
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 1874,
+      "test": 1145,
+      "all": {
+        "n": 1145,
+        "opportunity_mae": {
+          "control": 3.0541253058855906,
+          "context": 3.044829961860357,
+          "structural_script": 3.2148903730592595,
+          "actual_script_oracle": 2.7745979656964614
+        },
+        "yardage": {
+          "control": {
+            "mae": 17.65643225202533,
+            "rmse": 26.499334148496683,
+            "bias": -4.364107817203621,
+            "within10": 0.46200873362445416,
+            "error40plus": 0.09868995633187773
+          },
+          "context": {
+            "mae": 17.86548602004402,
+            "rmse": 26.693506714830978,
+            "bias": -4.825230265607174,
+            "within10": 0.440174672489083,
+            "error40plus": 0.10305676855895196
+          },
+          "context_mediated": {
+            "mae": 18.085503749493586,
+            "rmse": 26.35340625109004,
+            "bias": -2.9170396259453053,
+            "within10": 0.422707423580786,
+            "error40plus": 0.09344978165938865
+          },
+          "structural_script_mediated": {
+            "mae": 18.218378149031178,
+            "rmse": 26.39738613597331,
+            "bias": -2.3455263931586816,
+            "within10": 0.422707423580786,
+            "error40plus": 0.11353711790393013
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 16.400963854603845,
+            "rmse": 24.093134906237,
+            "bias": -2.6221946784878694,
+            "within10": 0.4672489082969432,
+            "error40plus": 0.0943231441048035
+          }
+        }
+      },
+      "high_prior_usage": {
+        "n": 401,
+        "opportunity_mae": {
+          "control": 4.501584458521911,
+          "context": 4.482980358892719,
+          "structural_script": 4.722258088416494,
+          "actual_script_oracle": 3.709557343363346
+        },
+        "yardage": {
+          "control": {
+            "mae": 27.518847369115747,
+            "rmse": 37.065666492553206,
+            "bias": -8.243439231121972,
+            "within10": 0.2793017456359102,
+            "error40plus": 0.20947630922693267
+          },
+          "context": {
+            "mae": 28.083942363521547,
+            "rmse": 37.57672806530865,
+            "bias": -9.11985481484487,
+            "within10": 0.23690773067331672,
+            "error40plus": 0.2169576059850374
+          },
+          "context_mediated": {
+            "mae": 27.98781580424167,
+            "rmse": 36.91029147393161,
+            "bias": -6.807724221252623,
+            "within10": 0.2194513715710723,
+            "error40plus": 0.19201995012468828
+          },
+          "structural_script_mediated": {
+            "mae": 28.45507156738273,
+            "rmse": 36.78167650944554,
+            "bias": -3.2625666413211816,
+            "within10": 0.20448877805486285,
+            "error40plus": 0.24189526184538654
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 24.42736301518316,
+            "rmse": 32.79843501666205,
+            "bias": -4.066127485019621,
+            "within10": 0.2718204488778055,
+            "error40plus": 0.18952618453865336
+          }
+        }
+      },
+      "matched": {
+        "n": 386,
+        "opportunity_mae": {
+          "control": 4.054878067037328,
+          "context": 4.019511081520175,
+          "structural_script": 4.225273469792643,
+          "actual_script_oracle": 3.4665128492972106
+        },
+        "yardage": {
+          "control": {
+            "mae": 23.940461657225406,
+            "rmse": 33.58039754979119,
+            "bias": -8.32689357077467,
+            "within10": 0.34196891191709844,
+            "error40plus": 0.17357512953367876
+          },
+          "context": {
+            "mae": 24.09148000281963,
+            "rmse": 33.639695530134674,
+            "bias": -8.947876732330142,
+            "within10": 0.32124352331606215,
+            "error40plus": 0.17357512953367876
+          },
+          "context_mediated": {
+            "mae": 24.11643337634033,
+            "rmse": 33.075349747454844,
+            "bias": -6.570326512709739,
+            "within10": 0.3160621761658031,
+            "error40plus": 0.15803108808290156
+          },
+          "structural_script_mediated": {
+            "mae": 24.162303868406333,
+            "rmse": 32.91286673560756,
+            "bias": -4.717381131122297,
+            "within10": 0.3005181347150259,
+            "error40plus": 0.18393782383419688
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 21.07111856694031,
+            "rmse": 29.278367620948703,
+            "bias": -3.908122344818119,
+            "within10": 0.3471502590673575,
+            "error40plus": 0.13989637305699482
+          }
+        },
+        "incumbent": {
+          "mae": 23.493523316062177,
+          "rmse": 32.580383255219616,
+          "bias": -7.590414507772021,
+          "within10": 0.32642487046632124,
+          "error40plus": 0.15544041450777202
+        }
+      },
+      "pbp_count_mae_vs_official": 0.18777292576419213
+    },
+    "receiving_yards": {
+      "train": 3831,
+      "test": 2466,
+      "all": {
+        "n": 2466,
+        "opportunity_mae": {
+          "control": 1.8227034939899047,
+          "context": 1.822326901327061,
+          "structural_script": 1.864248920776903,
+          "actual_script_oracle": 1.7471528692996463
+        },
+        "yardage": {
+          "control": {
+            "mae": 19.056372153109844,
+            "rmse": 27.941806678697805,
+            "bias": -6.386083207502468,
+            "within10": 0.42416869424168696,
+            "error40plus": 0.12246553122465531
+          },
+          "context": {
+            "mae": 19.028225182028677,
+            "rmse": 27.927394252019347,
+            "bias": -6.521816435091117,
+            "within10": 0.41849148418491483,
+            "error40plus": 0.12246553122465531
+          },
+          "context_mediated": {
+            "mae": 19.158712573768803,
+            "rmse": 27.48400342355932,
+            "bias": -4.379249915559895,
+            "within10": 0.3815896188158962,
+            "error40plus": 0.1192214111922141
+          },
+          "structural_script_mediated": {
+            "mae": 19.160167494916855,
+            "rmse": 27.32281629887626,
+            "bias": -3.404258239118053,
+            "within10": 0.3957826439578264,
+            "error40plus": 0.12084347120843471
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 18.801996022721323,
+            "rmse": 26.838408457301036,
+            "bias": -3.173025928081758,
+            "within10": 0.40308191403081917,
+            "error40plus": 0.11759935117599352
+          }
+        }
+      },
+      "high_prior_usage": {
+        "n": 789,
+        "opportunity_mae": {
+          "control": 2.3928602239602084,
+          "context": 2.3916771991207098,
+          "structural_script": 2.438212378470429,
+          "actual_script_oracle": 2.1626517559268965
+        },
+        "yardage": {
+          "control": {
+            "mae": 27.424347097721434,
+            "rmse": 37.44347424524099,
+            "bias": -9.801447400729332,
+            "within10": 0.26996197718631176,
+            "error40plus": 0.21546261089987326
+          },
+          "context": {
+            "mae": 27.516622138332107,
+            "rmse": 37.550307555046395,
+            "bias": -10.283585278638684,
+            "within10": 0.26996197718631176,
+            "error40plus": 0.21546261089987326
+          },
+          "context_mediated": {
+            "mae": 27.3779334780825,
+            "rmse": 36.78560917351643,
+            "bias": -7.270295075406485,
+            "within10": 0.23574144486692014,
+            "error40plus": 0.21292775665399238
+          },
+          "structural_script_mediated": {
+            "mae": 27.470009768502557,
+            "rmse": 36.3089752890487,
+            "bias": -3.984567339343224,
+            "within10": 0.2458808618504436,
+            "error40plus": 0.21673003802281368
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 26.47425100824218,
+            "rmse": 35.25189191471421,
+            "bias": -3.463003170561441,
+            "within10": 0.2585551330798479,
+            "error40plus": 0.21166032953105196
+          }
+        }
+      },
+      "matched": {
+        "n": 625,
+        "opportunity_mae": {
+          "control": 2.0932248618835554,
+          "context": 2.1154321320934373,
+          "structural_script": 2.155435348256587,
+          "actual_script_oracle": 1.8954228264547675
+        },
+        "yardage": {
+          "control": {
+            "mae": 23.50095109465882,
+            "rmse": 33.58689104408949,
+            "bias": -9.160287071841841,
+            "within10": 0.3568,
+            "error40plus": 0.1808
+          },
+          "context": {
+            "mae": 23.353251780388568,
+            "rmse": 33.49828716805957,
+            "bias": -9.468448257242057,
+            "within10": 0.3536,
+            "error40plus": 0.184
+          },
+          "context_mediated": {
+            "mae": 23.463658376150043,
+            "rmse": 32.674600649487815,
+            "bias": -6.298022409087108,
+            "within10": 0.3008,
+            "error40plus": 0.1744
+          },
+          "structural_script_mediated": {
+            "mae": 23.834354752792056,
+            "rmse": 32.40462549800713,
+            "bias": -4.566900720007678,
+            "within10": 0.2864,
+            "error40plus": 0.184
+          },
+          "actual_script_oracle_mediated": {
+            "mae": 22.84739843205124,
+            "rmse": 31.317907108194603,
+            "bias": -4.7714783327700045,
+            "within10": 0.3184,
+            "error40plus": 0.1616
+          }
+        },
+        "incumbent": {
+          "mae": 22.99568,
+          "rmse": 32.35529137560037,
+          "bias": -6.8808,
+          "within10": 0.3296,
+          "error40plus": 0.168
+        }
+      },
+      "pbp_count_mae_vs_official": 0.0
+    }
+  },
+  "limitations": [
+    "Historical 2026 already consulted; not an untouched prospective test",
+    "PBP opportunity counts exclude kneels/spikes and unidentified events; not official box totals",
+    "Player context shares conditional on prior verified positive snaps, not verified current availability",
+    "Current team situation counts used only for diagnostic oracle",
+    "Fit 2025 and fixed evaluation 2026; no new thresholds or target reductions",
+    "First-seen incumbent comparison, not final confirmed pregame forecasts"
+  ]
+}
