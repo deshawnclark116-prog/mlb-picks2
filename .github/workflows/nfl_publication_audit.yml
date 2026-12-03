@@ -1,0 +1,40 @@
+name: NFL historical publication and injury receipt audit
+on:
+  push:
+    branches: ['research/nfl-clean-sheet-2026-11-29']
+    paths: ['.github/workflows/nfl_publication_audit.yml','research/nfl_publication_audit/engine.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read fixed grade
+        run: |
+          git fetch --depth 1 origin 74ac4a4ce028441ba021450031cf430e7ff71ab0
+          git show FETCH_HEAD:docs/nfl_numeric_forward_grade.json >/tmp/incumbent.json
+      - name: Audit original historical publication receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u research/nfl_publication_audit/engine.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-audit
+          path: /tmp/publication-audit.json
+      - name: Save aggregate results only
+        run: |
+          cp /tmp/publication-audit.json research/nfl_publication_audit/results.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/nfl_publication_audit/results.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Save historical publication audit [skip ci]"
+          git pull --rebase origin research/nfl-clean-sheet-2026-11-29
+          git push origin HEAD:refs/heads/research/nfl-clean-sheet-2026-11-29
