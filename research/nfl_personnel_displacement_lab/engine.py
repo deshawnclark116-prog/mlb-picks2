@@ -205,12 +205,12 @@ def main():
         X=np.array([p['features']+p['depth_features']+p['snap_features'] for p in tr]);T=np.array([p['features']+p['depth_features']+p['snap_features'] for p in te])
         D=np.column_stack([X,np.array([p['injury_features'] for p in tr])]);U=np.column_stack([T,np.array([p['injury_features'] for p in te])])
         e=np.array([p['actual_op'] for p in tr]);y=np.array([p['actual'] for p in tr]);f=np.array([p['actual_op'] for p in te]);z=np.array([p['actual'] for p in te])
-        a=count().fit(X,e).predict(T);b=count().fit(D,e).predict(U)
+        base_op=count().fit(X,e).predict(T);b=count().fit(D,e).predict(U)
         c=model().fit(X,y).predict(T);d=model().fit(D,y).predict(U)
         def report(ii):
             ii=np.array(ii,dtype=int)
             if not len(ii):return {'n':0}
-            return {'n':len(ii),'control_opportunity_mae':float(np.mean(abs(a[ii]-f[ii]))),'injury_opportunity_mae':float(np.mean(abs(b[ii]-f[ii]))),'control_yards_mae':float(np.mean(abs(c[ii]-z[ii]))),'injury_yards_mae':float(np.mean(abs(d[ii]-z[ii])))}
+            return {'n':len(ii),'control_opportunity_mae':float(np.mean(abs(base_op[ii]-f[ii]))),'injury_opportunity_mae':float(np.mean(abs(b[ii]-f[ii]))),'control_yards_mae':float(np.mean(abs(c[ii]-z[ii]))),'injury_yards_mae':float(np.mean(abs(d[ii]-z[ii])))}
         matched=[];orig=[];keys=set()
         for i,p in enumerate(te):
             cc=old[(p['season'],p['week'],p['team'],m)]
