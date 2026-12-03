@@ -1,0 +1,63 @@
+name: NFL snap participation information ablation
+on:
+  push:
+    branches: ['research/nfl-clean-sheet-2026-11-29']
+    paths: ['.github/workflows/nfl_snap_information_research.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/nfl_snap_information_lab
+            research/nfl_lineup_lab
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3 scikit-learn==1.6.1
+      - name: Retrieve fixed incumbent grade and raw weekly data
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/raw-nfl
+          git fetch --depth 1 origin 74ac4a4ce028441ba021450031cf430e7ff71ab0
+          git show FETCH_HEAD:docs/nfl_numeric_forward_grade.json >/tmp/incumbent.json
+          curl --fail --retry 3 -LsS https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o /tmp/raw-nfl/games.csv
+          for y in 2022 2023 2024 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${y}.csv" -o "/tmp/raw-nfl/player_${y}.csv" &
+          done
+          wait
+          for y in 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${y}.csv.gz" -o "/tmp/raw-nfl/depth_${y}.csv.gz"
+          done
+          curl --fail --retry 3 -LsS https://github.com/nflverse/nflverse-data/releases/download/players/players.csv -o /tmp/raw-nfl/players.csv
+          for y in 2022 2023 2024 2025 2026; do
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${y}.csv" -o "/tmp/raw-nfl/snaps_${y}.csv"
+          done
+          sha256sum /tmp/raw-nfl/* /tmp/incumbent.json
+      - name: Run chronological matched comparison
+        run: |
+          python -u research/nfl_snap_information_lab/engine.py --root /tmp/raw-nfl --incumbent /tmp/incumbent.json --out /tmp/snap-information.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snap-information-results
+          path: /tmp/snap-information.json
+      - name: Persist research output only
+        run: |
+          cp /tmp/snap-information.json research/nfl_snap_information_lab/results.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/nfl_snap_information_lab/results.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Save snap information NFL test [skip ci]"
+          git pull --rebase origin research/nfl-clean-sheet-2026-11-29
+          git push origin HEAD:refs/heads/research/nfl-clean-sheet-2026-11-29
