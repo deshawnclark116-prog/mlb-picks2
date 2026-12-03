@@ -1,0 +1,370 @@
+{
+  "schema": "NFL_ACTUAL_PLAYCALLER_ABLATION_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "coach_audit": {
+    "caller_covered_2022": 542,
+    "caller_distinct_from_hc_2022": 338,
+    "caller_change_2022": 3,
+    "team_games": 2532,
+    "coach_present": 2532,
+    "coach_change_games": 35,
+    "caller_covered_2023": 544,
+    "caller_distinct_from_hc_2023": 324,
+    "caller_change_2023": 21,
+    "caller_covered_2024": 544,
+    "caller_distinct_from_hc_2024": 316,
+    "caller_change_2024": 18,
+    "caller_covered_2025": 544,
+    "caller_distinct_from_hc_2025": 286,
+    "caller_change_2025": 18,
+    "caller_covered_2026": 0,
+    "caller_distinct_from_hc_2026": 0,
+    "caller_change_2026": 0
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 5333,
+      "test": 1874,
+      "all": {
+        "n": 1874,
+        "yardage": {
+          "team": {
+            "mae": 17.24246828131171,
+            "rmse": 26.549170803401754,
+            "bias": -5.085412048641665,
+            "within10": 0.47331910352187834,
+            "error40plus": 0.10192102454642477
+          },
+          "head_coach": {
+            "mae": 17.253379150158796,
+            "rmse": 26.48655652942682,
+            "bias": -4.905230211610213,
+            "within10": 0.48025613660619,
+            "error40plus": 0.09978655282817503
+          },
+          "playcaller": {
+            "mae": 17.41813574786073,
+            "rmse": 26.7545118835479,
+            "bias": -5.16559312627917,
+            "within10": 0.47225186766275346,
+            "error40plus": 0.10032017075773746
+          },
+          "both": {
+            "mae": 17.328093574337085,
+            "rmse": 26.59630560560033,
+            "bias": -5.0369549669740845,
+            "within10": 0.47545357524012805,
+            "error40plus": 0.1008537886872999
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.887194625689724,
+          "head_coach": 2.887119147374422,
+          "playcaller": 2.8967189072012602,
+          "both": 2.8850993872641735
+        }
+      },
+      "caller_not_head_coach": {
+        "n": 987,
+        "yardage": {
+          "team": {
+            "mae": 18.037945288672148,
+            "rmse": 27.216020710180008,
+            "bias": -5.366494661983821,
+            "within10": 0.45390070921985815,
+            "error40plus": 0.11347517730496454
+          },
+          "head_coach": {
+            "mae": 18.002981226649055,
+            "rmse": 27.16815837293382,
+            "bias": -5.175084170738985,
+            "within10": 0.45997973657548125,
+            "error40plus": 0.11144883485309018
+          },
+          "playcaller": {
+            "mae": 18.249798418662806,
+            "rmse": 27.493797376205308,
+            "bias": -5.416978704522407,
+            "within10": 0.4447821681864235,
+            "error40plus": 0.11043566362715299
+          },
+          "both": {
+            "mae": 18.11893724140867,
+            "rmse": 27.326145880747795,
+            "bias": -5.313477781048987,
+            "within10": 0.4579533941236069,
+            "error40plus": 0.11347517730496454
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.93600234300134,
+          "head_coach": 2.944063424329003,
+          "playcaller": 2.95141584558073,
+          "both": 2.9440302297591994
+        }
+      },
+      "caller_change": {
+        "n": 50,
+        "yardage": {
+          "team": {
+            "mae": 19.69933738567375,
+            "rmse": 28.14337084253785,
+            "bias": -1.6916759965183945,
+            "within10": 0.4,
+            "error40plus": 0.12
+          },
+          "head_coach": {
+            "mae": 19.946620174971,
+            "rmse": 27.870066745650885,
+            "bias": -1.289596018218856,
+            "within10": 0.42,
+            "error40plus": 0.14
+          },
+          "playcaller": {
+            "mae": 20.151024698399603,
+            "rmse": 28.341692746044114,
+            "bias": -0.7237960718704306,
+            "within10": 0.4,
+            "error40plus": 0.12
+          },
+          "both": {
+            "mae": 19.56814863607756,
+            "rmse": 27.60098577393501,
+            "bias": -0.44373970955943565,
+            "within10": 0.4,
+            "error40plus": 0.12
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.897247277783024,
+          "head_coach": 2.814550987832876,
+          "playcaller": 2.978287546872455,
+          "both": 2.802865317759721
+        }
+      },
+      "high_usage": {
+        "n": 649,
+        "yardage": {
+          "team": {
+            "mae": 26.593157716378087,
+            "rmse": 36.481987172826415,
+            "bias": -6.047279024955739,
+            "within10": 0.2526964560862866,
+            "error40plus": 0.18952234206471494
+          },
+          "head_coach": {
+            "mae": 26.506909407972145,
+            "rmse": 36.26602281138357,
+            "bias": -5.626386525250453,
+            "within10": 0.25115562403698,
+            "error40plus": 0.18489984591679506
+          },
+          "playcaller": {
+            "mae": 26.93077849896765,
+            "rmse": 36.84061068633391,
+            "bias": -6.137159384863807,
+            "within10": 0.24191063174114022,
+            "error40plus": 0.1864406779661017
+          },
+          "both": {
+            "mae": 26.67929842447172,
+            "rmse": 36.50258691639633,
+            "bias": -5.813502081306581,
+            "within10": 0.24807395993836673,
+            "error40plus": 0.19106317411402157
+          }
+        },
+        "opportunity_mae": {
+          "team": 4.097015988281635,
+          "head_coach": 4.0926450752666135,
+          "playcaller": 4.124506641826784,
+          "both": 4.095948131014076
+        }
+      }
+    },
+    "receiving_yards": {
+      "train": 11100,
+      "test": 3831,
+      "all": {
+        "n": 3831,
+        "yardage": {
+          "team": {
+            "mae": 17.705495915513694,
+            "rmse": 25.539000887815487,
+            "bias": -4.251570283296833,
+            "within10": 0.42782563299399634,
+            "error40plus": 0.10415035238841033
+          },
+          "head_coach": {
+            "mae": 17.703515862543952,
+            "rmse": 25.518152056223318,
+            "bias": -4.199096021418495,
+            "within10": 0.43017488906290785,
+            "error40plus": 0.10493343774471417
+          },
+          "playcaller": {
+            "mae": 17.66452692647608,
+            "rmse": 25.512759347846558,
+            "bias": -4.213582881644905,
+            "within10": 0.42417123466457846,
+            "error40plus": 0.10441138084051162
+          },
+          "both": {
+            "mae": 17.672710745701018,
+            "rmse": 25.493368825799884,
+            "bias": -4.1672329585239085,
+            "within10": 0.4267815191855912,
+            "error40plus": 0.10232315322370138
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.7396413943442177,
+          "head_coach": 1.74761033113989,
+          "playcaller": 1.7431132882918214,
+          "both": 1.74652428048051
+        }
+      },
+      "caller_not_head_coach": {
+        "n": 1954,
+        "yardage": {
+          "team": {
+            "mae": 17.887992510715875,
+            "rmse": 25.669695355922087,
+            "bias": -3.961482063952849,
+            "within10": 0.417093142272262,
+            "error40plus": 0.10388945752302968
+          },
+          "head_coach": {
+            "mae": 17.910204826811785,
+            "rmse": 25.671465857178028,
+            "bias": -3.901636983176042,
+            "within10": 0.42067553735926305,
+            "error40plus": 0.10542476970317298
+          },
+          "playcaller": {
+            "mae": 17.862752295172132,
+            "rmse": 25.678188613196095,
+            "bias": -4.013594446094296,
+            "within10": 0.4155578300921187,
+            "error40plus": 0.10696008188331628
+          },
+          "both": {
+            "mae": 17.897429364225832,
+            "rmse": 25.67272248078048,
+            "bias": -3.969625721447986,
+            "within10": 0.41606960081883315,
+            "error40plus": 0.10440122824974411
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.7736119044558762,
+          "head_coach": 1.7796752335420845,
+          "playcaller": 1.7728412872173145,
+          "both": 1.7805114899682921
+        }
+      },
+      "caller_change": {
+        "n": 101,
+        "yardage": {
+          "team": {
+            "mae": 17.820759110097285,
+            "rmse": 24.299377037884632,
+            "bias": -1.3663076225605393,
+            "within10": 0.4158415841584158,
+            "error40plus": 0.10891089108910891
+          },
+          "head_coach": {
+            "mae": 18.481286490858665,
+            "rmse": 25.056236475023958,
+            "bias": -1.949605980184689,
+            "within10": 0.37623762376237624,
+            "error40plus": 0.10891089108910891
+          },
+          "playcaller": {
+            "mae": 17.882368079170018,
+            "rmse": 24.614166737316825,
+            "bias": -3.2226039592689073,
+            "within10": 0.40594059405940597,
+            "error40plus": 0.13861386138613863
+          },
+          "both": {
+            "mae": 18.120876751644403,
+            "rmse": 24.67811189935374,
+            "bias": -2.6577957629648616,
+            "within10": 0.40594059405940597,
+            "error40plus": 0.1188118811881188
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.9541973536728348,
+          "head_coach": 2.002795310029176,
+          "playcaller": 1.921495881364127,
+          "both": 1.9892499866252313
+        }
+      },
+      "high_usage": {
+        "n": 1224,
+        "yardage": {
+          "team": {
+            "mae": 25.47753627123385,
+            "rmse": 33.6321611231802,
+            "bias": -4.513356559035651,
+            "within10": 0.26062091503267976,
+            "error40plus": 0.19526143790849673
+          },
+          "head_coach": {
+            "mae": 25.406881984578952,
+            "rmse": 33.624800059043935,
+            "bias": -4.669601770742481,
+            "within10": 0.26552287581699346,
+            "error40plus": 0.20098039215686275
+          },
+          "playcaller": {
+            "mae": 25.407228718999477,
+            "rmse": 33.647792467898434,
+            "bias": -4.666574194260186,
+            "within10": 0.2589869281045752,
+            "error40plus": 0.19281045751633988
+          },
+          "both": {
+            "mae": 25.353024622388254,
+            "rmse": 33.568610957155684,
+            "bias": -4.446466016023249,
+            "within10": 0.2622549019607843,
+            "error40plus": 0.190359477124183
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.363098186774702,
+          "head_coach": 2.3782067853719315,
+          "playcaller": 2.3656645276240296,
+          "both": 2.3750006300413893
+        }
+      }
+    }
+  },
+  "source": {
+    "repo": "mklim6/nfl-coaching-decision-lab",
+    "commit": "c8fee1762e7c354b6bfa133ceb55f0ac849ce5b5",
+    "path": "data/reference/offensive_play_caller_tenures.csv",
+    "license": "MIT repository; third-party evidence links retained in upstream"
+  },
+  "limitations": [
+    "Retrospective curated caller assignments, not independently verified as-of publication",
+    "Source ends 2025; no imputed 2026 caller identities",
+    "Verified nonoverlapping week-level tenure records only",
+    "Prior-week statistics only; no current-game results used for features",
+    "2025 consulted evaluation, not new prospective holdout",
+    "No production head-to-head on 2025 because original timestamped grade unavailable",
+    "No reduced targets or betting claims"
+  ]
+}
