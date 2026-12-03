@@ -1,0 +1,234 @@
+{
+  "schema": "NFL_EXPOSURE_MARGINAL_DISTRIBUTION_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 3506,
+      "test": 4847,
+      "years": {
+        "2024": {
+          "n": 1827,
+          "direct_l1_mae": 18.102387536995383,
+          "exposure_mae": 3.1000694232311443,
+          "direct_cdf": {
+            "mae": 18.36672140120416,
+            "grid_brier": 0.06234429865041494,
+            "grid_logloss": 0.20320245183120733
+          },
+          "marginal_exposure": {
+            "mae": 18.58730158730159,
+            "grid_brier": 0.0627502844010887,
+            "grid_logloss": 0.20469946984439732
+          },
+          "actual_exposure_oracle": {
+            "mae": 11.185550082101805,
+            "grid_brier": 0.037996075816377525,
+            "grid_logloss": 0.1267522887602199
+          }
+        },
+        "2025": {
+          "n": 1874,
+          "direct_l1_mae": 17.446405738691485,
+          "exposure_mae": 2.9297582849181687,
+          "direct_cdf": {
+            "mae": 17.57684098185699,
+            "grid_brier": 0.06050745314827913,
+            "grid_logloss": 0.19913873548934416
+          },
+          "marginal_exposure": {
+            "mae": 17.511739594450372,
+            "grid_brier": 0.059913300999324896,
+            "grid_logloss": 0.19857582336254187
+          },
+          "actual_exposure_oracle": {
+            "mae": 11.239594450373533,
+            "grid_brier": 0.03876019562263267,
+            "grid_logloss": 0.13083832619344546
+          }
+        },
+        "2026": {
+          "n": 1146,
+          "direct_l1_mae": 17.74803198593715,
+          "exposure_mae": 3.2029684576754827,
+          "direct_cdf": {
+            "mae": 17.74520069808028,
+            "grid_brier": 0.06085074861508845,
+            "grid_logloss": 0.19948151762498398
+          },
+          "marginal_exposure": {
+            "mae": 18.05235602094241,
+            "grid_brier": 0.06163497240929451,
+            "grid_logloss": 0.20223406503826447
+          },
+          "actual_exposure_oracle": {
+            "mae": 10.25741710296684,
+            "grid_brier": 0.036012997953263175,
+            "grid_logloss": 0.1219810882206387
+          }
+        }
+      },
+      "high_prior_usage_2026": {
+        "n": 401,
+        "direct_l1_mae": 27.870160962852086,
+        "exposure_mae": 4.779256595852353,
+        "direct_cdf": {
+          "mae": 28.037406483790523,
+          "grid_brier": 0.09744478842857378,
+          "grid_logloss": 0.31457509256675736
+        },
+        "marginal_exposure": {
+          "mae": 28.92269326683292,
+          "grid_brier": 0.09952384701130325,
+          "grid_logloss": 0.3211879110374237
+        },
+        "actual_exposure_oracle": {
+          "mae": 15.743142144638403,
+          "grid_brier": 0.05696744966898216,
+          "grid_logloss": 0.19189817142295065
+        }
+      },
+      "matched": {
+        "n": 386,
+        "direct_l1_mae": 24.087712678887954,
+        "exposure_mae": 4.229836258927336,
+        "direct_cdf": {
+          "mae": 23.865284974093264,
+          "grid_brier": 0.08228532816311043,
+          "grid_logloss": 0.2665214507392046
+        },
+        "marginal_exposure": {
+          "mae": 24.989637305699482,
+          "grid_brier": 0.08483366420304665,
+          "grid_logloss": 0.2734821788718567
+        },
+        "actual_exposure_oracle": {
+          "mae": 13.147668393782384,
+          "grid_brier": 0.04649805985603943,
+          "grid_logloss": 0.1568193764646654
+        },
+        "incumbent_mae": 23.493523316062177
+      }
+    },
+    "receiving_yards": {
+      "train": 7295,
+      "test": 10109,
+      "years": {
+        "2024": {
+          "n": 3805,
+          "direct_l1_mae": 18.56805128091072,
+          "exposure_mae": 1.8642121755303003,
+          "direct_cdf": {
+            "mae": 18.596320630749016,
+            "grid_brier": 0.06251116280299547,
+            "grid_logloss": 0.20260079010637594
+          },
+          "marginal_exposure": {
+            "mae": 18.77687253613666,
+            "grid_brier": 0.06259152141925697,
+            "grid_logloss": 0.20243459833410146
+          },
+          "actual_exposure_oracle": {
+            "mae": 13.309592641261498,
+            "grid_brier": 0.04438241719995601,
+            "grid_logloss": 0.146643913231948
+          }
+        },
+        "2025": {
+          "n": 3831,
+          "direct_l1_mae": 17.88346267370497,
+          "exposure_mae": 1.7823626827750907,
+          "direct_cdf": {
+            "mae": 17.902636387366222,
+            "grid_brier": 0.06066714705488843,
+            "grid_logloss": 0.19712449838276178
+          },
+          "marginal_exposure": {
+            "mae": 18.092665100495953,
+            "grid_brier": 0.0607640754672226,
+            "grid_logloss": 0.19716277577541258
+          },
+          "actual_exposure_oracle": {
+            "mae": 12.978595666927696,
+            "grid_brier": 0.043573495120928785,
+            "grid_logloss": 0.14367831547593068
+          }
+        },
+        "2026": {
+          "n": 2473,
+          "direct_l1_mae": 18.95383694621436,
+          "exposure_mae": 1.876752010378209,
+          "direct_cdf": {
+            "mae": 18.95268904164982,
+            "grid_brier": 0.06411774397528126,
+            "grid_logloss": 0.2076239117918323
+          },
+          "marginal_exposure": {
+            "mae": 19.14233724221593,
+            "grid_brier": 0.06450528156514407,
+            "grid_logloss": 0.2083565125491697
+          },
+          "actual_exposure_oracle": {
+            "mae": 13.412454508693894,
+            "grid_brier": 0.04559235062641467,
+            "grid_logloss": 0.15097611169879557
+          }
+        }
+      },
+      "high_prior_usage_2026": {
+        "n": 789,
+        "direct_l1_mae": 27.317116844370926,
+        "exposure_mae": 2.440419116657701,
+        "direct_cdf": {
+          "mae": 27.03548795944233,
+          "grid_brier": 0.09284491872864283,
+          "grid_logloss": 0.29763157667672163
+        },
+        "marginal_exposure": {
+          "mae": 27.90367553865653,
+          "grid_brier": 0.09479491175995383,
+          "grid_logloss": 0.30276253091110555
+        },
+        "actual_exposure_oracle": {
+          "mae": 20.20532319391635,
+          "grid_brier": 0.06984249173357215,
+          "grid_logloss": 0.22782360815526312
+        }
+      },
+      "matched": {
+        "n": 629,
+        "direct_l1_mae": 23.17794694320686,
+        "exposure_mae": 2.171946931686244,
+        "direct_cdf": {
+          "mae": 22.87281399046105,
+          "grid_brier": 0.07853249314286949,
+          "grid_logloss": 0.25246299566323765
+        },
+        "marginal_exposure": {
+          "mae": 23.497615262321144,
+          "grid_brier": 0.07980808052134583,
+          "grid_logloss": 0.2557201825926251
+        },
+        "actual_exposure_oracle": {
+          "mae": 17.39904610492846,
+          "grid_brier": 0.0599318520317042,
+          "grid_logloss": 0.1946438478601482
+        },
+        "incumbent_mae": 22.92209856915739
+      }
+    }
+  },
+  "limits": [
+    "Consulted 2024-26 retrospective seasons; no promotion",
+    "Resolved prior-appearance cohort, not verified active lineup",
+    "Actual opportunity only a training outcome or explicit oracle; never a deployable inference input",
+    "Threshold scores on common fixed grid, not sportsbook lines",
+    "Yardage median resolved on five-yard grid; negative outcomes grouped below zero"
+  ]
+}
