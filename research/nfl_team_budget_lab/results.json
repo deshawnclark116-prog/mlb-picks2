@@ -1,0 +1,205 @@
+{
+  "schema": "NFL_TEAM_BUDGET_DEPTH_LAB_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 1874,
+      "test_candidates": 1623,
+      "resolved": 1146,
+      "team_games": 358,
+      "all": {
+        "n": 1146,
+        "opportunity_mae": {
+          "prior_opportunity": 3.2579988365328676,
+          "direct_count": 3.114292550848685,
+          "depth_count": 3.076337646878409,
+          "team_budget_share": 3.218810325045362,
+          "actual_team_budget_oracle": 2.7793913641594368,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 17.914902649177115,
+          "depth_direct_yards": 17.790921036604395,
+          "prior_opportunity": 18.453608821925645,
+          "direct_count": 18.32392946965112,
+          "depth_count": 18.26250832382106,
+          "team_budget_share": 18.29607210729774,
+          "actual_team_budget_oracle": 16.649495675411305,
+          "actual_player_count_oracle": 10.340855215416026
+        }
+      },
+      "high_prior_usage": {
+        "n": 401,
+        "opportunity_mae": {
+          "prior_opportunity": 4.806733167082294,
+          "direct_count": 4.614265758289931,
+          "depth_count": 4.502564757497206,
+          "team_budget_share": 4.95725283652972,
+          "actual_team_budget_oracle": 4.040604635763119,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 28.048047016549535,
+          "depth_direct_yards": 27.922633349725977,
+          "prior_opportunity": 28.3158591704101,
+          "direct_count": 28.19137608338485,
+          "depth_count": 27.847724869965482,
+          "team_budget_share": 28.895771118538256,
+          "actual_team_budget_oracle": 25.278347151648585,
+          "actual_player_count_oracle": 16.269542219735524
+        }
+      },
+      "matched": {
+        "n": 386,
+        "opportunity_mae": {
+          "prior_opportunity": 4.266407599309154,
+          "direct_count": 4.10077840003297,
+          "depth_count": 4.098501649177497,
+          "team_budget_share": 4.383204321625057,
+          "actual_team_budget_oracle": 3.5036201455577163,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 24.094024759433456,
+          "depth_direct_yards": 23.95972926434499,
+          "prior_opportunity": 24.105547654280137,
+          "direct_count": 24.443760415963705,
+          "depth_count": 24.28339582946052,
+          "team_budget_share": 24.671395722168707,
+          "actual_team_budget_oracle": 21.644495683463507,
+          "actual_player_count_oracle": 13.27243381962692
+        },
+        "incumbent_mae": 23.493523316062177
+      },
+      "exact_id_matched": {
+        "n": 152,
+        "opportunity_mae": {
+          "prior_opportunity": 4.9868421052631575,
+          "direct_count": 4.820202133868267,
+          "depth_count": 4.843467560533192,
+          "team_budget_share": 5.304952569809811,
+          "actual_team_budget_oracle": 3.785417767286756,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 31.475888097538483,
+          "depth_direct_yards": 31.319079178614295,
+          "prior_opportunity": 30.495780017225787,
+          "direct_count": 31.07647350786707,
+          "depth_count": 30.966672548628733,
+          "team_budget_share": 31.993500828470594,
+          "actual_team_budget_oracle": 26.376540989266278,
+          "actual_player_count_oracle": 18.70658557778748
+        }
+      },
+      "budget_mae": 6.178223527203144
+    },
+    "receiving_yards": {
+      "train": 3831,
+      "test_candidates": 3386,
+      "resolved": 2473,
+      "team_games": 358,
+      "all": {
+        "n": 2473,
+        "opportunity_mae": {
+          "prior_opportunity": 1.97836635665184,
+          "direct_count": 1.8603424976357983,
+          "depth_count": 1.8345672086174027,
+          "team_budget_share": 1.880947161641752,
+          "actual_team_budget_oracle": 1.6981096687915194,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 19.090089275312938,
+          "depth_direct_yards": 19.0169433295193,
+          "prior_opportunity": 19.83612070787795,
+          "direct_count": 19.228492312935277,
+          "depth_count": 19.13798610633216,
+          "team_budget_share": 19.31178549842693,
+          "actual_team_budget_oracle": 18.565298376751933,
+          "actual_player_count_oracle": 13.356803244719123
+        }
+      },
+      "high_prior_usage": {
+        "n": 789,
+        "opportunity_mae": {
+          "prior_opportunity": 2.681242078580482,
+          "direct_count": 2.4335920977564047,
+          "depth_count": 2.3871300611531754,
+          "team_budget_share": 2.5125086255874574,
+          "actual_team_budget_oracle": 2.1295149875421235,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 27.3703204619517,
+          "depth_direct_yards": 27.176527247539152,
+          "prior_opportunity": 28.46457407314662,
+          "direct_count": 27.39458907832724,
+          "depth_count": 27.330383786374856,
+          "team_budget_share": 27.949910910606054,
+          "actual_team_budget_oracle": 26.28051692243053,
+          "actual_player_count_oracle": 20.196255539940328
+        }
+      },
+      "matched": {
+        "n": 629,
+        "opportunity_mae": {
+          "prior_opportunity": 2.313460519342872,
+          "direct_count": 2.153315760011997,
+          "depth_count": 2.122101662541829,
+          "team_budget_share": 2.1904076837281323,
+          "actual_team_budget_oracle": 1.91301293580546,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 23.592862837379414,
+          "depth_direct_yards": 23.38927358186978,
+          "prior_opportunity": 24.369201357096546,
+          "direct_count": 23.702562235163374,
+          "depth_count": 23.692976361731205,
+          "team_budget_share": 23.826157025987268,
+          "actual_team_budget_oracle": 23.015082191831155,
+          "actual_player_count_oracle": 17.33913625041553
+        },
+        "incumbent_mae": 22.92209856915739
+      },
+      "exact_id_matched": {
+        "n": 302,
+        "opportunity_mae": {
+          "prior_opportunity": 2.742273730684327,
+          "direct_count": 2.504066207741003,
+          "depth_count": 2.455438397366758,
+          "team_budget_share": 2.5636214262202013,
+          "actual_team_budget_oracle": 2.182700620668889,
+          "actual_player_count_oracle": 0.0
+        },
+        "yardage_mae": {
+          "direct_yards": 29.14381738129135,
+          "depth_direct_yards": 28.835040507285875,
+          "prior_opportunity": 30.1943412816148,
+          "direct_count": 29.26089259016028,
+          "depth_count": 29.45339373360276,
+          "team_budget_share": 29.847638196739716,
+          "actual_team_budget_oracle": 28.618894352568446,
+          "actual_player_count_oracle": 22.61589552402823
+        }
+      },
+      "budget_mae": 6.612301679135666
+    }
+  },
+  "limits": [
+    "2025 fit, 2026 consulted retrospective test, not prospective",
+    "Depth chart before T90 is expected role, not official active status",
+    "Unresolved candidates included in budget constraint but excluded from outcome scoring; no invented zeros",
+    "Team totals from observed offensive weekly rows",
+    "Oracle inputs unavailable before kickoff",
+    "Candidate cohort based on prior appearances, excludes new players without history"
+  ]
+}
