@@ -45,6 +45,7 @@ jobs:
           for y in 2025 2026; do
             curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_${y}.csv" -o "/tmp/raw-nfl/injuries_${y}.csv"
           done
+          for y in 2025 2026; do head -n 1 /tmp/raw-nfl/injuries_$y.csv; done
           sha256sum /tmp/raw-nfl/* /tmp/incumbent.json
       - name: Run chronological matched comparison
         run: |
