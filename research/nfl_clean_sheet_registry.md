@@ -40,7 +40,7 @@ availability/coverage, calibration and error; no claims of betting ROI.
 - Timestamped lineup audit: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281416363
 - Unit-matchup model: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281701233
 - Raw event network failed test: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46283016111
-- FTN manual tactical charting information-value experiment: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46284132824 (not yet validated at registry update)
+- FTN manual tactical charting information-value experiment: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46284132824 (completed; see December 3 closure below)
 - Depth-aware scenario and matched audit: https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/46281890028
 
 ## Boundaries
@@ -49,3 +49,12 @@ profitability claims. A full live model still requires actual pregame availabili
 verification, exact game/player identity, immutable original forecasts, comparable
 baselines, and a new untouched forward evaluation. Do not deploy merely because
 the code runs or a baseline is beaten on a broad cohort.
+
+## December 3 closure and diagnostic re-entry
+The FTN tactical charting experiment finished successfully (run 46284132824, job 141412770838). The combined tactical model lost on identical incumbent yardage outcomes: rushing MAE 68.05797 vs 29.25145 (138), receiving MAE 28.60710 vs 28.26494 (271). 2026 team combined winner accuracy .57485 and Brier .248407, versus conventional-only .57485/.258011; no full-model promotion. FTN coverage was 99.4–100% across 2022–26, so failure is not explained by simple chart coverage. High-usage rushing errors were extremely large; investigate role/sample construction before treating this as a valid negative result on the data source itself. Freeze this implemented architecture. No rescue tuning on consulted seasons.
+
+Current production first-seen numerical grade, main commit 74ac4a4ce028441ba021450031cf430e7ff71ab0: 1,211 graded of 1,629 admitted, 418 unresolved; another 857 excluded for unverified first-seen timestamps. 463 exact GSIS matches and 748 same-team unique-name matches. First-seen diagnostic only, not necessarily final confirmed pregame cards. Rushing 462, MAE 21.32987, signed median error (projection minus actual) -6.39567, 124 overprojected >=10, 62 actual zeros. Receiving 749, MAE 21.14887, signed error -6.18999, 221 overprojected >=10, 165 actual zeros. Week 12 129 rows, MAE 27.88682 vs 18.09081 week 6. 49 recent repeated-overprojection combinations; eight have three of three errors >=10 yards.
+
+Prior-week same player ID/team/market recurrence test: use last two earlier graded forecasts, both signed errors >=10 yards. Rushing flagged 18 subsequent rows, MAE 15.6722, 6/18 further >=10 overprojections; comparable available-history nonflagged 210, MAE 23.5405, 50/210 further >=10 overprojections. Receiving flagged 33, MAE 18.4818, 11/33 further >=10 overprojections; nonflagged 327, MAE 24.1024, 91/327. These cohorts differ by role/volume, cannot establish incremental value. Repeated overestimation is not a universal MAE deterioration and must not trigger automatic penalties. IDs may split across providers; no name-only merging across teams or weeks. No sportsbook or target accuracy claims.
+
+Next research: exact final-pregame paired receipts, T90 verified active and quarterback evidence, opportunity-level error decomposition and role-matched high-usage cohorts. Distinguish actual zero from unverified absence. Do not optimize ranking until the event and denominator are identical. New statistical hypotheses must be compared with both existing production and independent direct L1 benchmark on comparable targets and prospective weeks. No changes to production or NBA.
