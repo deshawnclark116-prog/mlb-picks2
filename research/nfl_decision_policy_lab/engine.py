@@ -281,7 +281,7 @@ def main():
                         pfeatures=decision_profile(team_policy[t])+decision_profile(opp_policy[o])+share_profile(individual_policy[(t,pid)],m)
                         cfeatures=decision_profile(caller_policy[pc])+share_profile(caller_individual[(pc,pid)],m)
                         struct=structural(t,o,pc,pid,m)
-                        rows[m].append({'season':s,'week':w,'game':g['game_id'],'pid':pid,'team':t,'pos':last['pos'],'name':str(last['player_display_name']),'actual':y,'actual_op':actual_op,'total':total,'team_features':tf,'depth_features':dx,'depth_available':snap is not None,'coach_present':cid is not None,'caller_present':pc is not None,'caller_change':caller_change,'caller_distinct':pc is not None and pc!=cid,'caller_extra':caller_extra,'policy_team':pfeatures,'policy_caller':cfeatures,'policy_struct':struct,'coach_change':change,'team_extra':team_extra,'coach_extra':coach_extra,'snap_features':sf,'actual_snaps':metric(acsnap,'offense_snaps'),'anchor':anchor,'scale':scale,'base':median(vals),'avg':mean(vals),'op':op,'features':feat})
+                        rows[m].append({'season':s,'week':w,'game':g['game_id'],'pid':pid,'team':t,'pos':last['pos'],'name':str(last['player_display_name']),'actual':y,'actual_op':actual_op,'total':total,'team_features':tf,'depth_features':dx,'depth_available':snap is not None,'coach_present':cid is not None,'caller_present':pc is not None,'caller_change':caller_change,'caller_distinct':pc is not None and pc!=cid,'caller_extra':caller_extra,'policy_team':pfeatures,'policy_caller':cfeatures,'policy_struct_team':[struct[0],struct[2],struct[3]],'policy_struct_caller':[struct[1]],'coach_change':change,'team_extra':team_extra,'coach_extra':coach_extra,'snap_features':sf,'actual_snaps':metric(acsnap,'offense_snaps'),'anchor':anchor,'scale':scale,'base':median(vals),'avg':mean(vals),'op':op,'features':feat})
         # Freeze all histories throughout week.
         for t,o,actual,cid,pc,role_updates,gid in pending:
             entry=policy_games.get((gid,t))
@@ -321,7 +321,7 @@ def main():
         def mat(rr,fields):return np.array([sum([p[f] for f in fields],[]) for p in rr])
         core=['features','snap_features','team_extra'];Y=np.array([p['actual'] for p in tr]);Z=np.array([p['actual'] for p in te]);E=np.array([p['actual_op'] for p in tr]);F=np.array([p['actual_op'] for p in te])
         yard={};op={}
-        for k,ff in [('team',core),('aggregate_caller',core+['caller_extra']),('conditional_team',core+['policy_team','policy_struct']),('conditional_caller',core+['policy_team','policy_struct','policy_caller','caller_extra'])]:
+        for k,ff in [('team',core),('aggregate_caller',core+['caller_extra']),('conditional_team',core+['policy_team','policy_struct_team']),('conditional_caller',core+['policy_team','policy_struct_team','policy_struct_caller','policy_caller','caller_extra'])]:
             X=mat(tr,ff);T=mat(te,ff);yard[k]=model().fit(X,Y).predict(T);op[k]=count().fit(X,E).predict(T)
         def score(p,y):
             e=p-y
