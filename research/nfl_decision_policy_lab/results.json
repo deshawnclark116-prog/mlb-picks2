@@ -1,0 +1,378 @@
+{
+  "schema": "NFL_CONDITIONAL_DECISION_POLICY_V1",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "rushing_yards_eligible": 11224,
+    "receiving_yards_eligible": 22772,
+    "receiving_yards_unresolved": 5368,
+    "rushing_yards_unresolved": 2871
+  },
+  "coach_audit": {
+    "caller_covered_2022": 542,
+    "caller_distinct_from_hc_2022": 338,
+    "caller_change_2022": 3,
+    "team_games": 2532,
+    "coach_present": 2532,
+    "coach_change_games": 35,
+    "caller_covered_2023": 544,
+    "caller_distinct_from_hc_2023": 324,
+    "caller_change_2023": 21,
+    "caller_covered_2024": 544,
+    "caller_distinct_from_hc_2024": 316,
+    "caller_change_2024": 18,
+    "caller_covered_2025": 544,
+    "caller_distinct_from_hc_2025": 286,
+    "caller_change_2025": 18,
+    "caller_covered_2026": 0,
+    "caller_distinct_from_hc_2026": 0,
+    "caller_change_2026": 0
+  },
+  "markets": {
+    "rushing_yards": {
+      "train": 5333,
+      "test": 1874,
+      "all": {
+        "n": 1874,
+        "yardage": {
+          "team": {
+            "mae": 17.24246828131171,
+            "rmse": 26.549170803401754,
+            "bias": -5.085412048641665,
+            "within10": 0.47331910352187834,
+            "error40plus": 0.10192102454642477
+          },
+          "aggregate_caller": {
+            "mae": 17.41813574786073,
+            "rmse": 26.7545118835479,
+            "bias": -5.16559312627917,
+            "within10": 0.47225186766275346,
+            "error40plus": 0.10032017075773746
+          },
+          "conditional_team": {
+            "mae": 17.340844037328708,
+            "rmse": 26.400950134748065,
+            "bias": -4.042778435219539,
+            "within10": 0.47011739594450375,
+            "error40plus": 0.09978655282817503
+          },
+          "conditional_caller": {
+            "mae": 17.350724645091198,
+            "rmse": 26.61529278091533,
+            "bias": -4.731607738453643,
+            "within10": 0.47545357524012805,
+            "error40plus": 0.10405549626467449
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.887194625689724,
+          "aggregate_caller": 2.8967189072012602,
+          "conditional_team": 2.8651621728198577,
+          "conditional_caller": 2.872665823672389
+        }
+      },
+      "caller_not_head_coach": {
+        "n": 987,
+        "yardage": {
+          "team": {
+            "mae": 18.037945288672148,
+            "rmse": 27.216020710180008,
+            "bias": -5.366494661983821,
+            "within10": 0.45390070921985815,
+            "error40plus": 0.11347517730496454
+          },
+          "aggregate_caller": {
+            "mae": 18.249798418662806,
+            "rmse": 27.493797376205308,
+            "bias": -5.416978704522407,
+            "within10": 0.4447821681864235,
+            "error40plus": 0.11043566362715299
+          },
+          "conditional_team": {
+            "mae": 18.128920743470317,
+            "rmse": 27.05315270203826,
+            "bias": -4.308661291199767,
+            "within10": 0.4457953394123607,
+            "error40plus": 0.11246200607902736
+          },
+          "conditional_caller": {
+            "mae": 18.10365445261924,
+            "rmse": 27.286207728896013,
+            "bias": -5.090045274572859,
+            "within10": 0.45390070921985815,
+            "error40plus": 0.11752786220871327
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.93600234300134,
+          "aggregate_caller": 2.95141584558073,
+          "conditional_team": 2.9456888659447156,
+          "conditional_caller": 2.9433471691682644
+        }
+      },
+      "caller_change": {
+        "n": 50,
+        "yardage": {
+          "team": {
+            "mae": 19.69933738567375,
+            "rmse": 28.14337084253785,
+            "bias": -1.6916759965183945,
+            "within10": 0.4,
+            "error40plus": 0.12
+          },
+          "aggregate_caller": {
+            "mae": 20.151024698399603,
+            "rmse": 28.341692746044114,
+            "bias": -0.7237960718704306,
+            "within10": 0.4,
+            "error40plus": 0.12
+          },
+          "conditional_team": {
+            "mae": 20.075942607447434,
+            "rmse": 27.837088616258377,
+            "bias": -0.1399851700279605,
+            "within10": 0.36,
+            "error40plus": 0.12
+          },
+          "conditional_caller": {
+            "mae": 19.537373728422583,
+            "rmse": 27.578092544265076,
+            "bias": -1.0905465351267447,
+            "within10": 0.4,
+            "error40plus": 0.1
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.897247277783024,
+          "aggregate_caller": 2.978287546872455,
+          "conditional_team": 2.9291077282355245,
+          "conditional_caller": 2.923800427621671
+        }
+      },
+      "high_usage": {
+        "n": 649,
+        "yardage": {
+          "team": {
+            "mae": 26.593157716378087,
+            "rmse": 36.481987172826415,
+            "bias": -6.047279024955739,
+            "within10": 0.2526964560862866,
+            "error40plus": 0.18952234206471494
+          },
+          "aggregate_caller": {
+            "mae": 26.93077849896765,
+            "rmse": 36.84061068633391,
+            "bias": -6.137159384863807,
+            "within10": 0.24191063174114022,
+            "error40plus": 0.1864406779661017
+          },
+          "conditional_team": {
+            "mae": 26.549668572086432,
+            "rmse": 36.23410882967227,
+            "bias": -4.675615910184984,
+            "within10": 0.26040061633281975,
+            "error40plus": 0.18489984591679506
+          },
+          "conditional_caller": {
+            "mae": 26.682100358977234,
+            "rmse": 36.5783103186374,
+            "bias": -5.584466028834376,
+            "within10": 0.24345146379044685,
+            "error40plus": 0.19106317411402157
+          }
+        },
+        "opportunity_mae": {
+          "team": 4.097015988281635,
+          "aggregate_caller": 4.124506641826784,
+          "conditional_team": 4.061963012185557,
+          "conditional_caller": 4.097407271714273
+        }
+      }
+    },
+    "receiving_yards": {
+      "train": 11100,
+      "test": 3831,
+      "all": {
+        "n": 3831,
+        "yardage": {
+          "team": {
+            "mae": 17.705495915513694,
+            "rmse": 25.539000887815487,
+            "bias": -4.251570283296833,
+            "within10": 0.42782563299399634,
+            "error40plus": 0.10415035238841033
+          },
+          "aggregate_caller": {
+            "mae": 17.66452692647608,
+            "rmse": 25.512759347846558,
+            "bias": -4.213582881644905,
+            "within10": 0.42417123466457846,
+            "error40plus": 0.10441138084051162
+          },
+          "conditional_team": {
+            "mae": 17.790397501898223,
+            "rmse": 25.43277851493442,
+            "bias": -3.5884343349679177,
+            "within10": 0.41947272252675544,
+            "error40plus": 0.1007569825110937
+          },
+          "conditional_caller": {
+            "mae": 17.723990134391666,
+            "rmse": 25.335735152966556,
+            "bias": -3.6104155644105815,
+            "within10": 0.4283476898981989,
+            "error40plus": 0.09814669799008092
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.7396413943442177,
+          "aggregate_caller": 1.7431132882918214,
+          "conditional_team": 1.7512458471447776,
+          "conditional_caller": 1.7494889567912948
+        }
+      },
+      "caller_not_head_coach": {
+        "n": 1954,
+        "yardage": {
+          "team": {
+            "mae": 17.887992510715875,
+            "rmse": 25.669695355922087,
+            "bias": -3.961482063952849,
+            "within10": 0.417093142272262,
+            "error40plus": 0.10388945752302968
+          },
+          "aggregate_caller": {
+            "mae": 17.862752295172132,
+            "rmse": 25.678188613196095,
+            "bias": -4.013594446094296,
+            "within10": 0.4155578300921187,
+            "error40plus": 0.10696008188331628
+          },
+          "conditional_team": {
+            "mae": 17.96926165141575,
+            "rmse": 25.532595250714234,
+            "bias": -3.3685400333210604,
+            "within10": 0.4104401228249744,
+            "error40plus": 0.09979529170931423
+          },
+          "conditional_caller": {
+            "mae": 17.87923700201116,
+            "rmse": 25.40657735782145,
+            "bias": -3.385059720506338,
+            "within10": 0.4211873080859775,
+            "error40plus": 0.09672466734902764
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.7736119044558762,
+          "aggregate_caller": 1.7728412872173145,
+          "conditional_team": 1.7909575102717692,
+          "conditional_caller": 1.7905262376442692
+        }
+      },
+      "caller_change": {
+        "n": 101,
+        "yardage": {
+          "team": {
+            "mae": 17.820759110097285,
+            "rmse": 24.299377037884632,
+            "bias": -1.3663076225605393,
+            "within10": 0.4158415841584158,
+            "error40plus": 0.10891089108910891
+          },
+          "aggregate_caller": {
+            "mae": 17.882368079170018,
+            "rmse": 24.614166737316825,
+            "bias": -3.2226039592689073,
+            "within10": 0.40594059405940597,
+            "error40plus": 0.13861386138613863
+          },
+          "conditional_team": {
+            "mae": 17.784649632013107,
+            "rmse": 23.919568749117868,
+            "bias": 0.009143157314431912,
+            "within10": 0.38613861386138615,
+            "error40plus": 0.10891089108910891
+          },
+          "conditional_caller": {
+            "mae": 17.841907793181583,
+            "rmse": 24.331352260364053,
+            "bias": -1.6233205256175005,
+            "within10": 0.4158415841584158,
+            "error40plus": 0.09900990099009901
+          }
+        },
+        "opportunity_mae": {
+          "team": 1.9541973536728348,
+          "aggregate_caller": 1.921495881364127,
+          "conditional_team": 1.9597860325599357,
+          "conditional_caller": 1.9352762574607396
+        }
+      },
+      "high_usage": {
+        "n": 1224,
+        "yardage": {
+          "team": {
+            "mae": 25.47753627123385,
+            "rmse": 33.6321611231802,
+            "bias": -4.513356559035651,
+            "within10": 0.26062091503267976,
+            "error40plus": 0.19526143790849673
+          },
+          "aggregate_caller": {
+            "mae": 25.407228718999477,
+            "rmse": 33.647792467898434,
+            "bias": -4.666574194260186,
+            "within10": 0.2589869281045752,
+            "error40plus": 0.19281045751633988
+          },
+          "conditional_team": {
+            "mae": 25.61343537463877,
+            "rmse": 33.536963891101166,
+            "bias": -3.3170276235344547,
+            "within10": 0.25326797385620914,
+            "error40plus": 0.18709150326797386
+          },
+          "conditional_caller": {
+            "mae": 25.45598602423601,
+            "rmse": 33.3942196630563,
+            "bias": -3.5426785325747234,
+            "within10": 0.26062091503267976,
+            "error40plus": 0.18382352941176472
+          }
+        },
+        "opportunity_mae": {
+          "team": 2.3630981867747014,
+          "aggregate_caller": 2.3656645276240296,
+          "conditional_team": 2.3822211311589974,
+          "conditional_caller": 2.374762647279673
+        }
+      }
+    }
+  },
+  "play_audit": {
+    "2022": 33715,
+    "2023": 33919,
+    "2024": 33408,
+    "2025": 32886
+  },
+  "source": {
+    "repo": "mklim6/nfl-coaching-decision-lab",
+    "commit": "c8fee1762e7c354b6bfa133ceb55f0ac849ce5b5",
+    "path": "data/reference/offensive_play_caller_tenures.csv",
+    "license": "MIT repository; third-party evidence links retained in upstream"
+  },
+  "limitations": [
+    "Retrospective curated caller assignments, not independently verified as-of publication",
+    "Source ends 2025; no imputed 2026 caller identities",
+    "Verified nonoverlapping week-level tenure records only",
+    "Prior-week statistics only; no current-game results used for features",
+    "2025 consulted evaluation, not new prospective holdout",
+    "No production head-to-head on 2025 because original timestamped grade unavailable",
+    "PBP actions omit kneels/spikes and classify scrambles as dropbacks; structural opportunities are not official counts",
+    "Policy histograms conditioned on score, down/distance and red zone; fixed prior-only shrinkage",
+    "No reduced targets or betting claims"
+  ]
+}
