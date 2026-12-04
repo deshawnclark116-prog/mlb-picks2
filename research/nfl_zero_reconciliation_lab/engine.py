@@ -106,7 +106,7 @@ def main():
                 if pidcol=='receiver_player_id':
                     # Throwaways/spikes legitimately have no target. Nonzero receiver output cannot be unattributed.
                     unattributed+=int((z[pidcol].isna()&((z.receiving_yards!=0)|(z.complete_pass==1))).sum())
-                  else:unattributed+=int(z[pidcol].isna().sum())
+                else:unattributed+=int(z[pidcol].isna().sum())
                 for pid,v in z[z[pidcol].notna()].groupby(pidcol):
                     for j,k in items:players[str(pid)][j]+=len(v) if k is None else float(v[k].sum())
             any_ids=set()
@@ -177,9 +177,9 @@ def main():
                             candidates.append((pid,last,h,op))
                         candidates.sort(key=lambda x:(-x[3],x[0]))
                         for rank,(pid,last,h,op) in enumerate(candidates,1):
-                            coverage[m+'_eligible']+=1
+                            coverage[arm+'_'+m+'_eligible']+=1
                             y=metric(actual.get(pid,{}),m)
-                            if not finite(y):coverage[m+'_unresolved']+=1
+                            if not finite(y):coverage[arm+'_'+m+'_unresolved']+=1
                             actual_op=metric(actual.get(pid,{}),oppkey)
                             total=sum(metric(v,oppkey) for v in actual.values() if finite(v.get(oppkey)))
                             # Only prior history; distinct market exposure and within-team competition.
