@@ -43,7 +43,9 @@ jobs:
             curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${y}.csv" -o "/tmp/raw-nfl/snaps_${y}.csv"
           done
           for typ in rushing receiving passing; do
-            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_${typ}.csv" -o "/tmp/raw-nfl/ngs_${typ}.csv"
+            curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_${typ}.csv.gz" -o "/tmp/raw-nfl/ngs_${typ}.csv.gz"
+            gzip -dc "/tmp/raw-nfl/ngs_${typ}.csv.gz" > "/tmp/raw-nfl/ngs_${typ}.csv"
+            head -1 "/tmp/raw-nfl/ngs_${typ}.csv"
           done
           sha256sum /tmp/raw-nfl/* /tmp/incumbent.json
       - name: Run chronological matched comparison
