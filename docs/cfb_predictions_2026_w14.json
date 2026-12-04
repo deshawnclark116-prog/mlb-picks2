@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T22:51:40+00:00",
+  "generated_at_utc": "2026-12-04T23:40:42+00:00",
   "season": 2026,
   "week": 14,
   "builder": "CFB_SERVING_BUILDER_A",
@@ -8,8 +8,8 @@
     "rushing_yards": {
       "eligible": 15,
       "platt": {
-        "a": 1.080161386228372,
-        "b": -0.11259802949124598
+        "a": 1.0801613862283719,
+        "b": -0.112598029491246
       },
       "calibration_pool": {
         "policy": "growing",
@@ -24,7 +24,7 @@
         "CFB_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "sim_projected": 0,
-      "on_live_board": 15
+      "on_live_board": 14
     },
     "passing_touchdowns": {
       "eligible": 16,
@@ -45,14 +45,14 @@
         "CFB_PASSING_TOUCHDOWNS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "sim_projected": 0,
-      "on_live_board": 16
+      "on_live_board": 14
     },
     "anytime_touchdowns": {
       "eligible": 9,
       "no_real_under_market": 13,
       "platt": {
         "a": 1.241897874582933,
-        "b": 0.10246654424967629
+        "b": 0.10246654424967627
       },
       "calibration_pool": {
         "policy": "growing",
@@ -66,7 +66,7 @@
         "CFB_ANYTIME_TOUCHDOWNS_CHAMPION_PASSES_GATE_READY_FOR_STABILITY_CONFIRMATION",
         "CFB_ANYTIME_TOUCHDOWNS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
-      "on_live_board": 9
+      "on_live_board": 8
     },
     "moneyline": {
       "eligible": 9,
@@ -92,7 +92,7 @@
         "CFB_MONEYLINE_CHAMPION_PASSES_GATE_READY_FOR_STABILITY_CONFIRMATION",
         "CFB_MONEYLINE_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
-      "on_live_board": 9
+      "on_live_board": 8
     },
     "rushing_yards_early_season": {
       "eligible": 0,
@@ -121,143 +121,26 @@
   },
   "board_filter": {
     "rule": "live board and pregame ledger include a pick only when generated_at < authoritative kickoff_utc (strict; no grace) and ESPN state is pre",
-    "generated_at_utc": "2026-12-04T22:51:40+00:00",
-    "dropped_from_board": {},
-    "not_logged_post_kickoff": {}
+    "generated_at_utc": "2026-12-04T23:40:42+00:00",
+    "dropped_from_board": {
+      "kickoff_reached_or_passed": 5
+    },
+    "not_logged_post_kickoff": {
+      "kickoff_reached_or_passed": 5
+    }
   },
   "data_freshness": {
     "games_in_snapshot": "828",
     "latest_player_game_date": "2026-11-29",
     "roster_players": "12200",
-    "roster_snapshot_completed_utc": "2026-12-04T22:51:37+00:00",
+    "roster_snapshot_completed_utc": "2026-12-04T23:40:39+00:00",
     "roster_teams": "122",
     "scan_window": "2026-08-20..2026-12-11",
-    "schedule_scan_completed_utc": "2026-12-04T22:51:37+00:00",
-    "schedule_scan_started_utc": "2026-12-04T22:44:18+00:00"
+    "schedule_scan_completed_utc": "2026-12-04T23:40:40+00:00",
+    "schedule_scan_started_utc": "2026-12-04T23:34:06+00:00"
   },
   "note": "predictions-first: no odds. Eligibility is stats-based and cannot see injuries/inactives. cfbfastR-data updates 1-2x/day, not real-time.",
   "picks": [
-    {
-      "market": "moneyline",
-      "player_id": null,
-      "player": "Liberty Flames",
-      "team": "Liberty Flames",
-      "opponent": "Jacksonville State Gamecocks",
-      "season": 2026,
-      "week": 14,
-      "pick": "Liberty Flames ML",
-      "model_prob": 0.8907,
-      "raw_prob": 0.8172,
-      "is_home": 1.0,
-      "is_neutral_site": 0.0,
-      "team_games_played": 12,
-      "opp_games_played": 12,
-      "probability_provenance": {
-        "schema": "CFB_MONEYLINE_PREPAIR_POSTPAIR_PROVENANCE_V1",
-        "pre_pair_calibrated_team_probability": 0.8888811,
-        "pre_pair_calibrated_opponent_probability": 0.1091093,
-        "pre_pair_sum": 0.9979904,
-        "pair_normalization_shift": 0.0017899,
-        "published_probability": 0.890671,
-        "note": "Platt calibration preceding a nonlinear two-team rescale does not by itself certify calibration of the final served probability",
-        "model_changed": false
-      },
-      "game_id": "401869535",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-04T23:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "5079364",
-      "player": "Kam Davis",
-      "team": "Liberty Flames",
-      "opponent": "Jacksonville State Gamecocks",
-      "season": 2026,
-      "week": 14,
-      "line": 69.5,
-      "pick": "UNDER 69.5",
-      "model_prob": 0.6809,
-      "prob_over": 0.3191,
-      "raw_prob_over": 0.4914,
-      "games_played": 12,
-      "game_id": "401869535",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-04T23:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "5079364",
-      "player": "Kam Davis",
-      "team": "Liberty Flames",
-      "opponent": "Jacksonville State Gamecocks",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "OVER 0.5",
-      "model_prob": 0.6464,
-      "prob_over": 0.6464,
-      "raw_prob_over": 0.6081,
-      "games_played": 12,
-      "game_id": "401869535",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-04T23:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "5122157",
-      "player": "Caden Creel",
-      "team": "Jacksonville State Gamecocks",
-      "opponent": "Liberty Flames",
-      "season": 2026,
-      "week": 14,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.5694,
-      "prob_over": 0.4306,
-      "raw_prob_over": 0.3825,
-      "games_played": 12,
-      "game_id": "401869535",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-04T23:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "5138131",
-      "player": "Deshawn Purdie",
-      "team": "Liberty Flames",
-      "opponent": "Jacksonville State Gamecocks",
-      "season": 2026,
-      "week": 14,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.5039,
-      "prob_over": 0.4961,
-      "raw_prob_over": 0.3022,
-      "games_played": 12,
-      "game_id": "401869535",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-04T23:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
     {
       "market": "moneyline",
       "player_id": null,
@@ -286,8 +169,8 @@
       "game_id": "401869546",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T00:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -308,8 +191,8 @@
       "game_id": "401869546",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T00:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -330,8 +213,8 @@
       "game_id": "401869546",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T00:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -363,8 +246,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -385,8 +268,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -418,8 +301,8 @@
       "game_id": "401869533",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -440,8 +323,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -462,8 +345,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -484,8 +367,8 @@
       "game_id": "401869533",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -506,8 +389,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -528,8 +411,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -550,8 +433,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -572,8 +455,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -594,8 +477,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -616,8 +499,8 @@
       "game_id": "401869533",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -638,8 +521,8 @@
       "game_id": "401869542",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -660,8 +543,8 @@
       "game_id": "401869533",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -693,8 +576,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -715,8 +598,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -737,8 +620,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -759,8 +642,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -781,8 +664,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -803,8 +686,8 @@
       "game_id": "401874049",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T02:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -825,8 +708,8 @@
       "game_id": "401858318",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -847,8 +730,8 @@
       "game_id": "401858318",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -880,8 +763,8 @@
       "game_id": "401858318",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -902,8 +785,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -924,8 +807,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -946,8 +829,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -968,8 +851,8 @@
       "game_id": "401858318",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1001,8 +884,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -1023,8 +906,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1045,8 +928,8 @@
       "game_id": "401858318",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1067,8 +950,8 @@
       "game_id": "401869536",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T17:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-27",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1100,8 +983,8 @@
       "game_id": "401869545",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T21:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -1122,8 +1005,8 @@
       "game_id": "401869545",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T21:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1144,8 +1027,8 @@
       "game_id": "401869545",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T21:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1166,8 +1049,8 @@
       "game_id": "401869545",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-05T21:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1199,8 +1082,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-29",
       "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
     },
@@ -1221,8 +1104,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1243,8 +1126,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1265,8 +1148,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-28",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1287,8 +1170,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-29",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     },
@@ -1309,8 +1192,8 @@
       "game_id": "401869534",
       "model_source": "context_v2",
       "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-04T22:51:35+00:00",
-      "last_player_data_update_utc": "2026-12-04T22:51:37+00:00",
+      "schedule_retrieval_utc": "2026-12-04T23:40:38+00:00",
+      "last_player_data_update_utc": "2026-12-04T23:40:40+00:00",
       "team_last_completed_game_date": "2026-11-29",
       "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
     }
