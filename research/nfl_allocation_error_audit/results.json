@@ -1,0 +1,446 @@
+{
+  "schema": "NFL_COVERED_TEAM_ALLOCATION_DIAGNOSTIC_V1",
+  "production_effect": "NONE",
+  "source": "74ac4a4ce028441ba021450031cf430e7ff71ab0",
+  "interpretation": "Observed covered-player subtotal and allocation are outcome-informed counterfactuals, NOT forecasts. Partial player cohort, not full team yardage. Centered error decomposition retains negative yards. Share oracle restricted to nonnegative, positive-total groups.",
+  "markets": {
+    "rushing_yards": {
+      "all": 462,
+      "matched": {
+        "groups": 179,
+        "n": 441,
+        "base": {
+          "n": 441,
+          "mae": 20.810204081632655,
+          "rmse": 29.28502864083166,
+          "bias": -5.5752834467120165,
+          "error40plus": 0.1360544217687075
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 441,
+          "mae": 16.432426303854857,
+          "rmse": 21.557634960599973,
+          "bias": -3.222416035193198e-17,
+          "error40plus": 0.05668934240362812
+        },
+        "common_squared_error_fraction": 0.45811026893038775,
+        "within_group_squared_error_fraction": 0.5418897310696116,
+        "all_over_groups": 36,
+        "all_under_groups": 38,
+        "large_error_pairs": 48,
+        "opposite_large_error_pairs": 18,
+        "ordered_pairs": 347,
+        "rank_accuracy": 0.7953890489913544,
+        "rank_ties": 6,
+        "unique_top_groups": 176,
+        "top_accuracy": 0.75,
+        "share_oracle": {
+          "groups": 173,
+          "n": 427,
+          "base": {
+            "n": 427,
+            "mae": 21.011241217798588,
+            "rmse": 29.509898311594622,
+            "bias": -5.867447306791569,
+            "error40plus": 0.1358313817330211
+          },
+          "actual_subtotal": {
+            "n": 427,
+            "mae": 14.746427837597512,
+            "rmse": 21.538068993863703,
+            "bias": 2.7456569414617455e-16,
+            "error40plus": 0.07728337236533958
+          },
+          "actual_allocation": {
+            "n": 427,
+            "mae": 14.98501170960187,
+            "rmse": 23.858141593216246,
+            "bias": -5.867447306791574,
+            "error40plus": 0.10772833723653395
+          }
+        }
+      },
+      "exact": {
+        "groups": 11,
+        "n": 22,
+        "base": {
+          "n": 22,
+          "mae": 27.013636363636362,
+          "rmse": 37.272979489168826,
+          "bias": -2.659090909090909,
+          "error40plus": 0.13636363636363635
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 22,
+          "mae": 20.849999999999998,
+          "rmse": 27.93751550741892,
+          "bias": -6.459479416000911e-16,
+          "error40plus": 0.18181818181818182
+        },
+        "common_squared_error_fraction": 0.4381927460529608,
+        "within_group_squared_error_fraction": 0.561807253947039,
+        "all_over_groups": 3,
+        "all_under_groups": 1,
+        "large_error_pairs": 3,
+        "opposite_large_error_pairs": 1,
+        "ordered_pairs": 10,
+        "rank_accuracy": 0.4,
+        "rank_ties": 1,
+        "unique_top_groups": 10,
+        "top_accuracy": 0.4,
+        "share_oracle": {
+          "groups": 11,
+          "n": 22,
+          "base": {
+            "n": 22,
+            "mae": 27.013636363636362,
+            "rmse": 37.272979489168826,
+            "bias": -2.659090909090909,
+            "error40plus": 0.13636363636363635
+          },
+          "actual_subtotal": {
+            "n": 22,
+            "mae": 21.047268364575075,
+            "rmse": 27.66768916903975,
+            "bias": 0,
+            "error40plus": 0.18181818181818182
+          },
+          "actual_allocation": {
+            "n": 22,
+            "mae": 16.913636363636364,
+            "rmse": 27.842766325630105,
+            "bias": -2.6590909090909083,
+            "error40plus": 0.09090909090909091
+          }
+        }
+      },
+      "high_cohort": {
+        "groups": 114,
+        "n": 284,
+        "base": {
+          "n": 284,
+          "mae": 21.80915492957746,
+          "rmse": 30.95501165367045,
+          "bias": -6.107042253521125,
+          "error40plus": 0.14788732394366197
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 284,
+          "mae": 17.280046948356794,
+          "rmse": 22.57757193975552,
+          "bias": -1.7513377289861623e-16,
+          "error40plus": 0.0528169014084507
+        },
+        "common_squared_error_fraction": 0.4680234044391573,
+        "within_group_squared_error_fraction": 0.5319765955608424,
+        "all_over_groups": 23,
+        "all_under_groups": 22,
+        "large_error_pairs": 35,
+        "opposite_large_error_pairs": 13,
+        "ordered_pairs": 229,
+        "rank_accuracy": 0.8558951965065502,
+        "rank_ties": 5,
+        "unique_top_groups": 112,
+        "top_accuracy": 0.8125,
+        "share_oracle": {
+          "groups": 110,
+          "n": 275,
+          "base": {
+            "n": 275,
+            "mae": 22.081818181818175,
+            "rmse": 31.21239788638774,
+            "bias": -6.170545454545453,
+            "error40plus": 0.14909090909090908
+          },
+          "actual_subtotal": {
+            "n": 275,
+            "mae": 15.506367831230614,
+            "rmse": 23.005662808354383,
+            "bias": 4.3924460028806195e-16,
+            "error40plus": 0.08363636363636363
+          },
+          "actual_allocation": {
+            "n": 275,
+            "mae": 15.777818181818184,
+            "rmse": 25.660333404920795,
+            "bias": -6.170545454545457,
+            "error40plus": 0.13818181818181818
+          }
+        }
+      },
+      "same_publication": {
+        "groups": 149,
+        "n": 360,
+        "base": {
+          "n": 360,
+          "mae": 20.623611111111106,
+          "rmse": 29.241662154459615,
+          "bias": -5.659166666666663,
+          "error40plus": 0.13333333333333333
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 360,
+          "mae": 16.172777777777757,
+          "rmse": 21.25275967919181,
+          "bias": -5.921189464667501e-17,
+          "error40plus": 0.05555555555555555
+        },
+        "common_squared_error_fraction": 0.4717657554089455,
+        "within_group_squared_error_fraction": 0.5282342445910543,
+        "all_over_groups": 31,
+        "all_under_groups": 34,
+        "large_error_pairs": 35,
+        "opposite_large_error_pairs": 15,
+        "ordered_pairs": 274,
+        "rank_accuracy": 0.8065693430656934,
+        "rank_ties": 3,
+        "unique_top_groups": 148,
+        "top_accuracy": 0.7567567567567568,
+        "share_oracle": {
+          "groups": 145,
+          "n": 351,
+          "base": {
+            "n": 351,
+            "mae": 20.82649572649572,
+            "rmse": 29.4977564456627,
+            "bias": -6.078347578347574,
+            "error40plus": 0.1339031339031339
+          },
+          "actual_subtotal": {
+            "n": 351,
+            "mae": 14.544737214737472,
+            "rmse": 21.13656533804786,
+            "bias": 2.1255551924447442e-16,
+            "error40plus": 0.07407407407407407
+          },
+          "actual_allocation": {
+            "n": 351,
+            "mae": 15.061253561253558,
+            "rmse": 24.300145908336926,
+            "bias": -6.078347578347577,
+            "error40plus": 0.1111111111111111
+          }
+        }
+      }
+    },
+    "receiving_yards": {
+      "all": 749,
+      "matched": {
+        "groups": 196,
+        "n": 747,
+        "base": {
+          "n": 747,
+          "mae": 21.112717536813935,
+          "rmse": 30.392882542413574,
+          "bias": -6.299330655957159,
+          "error40plus": 0.14725568942436412
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 747,
+          "mae": 19.04630075858992,
+          "rmse": 24.93056866835615,
+          "bias": -9.749749720938457e-17,
+          "error40plus": 0.09772423025435073
+        },
+        "common_squared_error_fraction": 0.3271463905932976,
+        "within_group_squared_error_fraction": 0.6728536094067027,
+        "all_over_groups": 18,
+        "all_under_groups": 18,
+        "large_error_pairs": 156,
+        "opposite_large_error_pairs": 67,
+        "ordered_pairs": 1088,
+        "rank_accuracy": 0.7821691176470589,
+        "rank_ties": 71,
+        "unique_top_groups": 189,
+        "top_accuracy": 0.6031746031746031,
+        "share_oracle": {
+          "groups": 190,
+          "n": 724,
+          "base": {
+            "n": 724,
+            "mae": 21.039917127071842,
+            "rmse": 30.332678665551846,
+            "bias": -6.668370165745853,
+            "error40plus": 0.14917127071823205
+          },
+          "actual_subtotal": {
+            "n": 724,
+            "mae": 17.41943385010411,
+            "rmse": 23.311413525689492,
+            "bias": 2.698884700746237e-16,
+            "error40plus": 0.08425414364640885
+          },
+          "actual_allocation": {
+            "n": 724,
+            "mae": 12.900690607734795,
+            "rmse": 22.176772438911485,
+            "bias": -6.668370165745856,
+            "error40plus": 0.08287292817679558
+          }
+        }
+      },
+      "exact": {
+        "groups": 107,
+        "n": 232,
+        "base": {
+          "n": 232,
+          "mae": 27.6728448275862,
+          "rmse": 39.03093987135564,
+          "bias": -9.59181034482759,
+          "error40plus": 0.1896551724137931
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 232,
+          "mae": 20.175718390804608,
+          "rmse": 26.105294498665764,
+          "bias": 0,
+          "error40plus": 0.11637931034482758
+        },
+        "common_squared_error_fraction": 0.5526585148134954,
+        "within_group_squared_error_fraction": 0.44734148518650435,
+        "all_over_groups": 25,
+        "all_under_groups": 23,
+        "large_error_pairs": 31,
+        "opposite_large_error_pairs": 13,
+        "ordered_pairs": 142,
+        "rank_accuracy": 0.7112676056338029,
+        "rank_ties": 1,
+        "unique_top_groups": 106,
+        "top_accuracy": 0.660377358490566,
+        "share_oracle": {
+          "groups": 107,
+          "n": 232,
+          "base": {
+            "n": 232,
+            "mae": 27.6728448275862,
+            "rmse": 39.03093987135564,
+            "bias": -9.59181034482759,
+            "error40plus": 0.1896551724137931
+          },
+          "actual_subtotal": {
+            "n": 232,
+            "mae": 19.506001389680623,
+            "rmse": 25.446019725558205,
+            "bias": 6.125368411725002e-16,
+            "error40plus": 0.09913793103448276
+          },
+          "actual_allocation": {
+            "n": 232,
+            "mae": 20.971982758620694,
+            "rmse": 31.620770799406102,
+            "bias": -9.591810344827593,
+            "error40plus": 0.16379310344827586
+          }
+        }
+      },
+      "high_cohort": {
+        "groups": 110,
+        "n": 405,
+        "base": {
+          "n": 405,
+          "mae": 22.91135802469136,
+          "rmse": 33.59991659307696,
+          "bias": -7.303456790123461,
+          "error40plus": 0.15555555555555556
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 405,
+          "mae": 20.63720987654321,
+          "rmse": 27.104495982569674,
+          "bias": -1.3158198810372225e-16,
+          "error40plus": 0.12345679012345678
+        },
+        "common_squared_error_fraction": 0.34926184292061957,
+        "within_group_squared_error_fraction": 0.6507381570793804,
+        "all_over_groups": 12,
+        "all_under_groups": 10,
+        "large_error_pairs": 85,
+        "opposite_large_error_pairs": 32,
+        "ordered_pairs": 561,
+        "rank_accuracy": 0.8146167557932263,
+        "rank_ties": 33,
+        "unique_top_groups": 108,
+        "top_accuracy": 0.6944444444444444,
+        "share_oracle": {
+          "groups": 107,
+          "n": 393,
+          "base": {
+            "n": 393,
+            "mae": 22.766921119592876,
+            "rmse": 33.41535811211388,
+            "bias": -7.570483460559797,
+            "error40plus": 0.15521628498727735
+          },
+          "actual_subtotal": {
+            "n": 393,
+            "mae": 17.832150735179184,
+            "rmse": 24.32145758174135,
+            "bias": 4.0679927619853063e-16,
+            "error40plus": 0.089058524173028
+          },
+          "actual_allocation": {
+            "n": 393,
+            "mae": 14.54300254452926,
+            "rmse": 25.50680992602962,
+            "bias": -7.570483460559797,
+            "error40plus": 0.10687022900763359
+          }
+        }
+      },
+      "same_publication": {
+        "groups": 159,
+        "n": 587,
+        "base": {
+          "n": 587,
+          "mae": 21.40034071550256,
+          "rmse": 31.043064553930385,
+          "bias": -6.481431005110735,
+          "error40plus": 0.14480408858603067
+        },
+        "actual_subtotal_additive_oracle": {
+          "n": 587,
+          "mae": 19.193889835320835,
+          "rmse": 25.20757063952907,
+          "bias": -7.56540391567398e-17,
+          "error40plus": 0.09540034071550256
+        },
+        "common_squared_error_fraction": 0.3406244947411359,
+        "within_group_squared_error_fraction": 0.6593755052588643,
+        "all_over_groups": 15,
+        "all_under_groups": 15,
+        "large_error_pairs": 125,
+        "opposite_large_error_pairs": 55,
+        "ordered_pairs": 823,
+        "rank_accuracy": 0.7897934386391251,
+        "rank_ties": 52,
+        "unique_top_groups": 156,
+        "top_accuracy": 0.6346153846153846,
+        "share_oracle": {
+          "groups": 153,
+          "n": 564,
+          "base": {
+            "n": 564,
+            "mae": 21.318617021276605,
+            "rmse": 30.993672712780434,
+            "bias": -6.962588652482272,
+            "error40plus": 0.14716312056737588
+          },
+          "actual_subtotal": {
+            "n": 564,
+            "mae": 17.16619861931877,
+            "rmse": 23.155820517773886,
+            "bias": 3.4645257506033254e-16,
+            "error40plus": 0.0797872340425532
+          },
+          "actual_allocation": {
+            "n": 564,
+            "mae": 13.362234042553194,
+            "rmse": 23.070800705879446,
+            "bias": -6.96258865248227,
+            "error40plus": 0.08865248226950355
+          }
+        }
+      }
+    }
+  }
+}
