@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T22:10:33+00:00",
+  "generated_at_utc": "2026-12-04T22:27:14+00:00",
   "season": 2026,
   "week": 13,
   "scheduled_games": [
@@ -78,7 +78,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-04T22:10:33.441172+00:00",
+    "checked_at_utc": "2026-12-04T22:27:14.291278+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -97,7 +97,7 @@
     "source_player_count": 12229,
     "injured_player_count": 554,
     "suppressed_current_out_or_ir": 0,
-    "uncertain_participation_picks": 16,
+    "uncertain_participation_picks": 15,
     "suppressed": [],
     "uncertainties": [
       {
@@ -111,12 +111,6 @@
         "team": "SF",
         "market": "sacks",
         "status": "questionable"
-      },
-      {
-        "player": "Danielle Hunter",
-        "team": "HOU",
-        "market": "sacks",
-        "status": "doubtful"
       },
       {
         "player": "DeMarcus Lawrence",
@@ -214,13 +208,13 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 13,
-    "input_rows": 274,
+    "input_rows": 273,
     "published_rows": 252,
     "source_current_team_verified": 249,
     "source_identity_unresolved_retained_unverified": 3,
-    "removed_count": 22,
+    "removed_count": 21,
     "removed_by_market_reason": {
-      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 7,
+      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 4,
       "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 9,
       "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 2
@@ -259,18 +253,6 @@
           "season": 2026,
           "week": 11,
           "team": "PIT"
-        },
-        "latest_team_week": 12
-      },
-      {
-        "player": "Danielle Hunter",
-        "team": "HOU",
-        "market": "sacks",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 9,
-          "team": "HOU"
         },
         "latest_team_week": 12
       },
@@ -544,12 +526,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 139,
+        "eligible": 138,
         "in_season_sim": 49,
-        "prior_season_sim": 34,
+        "prior_season_sim": 33,
         "blended_sim": 56,
-        "no_real_line_matched": 139,
-        "fixed_line_fallback_used": 139
+        "no_real_line_matched": 138,
+        "fixed_line_fallback_used": 138
       }
     },
     "sacks": {
@@ -586,7 +568,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 77,
+      "filtered_unsupported_no_line_yardage": 76,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -4507,8 +4489,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.03
       },
-      "fanduel_td_odds": -120,
-      "fanduel_td_implied": 0.545,
+      "fanduel_td_odds": -115,
+      "fanduel_td_implied": 0.535,
       "kickoff_utc": "2026-12-06T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4538,8 +4520,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 230,
-      "fanduel_td_implied": 0.303,
+      "fanduel_td_odds": 240,
+      "fanduel_td_implied": 0.294,
       "kickoff_utc": "2026-12-06T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4600,8 +4582,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 290,
-      "fanduel_td_implied": 0.256,
+      "fanduel_td_odds": 300,
+      "fanduel_td_implied": 0.25,
       "kickoff_utc": "2026-12-06T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5012,7 +4994,6 @@
       "unagraded": true,
       "confidence": "HIGH",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -5021,6 +5002,9 @@
       "safe_number": 16,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 26.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": 7.2,
       "kickoff_utc": "2026-12-06T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5043,7 +5027,6 @@
       "unagraded": true,
       "confidence": "MEDIUM",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -5052,6 +5035,9 @@
       "safe_number": 13,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 23.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": 5.1,
       "kickoff_utc": "2026-12-06T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5241,7 +5227,7 @@
         "ez_tgt_last3": 0.67,
         "def_rz_td_pg": 1.19,
         "implied_team_total": 20.0,
-        "vacated_tgt": 0.14,
+        "vacated_tgt": 0.17,
         "vacated_car": 0.02
       },
       "fanduel_td_odds": 220,
@@ -5334,7 +5320,7 @@
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.19,
         "implied_team_total": 20.0,
-        "vacated_tgt": 0.14,
+        "vacated_tgt": 0.17,
         "vacated_car": 0.02
       },
       "fanduel_td_odds": 330,
@@ -5365,7 +5351,7 @@
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.19,
         "implied_team_total": 20.0,
-        "vacated_tgt": 0.14,
+        "vacated_tgt": 0.17,
         "vacated_car": 0.02
       },
       "fanduel_td_odds": 160,
