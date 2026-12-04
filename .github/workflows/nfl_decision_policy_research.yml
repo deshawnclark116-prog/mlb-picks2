@@ -1,4 +1,4 @@
-name: NFL conditional offensive decision policy research
+name: NFL conditional offensive action policy benchmark
 on:
   push:
     branches: ['research/nfl-clean-sheet-2026-11-29']
@@ -47,7 +47,7 @@ jobs:
             curl --fail --retry 3 -LsS "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${y}.csv.gz" -o "/tmp/raw-nfl/pbp_${y}.csv.gz"
           done
           sha256sum /tmp/raw-nfl/* /tmp/incumbent.json
-      - name: Run chronological matched comparison
+      - name: Run conditional action-policy matched comparison
         run: |
           python -u research/nfl_decision_policy_lab/engine.py --root /tmp/raw-nfl --incumbent /tmp/incumbent.json --out /tmp/decision-policy.json
       - uses: actions/upload-artifact@v4
