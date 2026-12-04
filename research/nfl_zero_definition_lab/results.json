@@ -1,0 +1,233 @@
+{
+  "schema": "NFL_RECONCILED_ZERO_OPPORTUNITY_V2",
+  "production_effect": "NONE",
+  "coverage": {
+    "duplicate_raw_rows": 0,
+    "unique_snap_identities": 23296,
+    "matched_snap_rows": 117930,
+    "raw_rushing_yards_eligible": 11224,
+    "raw_receiving_yards_eligible": 22772,
+    "raw_receiving_yards_unresolved": 5368,
+    "raw_rushing_yards_unresolved": 2871,
+    "reconciled_rushing_yards_eligible": 11206,
+    "reconciled_receiving_yards_eligible": 21503,
+    "reconciled_receiving_yards_unresolved": 3693,
+    "reconciled_rushing_yards_unresolved": 2749
+  },
+  "recovery": {
+    "team_games": 2532,
+    "fully_reconciled_team_games": 2328,
+    "recovered_positive_snap_zero_rows": 3733,
+    "mismatch_field_receiving_yards": 62,
+    "player_box_disagreement": 72,
+    "unmatched_pbp_nonzero": 132,
+    "mismatch_field_rushing_yards": 9,
+    "mismatch_field_carries": 1,
+    "mismatch_field_attempts": 1
+  },
+  "recovery_by_year": {
+    "2022": 840,
+    "2023": 885,
+    "2024": 814,
+    "2025": 711,
+    "2026": 483
+  },
+  "markets": {
+    "rushing_yards": {
+      "arms": {
+        "raw": {
+          "train": 5333,
+          "test": 3019,
+          "recovered_train": 0,
+          "recovered_test": 0,
+          "unresolved_candidates": 2871
+        },
+        "reconciled": {
+          "train": 5408,
+          "test": 3048,
+          "recovered_train": 107,
+          "recovered_test": 40,
+          "unresolved_candidates": 2749
+        }
+      },
+      "shared_2025": {
+        "n": 1856,
+        "raw": {
+          "n": 1856,
+          "mae": 17.433247879402337,
+          "rmse": 26.79953654231212,
+          "bias": -5.244918300122233,
+          "within10": 0.4703663793103448,
+          "error40plus": 0.10183189655172414
+        },
+        "reconciled": {
+          "n": 1856,
+          "mae": 17.311840261745253,
+          "rmse": 26.67988647368373,
+          "bias": -5.149835526557528,
+          "within10": 0.47575431034482757,
+          "error40plus": 0.10237068965517242
+        }
+      },
+      "shared_2026": {
+        "n": 1137,
+        "raw": {
+          "n": 1137,
+          "mae": 17.581904795906937,
+          "rmse": 26.314324711246655,
+          "bias": -4.872594117663595,
+          "within10": 0.4635004397537379,
+          "error40plus": 0.10554089709762533
+        },
+        "reconciled": {
+          "n": 1137,
+          "mae": 17.48110335234037,
+          "rmse": 26.33151099277261,
+          "bias": -4.982838078202562,
+          "within10": 0.4608619173262973,
+          "error40plus": 0.10554089709762533
+        }
+      },
+      "recovered_only_2026": {
+        "n": 15,
+        "reconciled": {
+          "n": 15,
+          "mae": 13.255475439834044,
+          "rmse": 19.80475169569887,
+          "bias": 13.255475439834044,
+          "within10": 0.4666666666666667,
+          "error40plus": 0.06666666666666667
+        }
+      },
+      "matched": {
+        "n": 386,
+        "raw": {
+          "n": 386,
+          "mae": 23.777760510613234,
+          "rmse": 33.20348980196978,
+          "bias": -8.313584740263083,
+          "within10": 0.32642487046632124,
+          "error40plus": 0.17875647668393782
+        },
+        "reconciled": {
+          "n": 386,
+          "mae": 23.664198439962608,
+          "rmse": 33.176528086933345,
+          "bias": -8.376690225413906,
+          "within10": 0.31865284974093266,
+          "error40plus": 0.18652849740932642
+        },
+        "incumbent": {
+          "n": 386,
+          "mae": 23.493523316062177,
+          "rmse": 32.580383255219616,
+          "bias": -7.59041450777202,
+          "within10": 0.32642487046632124,
+          "error40plus": 0.15544041450777202
+        }
+      }
+    },
+    "receiving_yards": {
+      "arms": {
+        "raw": {
+          "train": 11100,
+          "test": 6297,
+          "recovered_train": 0,
+          "recovered_test": 0,
+          "unresolved_candidates": 5368
+        },
+        "reconciled": {
+          "train": 11366,
+          "test": 6437,
+          "recovered_train": 726,
+          "recovered_test": 350,
+          "unresolved_candidates": 3693
+        }
+      },
+      "shared_2025": {
+        "n": 3676,
+        "raw": {
+          "n": 3676,
+          "mae": 18.016839635572193,
+          "rmse": 25.8569680424601,
+          "bias": -4.2822016707589,
+          "within10": 0.41811751904243744,
+          "error40plus": 0.10718171926006528
+        },
+        "reconciled": {
+          "n": 3676,
+          "mae": 18.099780230799567,
+          "rmse": 26.178871141903866,
+          "bias": -5.675438045295043,
+          "within10": 0.4309031556039173,
+          "error40plus": 0.10963003264417845
+        }
+      },
+      "shared_2026": {
+        "n": 2374,
+        "raw": {
+          "n": 2374,
+          "mae": 19.081393005352002,
+          "rmse": 27.713529136429916,
+          "bias": -5.7223622124941045,
+          "within10": 0.4132266217354676,
+          "error40plus": 0.12552653748946924
+        },
+        "reconciled": {
+          "n": 2374,
+          "mae": 19.068728481814738,
+          "rmse": 27.98871358934304,
+          "bias": -6.980887504185986,
+          "within10": 0.42881213142375735,
+          "error40plus": 0.12679022746419544
+        }
+      },
+      "recovered_only_2026": {
+        "n": 144,
+        "reconciled": {
+          "n": 144,
+          "mae": 8.688541582635018,
+          "rmse": 11.953948311102923,
+          "bias": 8.683385190696757,
+          "within10": 0.6736111111111112,
+          "error40plus": 0.0
+        }
+      },
+      "matched": {
+        "n": 610,
+        "raw": {
+          "n": 610,
+          "mae": 23.130642875287453,
+          "rmse": 32.677249321178905,
+          "bias": -7.040307726487646,
+          "within10": 0.3540983606557377,
+          "error40plus": 0.17540983606557378
+        },
+        "reconciled": {
+          "n": 610,
+          "mae": 23.159189439362674,
+          "rmse": 33.14157692584427,
+          "bias": -8.376771481586639,
+          "within10": 0.3557377049180328,
+          "error40plus": 0.17540983606557378
+        },
+        "incumbent": {
+          "n": 610,
+          "mae": 23.2027868852459,
+          "rmse": 32.62064693652437,
+          "bias": -6.869672131147541,
+          "within10": 0.3262295081967213,
+          "error40plus": 0.17049180327868851
+        }
+      }
+    }
+  },
+  "limitations": [
+    "PBP passing attempts exclude sacks and all counted plays exclude two-point attempts and no-play penalties; still require exact agreement",
+    "Recovery requires positive offensive snaps, no identified PBP attribution and exact seven-field player-level agreement for entire team-game",
+    "Conservative reconciliation may reject many valid boxes; absence never treated as automatic zero",
+    "No DNP inference or current-game participation features",
+    "Train 2022\u201324; evaluate consulted 2025\u201326; no target reductions",
+    "2026 matched first-seen original only; no prospective promotion"
+  ]
+}
