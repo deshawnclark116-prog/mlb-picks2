@@ -147,7 +147,7 @@ def main():
     all_rows={}
     for arm in ['raw','reconciled']:
         if arm=='raw':selected_raw=original_raw
-      else:selected_raw=raw
+        else:selected_raw=raw
         hist=C.defaultdict(list);latest={};team_hist=C.defaultdict(list);def_hist=C.defaultdict(list);rows=C.defaultdict(list)
         for (s,w),batch in schedule.groupby(['season','week'],sort=True):
             s,w=int(s),int(w);pending=[]
