@@ -1,0 +1,199 @@
+name: CBB reconciled spatial shot-location matchup forecasting
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_spatial_matchup_signal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Download historical raw box and play records
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule" "espn_mens_college_basketball_pbp play_by_play"; do
+              read -r tag stem <<< "$spec"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${year}.parquet" -o "/tmp/cbb/${stem}_${year}.parquet"
+            done
+          done
+      - name: Test new information against same model without spatial information
+        run: |
+          python -u - <<'PY'
+          import json
+          from collections import defaultdict,Counter
+          from datetime import date
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          from scipy.special import expit,logit
+          from cbb_schedule_strength_lab import read_data,box_data,build_rows,strength_features,metrics,compare,SIGNED
+          from cbb_schedule_strength_lab_v2 import advanced,fit_predict
+          from cbb_player_network_lab import player_features,matrices
+          # Raw coordinates on a nominal 50-foot-wide grid. Coarse location
+          # buckets only; no defender-distance or exact tracking claims.
+          # Use actual recorded three-point designation, NOT geometry to decide 3.
+          Z=9
+          VALUE=np.array([2]*5+[3]*4,float)
+          GROUP=np.array([0]*5+[1]*4)
+          def zones(x,y,three):
+              dx=np.abs(x-25);dy=y-5.25
+              dist=np.hypot(dx,dy)
+              two=np.where(dist<=7,0,np.where(dist<=13,1,np.where(dist<=19,2,np.where(dx>=16,3,4))))
+              th=np.where((dx>=19)&(y<=13),5,np.where(dx>=16,6,np.where(dx>=8,7,8)))
+              return np.where(three,th,two)
+          def ident(s):return str(s).removesuffix('.0')
+          def extract(path,boxes,expected3):
+              cols=['game_id','team_id','text','type_text','coordinate_x_raw','coordinate_y_raw']
+              d=pd.read_parquet(path,columns=cols)
+              s=d.text.fillna('').str.lower();typ=d.type_text.fillna('').str.lower()
+              alltext=s+' '+typ
+              made=s.str.contains(r'\b(?:made|makes)\b',regex=True)
+              missed=s.str.contains(r'\b(?:missed|misses)\b',regex=True)
+              keep=(made|missed)&alltext.str.contains(r'shot|jumper|layup|dunk|tip.?in|hook|three.point|3.point|putback',regex=True)&~alltext.str.contains('free throw')
+              d=d.loc[keep].copy()
+              d['made']=made[keep].astype(int);d['three']=alltext[keep].str.contains(r'three.point|3.point|three point|3 point',regex=True)
+              d['game_id']=d.game_id.map(ident);d['team_id']=d.team_id.map(ident)
+              x=pd.to_numeric(d.coordinate_x_raw,errors='coerce').to_numpy(float)
+              y=pd.to_numeric(d.coordinate_y_raw,errors='coerce').to_numpy(float)
+              d['valid']=np.isfinite(x+y)&(x>=0)&(x<=50)&(y>=-5)&(y<=94)
+              d['zone']=zones(np.nan_to_num(x),np.nan_to_num(y),d.three.to_numpy())
+              d['threemade']=d.three*d.made
+              totals=d.groupby(['game_id','team_id']).agg(attempts=('made','size'),made=('made','sum'),three=('threemade','sum'),three_attempts=('three','sum'),valid=('valid','sum'))
+              bins=d.groupby(['game_id','team_id','zone']).made.agg(['size','sum'])
+              out={};audit=Counter()
+              lookup=defaultdict(list)
+              for g,t in boxes:lookup[ident(g)].append((g,t))
+              for gid,group in totals.groupby(level=0,sort=False):
+                  teams=lookup.get(gid,[])
+                  if len(teams)!=2:continue
+                  audit['joined_games']+=1
+                  valid=True;pending=[]
+                  for g,t in teams:
+                      k=(gid,ident(t));b=boxes[(g,t)]
+                      if k not in totals.index or (g,t) not in expected3:valid=False;break
+                      q=totals.loc[k]
+                      if tuple(q[['attempts','made','three','three_attempts']])!=(b['fga'],b['fgm'],b['three'],expected3[(g,t)]):
+                          valid=False;break
+                      if q.valid!=q.attempts:valid=False;break
+                      zz=bins.loc[k];arr=np.zeros((Z,2))
+                      arr[zz.index.astype(int)]=zz[['size','sum']].to_numpy()
+                      if not np.allclose(arr.sum(0),[b['fga'],b['fgm']]):raise ValueError('shot reconciliation')
+                      pending.append(((g,t),arr))
+                  if valid:
+                      out.update(pending);audit['verified_games']+=1
+                  else:audit['rejected_games']+=1
+              return out,dict(audit)
+          def aggregate(v,spatial):
+              if spatial:return v
+              return np.stack([v[...,GROUP==g,:].sum(axis=-2) for g in (0,1)],axis=-2)
+          def feature(rows,shots,spatial):
+              n=Z if spatial else 2
+              vals=VALUE if spatial else np.array([2.,3.])
+              hist={};league=np.zeros((n,2));out={};days=defaultdict(list)
+              for r in rows:days[(r['season'],r['tip_utc'][:10])].append(r)
+              # Fixed diffuse league priors. Actual historical league shot mix
+              # and efficiency are updated only after each forecast date.
+              pm=np.ones(n)/n;pr=np.where(vals==2,.48,.34)
+              def get(t,sy,now):
+                  if t not in hist:return np.zeros((2,n,2))
+                  a,s,d=hist[t];return a*(.40 if s!=sy else 1.)*2**(-(now-d)/100)
+              def est(v,lmix,lrate):
+                  mix=(v[:,0]+100*lmix)/(v[:,0].sum()+100)
+                  rate=(v[:,1]+35*lrate)/(v[:,0]+35)
+                  return mix,np.clip(rate,.03,.97)
+              for (sy,d),rs in sorted(days.items()):
+                  now=date.fromisoformat(d).toordinal()
+                  lm,lr=est(league,pm,pr)
+                  def side(A,D):
+                      am,ar=est(A[0],lm,lr);dm,dr=est(D[1],lm,lr)
+                      mix=am*dm/np.maximum(lm,1e-5);mix/=mix.sum()
+                      rate=expit(logit(ar)+logit(dr)-logit(lr))
+                      return np.r_[am,ar,dm,dr,mix,rate,mix*rate*vals,
+                                   mix@(rate*vals),am@(ar*vals),dm@(dr*vals),
+                                   np.log1p(A[0,:,0].sum()),np.log1p(D[1,:,0].sum())]
+                  pending=[]
+                  for r in rs:
+                      g,h,a=r['game_id'],r['home_team_id'],r['away_team_id']
+                      H,A=get(h,sy,now),get(a,sy,now)
+                      hv,av=side(H,A),side(A,H)
+                      out[g]=np.r_[hv-av,hv+av]
+                      if (g,h) in shots and (g,a) in shots:
+                          x,y=aggregate(shots[(g,h)],spatial),aggregate(shots[(g,a)],spatial)
+                          pending.extend([(h,np.stack([x,y])),(a,np.stack([y,x]))])
+                  for t,v in pending:
+                      hist[t]=(get(t,sy,now)+v,sy,now);league+=v[0]
+              return out
+          def self_test():
+              assert list(zones(np.array([25,25,25,2,25]),np.array([5,17,24,7,29]),np.array([0,0,0,1,1])))==[0,1,2,5,8]
+              def r(g,d,h,a):return {'game_id':g,'season':2025,'tip_utc':d+'T12:00:00+00:00','home_team_id':h,'away_team_id':a}
+              rs=[r('1','2025-01-01','a','b'),r('2','2025-01-01','a','c'),r('3','2025-01-02','a','b'),r('4','2025-01-02','b','a')]
+              x=np.zeros((Z,2));x[0]=[20,15];y=np.zeros((Z,2));y[8]=[20,5]
+              f=feature(rs,{('1','a'):x,('1','b'):y},True)
+              assert np.array_equal(f['1'],f['2'])
+              n=len(f['3'])//2
+              assert np.allclose(f['3'][:n],-f['4'][:n]) and np.allclose(f['3'][n:],f['4'][n:])
+              assert np.allclose(aggregate(x,False).sum(0),x.sum(0))
+              print('PASS coordinate buckets, same-day isolation, reversal, aggregation',flush=True)
+          self_test()
+          def paths(stem):return [f'/tmp/cbb/{stem}_{y}.parquet' for y in range(2023,2028)]
+          team=read_data(paths('team_box'));sched=read_data(paths('mbb_schedule'));player=read_data(paths('player_box'))
+          rows,_=build_rows(sched,team,player);boxes,players=box_data(team,player)
+          expected3={}
+          for g,t,x in team[['game_id','team_id','three_point_field_goals_attempted']].itertuples(index=False,name=None):
+              try:
+                  v=float(x)
+                  if np.isfinite(v) and v>=0:expected3[(str(g),str(t))]=v
+              except (ValueError,TypeError):pass
+          shots={};sources={}
+          for yr in range(2023,2028):
+              q,audit=extract(f'/tmp/cbb/play_by_play_{yr}.parquet',boxes,expected3)
+              if set(q)&set(shots):raise ValueError('duplicate shot rows')
+              shots.update(q);sources[yr]=audit
+              print('SPATIAL_SOURCE',yr,json.dumps(audit),flush=True)
+          if len(shots)<10000:raise ValueError('insufficient reconciled spatial games')
+          b=strength_features(rows,boxes);ad=advanced(rows,boxes,players);pf=player_features(rows,boxes,players)
+          spatial=feature(rows,shots,True);coarse=feature(rows,shots,False)
+          def label(rs):return np.array([int(r['y'][0]>0) for r in rs])
+          def enrich(base,rs,f):
+              x,xr=base
+              z=np.stack([f[r['game_id']] for r in rs]);s=np.ones(z.shape[1]);s[:len(s)//2]=-1
+              return np.c_[x,z],np.c_[xr,z*s]
+          def stat(p,y):
+              if not len(y):return {'n':0}
+              return {**metrics(p,y),'wins':int(np.sum((p>=.5)==y))}
+          out={'status':'REUSED_SEASONS_DIAGNOSTIC_ONLY','sources':sources,'primary':'spatial','cohorts':{}}
+          for yr in (2025,2026,2027):
+              tr=[r for r in rows if 2023<=r['season']<yr];te=[r for r in rows if r['season']==yr];yt=label(tr);y=label(te)
+              tm=matrices(tr,b,ad,pf);em=matrices(te,b,ad,pf)
+              p1=fit_predict(tm['player_v1'],em['player_v1'],yt);p2=fit_predict(tm['player_v2'],em['player_v2'],yt)
+              p=(p1+p2)/2
+              c=fit_predict(enrich(tm['player_v2'],tr,coarse),enrich(em['player_v2'],te,coarse),yt)
+              q=fit_predict(enrich(tm['player_v2'],tr,spatial),enrich(em['player_v2'],te,spatial),yt)
+              ps={'dual_player':p,'same_model_no_shots':p2,'two_three_control':c,'spatial':q}
+              mask=(np.maximum(p,1-p)>=.6)&(np.maximum(p,1-p)<.8)
+              rec={'all':{k:stat(v,y) for k,v in ps.items()},'competitive':{k:stat(v[mask],y[mask]) for k,v in ps.items()},
+                   'ci_vs_dual':compare(te,y,q,p)['brier_delta_day_block_ci95'],
+                   'ci_vs_no_shots':compare(te,y,q,p2)['brier_delta_day_block_ci95'],
+                   'ci_vs_coarse':compare(te,y,q,c)['brier_delta_day_block_ci95'],
+                   'disagreement':int(np.sum((q>=.5)!=(p>=.5)))}
+              out['cohorts'][str(yr)]=rec;print('SPATIAL_YEAR '+str(yr)+' '+json.dumps(rec),flush=True)
+          Path('cbb-spatial-matchup.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-spatial-matchup
+          path: cbb-spatial-matchup.json
