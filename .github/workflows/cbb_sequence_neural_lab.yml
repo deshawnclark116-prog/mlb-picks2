@@ -1,0 +1,191 @@
+name: CBB independent game-history sequence challenger
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_sequence_neural_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy pandas pyarrow scipy scikit-learn
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Download same historical boxscore data
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb_data
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${year}.parquet" -o "/tmp/cbb_data/${stem}_${year}.parquet"
+            done
+          done
+      - name: Train independent shared sequence encoder with antisymmetric winner head
+        run: |
+          python -u - <<'PY'
+          import json, math
+          from pathlib import Path
+          from collections import defaultdict,deque
+          from datetime import date
+          import numpy as np
+          import torch
+          from torch import nn
+          from cbb_game_engine_v0 import game_observation
+          from cbb_schedule_strength_lab import read_data,box_data,build_rows,strength_features,metrics,compare
+          from cbb_schedule_strength_lab_v2 import advanced,fit_predict
+          from cbb_player_network_lab import player_features,matrices
+
+          torch.set_num_threads(2)
+          torch.manual_seed(51206)
+          # Fixed model specification. Each history is independently constructed
+          # from raw completed box scores, not from any prediction or rating.
+          L=12
+          F=27
+          KEYS=('pace','ortg','drtg','efg','tov','orb','ftr','efg_allowed','tov_forced','orb_allowed','ftr_allowed')
+          CENTER=np.array([69.,105.,105.,.5,.18,.30,.30,.5,.18,.30,.30])
+          SCALE=np.array([8.,20.,20.,.10,.07,.13,.18,.10,.07,.13,.18])
+          def observation(h,a):
+              x=game_observation(h,a)
+              return np.clip((np.array([x[k] for k in KEYS])-CENTER)/SCALE,-5,5)
+          def build_history(rows,boxes,players):
+              hist=defaultdict(lambda:deque(maxlen=L))
+              groups=defaultdict(list)
+              for r in rows:groups[(r['season'],r['tip_utc'][:10])].append(r)
+              out={}
+              for (yr,d),rs in sorted(groups.items()):
+                  today=date.fromisoformat(d)
+                  def context(team):
+                      v=list(hist[team])[-5:]
+                      # Opponent recent raw box profile, as it existed BEFORE
+                      # the historical meeting. Never recompute retrospectively.
+                      if not v:return np.zeros(11)
+                      weights=np.array([.4 if x[0]!=yr else 1. for x in v])
+                      return (weights@np.stack([x[2][:11] for x in v]))/(weights.sum()+2.)
+                  def sequence(team):
+                      x=np.zeros((L,F),np.float32)
+                      h=list(hist[team])
+                      for j,(sy,old_day,v) in enumerate(h):
+                          x[L-len(h)+j]=np.r_[v,min(1.,(today-old_day).days/120),float(sy==yr),1.]
+                      return x
+                  pending=[]
+                  for r in sorted(rs,key=lambda x:str(x['game_id'])):
+                      g,h,a=r['game_id'],r['home_team_id'],r['away_team_id']
+                      v=0. if r['neutral_site'] else 1.
+                      out[g]=(sequence(h),sequence(a),v)
+                      if 'y' not in r:continue
+                      H,A=boxes[(g,h)],boxes[(g,a)]
+                      for own,opp,b,c,venue in [(h,a,H,A,v),(a,h,A,H,-v)]:
+                          rotation=players.get((g,own),{})
+                          mins=sorted([z[0] for z in rotation.values()],reverse=True)
+                          concentration=sum(mins[:5])/sum(mins) if mins else .65
+                          # 11 own raw, 11 opponent prematch context,
+                          # venue, observed rotation concentration, 3 temporal/mask.
+                          rec=np.r_[observation(b,c),context(opp),venue,(concentration-.65)/.2]
+                          assert len(rec)==F-3
+                          pending.append((own,(yr,today,rec)))
+                  for team,rec in pending:hist[team].append(rec)
+              return out
+          class Network(nn.Module):
+              def __init__(self):
+                  super().__init__()
+                  self.gru=nn.GRU(F,32,batch_first=True)
+                  self.att=nn.Linear(32,1)
+                  self.head=nn.Sequential(nn.Linear(32*4+1,64),nn.GELU(),nn.Dropout(.12),nn.Linear(64,32),nn.GELU(),nn.Linear(32,2))
+              def encode(self,x):
+                  z,_=self.gru(x)
+                  mask=x[:,:,-1]>0
+                  # Past-only attention; zero output for genuinely unknown teams.
+                  w=torch.softmax(self.att(z).squeeze(-1).masked_fill(~mask,-1e4),dim=1)*mask
+                  pooled=(w.unsqueeze(-1)*z).sum(1)/w.sum(1,keepdim=True).clamp_min(1e-8)
+                  return pooled
+              def forward(self,h,a,v):
+                  h,a=self.encode(h),self.encode(a)
+                  def f(x,y,z):return self.head(torch.cat([x,y,x-y,x*y,z],dim=1))
+                  return (f(h,a,v)-f(a,h,-v))*.5
+          def self_test():
+              def r(g,d,h,a,y=None):
+                  z={'game_id':g,'season':2025,'tip_utc':d+'T12:00:00+00:00','home_team_id':h,'away_team_id':a,'neutral_site':True}
+                  if y is not None:z['y']=np.array(y)
+                  return z
+              b={'poss':70,'score':80,'fgm':28,'fga':60,'three':9,'tov':10,'oreb':9,'dreb':25,'fta':18}
+              c=dict(b,score=60,fgm=20)
+              rs=[r('1','2025-01-01','a','b',[20,140]),r('2','2025-01-01','a','c'),r('3','2025-01-02','a','c'),r('4','2025-01-02','c','a')]
+              f=build_history(rs,{('1','a'):b,('1','b'):c},{})
+              assert np.array_equal(f['1'][0],f['2'][0])
+              assert np.array_equal(f['2'][0],np.zeros((L,F)))
+              assert f['3'][0][-1,-1]==1 and np.array_equal(f['3'][0],f['4'][1])
+              net=Network().eval()
+              h,a,v=torch.randn(4,L,F),torch.randn(4,L,F),torch.randn(4,1)
+              assert torch.allclose(net(h,a,v),-net(a,h,-v),atol=1e-6)
+              print('PASS sequence same-day exclusion and antisymmetric prediction',flush=True)
+          self_test()
+          def paths(stem):return [f'/tmp/cbb_data/{stem}_{y}.parquet' for y in range(2023,2028)]
+          team=read_data(paths('team_box'));schedule=read_data(paths('mbb_schedule'));player=read_data(paths('player_box'))
+          rows,_=build_rows(schedule,team,player);boxes,players=box_data(team,player)
+          print('ROWS',len(rows),flush=True)
+          hist=build_history(rows,boxes,players)
+          b=strength_features(rows,boxes);a=advanced(rows,boxes,players);pf=player_features(rows,boxes,players)
+          def labels(rs):return np.array([int(r['y'][0]>0) for r in rs])
+          def tensorize(rs):
+              h,a,v=zip(*(hist[r['game_id']] for r in rs))
+              return (torch.tensor(np.stack(h)),torch.tensor(np.stack(a)),torch.tensor(np.array(v)[:,None],dtype=torch.float32),
+                      torch.tensor(labels(rs),dtype=torch.float32),torch.tensor(np.array([r['y'][0] for r in rs])/15,dtype=torch.float32))
+          def predict(model,data):
+              model.eval()
+              with torch.no_grad():
+                  return torch.cat([model(*[x[i:i+512] for x in data[:3]])[:,0] for i in range(0,len(data[0]),512)]).sigmoid().numpy()
+          def train(tr,te,year):
+              torch.manual_seed(51206+year)
+              net=Network()
+              opt=torch.optim.AdamW(net.parameters(),lr=.0015,weight_decay=.002)
+              data=tensorize(tr)
+              # Fixed epochs and architecture, no adaptation to target season.
+              for epoch in range(16):
+                  net.train()
+                  for ix in torch.randperm(len(tr)).split(256):
+                      h,a,v,y,m=[x[ix] for x in data]
+                      z=net(h,a,v)
+                      loss=nn.functional.binary_cross_entropy_with_logits(z[:,0],y)+.20*nn.functional.smooth_l1_loss(z[:,1],m)
+                      opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(net.parameters(),2.);opt.step()
+              return predict(net,tensorize(te))
+          def stat(p,y):
+              if not len(y):return {'n':0}
+              return {**metrics(p,y),'wins':int(np.sum((p>=.5)==y))}
+          out={'primary':'sequence_gru_attention','status':'REUSED_SEASONS_DIAGNOSTIC_ONLY','model_effect':'NONE','cohorts':{}}
+          for yr in (2025,2026,2027):
+              tr=[r for r in rows if 2023<=r['season']<yr];te=[r for r in rows if r['season']==yr]
+              yy=labels(te);yt=labels(tr)
+              q=train(tr,te,yr)
+              tm=matrices(tr,b,a,pf);em=matrices(te,b,a,pf)
+              p=(fit_predict(tm['player_v1'],em['player_v1'],yt)+fit_predict(tm['player_v2'],em['player_v2'],yt))/2
+              mask=(np.maximum(p,1-p)>=.6)&(np.maximum(p,1-p)<.8)
+              neutral=np.array([r['neutral_site'] for r in te],bool)
+              rec={'all':{'dual_player':stat(p,yy),'sequence':stat(q,yy)},
+                   'competitive':{'dual_player':stat(p[mask],yy[mask]),'sequence':stat(q[mask],yy[mask])},
+                   'neutral':{'dual_player':stat(p[neutral],yy[neutral]),'sequence':stat(q[neutral],yy[neutral])},
+                   'paired_brier_ci':compare(te,yy,q,p)['brier_delta_day_block_ci95'],
+                   'disagreement':int(np.sum((q>=.5)!=(p>=.5))),
+                   'sequence_only_correct':int(np.sum(((q>=.5)==yy)&((p>=.5)!=yy))),
+                   'dual_only_correct':int(np.sum(((p>=.5)==yy)&((q>=.5)!=yy)))}
+              out['cohorts'][str(yr)]=rec
+              print('SEQUENCE_YEAR '+str(yr)+' '+json.dumps(rec),flush=True)
+          Path('cbb-sequence-neural.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('SEQUENCE_FINAL '+json.dumps(out,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-sequence-neural
+          path: cbb-sequence-neural.json
