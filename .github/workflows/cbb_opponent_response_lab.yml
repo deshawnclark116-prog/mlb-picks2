@@ -1,0 +1,171 @@
+name: CBB independent opponent-response matchup lab
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_opponent_response_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Fetch raw historical records
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              curl -fLsS --retry 3 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${year}.parquet" -o "/tmp/cbb/${stem}_${year}.parquet"
+            done
+          done
+      - name: Fit team-specific offensive and defensive response functions
+        run: |
+          python -u - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import defaultdict
+          from datetime import date
+          import numpy as np
+          from sklearn.linear_model import LogisticRegression
+          from sklearn.pipeline import make_pipeline
+          from sklearn.preprocessing import StandardScaler
+          from cbb_game_engine_v0 import game_observation
+          from cbb_schedule_strength_lab import read_data,box_data,build_rows,strength_features,metrics,compare
+          from cbb_schedule_strength_lab_v2 import advanced,fit_predict
+          from cbb_player_network_lab import player_features,matrices
+
+          # Separate offense/defense response functions. Learn how each school's
+          # efficiency changes as a function of opposing playing style after
+          # adjusting for opponent strength. No incumbent outputs.
+          KEYS=('efg','tov','orb','ftr','pace','three_rate')
+          CENTER=np.array([.50,.18,.30,.33,69.,.35])
+          SCALE=np.array([.075,.05,.09,.15,8.,.12])
+          DIM=6
+          RIDGE=12.
+          HALF=90.
+          def raw(b,opp,extra):
+              z=game_observation(b,opp)
+              return np.clip((np.array([z['efg'],z['tov'],z['orb'],z['ftr'],z['pace'],extra])-CENTER)/SCALE,-4.,4.)
+          def get_extra(team):
+              req=['game_id','team_id','three_point_field_goals_attempted','field_goals_attempted']
+              if not set(req)<=set(team.columns):raise ValueError('missing true shot attempt data')
+              a={}
+              for g,t,k,n in team[req].itertuples(index=False,name=None):
+                  try:
+                      k,n=float(k),float(n)
+                      if np.isfinite(k+n) and 0<=k<=n and n>0:a[(str(g),str(t))]=k/n
+                  except (TypeError,ValueError):pass
+              return a
+          def new_state():
+              return {'o':0.,'d':0.,'n':0.,'style':np.zeros((2,DIM)), 'A':np.zeros((2,DIM,DIM)), 'b':np.zeros((2,DIM)), 'last':None,'sy':None}
+          def feats(rows,boxes,extras):
+              state=defaultdict(new_state);days=defaultdict(list);out={}
+              for r in rows:days[(r['season'],r['tip_utc'][:10])].append(r)
+              for (yr,ds),rs in sorted(days.items()):
+                  now=date.fromisoformat(ds).toordinal()
+                  def get(t):
+                      s=state[t]
+                      if s['last'] is None:s['last']=now;s['sy']=yr
+                      if s['sy']!=yr:
+                          s['o']*=.5;s['d']*=.5;s['style']*=.5;s['n']*=.25
+                          s['A']*=.25;s['b']*=.25;s['sy']=yr
+                      decay=2**(-(now-s['last'])/HALF)
+                      s['A']*=decay;s['b']*=decay;s['last']=now
+                      return s
+                  pending=[]
+                  for r in sorted(rs,key=lambda v:str(v['game_id'])):
+                      h,a,g=r['home_team_id'],r['away_team_id'],r['game_id']
+                      H,A=get(h),get(a);venue=0. if r['neutral_site'] else 1.
+                      # Offense response to opponent defense style; defense
+                      # response to opponent offense style. Shrink to no effect.
+                      hs,ass=H['style'],A['style']
+                      hb=np.linalg.solve(H['A']+RIDGE*np.eye(DIM),H['b'][...,None])[...,0]
+                      ab=np.linalg.solve(A['A']+RIDGE*np.eye(DIM),A['b'][...,None])[...,0]
+                      hresponse=np.array([hb[0]@ass[1],hb[1]@ass[0]])
+                      aresponse=np.array([ab[0]@hs[1],ab[1]@hs[0]])
+                      hm=H['o']-A['d'];am=A['o']-H['d']
+                      # antisymmetric features; separate matchup from baseline
+                      base=np.r_[venue,hm-am,H['o']-A['o'],H['d']-A['d'],hs.flatten()-ass.flatten(),np.log1p(H['n'])-np.log1p(A['n'])]
+                      common=np.r_[hm+am,hs.flatten()+ass.flatten(),np.log1p(H['n']+A['n'])]
+                      response=np.r_[hresponse-aresponse,hresponse[0]-aresponse[0]+aresponse[1]-hresponse[1]]
+                      response_common=np.r_[hresponse+aresponse,np.trace(H['A'][0]+A['A'][0]),np.trace(H['A'][1]+A['A'][1])]
+                      out[g]=(base,common,response,response_common)
+                      if 'y' not in r:continue
+                      B,C=boxes[(g,h)],boxes[(g,a)]
+                      if (g,h) not in extras or (g,a) not in extras:continue
+                      pos=(B['poss']+C['poss'])/2
+                      he=100*B['score']/pos-(105.+hm+2.5*venue)
+                      ae=100*C['score']/pos-(105.+am-2.5*venue)
+                      ho=raw(B,C,extras[(g,h)]);ao=raw(C,B,extras[(g,a)])
+                      pending.extend([(h,he,ae,ho,ao,ass.copy()),(a,ae,he,ao,ho,hs.copy())])
+                  for t,off,allowed,own,opp,opstyle in pending:
+                      s=state[t]
+                      s['o']+=.09*np.clip(off,-45,45);s['d']-=.09*np.clip(allowed,-45,45)
+                      lr=1./min(s['n']+5.,16.)
+                      s['style']+=(np.stack([own,opp])-s['style'])*lr;s['n']+=1
+                      for k,(x,y) in enumerate(((opstyle[1],off),(opstyle[0],allowed))):
+                          s['A'][k]+=np.outer(x,x);s['b'][k]+=x*np.clip(y,-45,45)
+              return out
+          def self_test():
+              def row(g,d,h,a,done=False):
+                  r={'game_id':g,'season':2025,'tip_utc':d+'T12:00:00+00:00','home_team_id':h,'away_team_id':a,'neutral_site':True}
+                  if done:r['y']=np.array([20.,140.])
+                  return r
+              b={'score':80.,'poss':70.,'fga':60.,'fgm':28.,'three':8.,'tov':12.,'oreb':9.,'dreb':24.,'fta':20.}
+              c=dict(b,score=60.,fgm=21.)
+              rs=[row('1','2025-01-01','a','b',True),row('2','2025-01-01','a','c'),row('3','2025-01-02','a','c'),row('4','2025-01-02','c','a')]
+              f=feats(rs,{('1','a'):b,('1','b'):c},{('1','a'):.3,('1','b'):.4})
+              assert all(np.array_equal(x,y) for x,y in zip(f['1'],f['2']))
+              assert np.allclose(f['3'][0],-f['4'][0]) and np.allclose(f['3'][2],-f['4'][2])
+              assert np.allclose(f['3'][1],f['4'][1])
+              print('PASS same-day exclusion and exact reversal',flush=True)
+          self_test()
+          def paths(stem):return [f'/tmp/cbb/{stem}_{y}.parquet' for y in range(2023,2028)]
+          team=read_data(paths('team_box'));sched=read_data(paths('mbb_schedule'));player=read_data(paths('player_box'))
+          rows,_=build_rows(sched,team,player);boxes,players=box_data(team,player);extras=get_extra(team)
+          print('MATCHUP_SOURCE '+json.dumps({'games':len(rows),'valid_three_attempt_rate_team_rows':len(extras),'total_box_rows':len(boxes)}),flush=True)
+          f=feats(rows,boxes,extras)
+          b=strength_features(rows,boxes);ad=advanced(rows,boxes,players);pf=player_features(rows,boxes,players)
+          def labels(rs):return np.array([int(r['y'][0]>0) for r in rs])
+          def design(rs,matchup):
+              X=[f[r['game_id']] for r in rs]
+              odd=np.stack([np.r_[u[0],u[2]] if matchup else u[0] for u in X])
+              even=np.stack([np.r_[u[1],u[3]] if matchup else u[1] for u in X])
+              return np.c_[odd,even],np.c_[-odd,even]
+          def train(tr,te,matchup):
+              x,xr=design(tr,matchup);z,zr=design(te,matchup);y=labels(tr)
+              model=make_pipeline(StandardScaler(),LogisticRegression(C=.05,max_iter=500)).fit(np.r_[x,xr],np.r_[y,1-y])
+              return (model.predict_proba(z)[:,1]+1-model.predict_proba(zr)[:,1])/2
+          def stat(p,y):
+              if not len(y):return {'n':0}
+              return {**metrics(p,y),'wins':int(np.sum((p>=.5)==y))}
+          out={'status':'REUSED_SEASONS_DIAGNOSTIC_ONLY','primary':'team_specific_response','cohorts':{}}
+          for yr in (2025,2026,2027):
+              tr=[r for r in rows if 2023<=r['season']<yr];te=[r for r in rows if r['season']==yr];yt=labels(tr);y=labels(te)
+              q=train(tr,te,True);control=train(tr,te,False)
+              tm=matrices(tr,b,ad,pf);em=matrices(te,b,ad,pf)
+              p=(fit_predict(tm['player_v1'],em['player_v1'],yt)+fit_predict(tm['player_v2'],em['player_v2'],yt))/2
+              mask=(np.maximum(p,1-p)>=.6)&(np.maximum(p,1-p)<.8)
+              ps={'dual_player':p,'independent_additive_control':control,'team_specific_response':q}
+              rec={'all':{k:stat(v,y) for k,v in ps.items()},'competitive':{k:stat(v[mask],y[mask]) for k,v in ps.items()},
+                   'ci_vs_dual':compare(te,y,q,p)['brier_delta_day_block_ci95'],'ci_vs_additive':compare(te,y,q,control)['brier_delta_day_block_ci95'],
+                   'disagreement':int(np.sum((q>=.5)!=(p>=.5)))}
+              out['cohorts'][str(yr)]=rec;print('RESPONSE_YEAR '+str(yr)+' '+json.dumps(rec),flush=True)
+          Path('cbb-opponent-response.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-opponent-response
+          path: cbb-opponent-response.json
