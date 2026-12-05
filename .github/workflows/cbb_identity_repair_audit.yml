@@ -116,7 +116,43 @@ jobs:
           Path('identity-audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
           print('IDENTITY_AUDIT '+json.dumps(out,allow_nan=False),flush=True)
           PY
+      - name: Regression-test actual patched frozen graders on copied state
+        run: |
+          git fetch --no-tags --depth 1 origin b71e8832ff4aa8fa707ac894ab4e71221b4f2ebd
+          git show FETCH_HEAD:research_cbb_quarantine_patch.py > /tmp/quarantine_patch.py
+          cp cbb_independent_forward_grade.py /tmp/independent_grade.py
+          python /tmp/quarantine_patch.py /tmp/fixed_grade.py /tmp/distinct_grade.py /tmp/independent_grade.py
+          cp -a /tmp/challenger/cbb_challenger_forward /tmp/test-cbb-state
+          python -u - <<'PY'
+          import importlib.util, json, shutil, sys
+          from pathlib import Path
+          import pandas as pd
+          from cbb_forward_receipts import finals_from_schedule
+          root=Path('/tmp/test-cbb-state')
+          results={}
+          finals=finals_from_schedule(pd.read_parquet('/tmp/schedule.parquet'))
+          # Three pinned grader versions, identical frozen probability calculations.
+          for name in ('fixed','distinct','independent'):
+              spec=importlib.util.spec_from_file_location(name,'/tmp/'+name+'_grade.py')
+              m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+              m.self_test()
+              p=root/m.FAMILY
+              before={f.name:f.read_bytes() for f in (p/'receipts').glob('*.json')}
+              old={f.name:f.read_bytes() for f in (p/'grades').glob('*.json')}
+              first=m.run_grade(p,finals);second=m.run_grade(p,finals)
+              assert first['graded']>0 and second['new_grades']==0
+              assert len(first['quarantined'])>=2
+              assert all((p/'receipts'/k).read_bytes()==v for k,v in before.items())
+              assert all((p/'grades'/k).read_bytes()==v for k,v in old.items())
+              results[m.FAMILY]={'graded':first['graded'],'pending':first['pending'],'new_grades':first['new_grades'],
+                  'quarantined':len(first['quarantined']),'repeat_new_grades':second['new_grades'],'original_receipts_unchanged':True,
+                  'existing_grades_unchanged':True}
+          print('PATCH_REGRESSION '+json.dumps(results),flush=True)
+          Path('patch-regression.json').write_text(json.dumps(results,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-identity-audit
-          path: identity-audit.json
+          path: |
+            identity-audit.json
+            patch-regression.json
