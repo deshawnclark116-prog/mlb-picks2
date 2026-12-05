@@ -1,0 +1,122 @@
+name: CBB three-family identity repair and paired audit
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_identity_repair_audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aa6a9541dd6750aa708897a1c13d5453a027e130
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Read immutable forecasts and fresh ESPN scores
+        run: |
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/challenger FETCH_HEAD
+          git fetch --no-tags --depth 1 origin cbb-forward-state
+          git worktree add --detach /tmp/champion FETCH_HEAD
+          curl -fLsS --retry 3 --max-time 120 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/schedule.parquet
+          git fetch --no-tags --depth 1 origin 4cb57c1c52f1af07f1c7596ed9593ce6fa2d67c4
+          git show FETCH_HEAD:cbb_challenger_forward_grade.py > /tmp/fixed_grade.py
+          git fetch --no-tags --depth 1 origin 84e44df2c15a5e3bd6e1bf6229f6ebac1a0234e5
+          git show FETCH_HEAD:cbb_distinct_forward_grade.py > /tmp/distinct_grade.py
+      - name: Diagnose exact mismatches, preserve safe grades, compare original moneylines
+        run: |
+          python -u - <<'PY'
+          import json,collections,hashlib,math,importlib.util,sys
+          from pathlib import Path
+          from datetime import datetime,timezone,timedelta
+          from zoneinfo import ZoneInfo
+          import pandas as pd
+          from cbb_forward_receipts import finals_from_schedule
+          from cbb_exact_forward_audit import live_finals,final_key
+          import cbb_independent_forward_grade as independent
+          def module(name,path):
+              spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+          mods=[module('fixed','/tmp/fixed_grade.py'),module('distinct','/tmp/distinct_grade.py'),independent]
+          for m in mods:m.self_test()
+          et=ZoneInfo('America/New_York')
+          def stamp(s):return datetime.fromisoformat(s.replace('Z','+00:00'))
+          def day(t):return stamp(t).astimezone(et).date().isoformat()
+          def ident(g):return tuple(str(g[k]) for k in ('game_id','home_team_id','away_team_id'))
+          root=Path('/tmp/challenger/cbb_challenger_forward')
+          schedule=pd.read_parquet('/tmp/schedule.parquet')
+          finals=finals_from_schedule(schedule)
+          champion={}
+          for f in Path('/tmp/champion/cbb_forward/champion_v1/originals/T24').glob('**/*.json'):
+              r=json.loads(f.read_text());champion[str(r['game_id'])]=r
+          dates={'20261202','20261203','20261204'}
+          for m in mods:
+              for f in (root/m.FAMILY/'receipts').glob('*.json'):
+                  r=json.loads(f.read_text());g=r['game'];v=finals.get(str(g['game_id']))
+                  if stamp(g['tip_utc'])<datetime.now(timezone.utc)-timedelta(hours=2) and (v is None or ident(g)!=ident(v)):
+                      dates.add(day(g['tip_utc']).replace('-',''))
+          live,errors=live_finals(dates)
+          def resolve(g):
+              gid=str(g['game_id']);a=finals.get(gid);b=live.get(gid);expected=ident(g)
+              # No score reversal, identity coercion or team substitution.
+              if a and b and final_key(a)!=final_key(b):return None,'SOURCE_CONFLICT'
+              v=b or a
+              if not v:return None,'PENDING'
+              if ident(v)!=expected:return None,'IDENTITY_MISMATCH'
+              return v,'VERIFIED'
+          def stats(rs):
+              n=len(rs)
+              if not n:return {'n':0}
+              return {'n':n,'wins':sum((p>=.5)==y for p,y in rs),'brier':sum((p-y)**2 for p,y in rs)/n,'confidence':sum(max(p,1-p) for p,y in rs)/n}
+          out={'model_effect':'NONE','source_errors':errors,'source_dates':sorted(dates),'families':{}}
+          for m in mods:
+              counts=collections.Counter();bad=[];valid=[];paired=[]
+              for f in sorted((root/m.FAMILY/'receipts').glob('*.json')):
+                  r=json.loads(f.read_text());g=r['game'];gid=str(g['game_id'])
+                  # Authenticate receipt even if no final can be safely used.
+                  m.grade_one(r,None)
+                  v,status=resolve(g);counts[status]+=1
+                  if v is None:
+                      if status!='PENDING':
+                          bad.append({'game_id':gid,'tip':g['tip_utc'],'receipt':ident(g),'schedule':ident(finals[gid]) if gid in finals else None,'live':ident(live[gid]) if gid in live else None,'status':status})
+                      continue
+                  z=m.grade_one(r,v);old=root/m.FAMILY/'grades'/f.name
+                  if old.exists():
+                      prev=json.loads(old.read_text())
+                      if prev['receipt_sha256']!=r['sha256'] or (prev['home_score'],prev['away_score'])!=(z['home_score'],z['away_score']):
+                          counts['EXISTING_GRADE_CONFLICT']+=1;continue
+                  y=float(z['home_score']>z['away_score'])
+                  p={k:float(x['p_home_win']) for k,x in g['models'].items()}
+                  valid.append((p,y))
+                  c=champion.get(gid)
+                  if c and ident(c)==ident(g) and stamp(c['first_seen_utc'])<stamp(g['tip_utc']) and stamp(c['tip_utc'])==stamp(g['tip_utc']):
+                      p={**p,'actual_champion':float(c['probabilities']['home_win'])};paired.append((p,y))
+              def aggregate(rows):
+                  if not rows:return {}
+                  common=set.intersection(*(set(p) for p,y in rows))
+                  return {k:stats([(p[k],y) for p,y in rows]) for k in sorted(common)}
+              out['families'][m.FAMILY]={'counts':dict(counts),'quarantined':bad,'all':aggregate(valid),'paired':aggregate(paired),
+                    'competitive_paired':aggregate([(p,y) for p,y in paired if .6<=max(p['actual_champion'],1-p['actual_champion'])<.8])}
+          recent=collections.defaultdict(list);bad_champ=[];pending=[]
+          for gid,c in champion.items():
+              d=day(c['tip_utc'])
+              if not '2026-12-02'<=d<='2026-12-04':continue
+              v,status=resolve(c)
+              if not v:pending.append({'id':gid,'status':status});continue
+              p=float(c['probabilities']['home_win']);y=float(float(v['home_score'])>float(v['away_score']))
+              recent[d].append((p,y))
+              if (p>=.5)!=bool(y) and max(p,1-p)>=.8:bad_champ.append({'id':gid,'pick':c['home'] if p>=.5 else c['away'],'confidence':max(p,1-p),'score':[v['home_score'],v['away_score']]})
+          allr=[x for a in recent.values() for x in a]
+          out['champion']={'daily':{k:stats(v) for k,v in sorted(recent.items())},'overall':stats(allr),'bands':{str(b):stats([(p,y) for p,y in allr if b<=max(p,1-p)<b+.100000001]) for b in [.5,.6,.7,.8,.9]},'pending':pending,'high_confidence_misses':bad_champ}
+          Path('identity-audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('IDENTITY_AUDIT '+json.dumps(out,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-identity-audit
+          path: identity-audit.json
