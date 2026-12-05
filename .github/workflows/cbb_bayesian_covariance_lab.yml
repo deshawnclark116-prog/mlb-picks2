@@ -1,0 +1,180 @@
+name: CBB Bayesian opponent-network state space challenger
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_bayesian_covariance_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Download same historical raw sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb_data
+          for year in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${year}.parquet" -o "/tmp/cbb_data/${stem}_${year}.parquet"
+            done
+          done
+      - name: Independent Bayesian dynamic network vs strong historical benchmarks
+        run: |
+          python -u - <<'PY'
+          import json,math,collections
+          from pathlib import Path
+          from datetime import date
+          import numpy as np
+          from scipy.stats import t
+          from sklearn.linear_model import LogisticRegression
+          from cbb_schedule_strength_lab import read_data,box_data,build_rows,strength_features,metrics,compare
+          from cbb_schedule_strength_lab_v2 import advanced,fit_predict
+          from cbb_player_network_lab import player_features,matrices
+
+          # Model is independent of any incumbent projection or probability.
+          # Team strengths are a correlated Gaussian state, updated with
+          # robust Student-t observation likelihood via a moment-matched
+          # Kalman approximation. All priors and constants frozen before run.
+          # Ratings and observation noise are per 100 possessions.
+          DF=6.; INITIAL_SD=18.; OFFSEASON_SD=10.; CARRY=.65
+          PROCESS_VAR_PER_DAY=.22; HOME_PRIOR=5.; HOME_PRIOR_SD=2.
+          OBS_SD=17.; VOL_PRIOR_N=12.
+          def state_forecast(rows,boxes):
+              ids={s:i for i,s in enumerate(sorted({r[k] for r in rows for k in ('home_team_id','away_team_id')}))}
+              n=len(ids);vix=n
+              m=np.zeros(n+1);m[vix]=HOME_PRIOR
+              P=np.eye(n+1)*INITIAL_SD**2;P[vix,vix]=HOME_PRIOR_SD**2
+              vol=np.full(n,OBS_SD**2);vn=np.full(n,VOL_PRIOR_N)
+              pace=np.full(n,69.);pn=np.full(n,8.)
+              days=collections.defaultdict(list)
+              for r in rows:days[(r['season'],r['tip_utc'][:10])].append(r)
+              prev=None;last=None;out={}
+              for (yr,d),group in sorted(days.items()):
+                  today=date.fromisoformat(d)
+                  if yr!=prev and prev is not None:
+                      m[:n]*=CARRY
+                      P[:n,:]*=CARRY;P[:,:n]*=CARRY
+                      P[np.arange(n),np.arange(n)]+=OFFSEASON_SD**2
+                      vol=(vol+OBS_SD**2)/2;vn[:]=VOL_PRIOR_N
+                      pace=(pace+69.)/2;pn[:]=8.
+                  elif last is not None:
+                      P[np.arange(n),np.arange(n)]+=PROCESS_VAR_PER_DAY*min(14,(today-last).days)
+                  prev=yr;last=today
+                  pending=[]
+                  for r in sorted(group,key=lambda x:str(x['game_id'])):
+                      i,j=ids[r['home_team_id']],ids[r['away_team_id']]
+                      if i==j:raise ValueError('duplicate team')
+                      venue=0. if r['neutral_site'] else 1.
+                      # Full covariance means beating one opponent changes beliefs
+                      # about other connected teams, not just the two participants.
+                      pred=m[i]-m[j]+venue*m[vix]
+                      u=P[:,i]-P[:,j]+venue*P[:,vix]
+                      latent=max(0.,u[i]-u[j]+venue*u[vix])
+                      exp_pos=(pace[i]+pace[j])/2
+                      noise=max(100.,(vol[i]+vol[j])/2)*69./exp_pos
+                      total=latent+noise
+                      z=pred/math.sqrt(total)
+                      out[r['game_id']]=(z,pred,latent,noise)
+                      if 'y' in r:
+                          hb=boxes[(r['game_id'],r['home_team_id'])];ab=boxes[(r['game_id'],r['away_team_id'])]
+                          pos=(hb['poss']+ab['poss'])/2
+                          obs=100*(hb['score']-ab['score'])/pos
+                          pending.append((i,j,venue,obs,pos,noise,obs-pred,latent))
+                  # Freeze every forecast on the date before any final update.
+                  for i,j,v,obs,pos,noise,residual,latent0 in pending:
+                      pred=m[i]-m[j]+v*m[vix]
+                      u=P[:,i]-P[:,j]+v*P[:,vix]
+                      latent=max(0.,u[i]-u[j]+v*u[vix])
+                      err=obs-pred
+                      # Heavy tails downweight anomalous blowouts without
+                      # arbitrary clipping of the predicted score itself.
+                      w=min(1.,(DF+1)/(DF+err**2/(latent+noise)))
+                      R=noise/w
+                      K=u/(latent+R)
+                      m+=K*err
+                      P-=np.outer(K,u)
+                      # Pre-update innovation variance, subtract rating uncertainty.
+                      sample=np.clip(residual**2-latent0,100.,900.)
+                      for k in (i,j):
+                          gain=1/min(vn[k]+1,24.)
+                          vol[k]+=(sample-vol[k])*gain;vn[k]+=1
+                          gainp=1/min(pn[k]+1,15.)
+                          pace[k]+=(pos-pace[k])*gainp;pn[k]+=1
+                  if not np.isfinite(P).all() or np.min(P.diagonal())<0:raise ValueError('invalid covariance')
+              return out
+
+          def self_test():
+              def r(g,d,h,a,y=False):
+                  x={'game_id':g,'season':2025,'tip_utc':d+'T12:00:00+00:00','home_team_id':h,'away_team_id':a,'neutral_site':True}
+                  if y:x['y']=np.array([20,140])
+                  return x
+              a=r('1','2025-01-01','a','b',True);b=r('2','2025-01-01','a','c')
+              c=r('3','2025-01-02','a','c');d=r('4','2025-01-02','c','a')
+              boxes={('1','a'):{'poss':70,'score':80},('1','b'):{'poss':70,'score':60}}
+              f=state_forecast([a,b,c,d],boxes)
+              assert f['2'][0]==0 and f['3'][0]>0
+              assert np.isclose(f['3'][0],-f['4'][0]) and np.isclose(f['3'][2],f['4'][2])
+              assert np.allclose(f['2'],state_forecast([r('0','2025-01-01','b','c'),b],{})['2'])
+              assert f['3'][2]<f['2'][2]
+              print('PASS: prior-day exclusion, neutral symmetry, posterior uncertainty contraction',flush=True)
+          self_test()
+          def paths(stem):return [f'/tmp/cbb_data/{stem}_{y}.parquet' for y in range(2023,2028)]
+          team=read_data(paths('team_box'));schedule=read_data(paths('mbb_schedule'));player=read_data(paths('player_box'))
+          rows,_=build_rows(schedule,team,player);boxes,players=box_data(team,player)
+          print('ROWS',len(rows),flush=True)
+          f=state_forecast(rows,boxes)
+          print('BAYESIAN_STATE_COMPLETE',len(f),flush=True)
+          b=strength_features(rows,boxes);a=advanced(rows,boxes,players);pf=player_features(rows,boxes,players)
+          def z(rs):return np.array([f[r['game_id']][0] for r in rs])
+          def y(rs):return np.array([int(r['y'][0]>0) for r in rs])
+          def stat(p,yy):
+              if not len(yy):return {'n':0}
+              return {**metrics(p,yy),'wins':int(np.sum((p>=.5)==yy))}
+          out={'schema':'CBB_BAYESIAN_COVARIANCE_LAB_V1','primary':'bayesian_covariance','model_effect':'NONE',
+               'status':'chronological diagnostics on previously examined seasons, not fresh holdout','cohorts':{}}
+          for yr in (2025,2026,2027):
+              tr=[r for r in rows if 2023<=r['season']<yr];te=[r for r in rows if r['season']==yr]
+              yy=y(te);yt=y(tr)
+              trainz=z(tr);testz=z(te)
+              # Learn only a single temperature on earlier seasons.
+              # No intercept preserves home/away swap symmetry.
+              calibrator=LogisticRegression(C=1.,fit_intercept=False).fit(np.r_[trainz,-trainz].reshape(-1,1),np.r_[yt,1-yt])
+              q=calibrator.predict_proba(testz.reshape(-1,1))[:,1]
+              # Stronger benchmarks: frozen player-network and multiscale heads.
+              tm=matrices(tr,b,a,pf);em=matrices(te,b,a,pf)
+              ps={k:fit_predict(tm[k],em[k],yt) for k in ('v2','player_v1','player_v2')}
+              ps['dual_player']=(ps['player_v1']+ps['player_v2'])/2
+              ps['bayesian_covariance']=q
+              base=ps['dual_player']
+              mask=(np.maximum(base,1-base)>=.6)&(np.maximum(base,1-base)<.8)
+              neutral=np.array([r['neutral_site'] for r in te],bool)
+              rec={'games':len(te),'temperature':float(calibrator.coef_[0,0]),
+                   'all':{k:stat(p,yy) for k,p in ps.items()},
+                   'competitive_same_games':{k:stat(p[mask],yy[mask]) for k,p in ps.items()},
+                   'neutral':{k:stat(p[neutral],yy[neutral]) for k,p in ps.items()},
+                   'paired_vs_dual':compare(te,yy,q,base)['brier_delta_day_block_ci95'],
+                   'winner_disagreement':int(np.sum((q>=.5)!=(base>=.5))),
+                   'bayesian_only_correct':int(np.sum(((q>=.5)==yy)&((base>=.5)!=yy))),
+                   'dual_only_correct':int(np.sum(((base>=.5)==yy)&((q>=.5)!=yy)))}
+              out['cohorts'][str(yr)]=rec
+              print('COVARIANCE_YEAR '+str(yr)+' '+json.dumps(rec),flush=True)
+          Path('cbb-bayesian-covariance.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          print('COVARIANCE_FINAL '+json.dumps(out,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-bayesian-covariance
+          path: cbb-bayesian-covariance.json
