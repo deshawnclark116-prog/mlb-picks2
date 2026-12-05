@@ -26,3 +26,11 @@ Independent team-specific opponent-response experiment 47545535935 / c546f55d54c
 ## Completed team-specific response experiment — reject
 
 Run 47545535935 succeeded; 53,750 valid true 3PA-rate team box rows. 2025 response 4625/6285 vs dual player 4682, Brier .170496 vs .166992. 2026 response 4661/6299 vs 4668, Brier .170598 vs .167252. 2027 response 1457/1830 vs 1459, Brier .135764 vs .130834. All paired Brier intervals against dual player strictly worse. Team-specific response vs its additive control Brier differences not significant in any season; no reliable incremental signal from this specification. Total -66 correct vs dual player. Freeze this design, no retuning. Spatial signal test in progress separately.
+
+## Spatial shot-location model completed — not promoted
+
+Run 47545671846 succeeded. Both teams' FGA, FGM, 3PA and 3PM and coordinate range reconciliation: 506/6115 (2023), 358/6149 (2024), 1514/6133 (2025), 6029/6274 (2026), 1744/1822 (2027). Coverage shift is substantial. Spatial vs dual player: 4683 vs 4682 wins / 6285, 4628 vs 4668 / 6299, 1461 vs 1459 / 1830; total -37. All paired Brier intervals vs dual include zero; spatial vs coarse two/three control significantly worse in 2026 (CI [.000254,.001469]). Competitive 2027 both 309/494. No location-specific gain established. Freeze the specification; do not optimize the inspected seasons.
+
+## New passing-network signal hypothesis
+
+Run 47548322306, commit 1591071b856f6980312c7f0ab9452141bad70e93. Reconcile named passer-scorer pairs from explicit assist wording and athlete IDs to team assist total, individual assist counts, and shooter made-field-goal capacity. Past-only weighted connection strength and retention under projected prior rotations. Pair features tested against individual marginals on identical rows, plus unchanged stronger research benchmark. Require sufficient reconciled data, no automatic promotion, no current-game player identities, no causal or tracking claims. Separate experiment from previously rejected spatial specification.
