@@ -34,3 +34,7 @@ Run 47545671846 succeeded. Both teams' FGA, FGM, 3PA and 3PM and coordinate rang
 ## New passing-network signal hypothesis
 
 Run 47548322306, commit 1591071b856f6980312c7f0ab9452141bad70e93. Reconcile named passer-scorer pairs from explicit assist wording and athlete IDs to team assist total, individual assist counts, and shooter made-field-goal capacity. Past-only weighted connection strength and retention under projected prior rotations. Pair features tested against individual marginals on identical rows, plus unchanged stronger research benchmark. Require sufficient reconciled data, no automatic promotion, no current-game player identities, no causal or tracking claims. Separate experiment from previously rejected spatial specification.
+
+## Passing-network experiment completed — no promotion
+
+Run 47548322306 succeeded. 604,401 reconciled assist events across 45,699 team-game records. Pair-network correct winners vs dual-player: 4700 vs 4682 / 6285 (2025), 4660 vs 4668 / 6299 (2026), 1457 vs 1459 / 1830 (2027). Net +8 / 14,414, but competitive cohort -3 wins, current-season Brier .131848 vs .130834; all three paired Brier CIs vs benchmark and vs individual-marginal control include zero. No consistent incremental predictive signal, no retuning on the inspected cohorts. The evidence supports preserving the strongest benchmark rather than promoting a passing-pair overlay. Current limitations: no verified historical pregame availability, pair counts are observational, not causal. Production unchanged.
