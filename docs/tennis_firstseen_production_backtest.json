@@ -1,23 +1,23 @@
 {
   "schema": "TENNIS_FIRSTSEEN_PRODUCTION_TRUTH_AUDIT_V1",
   "status": "RETROSPECTIVE_AUDIT_OF_ORIGINAL_PREGAME_LEDGER_RESEARCH_NOT_VALIDATED_BETS",
-  "generated_at_utc": "2026-12-04T19:00:38.817500+00:00",
-  "ledger_firstseen_entries": 1562,
-  "scored": 1429,
+  "generated_at_utc": "2026-12-05T18:46:13.730077+00:00",
+  "ledger_firstseen_entries": 1563,
+  "scored": 1431,
   "excluded_by_reason": {
     "ESPN_FINAL_PLAYERS_NOT_ORIGINAL_PICK_PLAYERS": 51,
     "FINAL_INCOMPLETE_RETIREMENT_OR_WALKOVER": 75,
-    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 7
+    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 6
   },
   "by_market": {
     "moneyline": {
-      "graded": 1016,
+      "graded": 1018,
       "wins": 651,
-      "losses": 365,
+      "losses": 367,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.1,
+      "hit_rate_ex_pushes_pct": 63.9,
       "mean_model_probability_pct": 66.7,
-      "brier_selected_outcome": 0.2295
+      "brier_selected_outcome": 0.23
     },
     "total_games": {
       "graded": 181,
@@ -108,13 +108,13 @@
     },
     "wta": {
       "moneyline": {
-        "graded": 579,
+        "graded": 581,
         "wins": 359,
-        "losses": 220,
+        "losses": 222,
         "pushes": 0,
-        "hit_rate_ex_pushes_pct": 62.0,
+        "hit_rate_ex_pushes_pct": 61.8,
         "mean_model_probability_pct": 65.2,
-        "brier_selected_outcome": 0.2395
+        "brier_selected_outcome": 0.2403
       },
       "total_games": {
         "graded": 0,
@@ -137,15 +137,6 @@
     }
   },
   "recent_moneyline_by_match_date": {
-    "2026-11-20": {
-      "graded": 1,
-      "wins": 1,
-      "losses": 0,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 100.0,
-      "mean_model_probability_pct": 60.5,
-      "brier_selected_outcome": 0.156
-    },
     "2026-11-21": {
       "graded": 3,
       "wins": 2,
@@ -255,38 +246,47 @@
       "brier_selected_outcome": 0.3337
     },
     "2026-12-04": {
-      "graded": 2,
+      "graded": 3,
       "wins": 1,
+      "losses": 2,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 33.3,
+      "mean_model_probability_pct": 71.4,
+      "brier_selected_outcome": 0.461
+    },
+    "2026-12-05": {
+      "graded": 1,
+      "wins": 0,
       "losses": 1,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 50.0,
-      "mean_model_probability_pct": 67.4,
-      "brier_selected_outcome": 0.3754
+      "hit_rate_ex_pushes_pct": 0.0,
+      "mean_model_probability_pct": 55.3,
+      "brier_selected_outcome": 0.3054
     }
   },
   "moneyline_surface_evidence_coverage": {
-    "unverified_hard_fallback": 1016
+    "unverified_hard_fallback": 1018
   },
   "forward_overall_elo_challenger": {
     "status": "UNPROMOTED_RESEARCH_ONLY",
-    "same_match_pair_count": 461,
+    "same_match_pair_count": 463,
     "frozen_original": {
-      "graded": 461,
+      "graded": 463,
       "wins": 290,
-      "losses": 171,
+      "losses": 173,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 62.9,
+      "hit_rate_ex_pushes_pct": 62.6,
       "mean_model_probability_pct": 66.4,
-      "brier_selected_outcome": 0.2284
+      "brier_selected_outcome": 0.2294
     },
     "overall_only": {
-      "graded": 461,
+      "graded": 463,
       "wins": 299,
-      "losses": 162,
+      "losses": 164,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.9,
+      "hit_rate_ex_pushes_pct": 64.6,
       "mean_model_probability_pct": 66.8,
-      "brier_selected_outcome": 0.2267
+      "brier_selected_outcome": 0.228
     },
     "different_winner_selections": 37
   },
@@ -294,6 +294,58 @@
   "method": "ESPN FINAL competition ID + strict ORIGINAL two-player identity, original pre-kickoff timestamp + saved original line and side. Outcomes only if final and complete. Unknown results excluded.",
   "caveat": "A published moneyline outcome without a matched historical bookmaker quote is not a certified bet. Model-projected total-games lines and exact-score model selections are NOT sportsbook wagers. Archived book quote does not establish real-time availability or settled profit.",
   "results": [
+    {
+      "competition_id": "186919",
+      "tour": "wta",
+      "tourney": "Quito Open",
+      "player1": "Ipek Oz",
+      "player2": "Laura Pigossi",
+      "pick": "Laura Pigossi ML",
+      "market": "moneyline",
+      "model_prob": 0.5526,
+      "logged_at": "2026-12-04T21:36:04Z",
+      "scheduled_start_original": "2026-12-05T15:30Z",
+      "provider_start_now": "2026-12-05T15:40Z",
+      "actual": "Ipek Oz 2-0 (17.0 games)",
+      "winner": "Ipek Oz",
+      "actual_games": 17.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "LOSS",
+      "overall_elo_research_challenger": {
+        "pick": "Laura Pigossi ML",
+        "model_prob": 0.6017,
+        "result": "LOSS"
+      }
+    },
+    {
+      "competition_id": "186880",
+      "tour": "wta",
+      "tourney": "Open Angers Loire Trélazé",
+      "player1": "Clara Burel",
+      "player2": "Sonay Kartal",
+      "pick": "Sonay Kartal ML",
+      "market": "moneyline",
+      "model_prob": 0.7951,
+      "logged_at": "2026-12-03T20:16:33Z",
+      "scheduled_start_original": "2026-12-04T17:30Z",
+      "provider_start_now": "2026-12-04T17:40Z",
+      "actual": "Clara Burel 2-1 (28.0 games)",
+      "winner": "Clara Burel",
+      "actual_games": 28.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "LOSS",
+      "overall_elo_research_challenger": {
+        "pick": "Sonay Kartal ML",
+        "model_prob": 0.8193,
+        "result": "LOSS"
+      }
+    },
     {
       "competition_id": "186917",
       "tour": "wta",
