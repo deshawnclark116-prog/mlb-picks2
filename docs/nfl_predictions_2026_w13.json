@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T22:28:51+00:00",
+  "generated_at_utc": "2026-12-05T22:52:40+00:00",
   "season": 2026,
   "week": 13,
   "scheduled_games": [
@@ -78,7 +78,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-05T22:28:51.094275+00:00",
+    "checked_at_utc": "2026-12-05T22:52:40.481007+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -190,15 +190,16 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 13,
-    "input_rows": 274,
+    "input_rows": 276,
     "published_rows": 251,
     "source_current_team_verified": 246,
     "source_identity_unresolved_retained_unverified": 5,
-    "removed_count": 23,
+    "removed_count": 25,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 4,
-      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 10,
+      "rushing_yards|FORMER_TEAM_PLAYER": 1,
+      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 11,
       "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 3
     },
     "samples": [
@@ -323,6 +324,18 @@
         "latest_team_week": 12
       },
       {
+        "player": "AJ Dillon",
+        "team": "PHI",
+        "market": "rushing_yards",
+        "reason": "FORMER_TEAM_PLAYER",
+        "last_source": {
+          "season": 2026,
+          "week": 4,
+          "team": "CAR"
+        },
+        "latest_team_week": 12
+      },
+      {
         "player": "Denzel Boston",
         "team": "CLE",
         "market": "receiving_yards",
@@ -431,6 +444,18 @@
         "latest_team_week": 12
       },
       {
+        "player": "Jalen McMillan",
+        "team": "TB",
+        "market": "receiving_yards",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 3,
+          "team": "TB"
+        },
+        "latest_team_week": 12
+      },
+      {
         "player": "Van Jefferson",
         "team": "WAS",
         "market": "receiving_yards",
@@ -489,7 +514,7 @@
       "eligible": 30,
       "platt": {
         "a": 1.829777958194934,
-        "b": 0.4164267606724429
+        "b": 0.41642676067244294
       },
       "calibration_pool": {
         "policy": "growing",
@@ -504,19 +529,19 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 85,
+        "eligible": 86,
         "in_season_sim": 19,
         "prior_season_sim": 23,
-        "blended_sim": 43,
-        "no_real_line_matched": 85,
-        "fixed_line_fallback_used": 85
+        "blended_sim": 44,
+        "no_real_line_matched": 86,
+        "fixed_line_fallback_used": 86
       }
     },
     "receiving_yards": {
       "eligible": 61,
       "platt": {
         "a": 1.3865032224733236,
-        "b": 0.09068138353508745
+        "b": 0.09068138353508746
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -532,19 +557,19 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 140,
+        "eligible": 141,
         "in_season_sim": 49,
         "prior_season_sim": 33,
-        "blended_sim": 58,
-        "no_real_line_matched": 140,
-        "fixed_line_fallback_used": 140
+        "blended_sim": 59,
+        "no_real_line_matched": 141,
+        "fixed_line_fallback_used": 141
       }
     },
     "sacks": {
       "eligible": 109,
       "platt": {
         "a": 0.8902226109335412,
-        "b": 0.05963953753806908
+        "b": 0.05963953753806909
       },
       "calibration_pool": {
         "policy": "growing",
@@ -3668,8 +3693,8 @@
         "vacated_tgt": 0.15,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -230,
-      "fanduel_td_implied": 0.697,
+      "fanduel_td_odds": -240,
+      "fanduel_td_implied": 0.706,
       "kickoff_utc": "2026-12-06T21:05:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3761,8 +3786,8 @@
         "vacated_tgt": 0.1,
         "vacated_car": 0.03
       },
-      "fanduel_td_odds": 220,
-      "fanduel_td_implied": 0.312,
+      "fanduel_td_odds": 210,
+      "fanduel_td_implied": 0.323,
       "kickoff_utc": "2026-12-06T21:05:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
