@@ -12,3 +12,13 @@ Workflow 47543964384 / commit 4cd38cdadc740b4588358db1d59927b531ea5d07. Compare 
 Run 47543964384 succeeded; 26,874 raw history games; evaluation 14,414 games. 2025 dual 4682/6285, covariance 4682; Brier .166992 vs .167479. 2026 dual 4668/6299, covariance 4673; Brier .167252 vs .168793. 2027 dual 1459/1830, covariance 1452; Brier .130834 vs .137181; paired Brier delta CI [.002025,.010822], significantly worse. Competitive cohort hits covariance vs dual: 1689/2510 vs 1702, 1653/2484 vs 1656, 301/494 vs 309. Neutral-site Brier improved in all three years, but accuracy did not consistently improve. No routing or selective promotion based on these inspected cohorts. Rejected full replacement; no retuning.
 
 Next independent architecture: shared GRU/attention encoder over 12 raw historical game observations per team, including opponent pre-meeting profile, recency, venue, prior rotation concentration. Antisymmetric pair head directly predicts wins and jointly learns margin; no incumbent inputs. Fixed training 16 epochs with BCE and margin auxiliary loss. Workflow 47544796767 commit d482cd9615fb03f36a172b6caa43e30423a51744; identical chronological cohorts vs dual player benchmark. No promotion from seen seasons.
+
+## Neural ordered history completed — reject
+
+Run 47544796767 success. 2025 4518/6285 vs dual 4682, Brier .178254 vs .166992; 2026 4591/6299 vs 4668, Brier .178530 vs .167252; 2027 1427/1830 vs 1459, Brier .143526 vs .130834. All paired Brier intervals strictly positive (worse). 1,885 distinct winner disagreements, net -273 wins. Freeze no retuning.
+
+## Next investigations — Dec 5
+
+Raw spatial audit run 47545414856 succeeded: 217,852 text-parsed field goal attempts from 1,822 current-season games, four coordinate columns, 51 distinct raw x and 85 distinct raw y values. Non-null alone does not establish accurate location, tracking precision, or complete reconciliation. New spatial signal experiment 47545671846 / d10088e1289c729c2cc2a018689aff19f53bacff requires exact FGA, FGM, 3PM, 3PA for both teams and valid coordinate ranges. Compare nine coarse coordinate buckets to two/three-only control with identical historical feature model, plus dual player benchmark. This is new source information, not a new independent full model.
+
+Independent team-specific opponent-response experiment 47545535935 / c546f55d54c973576be61f01ef506134e7a5a286 uses causal per-team ridge regressions of opponent-adjusted scoring residuals on opposing offensive/defensive style, true three attempt rates, and additive-control ablation. Same seasonal cohorts, no model promotion, no parameter rescue.
