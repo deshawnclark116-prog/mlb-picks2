@@ -1,0 +1,204 @@
+name: CBB player passing network and rotation continuity
+on:
+  push:
+    branches: ['research/cbb-schedule-strength-lab-20261202']
+    paths: ['.github/workflows/cbb_passing_network_lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow scipy scikit-learn
+      - name: Fetch raw team player and play records
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb
+          for y in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule" "espn_mens_college_basketball_pbp play_by_play"; do
+              read -r tag stem <<< "$spec"
+              curl -fLsS --retry 3 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${y}.parquet" -o "/tmp/cbb/${stem}_${y}.parquet"
+            done
+          done
+      - name: Reconcile actual passer and shooter events; isolate pair-specific signal
+        run: |
+          python -u - <<'PY'
+          import json, re, math
+          from collections import defaultdict,Counter,deque
+          from datetime import date
+          from pathlib import Path
+          import numpy as np
+          import pandas as pd
+          from cbb_schedule_strength_lab import read_data,box_data,build_rows,strength_features,metrics,compare
+          from cbb_schedule_strength_lab_v2 import advanced,fit_predict
+          from cbb_player_network_lab import player_features,matrices
+          def ident(v):
+              m=re.fullmatch(r'(\d+)(?:\.0+)?',str(v))
+              return m.group(1) if m else None
+          def raw_player_map(frame):
+              out=defaultdict(dict)
+              cols=['game_id','team_id','athlete_id','minutes','assists','field_goals_made']
+              for g,t,p,m,a,f in frame[cols].itertuples(index=False,name=None):
+                  g,t,p=map(ident,(g,t,p))
+                  try:m,a,f=map(float,(m,a,f))
+                  except (ValueError,TypeError):continue
+                  if None not in (g,t,p) and np.isfinite(m+a+f) and m>0 and min(a,f)>=0:
+                      out[g,t][p]=(m,a,f)
+              return out
+          def extract(path,player,teamast):
+              cols=['game_id','team_id','text','type_text','athlete_id_1','athlete_id_2']
+              d=pd.read_parquet(path,columns=cols)
+              s=d.text.fillna('').str.lower();typ=d.type_text.fillna('').str.lower()
+              # Made baskets only; require explicit assist wording. IDs must
+              # reconcile to BOTH scorer and assister box counts.
+              keep=s.str.contains(r'\b(?:made|makes)\b',regex=True)&~(s+' '+typ).str.contains('free throw')&s.str.contains(r'assist',regex=True)
+              rows=d.loc[keep,['game_id','team_id','athlete_id_1','athlete_id_2']]
+              edge=defaultdict(Counter);bad=set();qa=Counter()
+              for g,t,p,a in rows.itertuples(index=False,name=None):
+                  g,t,p,a=map(ident,(g,t,p,a));k=(g,t)
+                  if not g or not t or k not in player:continue
+                  qa['matched_text_events']+=1
+                  if p is None or a is None or p==a or p not in player[k] or a not in player[k]:
+                      bad.add(k);qa['bad_ids']+=1;continue
+                  edge[k][a,p]+=1
+              out={}
+              for k,pp in player.items():
+                  if k not in teamast or k not in edge:continue
+                  qa['candidate_team_games']+=1
+                  if k in bad:continue
+                  e=edge[k];a=Counter();f=Counter()
+                  for (u,v),n in e.items():a[u]+=n;f[v]+=n
+                  if sum(e.values())!=teamast[k] or any(a[p]!=x[1] or f[p]>x[2] for p,x in pp.items()):
+                      qa['reconciliation_failed']+=1;continue
+                  out[k]=dict(e);qa['verified_team_games']+=1;qa['verified_assists']+=sum(e.values())
+              return out,dict(qa)
+          def feature(rows,players,edges):
+              rot=defaultdict(lambda:deque(maxlen=6));hist=defaultdict(lambda:deque(maxlen=18));days=defaultdict(list);out={}
+              for r in rows:days[(r['season'],r['tip_utc'][:10])].append(r)
+              def entropy(v):
+                  v=np.asarray(list(v),float);s=v.sum()
+                  if s<=0:return 0.
+                  p=v[v>0]/s
+                  return float(-(p*np.log(p)).sum())
+              def side(t,sy,now):
+                  rr=[x for s,x in rot[t] if s==sy]
+                  ids=sorted({p for q in rr for p in q})
+                  if rr:
+                      w=.78**np.arange(len(rr)-1,-1,-1)
+                      mm={p:float(w@np.array([q.get(p,0.) for q in rr])/w.sum()) for p in ids}
+                  else:mm={}
+                  active={p:min(1.,m/15.) for p,m in mm.items()}
+                  old=hist[t];ew=Counter();oldw=Counter();ng=0.;ast=0.;minutes=0.
+                  for s,d,es in old:
+                      if s<sy-1:continue
+                      decay=(1. if s==sy else .35)*2**(-(now-d)/65.)
+                      ng+=decay
+                      for pair,n in es.items():ew[pair]+=decay*n
+                      if s<sy:oldw.update({k:decay*n for k,n in es.items()})
+                  total=sum(ew.values());cr=Counter();fn=Counter()
+                  for (a,b),n in ew.items():cr[a]+=n;fn[b]+=n
+                  # Control sees individual assister/scorer marginal totals,
+                  # minutes and continuity but never their joint connections.
+                  ca=sum(n*active.get(p,0.) for p,n in cr.items())
+                  fa=sum(n*active.get(p,0.) for p,n in fn.items())
+                  den=total+12.
+                  cf=np.array([ng,total/(ng+1),ca/den,fa/den,entropy(cr.values()),entropy(fn.values()),
+                      max(cr.values(),default=0.)/den,max(fn.values(),default=0.)/den,len(cr),len(fn),
+                      sum(mm.values())/200.,len(rr)])
+                  # Pair-specific retained connection mass vs independence.
+                  retained=sum(n*active.get(a,0.)*active.get(b,0.) for (a,b),n in ew.items())
+                  expected=ca*fa/max(1.,total)
+                  excess=0.;reciprocal=0.
+                  for (a,b),n in ew.items():
+                      e=cr[a]*fn[b]/max(1.,total)
+                      excess+=abs(n-e)
+                      reciprocal+=min(n,ew.get((b,a),0.))
+                  pair=np.array([retained/den,(retained-expected)/den,entropy(ew.values()),
+                      max(ew.values(),default=0.)/den,len(ew),excess/den,reciprocal/den,
+                      sum(n*active.get(a,0.)*active.get(b,0.) for (a,b),n in oldw.items())/(sum(oldw.values())+12.)])
+                  return cf,pair
+              for (sy,d),rs in sorted(days.items()):
+                  now=date.fromisoformat(d).toordinal();pending=[]
+                  for r in rs:
+                      g,h,a=r['game_id'],r['home_team_id'],r['away_team_id']
+                      H,HP=side(h,sy,now);A,AP=side(a,sy,now)
+                      out[g]=(np.r_[H-A,H+A],np.r_[HP-AP,HP+AP])
+                      for t in (h,a):
+                          k=(ident(g),ident(t));pp=players.get(k,{})
+                          pending.append((t,{p:m for p,(m,ast,fgm) in pp.items()},edges.get(k)))
+                  for t,mm,e in pending:
+                      if mm:rot[t].append((sy,mm))
+                      if e is not None:hist[t].append((sy,now,e))
+              return out
+          def self_test():
+              def r(g,d,h,a):return {'game_id':g,'season':2025,'tip_utc':d+'T12:00:00+00:00','home_team_id':h,'away_team_id':a}
+              rs=[r('1','2025-01-01','10','20'),r('2','2025-01-01','10','30'),r('3','2025-01-02','10','30'),r('4','2025-01-02','30','10')]
+              p={('1','10'):{'100':(30,3,1),'101':(30,1,3)}}
+              e={('1','10'):{('100','101'):3,('101','100'):1}}
+              f=feature(rs,p,e)
+              assert all(np.array_equal(a,b) for a,b in zip(f['1'],f['2']))
+              for a,b in zip(f['3'],f['4']):
+                  n=len(a)//2;assert np.allclose(a[:n],-b[:n]) and np.allclose(a[n:],b[n:])
+              assert f['3'][1][0]>0
+              print('PASS passing-pair chronology, orientation and retention',flush=True)
+          self_test()
+          def paths(stem):return [f'/tmp/cbb/{stem}_{y}.parquet' for y in range(2023,2028)]
+          team=read_data(paths('team_box'));sched=read_data(paths('mbb_schedule'));player=read_data(paths('player_box'))
+          rows,_=build_rows(sched,team,player);boxes,players=box_data(team,player)
+          pp=raw_player_map(player);ta={}
+          for g,t,a in team[['game_id','team_id','assists']].itertuples(index=False,name=None):
+              try:
+                  x=float(a)
+                  if np.isfinite(x) and x>=0:ta[ident(g),ident(t)]=x
+              except (ValueError,TypeError):pass
+          all_edges={};audit={}
+          for yr in range(2023,2028):
+              z,a=extract(f'/tmp/cbb/play_by_play_{yr}.parquet',pp,ta)
+              if set(z)&set(all_edges):raise ValueError('duplicate event games')
+              all_edges.update(z);audit[yr]=a
+              print('PASSING_SOURCE '+str(yr)+' '+json.dumps(a),flush=True)
+          if len(all_edges)<1000:
+              print('PASSING_BLOCKED insufficient independently reconciled player-pair events',flush=True)
+              Path('cbb-passing.json').write_text(json.dumps({'status':'INSUFFICIENT_RECONCILIATION','source':audit},indent=2))
+              raise SystemExit(0)
+          f=feature(rows,pp,all_edges)
+          b=strength_features(rows,boxes);ad=advanced(rows,boxes,players);pf=player_features(rows,boxes,players)
+          def labels(rs):return np.array([int(r['y'][0]>0) for r in rs])
+          def enrich(m,rs,pair):
+              x,xr=m;chunks=[];sign=[]
+              for j in range(2 if pair else 1):
+                  z=np.stack([f[r['game_id']][j] for r in rs]);s=np.ones(z.shape[1]);s[:len(s)//2]=-1
+                  chunks.append(z);sign.append(z*s)
+              return np.column_stack([x,*chunks]),np.column_stack([xr,*sign])
+          def stat(p,y):return {**metrics(p,y),'wins':int(np.sum((p>=.5)==y))} if len(y) else {'n':0}
+          out={'status':'REUSED_SEASONS_DIAGNOSTIC_ONLY','primary':'pair_network','source':audit,'cohorts':{}}
+          for yr in (2025,2026,2027):
+              tr=[r for r in rows if 2023<=r['season']<yr];te=[r for r in rows if r['season']==yr];yt=labels(tr);y=labels(te)
+              tm=matrices(tr,b,ad,pf);em=matrices(te,b,ad,pf)
+              p2=fit_predict(tm['player_v2'],em['player_v2'],yt);p=(p2+fit_predict(tm['player_v1'],em['player_v1'],yt))/2
+              c=fit_predict(enrich(tm['player_v2'],tr,False),enrich(em['player_v2'],te,False),yt)
+              q=fit_predict(enrich(tm['player_v2'],tr,True),enrich(em['player_v2'],te,True),yt)
+              ps={'dual_player':p,'same_model':p2,'individual_marginal_control':c,'pair_network':q}
+              mask=(np.maximum(p,1-p)>=.6)&(np.maximum(p,1-p)<.8)
+              rec={'all':{k:stat(v,y) for k,v in ps.items()},'competitive':{k:stat(v[mask],y[mask]) for k,v in ps.items()},
+                   'ci_vs_dual':compare(te,y,q,p)['brier_delta_day_block_ci95'],
+                   'ci_vs_marginal':compare(te,y,q,c)['brier_delta_day_block_ci95'],
+                   'ci_vs_same_model':compare(te,y,q,p2)['brier_delta_day_block_ci95']}
+              out['cohorts'][yr]=rec
+              print('PASSING_YEAR '+str(yr)+' '+json.dumps(rec),flush=True)
+          Path('cbb-passing.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-passing-network
+          path: cbb-passing.json
