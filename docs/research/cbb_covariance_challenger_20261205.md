@@ -6,3 +6,9 @@ Workflow 47543964384 / commit 4cd38cdadc740b4588358db1d59927b531ea5d07. Compare 
 
 ## Recent production error attribution (verified Dec 2–3 T24 only)
 100 games 69 wins. Average picked-side forecast margin +13.808, actual +13.750. Within 60–79% confidence: 23/42 wins, forecast margin +6.757, actual +3.976. The 19 losses: forecast +6.358, actual -8.632; picked team scored 6.579 points below forecast, opponent 8.405 above. Picked team below forecast in 15/19; opponent above forecast 17/19; both 13/19. Home selections 22/37, away 1/5 (very small sample), neutral zero. These are descriptive conditional loss attributions, not causal evidence or a justification for automatically downweighting road teams. Do not optimize against this sample.
+
+## Completed diagnostic results — freeze full replacement
+
+Run 47543964384 succeeded; 26,874 raw history games; evaluation 14,414 games. 2025 dual 4682/6285, covariance 4682; Brier .166992 vs .167479. 2026 dual 4668/6299, covariance 4673; Brier .167252 vs .168793. 2027 dual 1459/1830, covariance 1452; Brier .130834 vs .137181; paired Brier delta CI [.002025,.010822], significantly worse. Competitive cohort hits covariance vs dual: 1689/2510 vs 1702, 1653/2484 vs 1656, 301/494 vs 309. Neutral-site Brier improved in all three years, but accuracy did not consistently improve. No routing or selective promotion based on these inspected cohorts. Rejected full replacement; no retuning.
+
+Next independent architecture: shared GRU/attention encoder over 12 raw historical game observations per team, including opponent pre-meeting profile, recency, venue, prior rotation concentration. Antisymmetric pair head directly predicts wins and jointly learns margin; no incumbent inputs. Fixed training 16 epochs with BCE and margin auxiliary loss. Workflow 47544796767 commit d482cd9615fb03f36a172b6caa43e30423a51744; identical chronological cohorts vs dual player benchmark. No promotion from seen seasons.
