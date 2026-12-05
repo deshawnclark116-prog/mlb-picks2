@@ -1,0 +1,8 @@
+# CBB Bayesian covariance challenger — Dec 5, 2026
+
+Independent state-space margin forecasting using full cross-team posterior covariance, heavy-tailed game observation update, venue parameter and team-specific pregame volatility/pace. No V1 projected scores, probabilities, or blending. Temperature fit on prior seasons only. Fixed architecture: DF 6, initial team SD 18, offseason SD 10, carry .65, daily process variance .22, home prior 5/100 possessions, venue SD 2, residual volatility prior SD 17, prior count 12. Same-day forecasts frozen before updating state. Historical benchmarks are the existing multiscale and player-network trees and fixed dual-player ensemble; no claim of untouched historical validation.
+
+Workflow 47543964384 / commit 4cd38cdadc740b4588358db1d59927b531ea5d07. Compare chronological 2025/2026/2027 on identical rows, winner accuracy and Brier/log-loss, paired date-block Brier interval, competitive incumbent 60–80% subset, neutral sites, disagreements and unique correct predictions. No automatic promotion and no parameter rescue on already examined seasons.
+
+## Recent production error attribution (verified Dec 2–3 T24 only)
+100 games 69 wins. Average picked-side forecast margin +13.808, actual +13.750. Within 60–79% confidence: 23/42 wins, forecast margin +6.757, actual +3.976. The 19 losses: forecast +6.358, actual -8.632; picked team scored 6.579 points below forecast, opponent 8.405 above. Picked team below forecast in 15/19; opponent above forecast 17/19; both 13/19. Home selections 22/37, away 1/5 (very small sample), neutral zero. These are descriptive conditional loss attributions, not causal evidence or a justification for automatically downweighting road teams. Do not optimize against this sample.
