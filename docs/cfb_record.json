@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total": 2643,
-    "hits": 1671,
+    "total": 2645,
+    "hits": 1673,
     "misses": 972,
-    "hit_rate": 63.2
+    "hit_rate": 63.3
   },
   "by_market": {
     "anytime_touchdowns": {
@@ -17,8 +17,8 @@
       "hit_rate": 47.4
     },
     "moneyline": {
-      "hits": 362,
-      "total": 531,
+      "hits": 363,
+      "total": 532,
       "hit_rate": 68.2
     },
     "moneyline_early_season": {
@@ -27,8 +27,8 @@
       "hit_rate": 76.7
     },
     "passing_touchdowns": {
-      "hits": 572,
-      "total": 905,
+      "hits": 573,
+      "total": 906,
       "hit_rate": 63.2
     },
     "passing_touchdowns_early_season": {
@@ -673,6 +673,52 @@
       "evaluation_probability_source": "FIRST_PREGAME_LEDGER_ENTRY",
       "actual": 105,
       "result": "miss"
+    },
+    {
+      "canonical_key": "2026|14|401869545|moneyline|GAME|ML",
+      "game_id": "401869545",
+      "season": 2026,
+      "week": 14,
+      "market": "moneyline",
+      "player": "Georgia Bulldogs",
+      "player_id": null,
+      "team": "Georgia Bulldogs",
+      "opponent": "Texas Longhorns",
+      "pick": "Georgia Bulldogs ML",
+      "line": null,
+      "model_prob": 0.873,
+      "original_model_prob": 0.873,
+      "model_source": "context_v2",
+      "generation": "in_season_context_v2",
+      "logged_at": "2026-11-29T07:54:31+00:00",
+      "kickoff_utc": "2026-12-05T21:00:00Z",
+      "evaluation_probability_source": "FIRST_PREGAME_LEDGER_ENTRY",
+      "actual": "Georgia Bulldogs",
+      "result": "hit",
+      "home_points": 34,
+      "away_points": 17
+    },
+    {
+      "canonical_key": "2026|14|401869545|passing_touchdowns|4870906|1.5",
+      "game_id": "401869545",
+      "season": 2026,
+      "week": 14,
+      "market": "passing_touchdowns",
+      "player": "Arch Manning",
+      "player_id": "4870906",
+      "team": "Texas Longhorns",
+      "opponent": "Georgia Bulldogs",
+      "pick": "UNDER 1.5",
+      "line": 1.5,
+      "model_prob": 0.568,
+      "original_model_prob": 0.568,
+      "model_source": "context_v2",
+      "generation": "in_season_context_v2",
+      "logged_at": "2026-11-29T07:54:31+00:00",
+      "kickoff_utc": "2026-12-05T21:00:00Z",
+      "evaluation_probability_source": "FIRST_PREGAME_LEDGER_ENTRY",
+      "actual": 1,
+      "result": "hit"
     },
     {
       "canonical_key": "2026|14|401869546|moneyline|GAME|ML",
@@ -59369,15 +59415,15 @@
         "observed_success_rate": 0.4737
       },
       "moneyline": {
-        "n_graded": 531,
-        "wins": 362,
+        "n_graded": 532,
+        "wins": 363,
         "losses": 169,
-        "hit_rate": 0.6817,
-        "n_probability_scored": 531,
-        "mean_brier": 0.22027,
-        "mean_log_loss": 0.63894,
-        "mean_predicted_probability": 0.7359,
-        "observed_success_rate": 0.6817
+        "hit_rate": 0.6823,
+        "n_probability_scored": 532,
+        "mean_brier": 0.21988,
+        "mean_log_loss": 0.63799,
+        "mean_predicted_probability": 0.7361,
+        "observed_success_rate": 0.6823
       },
       "moneyline_early_season": {
         "n_graded": 43,
@@ -59391,15 +59437,15 @@
         "observed_success_rate": 0.7674
       },
       "passing_touchdowns": {
-        "n_graded": 905,
-        "wins": 572,
+        "n_graded": 906,
+        "wins": 573,
         "losses": 333,
-        "hit_rate": 0.632,
-        "n_probability_scored": 905,
-        "mean_brier": 0.24316,
-        "mean_log_loss": 0.70377,
+        "hit_rate": 0.6325,
+        "n_probability_scored": 906,
+        "mean_brier": 0.2431,
+        "mean_log_loss": 0.70362,
         "mean_predicted_probability": 0.633,
-        "observed_success_rate": 0.632
+        "observed_success_rate": 0.6325
       },
       "passing_touchdowns_early_season": {
         "n_graded": 55,
@@ -59459,15 +59505,15 @@
         "observed_success_rate": 0.5683
       },
       "in_season_context_v2": {
-        "n_graded": 2105,
-        "wins": 1340,
+        "n_graded": 2107,
+        "wins": 1342,
         "losses": 765,
-        "hit_rate": 0.6366,
-        "n_probability_scored": 2105,
-        "mean_brier": 0.22652,
-        "mean_log_loss": 0.64532,
-        "mean_predicted_probability": 0.6428,
-        "observed_success_rate": 0.6366
+        "hit_rate": 0.6369,
+        "n_probability_scored": 2107,
+        "mean_brier": 0.22641,
+        "mean_log_loss": 0.64504,
+        "mean_predicted_probability": 0.6429,
+        "observed_success_rate": 0.6369
       },
       "in_season_context_v2_inferred_by_log_time": {
         "n_graded": 207,
@@ -59571,26 +59617,26 @@
         "observed_success_rate": 0.5995
       },
       "in_season_context_v2::moneyline": {
-        "n_graded": 444,
-        "wins": 303,
+        "n_graded": 445,
+        "wins": 304,
         "losses": 141,
-        "hit_rate": 0.6824,
-        "n_probability_scored": 444,
-        "mean_brier": 0.21902,
-        "mean_log_loss": 0.63459,
-        "mean_predicted_probability": 0.7359,
-        "observed_success_rate": 0.6824
+        "hit_rate": 0.6831,
+        "n_probability_scored": 445,
+        "mean_brier": 0.21856,
+        "mean_log_loss": 0.63347,
+        "mean_predicted_probability": 0.7363,
+        "observed_success_rate": 0.6831
       },
       "in_season_context_v2::passing_touchdowns": {
-        "n_graded": 745,
-        "wins": 478,
+        "n_graded": 746,
+        "wins": 479,
         "losses": 267,
-        "hit_rate": 0.6416,
-        "n_probability_scored": 745,
-        "mean_brier": 0.22731,
-        "mean_log_loss": 0.64611,
-        "mean_predicted_probability": 0.6026,
-        "observed_success_rate": 0.6416
+        "hit_rate": 0.6421,
+        "n_probability_scored": 746,
+        "mean_brier": 0.22725,
+        "mean_log_loss": 0.646,
+        "mean_predicted_probability": 0.6025,
+        "observed_success_rate": 0.6421
       },
       "in_season_context_v2::rushing_yards": {
         "n_graded": 544,
@@ -59657,8 +59703,8 @@
     },
     "calibration_note": "Different model generations are NEVER pooled into one calibration claim: read by_generation / by_generation_and_market.",
     "ungraded": {
-      "player_no_stat_line_after_final": 508,
-      "unfinished": 10,
+      "player_no_stat_line_after_final": 510,
+      "unfinished": 6,
       "UNRESOLVED_GAME": 48
     },
     "excluded": {},
@@ -59681,5 +59727,5 @@
       "duplicate_policy": "earliest valid pregame row is used; later rows are never averaged or preferred"
     }
   },
-  "last_updated": "2026-12-05T23:14:26+00:00"
+  "last_updated": "2026-12-06T01:05:57+00:00"
 }

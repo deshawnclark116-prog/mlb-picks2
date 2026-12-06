@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-05T23:14:15+00:00",
+  "generated_at_utc": "2026-12-06T01:05:46+00:00",
   "season": 2026,
   "week": 14,
   "builder": "CFB_SERVING_BUILDER_A",
   "design": "frozen champion + weekly growing-pool Platt (validated 2025 holdout)",
   "markets": {
     "rushing_yards": {
-      "eligible": 3,
+      "eligible": 2,
       "platt": {
-        "a": 1.0801613862283719,
-        "b": -0.112598029491246
+        "a": 1.080161386228372,
+        "b": -0.11259802949124598
       },
       "calibration_pool": {
         "policy": "growing",
@@ -24,10 +24,10 @@
         "CFB_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "sim_projected": 0,
-      "on_live_board": 2
+      "on_live_board": 0
     },
     "passing_touchdowns": {
-      "eligible": 4,
+      "eligible": 3,
       "platt": {
         "a": 1.2628435578918964,
         "b": 0.18420107162778676
@@ -45,10 +45,10 @@
         "CFB_PASSING_TOUCHDOWNS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "sim_projected": 0,
-      "on_live_board": 3
+      "on_live_board": 0
     },
     "anytime_touchdowns": {
-      "eligible": 1,
+      "eligible": 0,
       "no_real_under_market": 12,
       "platt": {
         "a": 1.241897874582933,
@@ -92,7 +92,7 @@
         "CFB_MONEYLINE_CHAMPION_PASSES_GATE_READY_FOR_STABILITY_CONFIRMATION",
         "CFB_MONEYLINE_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
-      "on_live_board": 1
+      "on_live_board": 0
     },
     "rushing_yards_early_season": {
       "eligible": 0,
@@ -121,168 +121,24 @@
   },
   "board_filter": {
     "rule": "live board and pregame ledger include a pick only when generated_at < authoritative kickoff_utc (strict; no grace) and ESPN state is pre",
-    "generated_at_utc": "2026-12-05T23:14:15+00:00",
+    "generated_at_utc": "2026-12-06T01:05:46+00:00",
     "dropped_from_board": {
-      "kickoff_reached_or_passed": 4
+      "kickoff_reached_or_passed": 6
     },
     "not_logged_post_kickoff": {
-      "kickoff_reached_or_passed": 44
+      "kickoff_reached_or_passed": 50
     }
   },
   "data_freshness": {
     "games_in_snapshot": "828",
     "latest_player_game_date": "2026-12-05",
     "roster_players": "12200",
-    "roster_snapshot_completed_utc": "2026-12-05T23:14:13+00:00",
+    "roster_snapshot_completed_utc": "2026-12-06T01:05:44+00:00",
     "roster_teams": "122",
-    "scan_window": "2026-08-20..2026-12-12",
-    "schedule_scan_completed_utc": "2026-12-05T23:14:13+00:00",
-    "schedule_scan_started_utc": "2026-12-05T23:08:28+00:00"
+    "scan_window": "2026-08-20..2026-12-13",
+    "schedule_scan_completed_utc": "2026-12-06T01:05:44+00:00",
+    "schedule_scan_started_utc": "2026-12-06T00:56:40+00:00"
   },
   "note": "predictions-first: no odds. Eligibility is stats-based and cannot see injuries/inactives. cfbfastR-data updates 1-2x/day, not real-time.",
-  "picks": [
-    {
-      "market": "moneyline",
-      "player_id": null,
-      "player": "Indiana Hoosiers",
-      "team": "Indiana Hoosiers",
-      "opponent": "UCLA Bruins",
-      "season": 2026,
-      "week": 14,
-      "pick": "Indiana Hoosiers ML",
-      "model_prob": 0.7485,
-      "raw_prob": 0.7412,
-      "is_home": 1.0,
-      "is_neutral_site": 1.0,
-      "team_games_played": 12,
-      "opp_games_played": 12,
-      "probability_provenance": {
-        "schema": "CFB_MONEYLINE_PREPAIR_POSTPAIR_PROVENANCE_V1",
-        "pre_pair_calibrated_team_probability": 0.7658634,
-        "pre_pair_calibrated_opponent_probability": 0.2572952,
-        "pre_pair_sum": 1.0231586,
-        "pair_normalization_shift": -0.0173349,
-        "published_probability": 0.7485285,
-        "note": "Platt calibration preceding a nonlinear two-team rescale does not by itself certify calibration of the final served probability",
-        "model_changed": false
-      },
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-29",
-      "roster_verification": "NOT_APPLICABLE_TEAM_MARKET"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "5092275",
-      "player": "Ty Dieffenbach",
-      "team": "UCLA Bruins",
-      "opponent": "Indiana Hoosiers",
-      "season": 2026,
-      "week": 14,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.6745,
-      "prob_over": 0.3255,
-      "raw_prob_over": 0.3328,
-      "games_played": 8,
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "4870799",
-      "player": "Nico Iamaleava",
-      "team": "UCLA Bruins",
-      "opponent": "Indiana Hoosiers",
-      "season": 2026,
-      "week": 14,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.6583,
-      "prob_over": 0.3417,
-      "raw_prob_over": 0.2511,
-      "games_played": 5,
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4912342",
-      "player": "Wayne Knight",
-      "team": "UCLA Bruins",
-      "opponent": "Indiana Hoosiers",
-      "season": 2026,
-      "week": 14,
-      "line": 69.5,
-      "pick": "UNDER 69.5",
-      "model_prob": 0.6199,
-      "prob_over": 0.3801,
-      "raw_prob_over": 0.3678,
-      "games_played": 12,
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-28",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "5091725",
-      "player": "Lee Beebe Jr.",
-      "team": "Indiana Hoosiers",
-      "opponent": "UCLA Bruins",
-      "season": 2026,
-      "week": 14,
-      "line": 69.5,
-      "pick": "UNDER 69.5",
-      "model_prob": 0.5698,
-      "prob_over": 0.4302,
-      "raw_prob_over": 0.4685,
-      "games_played": 12,
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-29",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    },
-    {
-      "market": "passing_touchdowns",
-      "player_id": "4685401",
-      "player": "Josh Hoover",
-      "team": "Indiana Hoosiers",
-      "opponent": "UCLA Bruins",
-      "season": 2026,
-      "week": 14,
-      "line": 1.5,
-      "pick": "UNDER 1.5",
-      "model_prob": 0.5438,
-      "prob_over": 0.4562,
-      "raw_prob_over": 0.3381,
-      "games_played": 11,
-      "game_id": "401869534",
-      "model_source": "context_v2",
-      "kickoff_utc": "2026-12-06T01:00Z",
-      "schedule_retrieval_utc": "2026-12-05T23:14:10+00:00",
-      "last_player_data_update_utc": "2026-12-05T23:14:13+00:00",
-      "team_last_completed_game_date": "2026-11-29",
-      "roster_verification": "ON_CURRENT_ROSTER_SNAPSHOT"
-    }
-  ]
+  "picks": []
 }
