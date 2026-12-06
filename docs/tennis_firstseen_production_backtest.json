@@ -1,9 +1,9 @@
 {
   "schema": "TENNIS_FIRSTSEEN_PRODUCTION_TRUTH_AUDIT_V1",
   "status": "RETROSPECTIVE_AUDIT_OF_ORIGINAL_PREGAME_LEDGER_RESEARCH_NOT_VALIDATED_BETS",
-  "generated_at_utc": "2026-12-05T18:46:13.730077+00:00",
-  "ledger_firstseen_entries": 1563,
-  "scored": 1431,
+  "generated_at_utc": "2026-12-06T18:43:04.388042+00:00",
+  "ledger_firstseen_entries": 1564,
+  "scored": 1432,
   "excluded_by_reason": {
     "ESPN_FINAL_PLAYERS_NOT_ORIGINAL_PICK_PLAYERS": 51,
     "FINAL_INCOMPLETE_RETIREMENT_OR_WALKOVER": 75,
@@ -11,13 +11,13 @@
   },
   "by_market": {
     "moneyline": {
-      "graded": 1018,
+      "graded": 1019,
       "wins": 651,
-      "losses": 367,
+      "losses": 368,
       "pushes": 0,
       "hit_rate_ex_pushes_pct": 63.9,
       "mean_model_probability_pct": 66.7,
-      "brier_selected_outcome": 0.23
+      "brier_selected_outcome": 0.2301
     },
     "total_games": {
       "graded": 181,
@@ -108,13 +108,13 @@
     },
     "wta": {
       "moneyline": {
-        "graded": 581,
+        "graded": 582,
         "wins": 359,
-        "losses": 222,
+        "losses": 223,
         "pushes": 0,
-        "hit_rate_ex_pushes_pct": 61.8,
-        "mean_model_probability_pct": 65.2,
-        "brier_selected_outcome": 0.2403
+        "hit_rate_ex_pushes_pct": 61.7,
+        "mean_model_probability_pct": 65.1,
+        "brier_selected_outcome": 0.2404
       },
       "total_games": {
         "graded": 0,
@@ -137,15 +137,6 @@
     }
   },
   "recent_moneyline_by_match_date": {
-    "2026-11-21": {
-      "graded": 3,
-      "wins": 2,
-      "losses": 1,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 66.7,
-      "mean_model_probability_pct": 65.6,
-      "brier_selected_outcome": 0.2032
-    },
     "2026-11-22": {
       "graded": 2,
       "wins": 2,
@@ -262,31 +253,40 @@
       "hit_rate_ex_pushes_pct": 0.0,
       "mean_model_probability_pct": 55.3,
       "brier_selected_outcome": 0.3054
+    },
+    "2026-12-06": {
+      "graded": 1,
+      "wins": 0,
+      "losses": 1,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 0.0,
+      "mean_model_probability_pct": 54.8,
+      "brier_selected_outcome": 0.3002
     }
   },
   "moneyline_surface_evidence_coverage": {
-    "unverified_hard_fallback": 1018
+    "unverified_hard_fallback": 1019
   },
   "forward_overall_elo_challenger": {
     "status": "UNPROMOTED_RESEARCH_ONLY",
-    "same_match_pair_count": 463,
+    "same_match_pair_count": 464,
     "frozen_original": {
-      "graded": 463,
+      "graded": 464,
       "wins": 290,
-      "losses": 173,
+      "losses": 174,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 62.6,
+      "hit_rate_ex_pushes_pct": 62.5,
       "mean_model_probability_pct": 66.4,
-      "brier_selected_outcome": 0.2294
+      "brier_selected_outcome": 0.2296
     },
     "overall_only": {
-      "graded": 463,
+      "graded": 464,
       "wins": 299,
-      "losses": 164,
+      "losses": 165,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.6,
+      "hit_rate_ex_pushes_pct": 64.4,
       "mean_model_probability_pct": 66.8,
-      "brier_selected_outcome": 0.228
+      "brier_selected_outcome": 0.2282
     },
     "different_winner_selections": 37
   },
@@ -294,6 +294,32 @@
   "method": "ESPN FINAL competition ID + strict ORIGINAL two-player identity, original pre-kickoff timestamp + saved original line and side. Outcomes only if final and complete. Unknown results excluded.",
   "caveat": "A published moneyline outcome without a matched historical bookmaker quote is not a certified bet. Model-projected total-games lines and exact-score model selections are NOT sportsbook wagers. Archived book quote does not establish real-time availability or settled profit.",
   "results": [
+    {
+      "competition_id": "186920",
+      "tour": "wta",
+      "tourney": "Quito Open",
+      "player1": "Darja Semenistaja",
+      "player2": "Ipek Oz",
+      "pick": "Darja Semenistaja ML",
+      "market": "moneyline",
+      "model_prob": 0.5479,
+      "logged_at": "2026-12-05T21:23:44Z",
+      "scheduled_start_original": "2026-12-06T05:00Z",
+      "provider_start_now": "2026-12-06T16:10Z",
+      "actual": "Ipek Oz 2-0 (13.0 games)",
+      "winner": "Ipek Oz",
+      "actual_games": 13.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "LOSS",
+      "overall_elo_research_challenger": {
+        "pick": "Darja Semenistaja ML",
+        "model_prob": 0.5468,
+        "result": "LOSS"
+      }
+    },
     {
       "competition_id": "186919",
       "tour": "wta",
