@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T04:22:35+00:00",
+  "generated_at_utc": "2026-12-07T07:59:40+00:00",
   "season": 2026,
   "week": 13,
   "scheduled_games": [
@@ -78,7 +78,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-07T04:22:34.974278+00:00",
+    "checked_at_utc": "2026-12-07T07:59:39.947389+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -117,9 +117,9 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 13,
-    "input_rows": 25,
-    "published_rows": 19,
-    "source_current_team_verified": 19,
+    "input_rows": 26,
+    "published_rows": 20,
+    "source_current_team_verified": 20,
     "source_identity_unresolved_retained_unverified": 0,
     "removed_count": 6,
     "removed_by_market_reason": {
@@ -259,8 +259,8 @@
         "in_season_sim": 49,
         "prior_season_sim": 32,
         "blended_sim": 56,
-        "no_real_line_matched": 132,
-        "fixed_line_fallback_used": 132
+        "no_real_line_matched": 130,
+        "fixed_line_fallback_used": 130
       }
     },
     "sacks": {
@@ -297,7 +297,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 73,
+      "filtered_unsupported_no_line_yardage": 72,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -305,6 +305,504 @@
   },
   "note": "sacks eligibility is stats-based and cannot see injuries/inactives for the upcoming game. rushing_yards/receiving_yards always show a real projection for every eligible player at minimum; odds/book/fair_prob/value_edge/kelly_fraction/line/model_prob fields are only present when a real book line was actually matched for that player today -- otherwise the pick is the model's own projected_median/projected_mean/projected_low/projected_high, unagraded (no line to grade a bet against).",
   "picks": [
+    {
+      "market": "rushing_yards",
+      "player_id": "00-0036997",
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "opponent": "SEA",
+      "season": 2026,
+      "week": 13,
+      "line": 57.5,
+      "pick": "OVER 57.5",
+      "model_prob": 0.711,
+      "projected_median": 76.0,
+      "projected_mean": 78.3,
+      "projected_low": 40.0,
+      "projected_high": 120.0,
+      "games_played": 12,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.422,
+      "kelly_fraction": 0.25,
+      "whole_projection": 76,
+      "projection_reach_probability": 0.5024,
+      "projection_within_10_probability": 0.2457,
+      "nba_style_whole_mean_projection": 78,
+      "nba_style_reach_probability": 0.477,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 30,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": {
+          "yards": 65,
+          "probability": 0.6322,
+          "wilson_lower_95": 0.6242
+        },
+        "grid": [
+          {
+            "yards": 45,
+            "probability": 0.8561,
+            "wilson_lower_95": 0.8502
+          },
+          {
+            "yards": 50,
+            "probability": 0.801,
+            "wilson_lower_95": 0.7944
+          },
+          {
+            "yards": 55,
+            "probability": 0.7455,
+            "wilson_lower_95": 0.7383
+          },
+          {
+            "yards": 60,
+            "probability": 0.6905,
+            "wilson_lower_95": 0.6828
+          },
+          {
+            "yards": 65,
+            "probability": 0.6322,
+            "wilson_lower_95": 0.6242
+          },
+          {
+            "yards": 70,
+            "probability": 0.574,
+            "wilson_lower_95": 0.5658
+          },
+          {
+            "yards": 75,
+            "probability": 0.514,
+            "wilson_lower_95": 0.5058
+          },
+          {
+            "yards": 80,
+            "probability": 0.4565,
+            "wilson_lower_95": 0.4483
+          },
+          {
+            "yards": 85,
+            "probability": 0.3993,
+            "wilson_lower_95": 0.3913
+          },
+          {
+            "yards": 90,
+            "probability": 0.3447,
+            "wilson_lower_95": 0.3369
+          },
+          {
+            "yards": 95,
+            "probability": 0.2954,
+            "wilson_lower_95": 0.288
+          },
+          {
+            "yards": 100,
+            "probability": 0.2465,
+            "wilson_lower_95": 0.2395
+          },
+          {
+            "yards": 105,
+            "probability": 0.2026,
+            "wilson_lower_95": 0.1961
+          },
+          {
+            "yards": 110,
+            "probability": 0.1656,
+            "wilson_lower_95": 0.1596
+          },
+          {
+            "yards": 115,
+            "probability": 0.1335,
+            "wilson_lower_95": 0.128
+          },
+          {
+            "yards": 120,
+            "probability": 0.1041,
+            "wilson_lower_95": 0.0992
+          }
+        ]
+      },
+      "nfl_model_target": {
+        "yards": 65,
+        "probability": 0.6322,
+        "wilson_lower_95": 0.6242
+      },
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 57.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 18.5,
+      "kickoff_utc": "2026-12-08T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "receiving_yards",
+      "player_id": "00-0037247",
+      "player": "George Pickens",
+      "team": "DAL",
+      "opponent": "SEA",
+      "season": 2026,
+      "week": 13,
+      "line": 63.5,
+      "pick": "OVER 63.5",
+      "model_prob": 0.606,
+      "projected_median": 79.0,
+      "projected_mean": 87.3,
+      "projected_low": 20.0,
+      "projected_high": 166.0,
+      "games_played": 11,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.212,
+      "kelly_fraction": 0.1608,
+      "whole_projection": 79,
+      "projection_reach_probability": 0.5034,
+      "projection_within_10_probability": 0.1405,
+      "nba_style_whole_mean_projection": 87,
+      "nba_style_reach_probability": 0.4533,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 25,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": {
+          "yards": 60,
+          "probability": 0.6359,
+          "wilson_lower_95": 0.6279
+        },
+        "grid": [
+          {
+            "yards": 50,
+            "probability": 0.7053,
+            "wilson_lower_95": 0.6977
+          },
+          {
+            "yards": 55,
+            "probability": 0.6689,
+            "wilson_lower_95": 0.6611
+          },
+          {
+            "yards": 60,
+            "probability": 0.6359,
+            "wilson_lower_95": 0.6279
+          },
+          {
+            "yards": 65,
+            "probability": 0.5985,
+            "wilson_lower_95": 0.5904
+          },
+          {
+            "yards": 70,
+            "probability": 0.5674,
+            "wilson_lower_95": 0.5592
+          },
+          {
+            "yards": 75,
+            "probability": 0.5299,
+            "wilson_lower_95": 0.5217
+          },
+          {
+            "yards": 80,
+            "probability": 0.4975,
+            "wilson_lower_95": 0.4893
+          },
+          {
+            "yards": 85,
+            "probability": 0.4657,
+            "wilson_lower_95": 0.4575
+          },
+          {
+            "yards": 90,
+            "probability": 0.4331,
+            "wilson_lower_95": 0.425
+          },
+          {
+            "yards": 95,
+            "probability": 0.4015,
+            "wilson_lower_95": 0.3935
+          },
+          {
+            "yards": 100,
+            "probability": 0.3685,
+            "wilson_lower_95": 0.3606
+          },
+          {
+            "yards": 105,
+            "probability": 0.3383,
+            "wilson_lower_95": 0.3306
+          },
+          {
+            "yards": 110,
+            "probability": 0.3101,
+            "wilson_lower_95": 0.3025
+          },
+          {
+            "yards": 115,
+            "probability": 0.2844,
+            "wilson_lower_95": 0.277
+          },
+          {
+            "yards": 120,
+            "probability": 0.2595,
+            "wilson_lower_95": 0.2524
+          },
+          {
+            "yards": 125,
+            "probability": 0.2343,
+            "wilson_lower_95": 0.2274
+          },
+          {
+            "yards": 130,
+            "probability": 0.2124,
+            "wilson_lower_95": 0.2058
+          },
+          {
+            "yards": 135,
+            "probability": 0.1926,
+            "wilson_lower_95": 0.1862
+          },
+          {
+            "yards": 140,
+            "probability": 0.1746,
+            "wilson_lower_95": 0.1684
+          },
+          {
+            "yards": 145,
+            "probability": 0.1599,
+            "wilson_lower_95": 0.154
+          },
+          {
+            "yards": 150,
+            "probability": 0.1434,
+            "wilson_lower_95": 0.1377
+          },
+          {
+            "yards": 155,
+            "probability": 0.1283,
+            "wilson_lower_95": 0.1229
+          },
+          {
+            "yards": 160,
+            "probability": 0.1147,
+            "wilson_lower_95": 0.1096
+          },
+          {
+            "yards": 165,
+            "probability": 0.1021,
+            "wilson_lower_95": 0.0972
+          },
+          {
+            "yards": 170,
+            "probability": 0.0915,
+            "wilson_lower_95": 0.0869
+          }
+        ]
+      },
+      "nfl_model_target": {
+        "yards": 60,
+        "probability": 0.6359,
+        "wilson_lower_95": 0.6279
+      },
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 63.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 15.5,
+      "kickoff_utc": "2026-12-08T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "receiving_yards",
+      "player_id": "00-0036358",
+      "player": "CeeDee Lamb",
+      "team": "DAL",
+      "opponent": "SEA",
+      "season": 2026,
+      "week": 13,
+      "line": 82.5,
+      "pick": "OVER 82.5",
+      "model_prob": 0.55,
+      "projected_median": 88.0,
+      "projected_mean": 93.0,
+      "projected_low": 35.0,
+      "projected_high": 156.0,
+      "games_played": 12,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.1,
+      "kelly_fraction": 0.0415,
+      "whole_projection": 88,
+      "projection_reach_probability": 0.5061,
+      "projection_within_10_probability": 0.1724,
+      "nba_style_whole_mean_projection": 93,
+      "nba_style_reach_probability": 0.4647,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 25,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": {
+          "yards": 75,
+          "probability": 0.6159,
+          "wilson_lower_95": 0.6079
+        },
+        "grid": [
+          {
+            "yards": 55,
+            "probability": 0.7768,
+            "wilson_lower_95": 0.7699
+          },
+          {
+            "yards": 60,
+            "probability": 0.7353,
+            "wilson_lower_95": 0.728
+          },
+          {
+            "yards": 65,
+            "probability": 0.6984,
+            "wilson_lower_95": 0.6908
+          },
+          {
+            "yards": 70,
+            "probability": 0.6588,
+            "wilson_lower_95": 0.651
+          },
+          {
+            "yards": 75,
+            "probability": 0.6159,
+            "wilson_lower_95": 0.6079
+          },
+          {
+            "yards": 80,
+            "probability": 0.5738,
+            "wilson_lower_95": 0.5656
+          },
+          {
+            "yards": 85,
+            "probability": 0.5319,
+            "wilson_lower_95": 0.5237
+          },
+          {
+            "yards": 90,
+            "probability": 0.4881,
+            "wilson_lower_95": 0.4799
+          },
+          {
+            "yards": 95,
+            "probability": 0.4495,
+            "wilson_lower_95": 0.4413
+          },
+          {
+            "yards": 100,
+            "probability": 0.4088,
+            "wilson_lower_95": 0.4007
+          },
+          {
+            "yards": 105,
+            "probability": 0.3701,
+            "wilson_lower_95": 0.3622
+          },
+          {
+            "yards": 110,
+            "probability": 0.3323,
+            "wilson_lower_95": 0.3246
+          },
+          {
+            "yards": 115,
+            "probability": 0.3008,
+            "wilson_lower_95": 0.2933
+          },
+          {
+            "yards": 120,
+            "probability": 0.2695,
+            "wilson_lower_95": 0.2623
+          },
+          {
+            "yards": 125,
+            "probability": 0.2397,
+            "wilson_lower_95": 0.2327
+          },
+          {
+            "yards": 130,
+            "probability": 0.2119,
+            "wilson_lower_95": 0.2053
+          },
+          {
+            "yards": 135,
+            "probability": 0.1876,
+            "wilson_lower_95": 0.1813
+          },
+          {
+            "yards": 140,
+            "probability": 0.1646,
+            "wilson_lower_95": 0.1586
+          },
+          {
+            "yards": 145,
+            "probability": 0.1419,
+            "wilson_lower_95": 0.1363
+          },
+          {
+            "yards": 150,
+            "probability": 0.1232,
+            "wilson_lower_95": 0.1179
+          },
+          {
+            "yards": 155,
+            "probability": 0.1068,
+            "wilson_lower_95": 0.1018
+          },
+          {
+            "yards": 160,
+            "probability": 0.0914,
+            "wilson_lower_95": 0.0868
+          }
+        ]
+      },
+      "nfl_model_target": {
+        "yards": 75,
+        "probability": 0.6159,
+        "wilson_lower_95": 0.6079
+      },
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 82.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 5.5,
+      "kickoff_utc": "2026-12-08T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
     {
       "market": "anytime_touchdowns",
       "player_id": "00-0039165",
@@ -361,8 +859,8 @@
         "vacated_tgt": 0.06,
         "vacated_car": 0.04
       },
-      "fanduel_td_odds": -130,
-      "fanduel_td_implied": 0.565,
+      "fanduel_td_odds": -135,
+      "fanduel_td_implied": 0.574,
       "kickoff_utc": "2026-12-08T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -392,8 +890,8 @@
         "vacated_tgt": 0.09,
         "vacated_car": 0.4
       },
-      "fanduel_td_odds": -180,
-      "fanduel_td_implied": 0.643,
+      "fanduel_td_odds": -185,
+      "fanduel_td_implied": 0.649,
       "kickoff_utc": "2026-12-08T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -423,8 +921,8 @@
         "vacated_tgt": 0.06,
         "vacated_car": 0.04
       },
-      "fanduel_td_odds": 170,
-      "fanduel_td_implied": 0.37,
+      "fanduel_td_odds": 165,
+      "fanduel_td_implied": 0.377,
       "kickoff_utc": "2026-12-08T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -487,204 +985,6 @@
       },
       "fanduel_td_odds": 200,
       "fanduel_td_implied": 0.333,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "00-0039165",
-      "player": "Zach Charbonnet",
-      "team": "SEA",
-      "opponent": "DAL",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 68 yards",
-      "projected_median": 67.9,
-      "projected_mean": 67.9,
-      "projected_low": 17.9,
-      "projected_high": 159.0,
-      "games_played": 4,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 16.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 68,
-      "projection_reach_probability_measured": 0.517,
-      "safe_number": 42,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 79.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": -11.6,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "00-0036997",
-      "player": "Javonte Williams",
-      "team": "DAL",
-      "opponent": "SEA",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 56 yards",
-      "projected_median": 56.5,
-      "projected_mean": 56.5,
-      "projected_low": 14.9,
-      "projected_high": 132.2,
-      "games_played": 12,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 13.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 56,
-      "projection_reach_probability_measured": 0.517,
-      "safe_number": 35,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 57.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": -1.0,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "receiving_yards",
-      "player_id": "00-0038543",
-      "player": "Jaxon Smith-Njigba",
-      "team": "SEA",
-      "opponent": "DAL",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 87 yards",
-      "projected_median": 87.4,
-      "projected_mean": 87.4,
-      "projected_low": 2.3,
-      "projected_high": 225.7,
-      "games_played": 11,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 1.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 87,
-      "projection_reach_probability_measured": 0.615,
-      "safe_number": 67,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 113.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": -26.1,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "receiving_yards",
-      "player_id": "00-0036358",
-      "player": "CeeDee Lamb",
-      "team": "DAL",
-      "opponent": "SEA",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 77 yards",
-      "projected_median": 76.8,
-      "projected_mean": 76.8,
-      "projected_low": 2.0,
-      "projected_high": 198.2,
-      "games_played": 12,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 0.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 77,
-      "projection_reach_probability_measured": 0.615,
-      "safe_number": 59,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 82.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": -5.7,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "receiving_yards",
-      "player_id": "00-0037247",
-      "player": "George Pickens",
-      "team": "DAL",
-      "opponent": "SEA",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 68 yards",
-      "projected_median": 68.3,
-      "projected_mean": 68.3,
-      "projected_low": 1.8,
-      "projected_high": 176.4,
-      "games_played": 11,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "MEDIUM",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 0.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 68,
-      "projection_reach_probability_measured": 0.516,
-      "safe_number": 42,
-      "safe_number_probability": 0.757,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 63.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 4.8,
-      "kickoff_utc": "2026-12-08T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "receiving_yards",
-      "player_id": "2977187",
-      "player": "Cooper Kupp",
-      "team": "SEA",
-      "opponent": "DAL",
-      "season": 2026,
-      "week": 13,
-      "pick": "Projected 29 yards",
-      "projected_median": 29.1,
-      "projected_mean": 29.1,
-      "projected_low": 0.8,
-      "projected_high": 75.1,
-      "games_played": 27,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "MEDIUM",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 0.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 29,
-      "projection_reach_probability_measured": 0.519,
-      "safe_number": 13,
-      "safe_number_probability": 0.763,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 24.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 4.6,
       "kickoff_utc": "2026-12-08T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false

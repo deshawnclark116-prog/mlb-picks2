@@ -2,14 +2,14 @@
   "schema": "NFL_NUMERIC_PRECISION_FORWARD_GRADE_V1",
   "not_a_calibrated_betting_system": true,
   "summary": {
-    "n_firstseen": 83,
-    "n_graded": 78,
-    "n_unresolved": 5,
-    "n_graded_name_crosswalk": 29,
-    "mean_abs_error_yards": 24.692,
-    "observed_within_10_rate": 0.2564,
-    "predicted_within_10_mean": 0.3329,
-    "within_10_brier": 0.2127
+    "n_firstseen": 86,
+    "n_graded": 83,
+    "n_unresolved": 3,
+    "n_graded_name_crosswalk": 30,
+    "mean_abs_error_yards": 25.012,
+    "observed_within_10_rate": 0.253,
+    "predicted_within_10_mean": 0.3288,
+    "within_10_brier": 0.2105
   },
   "results": [
     {
@@ -1340,26 +1340,101 @@
     },
     {
       "key": "2026|13|2026-12-07T01:20:00Z|HOU|receiving_yards|00-0038618",
-      "result": "UNRESOLVED_ID_OR_MISSING_BOX",
-      "market": "receiving_yards"
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "Xavier Hutchinson",
+      "week": 13,
+      "actual": 83.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 28,
+      "abs_error": 55.0,
+      "within_10": 0,
+      "reach_own_projection": 1,
+      "p_within_10": 0.3895,
+      "p_reach": 0.5091,
+      "brier_within_10": 0.15171025000000002,
+      "brier_reach": 0.24098281
     },
     {
       "key": "2026|13|2026-12-07T01:20:00Z|PIT|rushing_yards|00-0037228",
+      "result": "GRADED",
+      "market": "rushing_yards",
+      "player": "Jaylen Warren",
+      "week": 13,
+      "actual": 63.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 67,
+      "abs_error": 4.0,
+      "within_10": 1,
+      "reach_own_projection": 0,
+      "p_within_10": 0.2443,
+      "p_reach": 0.5019,
+      "brier_within_10": 0.5710824900000001,
+      "brier_reach": 0.25190361
+    },
+    {
+      "key": "2026|13|2026-12-07T01:20:00Z|PIT|receiving_yards|4047650",
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "DK Metcalf",
+      "week": 13,
+      "actual": 59.0,
+      "identity_method": "UNIQUE_PLAYER_NAME_GAME_TEAM",
+      "forecast": 38,
+      "abs_error": 21.0,
+      "within_10": 0,
+      "reach_own_projection": 1,
+      "p_within_10": 0.2414,
+      "p_reach": 0.5005,
+      "brier_within_10": 0.05827396,
+      "brier_reach": 0.24950025000000006
+    },
+    {
+      "key": "2026|13|2026-12-07T01:20:00Z|PIT|receiving_yards|00-0041489",
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "Germie Bernard",
+      "week": 13,
+      "actual": 7.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 32,
+      "abs_error": 25.0,
+      "within_10": 0,
+      "reach_own_projection": 0,
+      "p_within_10": 0.2321,
+      "p_reach": 0.5037,
+      "brier_within_10": 0.05387041,
+      "brier_reach": 0.25371369000000005
+    },
+    {
+      "key": "2026|13|2026-12-07T01:20:00Z|HOU|receiving_yards|00-0036554",
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "Nico Collins",
+      "week": 13,
+      "actual": 15.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 60,
+      "abs_error": 45.0,
+      "within_10": 0,
+      "reach_own_projection": 0,
+      "p_within_10": 0.2189,
+      "p_reach": 0.503,
+      "brier_within_10": 0.04791721,
+      "brier_reach": 0.253009
+    },
+    {
+      "key": "2026|13|2026-12-08T01:15:00Z|DAL|rushing_yards|00-0036997",
       "result": "UNRESOLVED_ID_OR_MISSING_BOX",
       "market": "rushing_yards"
     },
     {
-      "key": "2026|13|2026-12-07T01:20:00Z|PIT|receiving_yards|4047650",
+      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0036358",
       "result": "UNRESOLVED_ID_OR_MISSING_BOX",
       "market": "receiving_yards"
     },
     {
-      "key": "2026|13|2026-12-07T01:20:00Z|PIT|receiving_yards|00-0041489",
-      "result": "UNRESOLVED_ID_OR_MISSING_BOX",
-      "market": "receiving_yards"
-    },
-    {
-      "key": "2026|13|2026-12-07T01:20:00Z|HOU|receiving_yards|00-0036554",
+      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0037247",
       "result": "UNRESOLVED_ID_OR_MISSING_BOX",
       "market": "receiving_yards"
     }
