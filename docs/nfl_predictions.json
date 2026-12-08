@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T02:55:35+00:00",
+  "generated_at_utc": "2026-12-08T03:47:54+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-08T02:55:35.010047+00:00",
+    "checked_at_utc": "2026-12-08T03:47:54.205824+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -98,13 +98,46 @@
     "schema": "NFL_SLEEPER_DAILY_INJURY_SNAPSHOT_V1",
     "source_status": "CAPTURED",
     "source": "https://api.sleeper.app/v1/players/nfl",
-    "captured_at_utc": "2026-12-06T21:16:33.967382+00:00",
+    "captured_at_utc": "2026-12-08T02:57:45.517036+00:00",
     "source_player_count": 12229,
-    "injured_player_count": 555,
-    "suppressed_current_out_or_ir": 0,
-    "uncertain_participation_picks": 0,
-    "suppressed": [],
-    "uncertainties": [],
+    "injured_player_count": 586,
+    "suppressed_current_out_or_ir": 1,
+    "uncertain_participation_picks": 4,
+    "suppressed": [
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "market": "rushing_yards",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-08T02:57:45.517036+00:00"
+      }
+    ],
+    "uncertainties": [
+      {
+        "player": "Andrew Van Ginkel",
+        "team": "MIN",
+        "market": "sacks",
+        "status": "questionable"
+      },
+      {
+        "player": "Chris Godwin Jr.",
+        "team": "TB",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      }
+    ],
     "source_does_not_verify_official_inactives": true,
     "source_status_reported_at_unknown": true,
     "no_numerical_model_change": true
@@ -122,16 +155,16 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 14,
-    "input_rows": 302,
-    "published_rows": 282,
-    "source_current_team_verified": 278,
+    "input_rows": 299,
+    "published_rows": 280,
+    "source_current_team_verified": 276,
     "source_identity_unresolved_retained_unverified": 4,
-    "removed_count": 20,
+    "removed_count": 19,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 4,
       "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 8,
-      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 2
+      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 1
     },
     "samples": [
       {
@@ -349,18 +382,6 @@
           "team": "TEN"
         },
         "latest_team_week": 13
-      },
-      {
-        "player": "Emanuel Wilson",
-        "team": "SEA",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 7,
-          "team": "SEA"
-        },
-        "latest_team_week": 12
       },
       {
         "player": "Dameon Pierce",
@@ -1265,8 +1286,8 @@
         "vacated_tgt": 0.02,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 290,
-      "fanduel_td_implied": 0.256,
+      "fanduel_td_odds": 280,
+      "fanduel_td_implied": 0.263,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2425,7 +2446,6 @@
       "unagraded": true,
       "confidence": "LOW",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 11.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -2434,6 +2454,9 @@
       "safe_number": 28,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 14.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": 33.3,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2557,9 +2580,9 @@
       "safe_number": 23,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 33.5,
+      "fanduel_line": 32.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 6.1,
+      "vs_fanduel": 7.1,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2899,6 +2922,9 @@
       "safe_number": 11,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3572,7 +3598,6 @@
       "unagraded": true,
       "confidence": "HIGH",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -3581,6 +3606,9 @@
       "safe_number": 57,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 89.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": -15.6,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3603,7 +3631,6 @@
       "unagraded": true,
       "confidence": "HIGH",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -3612,6 +3639,9 @@
       "safe_number": 15,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 45.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": -13.7,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3634,7 +3664,6 @@
       "unagraded": true,
       "confidence": "HIGH",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -3643,6 +3672,9 @@
       "safe_number": 25,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 41.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": 5.3,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4923,9 +4955,6 @@
         "wilson_lower_95": 0.6147
       },
       "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 43.5,
-      "fanduel_over_odds": -114,
-      "vs_fanduel": 66.5,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5021,9 +5050,6 @@
       },
       "nfl_model_target": null,
       "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 14.5,
-      "fanduel_over_odds": -114,
-      "vs_fanduel": 5.5,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5084,37 +5110,6 @@
         "vacated_tgt": 0.09,
         "vacated_car": 0.4
       },
-      "kickoff_utc": "2026-12-13T21:25:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0038543",
-      "player": "Jaxon Smith-Njigba",
-      "team": "SEA",
-      "opponent": "NYG",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.414,
-      "prob_over": 0.414,
-      "games_played": 28,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.44,
-        "rz_car_last3": 0.0,
-        "gl_car_last3": 0.0,
-        "rz_tgt_last3": 0.0,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.9,
-        "implied_team_total": null,
-        "vacated_tgt": 0.09,
-        "vacated_car": 0.4
-      },
-      "fanduel_td_odds": 210,
-      "fanduel_td_implied": 0.323,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5324,6 +5319,9 @@
       },
       "fanduel_td_odds": 240,
       "fanduel_td_implied": 0.294,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5671,6 +5669,9 @@
       "safe_number": 19,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6342,35 +6343,6 @@
       "projection_reach_probability_measured": 0.468,
       "safe_number": 10,
       "safe_number_probability": 0.782,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "kickoff_utc": "2026-12-15T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4038815",
-      "player": "Rico Dowdle",
-      "team": "PIT",
-      "opponent": "JAX",
-      "season": 2026,
-      "week": 14,
-      "pick": "Projected 19 yards",
-      "projected_median": 19.1,
-      "projected_mean": 19.1,
-      "projected_low": 5.0,
-      "projected_high": 44.6,
-      "games_played": 26,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "MEDIUM",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 4.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 19,
-      "projection_reach_probability_measured": 0.5,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
