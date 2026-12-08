@@ -1,6 +1,6 @@
 # HANDOFF: what this project is, what is done, what is not
 
-Last updated: 2026-12-02. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
+Last updated: 2026-12-08. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
 
 ## 1. What this is
 
@@ -42,15 +42,16 @@ Both repos are public, so GitHub Actions minutes are free.
 ### CBB (repo `mlb-picks2`): well calibrated on history, live record has gaps
 - **Model:** `CBB_HYBRID_V1` champion in `cbb_game_engine_v0.py` (on `main`): gradient boosting for margin, ridge for totals, special neutral-site handling.
 - **Live record:** saved first-seen picks live on branch **`cbb-forward-state`** under `cbb_forward/champion_v1/` (`originals/` = the pick, `grades/` = the result). A pick must be saved before tip to count.
-- **Evidence:**
-  - Older holdout (5,591 non-neutral games, 2025-26): calibrated at every level (e.g. 60-70% picks stated 65.1%, won 64.3%).
-  - This season (1,356 non-neutral games, model trained only on earlier seasons): also calibrated (60-70% stated 65.2%, won 65.4%).
-  - Live first-seen picks (184 graded): the 50-80% range stated 64.3% and won 56.9%. That gap is only about 1.6 standard errors, so it is **not proven**. Most of it sits in neutral-site games and road-team picks.
-  - **Neutral-site games are the one repeated soft spot**: this season 244 games stated 60.9%, won 57.0%.
-- **Versus DraftKings (148 graded games, lines pulled after the fact so probably closing lines):** winner picked 66.2% (model) vs 64.9% (book). The book's percentages scored slightly better. When the two disagreed on the winner, the model was right in 16 of 30. By underdog size: short underdogs (even to +149) won 12 of 16, +150 to +249 won 1 of 8. Small samples. Treat as a hypothesis, not a rule.
-- **Heavy favorites (80%+):** the model is accurate, but most are priced -800 or worse and many have no line at all. Break-even at -800 is about 89%.
+- **GRADING WARNING:** in grade files, `moneyline_home_correct` means "the model's pick was right", NOT "the home team won". Grading before Dec 8 read it the wrong way and flipped every road-team pick. Grade straight from `home_score`/`away_score`.
+- **Live record (corrected, 465 games, Nov 27 to Dec 6):** winner picked 337/465 (72.5%).
+  - By confidence (said vs won): 50-60% 55.6/52.1; **60-70% 65.0/54.7 (the weak spot, about 2 standard errors)**; 70-80% 74.7/72.4; 80-90% 85.1/86.1; 90%+ 97.2/94.1.
+  - Neutral sites are fine live (said 60.3%, won 64.8%).
+- **Live vs backtest:** re-running the model on the same 464 games gives almost the same numbers (same favorite in 98%, margins 0.4 points apart). The live pipeline is not the problem; the weakness is in the model.
+- **Backtests:** last season (5,591 games) was calibrated everywhere. This season, on fresh data (2,012 games), the 60-70% band drops off once both teams have 7+ games (said 65.0%, won 45.1% on 91 games).
+- **Close games:** when the projected margin is under 8 points, the model picks the right side only about 52% of the time.
+- **Versus DraftKings (389 games, lines pulled after the fact, probably closing):** DraftKings is better (winner 72.2% vs 67.1%; accuracy score 0.180 vs 0.203). When they disagreed on the winner, the model was right in only 26 of 72 (36%), down 10.7 units at 1 unit each. The only band where the model beat the book: 80-90% (model 85%, book 77%, won 86%, 77 games).
 - **Known gap:** the forward job saved **no picks for Dec 1** (saves jump from Nov 30 to Dec 2). Fix this first.
-- **Planned next:** (1) investigate neutral-site handling; (2) schedule the daily save from game times like the NBA watcher; (3) a daily "trust report" (stated vs actual by confidence level, with a neutral-site flag); (4) re-check calibration at about 300 graded live games, and only then consider shrinking mid-range picks toward 50% using live results only.
+- **Planned next:** (1) find out why 60-70% picks fail once teams have 7+ games (start with the in-season features); (2) schedule the daily save from game times like the NBA watcher; (3) a daily "trust report" (stated vs actual by confidence level, with a neutral-site flag); (4) re-check calibration at about 300 graded live games, and only then consider shrinking mid-range picks toward 50% using live results only.
 
 ### NFL (repo `mlb-picks2`): live, but the hit rate is only about 52%
 - **Live yardage model:** `nfl_yardage_v2x` (PR #203): XGBoost trained 2016+, uses injuries, practice status, teammates out and snaps. About 2% closer to actual yards than the previous model. Falls back to `nfl_yardage_v2`.
@@ -90,7 +91,7 @@ Run the test suites before shipping: `npm test` in `mlb-picks3` (253 JS tests pl
 ## 6. Prioritized to-do list
 
 1. **CBB:** fix the missing daily saves (Dec 1 has none); schedule the save from game times.
-2. **CBB:** investigate neutral-site calibration; add the daily trust report.
+2. **CBB:** fix the 60-70% band (fails once teams have 7+ games); add the daily trust report.
 3. **NBA:** grade V5 picks against actual results; check whether picks that are mostly threes are actually good; trace the one unmatched team.
 4. **NBA / CFB / NHL:** find out whether the two failing push checks pre-date the NBA changes.
 5. **CBB:** at about 300 graded live games, re-check the mid-range gap and decide whether to shrink.
@@ -103,6 +104,8 @@ Run the test suites before shipping: `npm test` in `mlb-picks3` (253 JS tests pl
 - Whether to track a "75-90% only" CBB line separately. The owner chose to wait.
 
 ## 8. Things that were claimed and then retracted (do not repeat)
+
+- CBB "short underdogs won 12 of 16", "road picks underperform" and "neutral sites are soft live" (Dec 2 to Dec 8): these came from the grading bug that flipped road-team picks. Corrected: model underdog picks won 26 of 72.
 
 - A "chance-of-playing" screen lifting the NFL hit rate from 55% to 63%: that came from one week of 94 players and does not hold (about +1 to +2 points at most).
 - NFL rushing "matchup" gains: they were the player's own efficiency; a random-opponent control showed no matchup effect.
