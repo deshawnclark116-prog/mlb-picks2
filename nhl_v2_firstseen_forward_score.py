@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
+import nhl_v2_ledger_segments as ledger_segments
 
 SCHEMA = "NHL_V2_FIRST_PREGAME_ACTUAL_SHOT_COUNT_GRADE_V1"
 HORIZONS = ("T24H", "T90", "T30")
@@ -180,9 +181,9 @@ def main():
     p.add_argument("--official-grade-ledger", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
-    forecasts = [json.loads(x) for x in args.forecast_ledger.read_text().splitlines()
+    forecasts = [json.loads(x) for x in ledger_segments.read_text(args.forecast_ledger).splitlines()
                  if x.strip()]
-    grades = [json.loads(x) for x in args.official_grade_ledger.read_text().splitlines()
+    grades = [json.loads(x) for x in ledger_segments.read_text(args.official_grade_ledger).splitlines()
               if x.strip()] if args.official_grade_ledger.exists() else []
     result = report(forecasts, grades)
     args.out.parent.mkdir(parents=True, exist_ok=True)

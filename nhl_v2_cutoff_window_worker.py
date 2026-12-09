@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from nhl_v2_secondary_cutoff_gate import NHL_SCHEDULE, load_json, upcoming, utc
+import nhl_v2_ledger_segments as ledger_segments
 
 BRANCH = "feature/nhl-v2-nfl-style-projection-board"
 HORIZONS = {1440: "T24H", 90: "T90", 30: "T30"}
@@ -48,7 +49,7 @@ def verify_original(original):
 
 def original_rows(original):
     p = original / "nhl_models/nhl_player_outcome_v2/phase1a_sog_forward/ledger.jsonl"
-    return [json.loads(v) for v in p.read_text().splitlines() if v.strip()]
+    return [json.loads(v) for v in ledger_segments.read_text(p).splitlines() if v.strip()]
 
 
 def git_push(original):
