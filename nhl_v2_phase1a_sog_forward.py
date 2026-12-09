@@ -24,7 +24,8 @@ from nhl_v2_phase1a_sog_quality import meaningful_mask
 
 REPO = Path(__file__).resolve().parent
 OUT = D.OUT
-LOCK = OUT / "phase1a_sog_engine_lock_v1_1.json"
+LOCK = OUT / "phase1a_sog_engine_lock_v1_2.json"
+LOCK_V1_1 = OUT / "phase1a_sog_engine_lock_v1_1.json"
 LOCK_V1_0 = OUT / "phase1a_sog_engine_lock.json"
 ENGINE_VERSION = "nhl-v2-sog-b2-1.1"
 FWD = OUT / "phase1a_sog_forward"
@@ -39,6 +40,9 @@ PREDICTIVE_KINDS = ("schedule", "summary", "timeonice")
 LOCK_CODE_FILES = ("nhl_v2_phase1a_sog_acquire.py", "nhl_v2_phase1a_sog_data.py", "nhl_v2_phase1a_sog_model.py", "nhl_v2_phase1a_sog_compare.py", "nhl_v2_phase1a_sog_quality.py",
                    "nhl_v2_phase1a_sog_forward.py", "nhl_v2_phase1a_sog_grade.py")
 GENESIS = "0" * 64
+# GitHub refuses any file over 100 MiB. A ledger is stored as its original file plus numbered
+# continuation segments (<stem>.part-0002<suffix>, ...); the hash chain runs unbroken across them.
+SEGMENT_MAX_BYTES = 95_000_000
 
 
 class LockError(RuntimeError):
@@ -71,10 +75,17 @@ class Ledger:
     def __init__(self, path=LEDGER):
         self.path = Path(path)
 
+    def segments(self):
+        """Existing ledger files in chain order: the original file, then numbered continuation segments."""
+        base = self.path
+        parts = sorted(base.parent.glob(base.stem + ".part-*" + base.suffix)) if base.parent.exists() else []
+        return ([base] if base.exists() else []) + parts
+
     def rows(self):
-        if not self.path.exists():
-            return []
-        return [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        out = []
+        for p in self.segments():
+            out.extend(json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip())
+        return out
 
     @staticmethod
     def row_hash(rec):
@@ -93,9 +104,14 @@ class Ledger:
         prev = rows[-1]["row_hash"] if rows else GENESIS
         rec = dict(rec, prev_hash=prev, seq=len(rows))
         rec["row_hash"] = self.row_hash(rec)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(canon(rec) + "\n")
+        line = canon(rec) + "\n"
+        segs = self.segments()
+        target = segs[-1] if segs else self.path
+        if target.exists() and target.stat().st_size + len(line.encode("utf-8")) > SEGMENT_MAX_BYTES:
+            target = self.path.parent / ("%s.part-%04d%s" % (self.path.stem, len(segs) + 1, self.path.suffix))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with open(target, "a", encoding="utf-8") as f:
+            f.write(line)
         return rec
 
     KEY_TYPES = ("FORECAST", "MISSED_CUTOFF", "MISSED_REVISED_CUTOFF", "INVALID_LATE", "SOURCE_INCOMPLETE_NO_FORECAST", "SOURCE_FETCH_FAILED_NO_FORECAST")
