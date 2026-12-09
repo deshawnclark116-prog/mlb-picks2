@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-09T00:01:00+00:00",
+  "generated_at_utc": "2026-12-09T00:58:10+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-09T00:00:59.855439+00:00",
+    "checked_at_utc": "2026-12-09T00:58:10.273947+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -98,13 +98,75 @@
     "schema": "NFL_SLEEPER_DAILY_INJURY_SNAPSHOT_V1",
     "source_status": "CAPTURED",
     "source": "https://api.sleeper.app/v1/players/nfl",
-    "captured_at_utc": "2026-12-08T02:57:45.517036+00:00",
+    "captured_at_utc": "2026-12-09T00:03:24.120636+00:00",
     "source_player_count": 12229,
-    "injured_player_count": 586,
-    "suppressed_current_out_or_ir": 0,
-    "uncertain_participation_picks": 0,
-    "suppressed": [],
-    "uncertainties": [],
+    "injured_player_count": 589,
+    "suppressed_current_out_or_ir": 6,
+    "uncertain_participation_picks": 3,
+    "suppressed": [
+      {
+        "player": "Blake Cashman",
+        "team": "MIN",
+        "market": "sacks",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      },
+      {
+        "player": "Danielle Hunter",
+        "team": "HOU",
+        "market": "sacks",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      },
+      {
+        "player": "Rico Dowdle",
+        "team": "PIT",
+        "market": "rushing_yards",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      },
+      {
+        "player": "Tee Higgins",
+        "team": "CIN",
+        "market": "receiving_yards",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "market": "receiving_yards",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "market": "anytime_touchdowns",
+        "injury_status": "out",
+        "snapshot_captured_at_utc": "2026-12-09T00:03:24.120636+00:00"
+      }
+    ],
+    "uncertainties": [
+      {
+        "player": "Chris Godwin Jr.",
+        "team": "TB",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "SF",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      }
+    ],
     "source_does_not_verify_official_inactives": true,
     "source_status_reported_at_unknown": true,
     "no_numerical_model_change": true
@@ -122,16 +184,16 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 14,
-    "input_rows": 310,
-    "published_rows": 274,
-    "source_current_team_verified": 270,
+    "input_rows": 304,
+    "published_rows": 273,
+    "source_current_team_verified": 269,
     "source_identity_unresolved_retained_unverified": 4,
-    "removed_count": 36,
+    "removed_count": 31,
     "removed_by_market_reason": {
-      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 11,
+      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 9,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 5,
-      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 13,
-      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 7
+      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 11,
+      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 6
     },
     "samples": [
       {
@@ -143,18 +205,6 @@
           "season": 2026,
           "week": 12,
           "team": "NE"
-        },
-        "latest_team_week": 13
-      },
-      {
-        "player": "Blake Cashman",
-        "team": "MIN",
-        "market": "sacks",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 11,
-          "team": "MIN"
         },
         "latest_team_week": 13
       },
@@ -215,18 +265,6 @@
           "season": 2026,
           "week": 12,
           "team": "WAS"
-        },
-        "latest_team_week": 13
-      },
-      {
-        "player": "Danielle Hunter",
-        "team": "HOU",
-        "market": "sacks",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 9,
-          "team": "HOU"
         },
         "latest_team_week": 13
       },
@@ -351,30 +389,6 @@
         "latest_team_week": 13
       },
       {
-        "player": "Tee Higgins",
-        "team": "CIN",
-        "market": "receiving_yards",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 11,
-          "team": "CIN"
-        },
-        "latest_team_week": 13
-      },
-      {
-        "player": "Deebo Samuel Sr.",
-        "team": "SF",
-        "market": "receiving_yards",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 12,
-          "team": "SF"
-        },
-        "latest_team_week": 13
-      },
-      {
         "player": "Parker Washington",
         "team": "JAX",
         "market": "receiving_yards",
@@ -493,6 +507,54 @@
           "team": "JAX"
         },
         "latest_team_week": 13
+      },
+      {
+        "player": "Bhayshul Tuten",
+        "team": "JAX",
+        "market": "anytime_touchdowns",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 11,
+          "team": "JAX"
+        },
+        "latest_team_week": 13
+      },
+      {
+        "player": "Brock Bowers",
+        "team": "LV",
+        "market": "anytime_touchdowns",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 10,
+          "team": "LV"
+        },
+        "latest_team_week": 12
+      },
+      {
+        "player": "Cam Skattebo",
+        "team": "NYG",
+        "market": "anytime_touchdowns",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 12,
+          "team": "NYG"
+        },
+        "latest_team_week": 13
+      },
+      {
+        "player": "Dameon Pierce",
+        "team": "PHI",
+        "market": "anytime_touchdowns",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 7,
+          "team": "PHI"
+        },
+        "latest_team_week": 13
       }
     ],
     "no_model_centers_or_probabilities_changed": true,
@@ -504,7 +566,7 @@
     "rushing_yards": {
       "eligible": 28,
       "platt": {
-        "a": 1.8970451148998277,
+        "a": 1.897045114899828,
         "b": 0.4009517949063066
       },
       "calibration_pool": {
@@ -531,8 +593,8 @@
     "receiving_yards": {
       "eligible": 55,
       "platt": {
-        "a": 1.4563871985235814,
-        "b": 0.09660948051968178
+        "a": 1.4563871985235817,
+        "b": 0.09660948051968177
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -560,7 +622,7 @@
       "eligible": 120,
       "platt": {
         "a": 0.9316829692058083,
-        "b": 0.048942352186701024
+        "b": 0.04894235218670102
       },
       "calibration_pool": {
         "policy": "growing",
@@ -3004,6 +3066,9 @@
       "safe_number": 11,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5039,6 +5104,9 @@
       },
       "fanduel_td_odds": 250,
       "fanduel_td_implied": 0.286,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5458,6 +5526,9 @@
       "safe_number": 19,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5568,8 +5639,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 120,
-      "fanduel_td_implied": 0.455,
+      "fanduel_td_odds": 115,
+      "fanduel_td_implied": 0.465,
       "kickoff_utc": "2026-12-14T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5971,8 +6042,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 330,
-      "fanduel_td_implied": 0.233,
+      "fanduel_td_odds": 340,
+      "fanduel_td_implied": 0.227,
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6149,35 +6220,6 @@
       "projection_reach_probability_measured": 0.468,
       "safe_number": 10,
       "safe_number_probability": 0.782,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "kickoff_utc": "2026-12-15T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4038815",
-      "player": "Rico Dowdle",
-      "team": "PIT",
-      "opponent": "JAX",
-      "season": 2026,
-      "week": 14,
-      "pick": "Projected 19 yards",
-      "projected_median": 19.1,
-      "projected_mean": 19.1,
-      "projected_low": 5.0,
-      "projected_high": 44.6,
-      "games_played": 26,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "MEDIUM",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 4.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 19,
-      "projection_reach_probability_measured": 0.5,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
