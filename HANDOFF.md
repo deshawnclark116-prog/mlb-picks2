@@ -1,6 +1,6 @@
 # HANDOFF: what this project is, what is done, what is not
 
-Last updated: 2026-12-08. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
+Last updated: 2026-12-09. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
 
 ## 1. What this is
 
@@ -19,7 +19,7 @@ Both repos are public, so GitHub Actions minutes are free.
 2. **NFL numbers are judged as hit or miss on the projected number.** No "safe numbers". The projection is either reached or it is not.
 3. **Only grade players who actually play.** The frontend does not show inactive players.
 4. **CBB: moneylines only.** No spreads, totals or props for now. The CBB model has no props.
-5. **NHL: hands off.** Do not run or edit the NHL forward routine. Read and grade only.
+5. **NHL:** the owner re-enabled the shot-count forecasts on Dec 8 after the fixes below. Do not change the frozen model itself.
 6. **Do not fabricate matchups.** Say what is known; show actual results.
 7. **Report honestly.** If a test does not hold up, say so. Several earlier claims were retracted (see section 8).
 8. Plain, simple language. Stop re-asking permission for obvious next steps.
@@ -62,8 +62,20 @@ Both repos are public, so GitHub Actions minutes are free.
 - **Open options:** paid player-tracking data (routes, separation, blocking); a probability-based top-four selector (the frontend currently can only rank picks that carry `nba_style_reach_probability`).
 - Research is in `research/nfl_intel/` (start with `AUDIT_AND_RESULTS.md`) and `research/nfl_model_tests/`.
 
-### NHL: paused
-Per the owner, do not run or edit the NHL forward routine. Shot-count V2 forecasts are paused.
+### NHL (shot counts): running again as of Dec 9, 2026
+- **Model:** NHL V2 "B2" shot-count engine on the research branch **`feature/nhl-v2-nfl-style-projection-board`** (never merge it into main). It makes frozen pregame forecasts at 24h, 90 min and 30 min before each game and writes them to a hash-chained ledger: `nhl_models/nhl_player_outcome_v2/phase1a_sog_forward/`. The collector workflow is `nhl_v2_prospective_delivery.yml` on main.
+- **Record (Nov, 81 games, ~15,000 graded predictions):** very well calibrated. Stated 1+ through 5+ shot chances matched actual rates within about 1 point. 2+ shots at 60-80% stated hit 68-81%.
+- **Why it stopped (Nov 14 to Dec 9) and what fixed it:**
+  1. The ledger file grew past GitHub's 100 MiB limit, so every forecast save was rejected. **Engine lock v1.2 (PR #210)** keeps `ledger.jsonl` untouched and writes new rows to `ledger.part-0002.jsonl`, `part-0003`, and so on. The hash chain is unbroken across them. Readers were updated in PR #209 (mlb-picks2) and PR #171 (mlb-picks3).
+  2. The NHL stats API began returning at most 100 rows per request, so the engine's completeness guard (correctly) refused every data window. **Engine lock v1.3 (PR #211)** fetches in pages of 100, each page stored and hashed; the guard is unchanged.
+  - Both lock re-issues are infrastructure-only: model files, science code, grader and protocol are byte-identical (the lock builders `nhl_v2_phase1a_sog_lock_v1_2.py` / `_v1_3.py` refuse otherwise). `python nhl_v2_phase1a_sog_forward.py verify` passed: lock ok, 26,826 rows, provenance audit clean.
+- **Confirmed working Dec 9:** 133 real forecasts saved at the 5:30, 6:00 and 6:30pm ET cutoffs, with no data failures.
+- **Site:** featured shot picks start at 2 shots (PR #170 in mlb-picks3); exactly-1-shot picks were crowding out everything else and stay on the full board only.
+- **Watch out:**
+  - Forecasts only count inside the cutoff windows; anything missed is recorded as `MISSED_CUTOFF` and never backfilled. Runs depend on GitHub triggers, which are sporadic.
+  - Column naming: in the engine's distribution summary, `p_ge[:,0]` is P(0+) = 1. Check which ledger field means which threshold before labelling numbers (an earlier manual run mislabelled 1+ as 2+).
+  - A manual model run outside the windows is possible (Dec 8, 8pm games), but it is unofficial and not graded.
+- **Other NHL feeds:** the daily classifier feed (`docs/nhl_predictions.json`) serves anytime points and moneyline; goalie saves fail their own gate and are not served. There is no goal-scorer model.
 
 ### MLB / CFB / soccer / tennis
 Not worked on in the latest sessions. Their workflows still exist in `.github/workflows/`.
