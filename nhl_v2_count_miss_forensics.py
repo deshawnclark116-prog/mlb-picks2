@@ -20,6 +20,7 @@ from pathlib import Path
 from statistics import mean
 
 from nhl_v2_firstseen_forward_score import first_pregame_pairs
+import nhl_v2_ledger_segments as ledger_segments
 
 SCHEMA = "NHL_V2_FIRST_PREGAME_COUNT_MISS_FORENSICS_V1"
 HORIZONS = ("T24H", "T90", "T30")
@@ -277,9 +278,9 @@ def main():
     p.add_argument("--official-grade-ledger",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args()
-    fc=[json.loads(line) for line in args.forecast_ledger.read_text().splitlines()
+    fc=[json.loads(line) for line in ledger_segments.read_text(args.forecast_ledger).splitlines()
         if line.strip()]
-    gr=[json.loads(line) for line in args.official_grade_ledger.read_text().splitlines()
+    gr=[json.loads(line) for line in ledger_segments.read_text(args.official_grade_ledger).splitlines()
         if line.strip()]
     res=investigate(fc,gr)
     args.out.parent.mkdir(parents=True,exist_ok=True)

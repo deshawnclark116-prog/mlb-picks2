@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from nhl_v2_secondary_cutoff_gate import NHL_SCHEDULE, load_json, utc
+import nhl_v2_ledger_segments as ledger_segments
 
 UTC=timezone.utc
 HORIZONS={"T24H":1440,"T90":90,"T30":30}
@@ -23,7 +24,7 @@ STATUS="NHL_V2_INDEPENDENT_SCHEDULE_CUTOFF_SLA_V1"
 
 
 def verify_ledger(path):
-    data=Path(path).read_bytes()
+    data=ledger_segments.read_bytes(path)
     prev="0"*64
     rows=[]
     for i,line in enumerate(data.decode("utf-8").splitlines()):

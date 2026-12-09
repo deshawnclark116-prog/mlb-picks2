@@ -15,6 +15,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import nhl_v2_ledger_segments as ledger_segments
 
 SCHEMA="NHL_V2_FIRST_PREGAME_DELIVERY_DIAGNOSTIC_V1"
 FAILURES=("MISSED_CUTOFF","MISSED_REVISED_CUTOFF","INVALID_LATE",
@@ -142,7 +143,7 @@ def main():
     p.add_argument("--out",required=True,type=Path)
     p.add_argument("--now",default=None)
     args=p.parse_args()
-    raw=args.ledger.read_bytes()
+    raw=ledger_segments.read_bytes(args.ledger)
     rows=[json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()]
     now=timestamp(args.now) if args.now else datetime.now(timezone.utc)
     report=analyze(rows,now)
