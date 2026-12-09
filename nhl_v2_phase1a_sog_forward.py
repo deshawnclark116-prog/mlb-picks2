@@ -8,6 +8,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import urllib.parse
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -24,7 +25,8 @@ from nhl_v2_phase1a_sog_quality import meaningful_mask
 
 REPO = Path(__file__).resolve().parent
 OUT = D.OUT
-LOCK = OUT / "phase1a_sog_engine_lock_v1_2.json"
+LOCK = OUT / "phase1a_sog_engine_lock_v1_3.json"
+LOCK_V1_2 = OUT / "phase1a_sog_engine_lock_v1_2.json"
 LOCK_V1_1 = OUT / "phase1a_sog_engine_lock_v1_1.json"
 LOCK_V1_0 = OUT / "phase1a_sog_engine_lock.json"
 ENGINE_VERSION = "nhl-v2-sog-b2-1.1"
@@ -245,6 +247,32 @@ def failed_entry(kind, url, window, status, error, **extra):
     return e
 
 
+STATS_PAGE = 100
+STATS_SORT = urllib.parse.quote('[{"property":"gameId","direction":"ASC"},{"property":"playerId","direction":"ASC"}]')
+
+
+def fetch_stats_paged(fetcher, url):
+    """NHL stats REST: since late 2026 the API returns at most 100 rows even for limit=-1. Fetch the whole
+    window in fixed-order pages of 100 and stitch them. Every page is a stored, hashed source. Returns
+    ({"data": rows, "total": reported_total}, [page metas]); the caller's completeness guard still applies."""
+    d, meta, raw = fetch_json(fetcher, url)
+    store_blob(raw, meta["sha256"])
+    if len(d["data"]) == d["total"]:
+        return d, [meta]
+    rows, metas, total = [], [], d["total"]
+    for start in range(0, max(int(total), 0), STATS_PAGE):
+        pu = url.replace("limit=-1", "limit=%d&start=%d" % (STATS_PAGE, start)) + "&sort=" + STATS_SORT
+        pd, pm, praw = fetch_json(fetcher, pu)
+        store_blob(praw, pm["sha256"])
+        if pd["total"] != total:
+            raise ValueError("stats total changed between pages: %s vs %s" % (pd["total"], total))
+        rows.extend(pd["data"]); metas.append(pm)
+    keys = [(r.get("gameId"), r.get("playerId")) for r in rows]
+    if len(set(keys)) != len(keys):
+        raise ValueError("duplicate rows across stats pages")
+    return {"data": rows, "total": total}, metas
+
+
 def live_season(fetcher, now, season=2026, lead_days=5):
     """All 2026 regular-season games known to the schedule (any state) + player rows of completed games.
     Returns (games, rows, sources, failures). Every predictive source is recorded with full retrieval provenance; failures are returned, never swallowed."""
@@ -281,17 +309,19 @@ def live_season(fetcher, now, season=2026, lead_days=5):
         for name, path in (("summary", "/skater/summary"), ("timeonice", "/skater/timeonice")):
             u = A.stats_url(path, lo, hi)
             try:
-                d, meta, raw = fetch_json(fetcher, u)
+                d, metas = fetch_stats_paged(fetcher, u)
             except Exception as e:                                              # noqa
                 failures.append(failed_entry(name, u, (lo, hi), "FETCH_FAILED", e)); ok = False; continue
-            store_blob(raw, meta["sha256"])
-            guard = bool(d["total"] < 10000 and len(d["data"]) == d["total"] and meta.get("http_status") == 200)
-            ent = source_entry(name, meta, (lo, hi), reported_total=d["total"], returned_rows=len(d["data"]))
+            page_ok = all(m.get("http_status") == 200 for m in metas)
+            guard = bool(d["total"] < 10000 and len(d["data"]) == d["total"] and page_ok)
+            for k, meta in enumerate(metas):
+                ent = source_entry(name, meta, (lo, hi), reported_total=d["total"], returned_rows=len(d["data"]), page=k + 1, pages=len(metas))
+                if not guard:
+                    ent["completeness_status"] = "INCOMPLETE"
+                    failures.append(dict(ent, error="guard failed: reported_total %s, returned_rows %s, http %s" % (d["total"], len(d["data"]), [m.get("http_status") for m in metas])))
+                sources.append(ent)
             if not guard:
-                ent["completeness_status"] = "INCOMPLETE"
-                failures.append(dict(ent, error="guard failed: reported_total %s, returned_rows %s, http %s" % (d["total"], len(d["data"]), meta.get("http_status"))))
                 ok = False
-            sources.append(ent)
             w[name] = d["data"]
         if not ok:
             continue
