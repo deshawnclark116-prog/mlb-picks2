@@ -452,3 +452,28 @@ def test_tampering_in_a_continuation_segment_breaks_the_chain(tmp_path, monkeypa
     import pytest
     with pytest.raises(F.LockError):
         led.verify()
+
+
+def test_stats_capped_at_100_rows_are_fetched_in_pages(monkeypatch):
+    total = 250
+    allrows = [{"gameId": 1 + i // 20, "playerId": 1000 + i} for i in range(total)]
+
+    def fake(fetcher, url):
+        if "limit=-1" in url:
+            return {"data": allrows[:100], "total": total}, {"sha256": "s0", "http_status": 200}, b"x"
+        start = int(url.split("start=")[1].split("&")[0])
+        assert "limit=100" in url and "sort=" in url
+        return {"data": allrows[start:start + 100], "total": total}, {"sha256": "s%d" % start, "http_status": 200}, b"x"
+    monkeypatch.setattr(F, "fetch_json", fake)
+    monkeypatch.setattr(F, "store_blob", lambda raw, sha, blobs=None: None)
+    d, metas = F.fetch_stats_paged(None, "https://api.nhle.com/stats/rest/en/skater/summary?isGame=true&limit=-1&cayenneExp=x")
+    assert d["total"] == total and d["data"] == allrows and len(metas) == 3
+
+
+def test_uncapped_stats_response_is_a_single_request(monkeypatch):
+    rows = [{"gameId": 1, "playerId": i} for i in range(40)]
+    calls = []
+    monkeypatch.setattr(F, "fetch_json", lambda f, u: (calls.append(u), ({"data": rows, "total": 40}, {"sha256": "a", "http_status": 200}, b"x"))[1])
+    monkeypatch.setattr(F, "store_blob", lambda raw, sha, blobs=None: None)
+    d, metas = F.fetch_stats_paged(None, "u?limit=-1")
+    assert d["data"] == rows and len(metas) == 1 and len(calls) == 1
