@@ -2,36 +2,31 @@
  "counts_by_state": {
   "DONE": 184,
   "FAILED": 14,
-  "MISSED_REAL_CUTOFF": 104,
-  "PLANNED": 158
+  "MISSED_REAL_CUTOFF": 105,
+  "PLANNED": 157
  },
- "last_invocation_utc": "2026-12-09T13:19:56.616540Z",
+ "last_invocation_utc": "2026-12-10T04:18:11.561303Z",
  "last_operational_event": {
-  "at": "2026-12-09T13:19:40.410992Z",
+  "at": "2026-12-10T04:18:11.557503Z",
+  "error": "MISSED_CUTOFF: overdue or failed ledger keys; never backfilled",
   "scheduler_version": "phase1e-scheduler-4",
-  "status": "OK",
+  "status": "FAILED",
   "summary": {
    "done": 0,
-   "expired": 0,
+   "expired": 1,
    "failed": 0,
    "missed": 0,
-   "now": "2026-12-09T13:19:40.076265Z",
+   "now": "2026-12-10T04:18:11.197220Z",
    "planned": 0,
    "started": 0,
-   "waiting": 158
+   "waiting": 157
   }
  },
- "last_schedule_probe_utc": "2026-12-09T13:19:40.076265Z",
+ "last_schedule_probe_utc": "2026-12-10T04:18:11.197220Z",
  "last_successful_provider_retrieval_utc": "2026-12-07T01:11:15.165103Z",
- "last_successful_schedule_capture_utc": "2026-12-09T13:19:40.076265Z",
+ "last_successful_schedule_capture_utc": "2026-12-10T04:18:11.197220Z",
  "last_successful_source_audit_utc": "2026-10-09T18:47:05.806073Z",
  "next_cutoffs": [
-  {
-   "cutoff": "2026-12-10T01:15:00.000000Z",
-   "key": "2026_14_MIN_NE|T24|2026-12-10T01:15:00.000000Z",
-   "kickoff": "2026-12-11T01:15:00.000000Z",
-   "state": "PLANNED"
-  },
   {
    "cutoff": "2026-12-10T23:45:00.000000Z",
    "key": "2026_14_MIN_NE|T90|2026-12-10T23:45:00.000000Z",
@@ -85,16 +80,22 @@
    "key": "2026_14_TEN_DET|T24|2026-12-12T18:00:00.000000Z",
    "kickoff": "2026-12-13T18:00:00.000000Z",
    "state": "PLANNED"
+  },
+  {
+   "cutoff": "2026-12-12T18:00:00.000000Z",
+   "key": "2026_14_KC_CIN|T24|2026-12-12T18:00:00.000000Z",
+   "kickoff": "2026-12-13T18:00:00.000000Z",
+   "state": "PLANNED"
   }
  ],
  "ops_version": "phase1e-ops-1",
  "planned_keys": 460,
- "prefit": "none_needed",
  "readiness": {
   "READY": false,
-  "checked_at": "2026-12-09T13:19:56.616540Z",
+  "checked_at": "2026-12-10T04:18:11.561303Z",
   "failing": [
-   "frozen_v2_ready"
+   "frozen_v2_ready",
+   "fresh_successful_schedule_capture"
   ]
  },
  "scheduler_version": "phase1e-scheduler-4"
