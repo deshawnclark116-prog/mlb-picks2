@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T08:15:33+00:00",
+  "generated_at_utc": "2026-12-10T08:50:44+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-10T08:15:32.803338+00:00",
+    "checked_at_utc": "2026-12-10T08:50:44.305941+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -595,7 +595,7 @@
     "rushing_yards": {
       "eligible": 28,
       "platt": {
-        "a": 1.897045114899828,
+        "a": 1.8970451148998277,
         "b": 0.4009517949063066
       },
       "calibration_pool": {
@@ -622,8 +622,8 @@
     "receiving_yards": {
       "eligible": 55,
       "platt": {
-        "a": 1.4563871985235817,
-        "b": 0.09660948051968177
+        "a": 1.4563871985235814,
+        "b": 0.09660948051968178
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -651,7 +651,7 @@
       "eligible": 120,
       "platt": {
         "a": 0.9316829692058083,
-        "b": 0.04894235218670102
+        "b": 0.048942352186701024
       },
       "calibration_pool": {
         "policy": "growing",
@@ -790,9 +790,9 @@
       "opponent": "MIN",
       "season": 2026,
       "week": 14,
-      "line": 27.5,
-      "pick": "OVER 27.5",
-      "model_prob": 0.726,
+      "line": 24.5,
+      "pick": "OVER 24.5",
+      "model_prob": 0.755,
       "projected_median": 49.0,
       "projected_mean": 56.4,
       "projected_low": 12.0,
@@ -802,7 +802,7 @@
       "odds": -113,
       "book": "fanduel",
       "fair_prob": 0.5,
-      "value_edge": 0.452,
+      "value_edge": 0.51,
       "kelly_fraction": 0.25,
       "whole_projection": 49,
       "projection_reach_probability": 0.511,
@@ -921,9 +921,9 @@
         "wilson_lower_95": 0.606
       },
       "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 27.5,
+      "fanduel_line": 24.5,
       "fanduel_over_odds": -113,
-      "vs_fanduel": 21.5,
+      "vs_fanduel": 24.5,
       "kickoff_utc": "2026-12-11T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -1178,6 +1178,89 @@
       "starter_verified": false
     },
     {
+      "market": "receiving_yards",
+      "player_id": "00-0040154",
+      "player": "Tai Felton",
+      "team": "MIN",
+      "opponent": "NE",
+      "season": 2026,
+      "week": 14,
+      "line": 9.5,
+      "pick": "OVER 9.5",
+      "model_prob": 0.537,
+      "projected_median": 11.0,
+      "projected_mean": 18.6,
+      "projected_low": 0.0,
+      "projected_high": 50.0,
+      "games_played": 8,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.074,
+      "kelly_fraction": 0.0138,
+      "whole_projection": 11,
+      "projection_reach_probability": 0.53,
+      "projection_within_10_probability": 0.4218,
+      "nba_style_whole_mean_projection": 19,
+      "nba_style_reach_probability": 0.3542,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 25,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 25,
+            "probability": 0.2477,
+            "wilson_lower_95": 0.2407
+          },
+          {
+            "yards": 30,
+            "probability": 0.2037,
+            "wilson_lower_95": 0.1972
+          },
+          {
+            "yards": 35,
+            "probability": 0.1712,
+            "wilson_lower_95": 0.1651
+          },
+          {
+            "yards": 40,
+            "probability": 0.1442,
+            "wilson_lower_95": 0.1385
+          },
+          {
+            "yards": 45,
+            "probability": 0.123,
+            "wilson_lower_95": 0.1177
+          },
+          {
+            "yards": 50,
+            "probability": 0.1034,
+            "wilson_lower_95": 0.0985
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 9.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 1.5,
+      "kickoff_utc": "2026-12-11T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
       "market": "rushing_yards",
       "player_id": "3042519",
       "player": "Aaron Jones Sr.",
@@ -1359,8 +1442,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 100,
-      "fanduel_td_implied": 0.5,
+      "fanduel_td_odds": -105,
+      "fanduel_td_implied": 0.512,
       "kickoff_utc": "2026-12-11T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -1421,8 +1504,8 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 125,
-      "fanduel_td_implied": 0.444,
+      "fanduel_td_odds": 110,
+      "fanduel_td_implied": 0.476,
       "kickoff_utc": "2026-12-11T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
