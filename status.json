@@ -1,91 +1,66 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 1054.51,
+  "gap_before_this_invocation_min": 960.23,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2026-12-11T01:58:03.341990Z",
+  "last_invocation_utc": "2026-12-11T17:58:17.341928Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
  "counts_by_horizon_and_status": {
   "T10": {
    "COMPLETE_VALID": 60,
-   "MISSED_HORIZON_CUTOFF": 429,
-   "OPEN": 42
+   "MISSED_HORIZON_CUTOFF": 430,
+   "OPEN": 49
   },
   "T2": {
    "COMPLETE_VALID": 97,
-   "MISSED_HORIZON_CUTOFF": 392,
-   "OPEN": 42
+   "MISSED_HORIZON_CUTOFF": 393,
+   "OPEN": 49
   },
   "T24H": {
-   "COMPLETE_VALID": 79,
-   "MISSED_HORIZON_CUTOFF": 414,
-   "OPEN": 38
+   "COMPLETE_VALID": 81,
+   "MISSED_HORIZON_CUTOFF": 415,
+   "OPEN": 43
   },
   "T30": {
    "COMPLETE_VALID": 79,
    "MISSED_HORIZON_CUTOFF": 411,
-   "OPEN": 41
+   "OPEN": 49
   },
   "T90": {
    "COMPLETE_VALID": 79,
    "MISSED_HORIZON_CUTOFF": 411,
-   "OPEN": 41
+   "OPEN": 49
   }
  },
- "distinct_game_dates_with_truth": 67,
- "groups_processed": 11,
+ "distinct_game_dates_with_truth": 68,
+ "groups_processed": 4,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
-  "delay_from_intended_slot_min": 3.57,
-  "intended_slot_utc": "2026-12-11T01:52:00.000000Z",
+  "delay_from_intended_slot_min": 6.15,
+  "intended_slot_utc": "2026-12-11T17:52:00.000000Z",
   "invoker": "primary",
-  "run_id": "48694026206",
+  "run_id": "48842031743",
   "scheduled_cron": "7,22,37,52 * * * *",
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2026-12-11T01:58:03.341987Z",
+ "last_invocation_utc": "2026-12-11T17:58:17.341921Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
   "blob_stored": false,
   "http_status": 200,
-  "n_games": 52,
+  "n_games": 49,
   "new_keys": 0,
-  "retrieval_completed_at": "2026-12-11T01:58:00.195921Z",
-  "retrieval_started_at": "2026-12-11T01:58:00.000162Z",
-  "schedule_sha256": "9cbbbdad190df9794af5c050a0d77a04482f983784e78806d79eb90e9cc77acb",
+  "retrieval_completed_at": "2026-12-11T17:58:14.406018Z",
+  "retrieval_started_at": "2026-12-11T17:58:14.128623Z",
+  "schedule_sha256": "143691a94c8d26d24e66448a58438e23ae637b9948771f4f4a14c85c9530da25",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
- "new_keys": 20,
+ "new_keys": 40,
  "next_planned_cutoffs": [
-  {
-   "cutoff": "2026-12-11T02:20:00.000000Z",
-   "horizon": "T10",
-   "key": "2026020509|T10|2026-12-11T02:30:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-11T02:28:00.000000Z",
-   "horizon": "T2",
-   "key": "2026020509|T2|2026-12-11T02:30:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-11T03:00:00.000000Z",
-   "horizon": "T24H",
-   "key": "2026020513|T24H|2026-12-12T03:00:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-11T18:00:00.000000Z",
-   "horizon": "T24H",
-   "key": "2026020514|T24H|2026-12-12T18:00:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-11T18:00:00.000000Z",
-   "horizon": "T24H",
-   "key": "2026020515|T24H|2026-12-12T18:00:00.000000Z"
-  },
   {
    "cutoff": "2026-12-11T20:30:00.000000Z",
    "horizon": "T24H",
@@ -110,11 +85,36 @@
    "cutoff": "2026-12-11T22:30:00.000000Z",
    "horizon": "T90",
    "key": "2026020512|T90|2026-12-12T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-11T23:30:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020510|T30|2026-12-12T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-11T23:30:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020511|T30|2026-12-12T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-11T23:30:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020512|T30|2026-12-12T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-11T23:50:00.000000Z",
+   "horizon": "T10",
+   "key": "2026020510|T10|2026-12-12T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-11T23:50:00.000000Z",
+   "horizon": "T10",
+   "key": "2026020511|T10|2026-12-12T00:00:00.000000Z"
   }
  ],
- "planned_keys": 2655,
- "postgame_captured_this_tick": 0,
- "postgame_truth_count": 479,
+ "planned_keys": 2695,
+ "postgame_captured_this_tick": 11,
+ "postgame_truth_count": 490,
  "protocol_version": "nhl-forward-capture-protocol-2",
  "readiness": {
   "READY": true,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 10072256
+ "state_blob_bytes": 10258486
 }
