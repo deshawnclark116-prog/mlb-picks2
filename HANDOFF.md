@@ -1,6 +1,6 @@
 # HANDOFF: what this project is, what is done, what is not
 
-Last updated: 2026-12-09. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
+Last updated: 2026-12-12. Written in plain language on purpose. If something breaks or a new person (or a new AI session) picks this up, start here.
 
 ## 1. What this is
 
@@ -69,10 +69,11 @@ Both repos are public, so GitHub Actions minutes are free.
   1. The ledger file grew past GitHub's 100 MiB limit, so every forecast save was rejected. **Engine lock v1.2 (PR #210)** keeps `ledger.jsonl` untouched and writes new rows to `ledger.part-0002.jsonl`, `part-0003`, and so on. The hash chain is unbroken across them. Readers were updated in PR #209 (mlb-picks2) and PR #171 (mlb-picks3).
   2. The NHL stats API began returning at most 100 rows per request, so the engine's completeness guard (correctly) refused every data window. **Engine lock v1.3 (PR #211)** fetches in pages of 100, each page stored and hashed; the guard is unchanged.
   - Both lock re-issues are infrastructure-only: model files, science code, grader and protocol are byte-identical (the lock builders `nhl_v2_phase1a_sog_lock_v1_2.py` / `_v1_3.py` refuse otherwise). `python nhl_v2_phase1a_sog_forward.py verify` passed: lock ok, 26,826 rows, provenance audit clean.
+- **Cutoff timer (PR #213, Dec 11):** `nhl_v2_cutoff_watch.yml` reads the NHL schedule and starts the collector about 10 minutes before every 24h/90min/30min cutoff, because GitHub's own schedule kept missing windows (Dec 11: the three 7pm games got no forecasts). Confirmed the same night: Kings @ Sharks got all three windows saved (44 forecasts each).
 - **Confirmed working Dec 9:** 133 real forecasts saved at the 5:30, 6:00 and 6:30pm ET cutoffs, with no data failures.
 - **Site:** featured shot picks start at 2 shots (PR #170 in mlb-picks3); exactly-1-shot picks were crowding out everything else and stay on the full board only.
 - **Watch out:**
-  - Forecasts only count inside the cutoff windows; anything missed is recorded as `MISSED_CUTOFF` and never backfilled. Runs depend on GitHub triggers, which are sporadic.
+  - Forecasts only count inside the cutoff windows; anything missed is recorded as `MISSED_CUTOFF` and never backfilled. Since PR #213 the cutoff timer starts runs; check its log for `NHL_CUTOFF_WATCH_PLAN` / `NHL_CUTOFF_WATCH_DISPATCH` if windows are missed.
   - Column naming: in the engine's distribution summary, `p_ge[:,0]` is P(0+) = 1. Check which ledger field means which threshold before labelling numbers (an earlier manual run mislabelled 1+ as 2+).
   - A manual model run outside the windows is possible (Dec 8, 8pm games), but it is unofficial and not graded.
 - **Other NHL feeds:** the daily classifier feed (`docs/nhl_predictions.json`) serves anytime points and moneyline; goalie saves fail their own gate and are not served. There is no goal-scorer model.
