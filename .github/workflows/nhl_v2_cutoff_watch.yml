@@ -1,0 +1,39 @@
+name: NHL V2 cutoff watch (starts the collector before every cutoff)
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_run:
+    workflows:
+      - All Sports Predictions
+    types: [completed]
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - nhl_v2_cutoff_watch.py
+      - tests/test_nhl_v2_cutoff_watch.py
+      - .github/workflows/nhl_v2_cutoff_watch.yml
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: nhl-v2-cutoff-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install -q pytest
+          python -m pytest -q tests/test_nhl_v2_cutoff_watch.py
+      - name: Wait for each NHL cutoff and start the collector about 10 minutes before
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u nhl_v2_cutoff_watch.py
