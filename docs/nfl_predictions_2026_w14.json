@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T06:39:28+00:00",
+  "generated_at_utc": "2026-12-13T06:50:50+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-13T06:39:27.748717+00:00",
+    "checked_at_utc": "2026-12-13T06:50:50.100296+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -577,7 +577,7 @@
     "rushing_yards": {
       "eligible": 28,
       "platt": {
-        "a": 1.897045114899828,
+        "a": 1.8970451148998277,
         "b": 0.4009517949063066
       },
       "calibration_pool": {
@@ -604,8 +604,8 @@
     "receiving_yards": {
       "eligible": 55,
       "platt": {
-        "a": 1.4563871985235817,
-        "b": 0.09660948051968177
+        "a": 1.4563871985235814,
+        "b": 0.09660948051968178
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -633,7 +633,7 @@
       "eligible": 120,
       "platt": {
         "a": 0.9316829692058083,
-        "b": 0.04894235218670102
+        "b": 0.048942352186701024
       },
       "calibration_pool": {
         "policy": "growing",
@@ -888,9 +888,9 @@
       "opponent": "TEN",
       "season": 2026,
       "week": 14,
-      "line": 91.5,
-      "pick": "OVER 91.5",
-      "model_prob": 0.755,
+      "line": 90.5,
+      "pick": "OVER 90.5",
+      "model_prob": 0.763,
       "projected_median": 117.0,
       "projected_mean": 122.7,
       "projected_low": 72.0,
@@ -900,7 +900,7 @@
       "odds": -113,
       "book": "fanduel",
       "fair_prob": 0.5,
-      "value_edge": 0.51,
+      "value_edge": 0.526,
       "kelly_fraction": 0.25,
       "whole_projection": 117,
       "projection_reach_probability": 0.5064,
@@ -1318,6 +1318,94 @@
       "starter_verified": false
     },
     {
+      "market": "rushing_yards",
+      "player_id": "4430871",
+      "player": "Sean Tucker",
+      "team": "TB",
+      "opponent": "BAL",
+      "season": 2026,
+      "week": 14,
+      "line": 7.5,
+      "pick": "OVER 7.5",
+      "model_prob": 0.714,
+      "projected_median": 15.0,
+      "projected_mean": 24.4,
+      "projected_low": 2.0,
+      "projected_high": 60.0,
+      "games_played": 17,
+      "model_source": "blended_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.428,
+      "kelly_fraction": 0.25,
+      "whole_projection": 15,
+      "projection_reach_probability": 0.5169,
+      "projection_within_10_probability": 0.4864,
+      "nba_style_whole_mean_projection": 24,
+      "nba_style_reach_probability": 0.3506,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 30,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 30,
+            "probability": 0.2923,
+            "wilson_lower_95": 0.2849
+          },
+          {
+            "yards": 35,
+            "probability": 0.2562,
+            "wilson_lower_95": 0.2491
+          },
+          {
+            "yards": 40,
+            "probability": 0.2318,
+            "wilson_lower_95": 0.2249
+          },
+          {
+            "yards": 45,
+            "probability": 0.2102,
+            "wilson_lower_95": 0.2036
+          },
+          {
+            "yards": 50,
+            "probability": 0.1788,
+            "wilson_lower_95": 0.1726
+          },
+          {
+            "yards": 55,
+            "probability": 0.1371,
+            "wilson_lower_95": 0.1315
+          },
+          {
+            "yards": 60,
+            "probability": 0.102,
+            "wilson_lower_95": 0.0971
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 7.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 7.5,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
       "market": "receiving_yards",
       "player_id": "00-0037238",
       "player": "Drake London",
@@ -1464,94 +1552,6 @@
       "fanduel_line": 56.5,
       "fanduel_over_odds": -113,
       "vs_fanduel": 19.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4430871",
-      "player": "Sean Tucker",
-      "team": "TB",
-      "opponent": "BAL",
-      "season": 2026,
-      "week": 14,
-      "line": 8.5,
-      "pick": "OVER 8.5",
-      "model_prob": 0.684,
-      "projected_median": 15.0,
-      "projected_mean": 24.4,
-      "projected_low": 2.0,
-      "projected_high": 60.0,
-      "games_played": 17,
-      "model_source": "blended_sim",
-      "odds": -102,
-      "book": "fanduel",
-      "fair_prob": 0.4761,
-      "value_edge": 0.4365,
-      "kelly_fraction": 0.25,
-      "whole_projection": 15,
-      "projection_reach_probability": 0.5169,
-      "projection_within_10_probability": 0.4864,
-      "nba_style_whole_mean_projection": 24,
-      "nba_style_reach_probability": 0.3506,
-      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
-      "projection_simulation_n": 10000,
-      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
-      "nfl_model_target_grid": {
-        "schema": "nfl_meaningful_yardage_targets_v1",
-        "simulation_n": 10000,
-        "minimum_absolute_yards": 30,
-        "minimum_relative_mean_fraction": 0.55,
-        "required_wilson_lower_95": 0.6,
-        "grid_step_yards": 5,
-        "conditional_on_modeled_opportunities": true,
-        "forward_calibrated": false,
-        "official_active_status_verified": false,
-        "chosen_target": null,
-        "grid": [
-          {
-            "yards": 30,
-            "probability": 0.2923,
-            "wilson_lower_95": 0.2849
-          },
-          {
-            "yards": 35,
-            "probability": 0.2562,
-            "wilson_lower_95": 0.2491
-          },
-          {
-            "yards": 40,
-            "probability": 0.2318,
-            "wilson_lower_95": 0.2249
-          },
-          {
-            "yards": 45,
-            "probability": 0.2102,
-            "wilson_lower_95": 0.2036
-          },
-          {
-            "yards": 50,
-            "probability": 0.1788,
-            "wilson_lower_95": 0.1726
-          },
-          {
-            "yards": 55,
-            "probability": 0.1371,
-            "wilson_lower_95": 0.1315
-          },
-          {
-            "yards": 60,
-            "probability": 0.102,
-            "wilson_lower_95": 0.0971
-          }
-        ]
-      },
-      "nfl_model_target": null,
-      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 7.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 7.5,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3662,6 +3662,124 @@
       "starter_verified": false
     },
     {
+      "market": "rushing_yards",
+      "player_id": "4038441",
+      "player": "Justice Hill",
+      "team": "BAL",
+      "opponent": "TB",
+      "season": 2026,
+      "week": 14,
+      "line": 18.5,
+      "pick": "OVER 18.5",
+      "model_prob": 0.586,
+      "projected_median": 25.0,
+      "projected_mean": 37.7,
+      "projected_low": 4.0,
+      "projected_high": 88.0,
+      "games_played": 16,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.172,
+      "kelly_fraction": 0.1182,
+      "whole_projection": 25,
+      "projection_reach_probability": 0.504,
+      "projection_within_10_probability": 0.2478,
+      "nba_style_whole_mean_projection": 38,
+      "nba_style_reach_probability": 0.3822,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 30,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 30,
+            "probability": 0.447,
+            "wilson_lower_95": 0.4388
+          },
+          {
+            "yards": 35,
+            "probability": 0.4067,
+            "wilson_lower_95": 0.3986
+          },
+          {
+            "yards": 40,
+            "probability": 0.3688,
+            "wilson_lower_95": 0.3609
+          },
+          {
+            "yards": 45,
+            "probability": 0.3324,
+            "wilson_lower_95": 0.3247
+          },
+          {
+            "yards": 50,
+            "probability": 0.2972,
+            "wilson_lower_95": 0.2897
+          },
+          {
+            "yards": 55,
+            "probability": 0.2652,
+            "wilson_lower_95": 0.258
+          },
+          {
+            "yards": 60,
+            "probability": 0.2357,
+            "wilson_lower_95": 0.2288
+          },
+          {
+            "yards": 65,
+            "probability": 0.2131,
+            "wilson_lower_95": 0.2064
+          },
+          {
+            "yards": 70,
+            "probability": 0.1856,
+            "wilson_lower_95": 0.1793
+          },
+          {
+            "yards": 75,
+            "probability": 0.1561,
+            "wilson_lower_95": 0.1502
+          },
+          {
+            "yards": 80,
+            "probability": 0.1347,
+            "wilson_lower_95": 0.1292
+          },
+          {
+            "yards": 85,
+            "probability": 0.1165,
+            "wilson_lower_95": 0.1113
+          },
+          {
+            "yards": 90,
+            "probability": 0.0961,
+            "wilson_lower_95": 0.0914
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 18.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 6.5,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
       "market": "receiving_yards",
       "player_id": "4430834",
       "player": "Jalen McMillan",
@@ -4266,124 +4384,6 @@
       "fanduel_line": 3.5,
       "fanduel_over_odds": -113,
       "vs_fanduel": 0.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4038441",
-      "player": "Justice Hill",
-      "team": "BAL",
-      "opponent": "TB",
-      "season": 2026,
-      "week": 14,
-      "line": 19.5,
-      "pick": "OVER 19.5",
-      "model_prob": 0.568,
-      "projected_median": 25.0,
-      "projected_mean": 37.7,
-      "projected_low": 4.0,
-      "projected_high": 88.0,
-      "games_played": 16,
-      "model_source": "in_season_sim",
-      "odds": -113,
-      "book": "fanduel",
-      "fair_prob": 0.5,
-      "value_edge": 0.136,
-      "kelly_fraction": 0.0798,
-      "whole_projection": 25,
-      "projection_reach_probability": 0.504,
-      "projection_within_10_probability": 0.2478,
-      "nba_style_whole_mean_projection": 38,
-      "nba_style_reach_probability": 0.3822,
-      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
-      "projection_simulation_n": 10000,
-      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
-      "nfl_model_target_grid": {
-        "schema": "nfl_meaningful_yardage_targets_v1",
-        "simulation_n": 10000,
-        "minimum_absolute_yards": 30,
-        "minimum_relative_mean_fraction": 0.55,
-        "required_wilson_lower_95": 0.6,
-        "grid_step_yards": 5,
-        "conditional_on_modeled_opportunities": true,
-        "forward_calibrated": false,
-        "official_active_status_verified": false,
-        "chosen_target": null,
-        "grid": [
-          {
-            "yards": 30,
-            "probability": 0.447,
-            "wilson_lower_95": 0.4388
-          },
-          {
-            "yards": 35,
-            "probability": 0.4067,
-            "wilson_lower_95": 0.3986
-          },
-          {
-            "yards": 40,
-            "probability": 0.3688,
-            "wilson_lower_95": 0.3609
-          },
-          {
-            "yards": 45,
-            "probability": 0.3324,
-            "wilson_lower_95": 0.3247
-          },
-          {
-            "yards": 50,
-            "probability": 0.2972,
-            "wilson_lower_95": 0.2897
-          },
-          {
-            "yards": 55,
-            "probability": 0.2652,
-            "wilson_lower_95": 0.258
-          },
-          {
-            "yards": 60,
-            "probability": 0.2357,
-            "wilson_lower_95": 0.2288
-          },
-          {
-            "yards": 65,
-            "probability": 0.2131,
-            "wilson_lower_95": 0.2064
-          },
-          {
-            "yards": 70,
-            "probability": 0.1856,
-            "wilson_lower_95": 0.1793
-          },
-          {
-            "yards": 75,
-            "probability": 0.1561,
-            "wilson_lower_95": 0.1502
-          },
-          {
-            "yards": 80,
-            "probability": 0.1347,
-            "wilson_lower_95": 0.1292
-          },
-          {
-            "yards": 85,
-            "probability": 0.1165,
-            "wilson_lower_95": 0.1113
-          },
-          {
-            "yards": 90,
-            "probability": 0.0961,
-            "wilson_lower_95": 0.0914
-          }
-        ]
-      },
-      "nfl_model_target": null,
-      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 18.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 6.5,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7983,9 +7983,9 @@
       "opponent": "SF",
       "season": 2026,
       "week": 14,
-      "line": 23.5,
-      "pick": "OVER 23.5",
-      "model_prob": 0.87,
+      "line": 22.5,
+      "pick": "OVER 22.5",
+      "model_prob": 0.876,
       "projected_median": 49.0,
       "projected_mean": 47.9,
       "projected_low": 19.0,
@@ -7995,7 +7995,7 @@
       "odds": -113,
       "book": "fanduel",
       "fair_prob": 0.5,
-      "value_edge": 0.74,
+      "value_edge": 0.752,
       "kelly_fraction": 0.25,
       "whole_projection": 49,
       "projection_reach_probability": 0.5152,
