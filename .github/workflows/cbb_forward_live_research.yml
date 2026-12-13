@@ -2,7 +2,7 @@ name: CBB Hybrid V1 champion full-slate capture and grading
 on:
   push:
     branches: [main]
-    paths: ['cbb_game_engine_v0.py', 'cbb_forward_receipts.py', 'cbb_closegame_shadow.py', '.github/workflows/cbb_forward_live_research.yml']
+    paths: ['cbb_game_engine_v0.py', 'cbb_forward_receipts.py', '.github/workflows/cbb_forward_live_research.yml']
   schedule:
     - cron: '17 1,13,19,23 * 10,11,12,1,2,3,4 *'
   workflow_dispatch: {}
@@ -96,15 +96,6 @@ jobs:
             --receipts /tmp/cbb-state/cbb_forward/champion_v1/originals \
             --official-schedule /tmp/cbb_data/mbb_schedule_2027.parquet \
             --out-root /tmp/cbb-state/cbb_forward/champion_v1/grades
-          python "$GITHUB_WORKSPACE/cbb_closegame_shadow.py" derive \
-            --originals /tmp/cbb-state/cbb_forward/champion_v1/originals \
-            --out-root /tmp/cbb-state/cbb_forward/closegame_shadow_v1/originals
-          python "$GITHUB_WORKSPACE/cbb_closegame_shadow.py" grade \
-            --shadow /tmp/cbb-state/cbb_forward/closegame_shadow_v1/originals \
-            --champion-grades /tmp/cbb-state/cbb_forward/champion_v1/grades \
-            --out-root /tmp/cbb-state/cbb_forward/closegame_shadow_v1/grades
-          python "$GITHUB_WORKSPACE/cbb_closegame_shadow.py" report \
-            --grades /tmp/cbb-state/cbb_forward/closegame_shadow_v1/grades
           cd /tmp/cbb-state
           git add cbb_forward
           if git diff --cached --quiet; then
