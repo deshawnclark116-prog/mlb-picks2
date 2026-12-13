@@ -2,8 +2,8 @@
   "all_nfl_games_scanned": true,
   "board_source": "docs/nfl_phase1_shadow.json",
   "detection_rule": "No QB with p_active >=.50 OR two QB passing medians >=10 yards; operational heuristic, not calibrated probabilities",
-  "flagged_team_horizons": 2,
-  "generated_at_utc": "2026-12-12T19:36:49.447085+00:00",
+  "flagged_team_horizons": 3,
+  "generated_at_utc": "2026-12-13T07:09:21.189645+00:00",
   "official_bets_created": 0,
   "original_forecasts_not_changed": true,
   "research_only": true,
@@ -60,8 +60,32 @@
       "reason": "Source-certified starter role required before treating player medians as actionable",
       "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
       "team": "PHI"
+    },
+    {
+      "automatic_starter_selection": false,
+      "flags": [
+        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
+      ],
+      "game_id": "2026_14_LA_SF",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-13T21:25:00.000000Z",
+      "quarterbacks": [
+        {
+          "p_active": 0.968,
+          "pass_yds_median": 152.0,
+          "player": "brock purdy"
+        },
+        {
+          "p_active": 0.7067,
+          "pass_yds_median": 43.0,
+          "player": "mac jones"
+        }
+      ],
+      "reason": "Source-certified starter role required before treating player medians as actionable",
+      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
+      "team": "SF"
     }
   ],
   "schema": "NFL_V2_ALL_GAMES_QB_ROLE_CONTRADICTIONS_V1",
-  "teams_horizons_with_qb_projections": 18
+  "teams_horizons_with_qb_projections": 24
 }
