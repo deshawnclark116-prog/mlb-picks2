@@ -1,6 +1,6 @@
 {
  "READY": false,
- "checked_at": "2026-12-12T22:08:57.462488Z",
+ "checked_at": "2026-12-13T01:32:16.378459Z",
  "checks": [
   {
    "detail": {
@@ -30,7 +30,6 @@
   {
    "detail": {
     "future_prefit_not_due": [
-     "2026-wk15",
      "2026-wk16",
      "2026-wk17",
      "2026-wk18"
@@ -38,7 +37,8 @@
     "n_upcoming_games": 7239,
     "prefit_lookahead_days": 5,
     "prefit_required_now": [
-     "2026-wk14"
+     "2026-wk14",
+     "2026-wk15"
     ]
    },
    "name": "schedule_resolvable",
@@ -57,9 +57,9 @@
      ]
     },
     "2026-wk15": {
-     "informational": true,
-     "ok": null,
-     "status": "future_prefit_not_due"
+     "ok": false,
+     "reason": "no prefit artifact",
+     "status": "prefit_required_now"
     },
     "2026-wk16": {
      "informational": true,
@@ -78,7 +78,7 @@
     }
    },
    "name": "prefit_artifacts_verified",
-   "ok": true
+   "ok": false
   },
   {
    "detail": null,
@@ -98,22 +98,23 @@
   },
   {
    "detail": {
-    "at": "2026-12-12T22:08:40.473004Z",
+    "at": "2026-12-13T01:32:16.375394Z",
+    "error": "MISSED_CUTOFF: overdue or failed ledger keys; never backfilled",
     "scheduler_version": "phase1e-scheduler-4",
-    "status": "OK",
+    "status": "FAILED",
     "summary": {
      "done": 0,
-     "expired": 0,
+     "expired": 1,
      "failed": 0,
      "missed": 0,
-     "now": "2026-12-12T22:08:40.133942Z",
+     "now": "2026-12-13T01:32:16.150541Z",
      "planned": 0,
      "started": 0,
-     "waiting": 144
+     "waiting": 143
     }
    },
    "name": "fresh_successful_schedule_capture",
-   "ok": true
+   "ok": false
   }
  ],
  "note": "readiness is operational only; R11 (simulation N) remains a BLOCKER and nothing here is freeze evidence",
