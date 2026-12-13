@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T10:06:36+00:00",
+  "generated_at_utc": "2026-12-13T13:40:44+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-13T10:06:35.979444+00:00",
+    "checked_at_utc": "2026-12-13T13:40:43.382853+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -195,14 +195,14 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 14,
-    "input_rows": 316,
+    "input_rows": 317,
     "published_rows": 280,
     "source_current_team_verified": 274,
     "source_identity_unresolved_retained_unverified": 6,
-    "removed_count": 36,
+    "removed_count": 37,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 10,
-      "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 7,
+      "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 8,
       "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 12,
       "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 7
     },
@@ -360,6 +360,18 @@
           "season": 2026,
           "week": 11,
           "team": "JAX"
+        },
+        "latest_team_week": 13
+      },
+      {
+        "player": "Salvon Ahmed",
+        "team": "CHI",
+        "market": "rushing_yards",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 12,
+          "team": "CHI"
         },
         "latest_team_week": 13
       },
@@ -554,18 +566,6 @@
           "team": "TEN"
         },
         "latest_team_week": 13
-      },
-      {
-        "player": "Tee Higgins",
-        "team": "CIN",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 11,
-          "team": "CIN"
-        },
-        "latest_team_week": 13
       }
     ],
     "no_model_centers_or_probabilities_changed": true,
@@ -597,8 +597,8 @@
         "in_season_sim": 22,
         "prior_season_sim": 28,
         "blended_sim": 46,
-        "no_real_line_matched": 46,
-        "fixed_line_fallback_used": 46
+        "no_real_line_matched": 47,
+        "fixed_line_fallback_used": 47
       }
     },
     "receiving_yards": {
@@ -663,7 +663,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 69,
+      "filtered_unsupported_no_line_yardage": 68,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -876,187 +876,6 @@
       "fanduel_line": 3.5,
       "fanduel_over_odds": -113,
       "vs_fanduel": 7.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "00-0039139",
-      "player": "Jahmyr Gibbs",
-      "team": "DET",
-      "opponent": "TEN",
-      "season": 2026,
-      "week": 14,
-      "line": 90.5,
-      "pick": "OVER 90.5",
-      "model_prob": 0.763,
-      "projected_median": 117.0,
-      "projected_mean": 122.7,
-      "projected_low": 72.0,
-      "projected_high": 180.10000000000036,
-      "games_played": 12,
-      "model_source": "in_season_sim",
-      "odds": -113,
-      "book": "fanduel",
-      "fair_prob": 0.5,
-      "value_edge": 0.526,
-      "kelly_fraction": 0.25,
-      "whole_projection": 117,
-      "projection_reach_probability": 0.5064,
-      "projection_within_10_probability": 0.1981,
-      "nba_style_whole_mean_projection": 123,
-      "nba_style_reach_probability": 0.4516,
-      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
-      "projection_simulation_n": 10000,
-      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
-      "nfl_model_target_grid": {
-        "schema": "nfl_meaningful_yardage_targets_v1",
-        "simulation_n": 10000,
-        "minimum_absolute_yards": 30,
-        "minimum_relative_mean_fraction": 0.55,
-        "required_wilson_lower_95": 0.6,
-        "grid_step_yards": 5,
-        "conditional_on_modeled_opportunities": true,
-        "forward_calibrated": false,
-        "official_active_status_verified": false,
-        "chosen_target": {
-          "yards": 105,
-          "probability": 0.6249,
-          "wilson_lower_95": 0.6169
-        },
-        "grid": [
-          {
-            "yards": 70,
-            "probability": 0.9145,
-            "wilson_lower_95": 0.9098
-          },
-          {
-            "yards": 75,
-            "probability": 0.8855,
-            "wilson_lower_95": 0.8802
-          },
-          {
-            "yards": 80,
-            "probability": 0.8523,
-            "wilson_lower_95": 0.8464
-          },
-          {
-            "yards": 85,
-            "probability": 0.8147,
-            "wilson_lower_95": 0.8082
-          },
-          {
-            "yards": 90,
-            "probability": 0.7728,
-            "wilson_lower_95": 0.7658
-          },
-          {
-            "yards": 95,
-            "probability": 0.7254,
-            "wilson_lower_95": 0.718
-          },
-          {
-            "yards": 100,
-            "probability": 0.6759,
-            "wilson_lower_95": 0.6682
-          },
-          {
-            "yards": 105,
-            "probability": 0.6249,
-            "wilson_lower_95": 0.6169
-          },
-          {
-            "yards": 110,
-            "probability": 0.5743,
-            "wilson_lower_95": 0.5661
-          },
-          {
-            "yards": 115,
-            "probability": 0.525,
-            "wilson_lower_95": 0.5168
-          },
-          {
-            "yards": 120,
-            "probability": 0.4798,
-            "wilson_lower_95": 0.4716
-          },
-          {
-            "yards": 125,
-            "probability": 0.4322,
-            "wilson_lower_95": 0.4241
-          },
-          {
-            "yards": 130,
-            "probability": 0.3887,
-            "wilson_lower_95": 0.3807
-          },
-          {
-            "yards": 135,
-            "probability": 0.3446,
-            "wilson_lower_95": 0.3368
-          },
-          {
-            "yards": 140,
-            "probability": 0.3077,
-            "wilson_lower_95": 0.3002
-          },
-          {
-            "yards": 145,
-            "probability": 0.2701,
-            "wilson_lower_95": 0.2629
-          },
-          {
-            "yards": 150,
-            "probability": 0.2418,
-            "wilson_lower_95": 0.2348
-          },
-          {
-            "yards": 155,
-            "probability": 0.2118,
-            "wilson_lower_95": 0.2052
-          },
-          {
-            "yards": 160,
-            "probability": 0.1859,
-            "wilson_lower_95": 0.1796
-          },
-          {
-            "yards": 165,
-            "probability": 0.1627,
-            "wilson_lower_95": 0.1567
-          },
-          {
-            "yards": 170,
-            "probability": 0.1394,
-            "wilson_lower_95": 0.1338
-          },
-          {
-            "yards": 175,
-            "probability": 0.1185,
-            "wilson_lower_95": 0.1133
-          },
-          {
-            "yards": 180,
-            "probability": 0.103,
-            "wilson_lower_95": 0.0981
-          },
-          {
-            "yards": 185,
-            "probability": 0.0881,
-            "wilson_lower_95": 0.0835
-          }
-        ]
-      },
-      "nfl_model_target": {
-        "yards": 105,
-        "probability": 0.6249,
-        "wilson_lower_95": 0.6169
-      },
-      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 90.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 26.5,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5017,8 +4836,6 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -600,
-      "fanduel_td_implied": 0.857,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5262,37 +5079,6 @@
       "fanduel_line": 12.5,
       "fanduel_over_odds": -113,
       "vs_fanduel": 6.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0036555",
-      "player": "Chuba Hubbard",
-      "team": "CAR",
-      "opponent": "NO",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.522,
-      "prob_over": 0.522,
-      "games_played": 27,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 1.07,
-        "rz_car_last3": 5.33,
-        "gl_car_last3": 2.33,
-        "rz_tgt_last3": 0.67,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.93,
-        "implied_team_total": 25.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": -185,
-      "fanduel_td_implied": 0.649,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5587,6 +5373,37 @@
       "starter_verified": false
     },
     {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0036555",
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "opponent": "NO",
+      "season": 2026,
+      "week": 14,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.5194,
+      "prob_over": 0.5194,
+      "games_played": 27,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 1.07,
+        "rz_car_last3": 5.33,
+        "gl_car_last3": 2.33,
+        "rz_tgt_last3": 0.67,
+        "ez_tgt_last3": 0.0,
+        "def_rz_td_pg": 1.93,
+        "implied_team_total": 25.0,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": -195,
+      "fanduel_td_implied": 0.661,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
       "market": "receiving_yards",
       "player_id": "00-0040735",
       "player": "Luther Burden III",
@@ -5757,8 +5574,6 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -110,
-      "fanduel_td_implied": 0.524,
       "game_day_availability_uncertain": true,
       "game_day_availability_source": "Sleeper current player injury snapshot",
       "game_day_availability_reported_status": "questionable",
@@ -5883,162 +5698,6 @@
       "starter_verified": false
     },
     {
-      "market": "receiving_yards",
-      "player_id": "00-0036963",
-      "player": "Amon-Ra St. Brown",
-      "team": "DET",
-      "opponent": "TEN",
-      "season": 2026,
-      "week": 14,
-      "line": 83.5,
-      "pick": "OVER 83.5",
-      "model_prob": 0.508,
-      "projected_median": 84.0,
-      "projected_mean": 87.6,
-      "projected_low": 40.0,
-      "projected_high": 139.0,
-      "games_played": 12,
-      "model_source": "in_season_sim",
-      "odds": -113,
-      "book": "fanduel",
-      "fair_prob": 0.5,
-      "value_edge": 0.016,
-      "kelly_fraction": 0.0,
-      "whole_projection": 84,
-      "projection_reach_probability": 0.5082,
-      "projection_within_10_probability": 0.2151,
-      "nba_style_whole_mean_projection": 88,
-      "nba_style_reach_probability": 0.4682,
-      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
-      "projection_simulation_n": 10000,
-      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
-      "nfl_model_target_grid": {
-        "schema": "nfl_meaningful_yardage_targets_v1",
-        "simulation_n": 10000,
-        "minimum_absolute_yards": 25,
-        "minimum_relative_mean_fraction": 0.55,
-        "required_wilson_lower_95": 0.6,
-        "grid_step_yards": 5,
-        "conditional_on_modeled_opportunities": true,
-        "forward_calibrated": false,
-        "official_active_status_verified": false,
-        "chosen_target": {
-          "yards": 70,
-          "probability": 0.6515,
-          "wilson_lower_95": 0.6436
-        },
-        "grid": [
-          {
-            "yards": 50,
-            "probability": 0.8296,
-            "wilson_lower_95": 0.8233
-          },
-          {
-            "yards": 55,
-            "probability": 0.7885,
-            "wilson_lower_95": 0.7817
-          },
-          {
-            "yards": 60,
-            "probability": 0.747,
-            "wilson_lower_95": 0.7398
-          },
-          {
-            "yards": 65,
-            "probability": 0.6998,
-            "wilson_lower_95": 0.6922
-          },
-          {
-            "yards": 70,
-            "probability": 0.6515,
-            "wilson_lower_95": 0.6436
-          },
-          {
-            "yards": 75,
-            "probability": 0.6013,
-            "wilson_lower_95": 0.5932
-          },
-          {
-            "yards": 80,
-            "probability": 0.5502,
-            "wilson_lower_95": 0.542
-          },
-          {
-            "yards": 85,
-            "probability": 0.4986,
-            "wilson_lower_95": 0.4904
-          },
-          {
-            "yards": 90,
-            "probability": 0.4482,
-            "wilson_lower_95": 0.44
-          },
-          {
-            "yards": 95,
-            "probability": 0.3972,
-            "wilson_lower_95": 0.3892
-          },
-          {
-            "yards": 100,
-            "probability": 0.3495,
-            "wilson_lower_95": 0.3417
-          },
-          {
-            "yards": 105,
-            "probability": 0.3096,
-            "wilson_lower_95": 0.302
-          },
-          {
-            "yards": 110,
-            "probability": 0.2693,
-            "wilson_lower_95": 0.2621
-          },
-          {
-            "yards": 115,
-            "probability": 0.2319,
-            "wilson_lower_95": 0.225
-          },
-          {
-            "yards": 120,
-            "probability": 0.2006,
-            "wilson_lower_95": 0.1941
-          },
-          {
-            "yards": 125,
-            "probability": 0.1713,
-            "wilson_lower_95": 0.1652
-          },
-          {
-            "yards": 130,
-            "probability": 0.1431,
-            "wilson_lower_95": 0.1374
-          },
-          {
-            "yards": 135,
-            "probability": 0.1193,
-            "wilson_lower_95": 0.1141
-          },
-          {
-            "yards": 140,
-            "probability": 0.0993,
-            "wilson_lower_95": 0.0945
-          }
-        ]
-      },
-      "nfl_model_target": {
-        "yards": 70,
-        "probability": 0.6515,
-        "wilson_lower_95": 0.6436
-      },
-      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 83.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 0.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
       "market": "anytime_touchdowns",
       "player_id": "00-0032764",
       "player": "Derrick Henry",
@@ -6125,8 +5784,8 @@
         "vacated_tgt": 0.02,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -180,
-      "fanduel_td_implied": 0.643,
+      "fanduel_td_odds": -185,
+      "fanduel_td_implied": 0.649,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6156,8 +5815,39 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -115,
-      "fanduel_td_implied": 0.535,
+      "fanduel_td_odds": -240,
+      "fanduel_td_implied": 0.706,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0034844",
+      "player": "Saquon Barkley",
+      "team": "PHI",
+      "opponent": "IND",
+      "season": 2026,
+      "week": 14,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.4652,
+      "prob_over": 0.4652,
+      "games_played": 26,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.42,
+        "rz_car_last3": 1.0,
+        "gl_car_last3": 0.33,
+        "rz_tgt_last3": 0.0,
+        "ez_tgt_last3": 0.0,
+        "def_rz_td_pg": 1.65,
+        "implied_team_total": 22.75,
+        "vacated_tgt": 0.04,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 100,
+      "fanduel_td_implied": 0.5,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6187,8 +5877,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -130,
-      "fanduel_td_implied": 0.565,
+      "fanduel_td_odds": -160,
+      "fanduel_td_implied": 0.615,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6249,8 +5939,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 185,
-      "fanduel_td_implied": 0.351,
+      "fanduel_td_odds": 180,
+      "fanduel_td_implied": 0.357,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6280,8 +5970,8 @@
         "vacated_tgt": 0.09,
         "vacated_car": 0.05
       },
-      "fanduel_td_odds": -150,
-      "fanduel_td_implied": 0.6,
+      "fanduel_td_odds": -155,
+      "fanduel_td_implied": 0.608,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6319,37 +6009,6 @@
     },
     {
       "market": "anytime_touchdowns",
-      "player_id": "00-0034844",
-      "player": "Saquon Barkley",
-      "team": "PHI",
-      "opponent": "IND",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4242,
-      "prob_over": 0.4242,
-      "games_played": 26,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.42,
-        "rz_car_last3": 1.0,
-        "gl_car_last3": 0.33,
-        "rz_tgt_last3": 0.0,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.65,
-        "implied_team_total": 22.5,
-        "vacated_tgt": 0.04,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": 100,
-      "fanduel_td_implied": 0.5,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
       "player_id": "00-0038542",
       "player": "Bijan Robinson",
       "team": "ATL",
@@ -6373,8 +6032,8 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.13
       },
-      "fanduel_td_odds": -110,
-      "fanduel_td_implied": 0.524,
+      "fanduel_td_odds": -120,
+      "fanduel_td_implied": 0.545,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6404,8 +6063,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 105,
-      "fanduel_td_implied": 0.488,
+      "fanduel_td_odds": 100,
+      "fanduel_td_implied": 0.5,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6431,7 +6090,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.96,
-        "implied_team_total": 20.0,
+        "implied_team_total": 19.75,
         "vacated_tgt": 0.01,
         "vacated_car": 0.17
       },
@@ -6505,6 +6164,37 @@
     },
     {
       "market": "anytime_touchdowns",
+      "player_id": "00-0036912",
+      "player": "DeVonta Smith",
+      "team": "PHI",
+      "opponent": "IND",
+      "season": 2026,
+      "week": 14,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.3811,
+      "prob_over": 0.3811,
+      "games_played": 24,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.31,
+        "rz_car_last3": 0.0,
+        "gl_car_last3": 0.0,
+        "rz_tgt_last3": 0.67,
+        "ez_tgt_last3": 1.0,
+        "def_rz_td_pg": 1.65,
+        "implied_team_total": 22.75,
+        "vacated_tgt": 0.04,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 140,
+      "fanduel_td_implied": 0.417,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
       "player_id": "00-0039065",
       "player": "Sam LaPorta",
       "team": "DET",
@@ -6528,8 +6218,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 180,
-      "fanduel_td_implied": 0.357,
+      "fanduel_td_odds": 160,
+      "fanduel_td_implied": 0.385,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6544,8 +6234,8 @@
       "week": 14,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3798,
-      "prob_over": 0.3798,
+      "model_prob": 0.375,
+      "prob_over": 0.375,
       "games_played": 22,
       "model_source": "v4_context",
       "td_context": {
@@ -6555,43 +6245,12 @@
         "rz_tgt_last3": 1.0,
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.93,
-        "implied_team_total": 25.5,
+        "implied_team_total": 25.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": 200,
       "fanduel_td_implied": 0.333,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0036912",
-      "player": "DeVonta Smith",
-      "team": "PHI",
-      "opponent": "IND",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3765,
-      "prob_over": 0.3765,
-      "games_played": 24,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.31,
-        "rz_car_last3": 0.0,
-        "gl_car_last3": 0.0,
-        "rz_tgt_last3": 0.67,
-        "ez_tgt_last3": 1.0,
-        "def_rz_td_pg": 1.65,
-        "implied_team_total": 22.5,
-        "vacated_tgt": 0.04,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": 140,
-      "fanduel_td_implied": 0.417,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6621,8 +6280,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 145,
-      "fanduel_td_implied": 0.408,
+      "fanduel_td_odds": 150,
+      "fanduel_td_implied": 0.4,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6668,8 +6327,8 @@
       "week": 14,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3714,
-      "prob_over": 0.3714,
+      "model_prob": 0.3666,
+      "prob_over": 0.3666,
       "games_played": 29,
       "model_source": "v4_context",
       "td_context": {
@@ -6679,7 +6338,7 @@
         "rz_tgt_last3": 1.67,
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.93,
-        "implied_team_total": 25.5,
+        "implied_team_total": 25.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -6776,39 +6435,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 230,
-      "fanduel_td_implied": 0.303,
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0036973",
-      "player": "Travis Etienne",
-      "team": "NO",
-      "opponent": "CAR",
-      "season": 2026,
-      "week": 14,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3156,
-      "prob_over": 0.3156,
-      "games_played": 24,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.76,
-        "rz_car_last3": 3.67,
-        "gl_car_last3": 2.33,
-        "rz_tgt_last3": 0.33,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 2.03,
-        "implied_team_total": 20.0,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.11
-      },
-      "fanduel_td_odds": 180,
-      "fanduel_td_implied": 0.357,
+      "fanduel_td_odds": 220,
+      "fanduel_td_implied": 0.312,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6838,8 +6466,39 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.13
       },
-      "fanduel_td_odds": 260,
-      "fanduel_td_implied": 0.278,
+      "fanduel_td_odds": 250,
+      "fanduel_td_implied": 0.286,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0036973",
+      "player": "Travis Etienne",
+      "team": "NO",
+      "opponent": "CAR",
+      "season": 2026,
+      "week": 14,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.3134,
+      "prob_over": 0.3134,
+      "games_played": 24,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.76,
+        "rz_car_last3": 3.67,
+        "gl_car_last3": 2.33,
+        "rz_tgt_last3": 0.33,
+        "ez_tgt_last3": 0.0,
+        "def_rz_td_pg": 2.03,
+        "implied_team_total": 19.5,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.11
+      },
+      "fanduel_td_odds": 175,
+      "fanduel_td_implied": 0.364,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6869,8 +6528,8 @@
         "vacated_tgt": 0.21,
         "vacated_car": 0.61
       },
-      "fanduel_td_odds": 470,
-      "fanduel_td_implied": 0.175,
+      "fanduel_td_odds": 480,
+      "fanduel_td_implied": 0.172,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6931,8 +6590,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 270,
-      "fanduel_td_implied": 0.27,
+      "fanduel_td_odds": 260,
+      "fanduel_td_implied": 0.278,
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6964,6 +6623,71 @@
       },
       "fanduel_td_odds": 230,
       "fanduel_td_implied": 0.303,
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "rushing_yards",
+      "player_id": "00-0039139",
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "opponent": "TEN",
+      "season": 2026,
+      "week": 14,
+      "pick": "Projected 84 yards",
+      "projected_median": 84.2,
+      "projected_mean": 84.2,
+      "projected_low": 22.1,
+      "projected_high": 196.9,
+      "games_played": 12,
+      "model_source": "v2_context",
+      "unagraded": true,
+      "confidence": "HIGH",
+      "confidence_basis": "projection_tightness",
+      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
+      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
+      "safe_line_90": 21.5,
+      "yardage_model_version": "nfl_yardage_v2x",
+      "whole_projection_measured": 84,
+      "projection_reach_probability_measured": 0.467,
+      "safe_number": 58,
+      "safe_number_probability": 0.757,
+      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "rushing_yards",
+      "player_id": "4259545",
+      "player": "D'Andre Swift",
+      "team": "CHI",
+      "opponent": "MIA",
+      "season": 2026,
+      "week": 14,
+      "pick": "Projected 50 yards",
+      "projected_median": 50.1,
+      "projected_mean": 50.1,
+      "projected_low": 13.2,
+      "projected_high": 117.3,
+      "games_played": 26,
+      "model_source": "v2_context",
+      "unagraded": true,
+      "confidence": "HIGH",
+      "confidence_basis": "projection_tightness",
+      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
+      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
+      "safe_line_90": 12.5,
+      "yardage_model_version": "nfl_yardage_v2x",
+      "whole_projection_measured": 50,
+      "projection_reach_probability_measured": 0.517,
+      "safe_number": 31,
+      "safe_number_probability": 0.76,
+      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-13T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7179,10 +6903,10 @@
       "season": 2026,
       "week": 14,
       "pick": "Projected 22 yards",
-      "projected_median": 21.9,
-      "projected_mean": 21.9,
-      "projected_low": 5.8,
-      "projected_high": 51.2,
+      "projected_median": 21.6,
+      "projected_mean": 21.6,
+      "projected_low": 5.7,
+      "projected_high": 50.4,
       "games_played": 13,
       "model_source": "v2_context",
       "unagraded": true,
@@ -7192,7 +6916,7 @@
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 4.5,
       "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 22,
+      "whole_projection_measured": 21,
       "projection_reach_probability_measured": 0.468,
       "safe_number": 10,
       "safe_number_probability": 0.782,
@@ -9561,8 +9285,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -175,
-      "fanduel_td_implied": 0.636,
+      "fanduel_td_odds": -170,
+      "fanduel_td_implied": 0.63,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -9592,8 +9316,8 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.17
       },
-      "fanduel_td_odds": -150,
-      "fanduel_td_implied": 0.6,
+      "fanduel_td_odds": -145,
+      "fanduel_td_implied": 0.592,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -9623,8 +9347,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 140,
-      "fanduel_td_implied": 0.417,
+      "fanduel_td_odds": 145,
+      "fanduel_td_implied": 0.408,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -9654,8 +9378,8 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.17
       },
-      "fanduel_td_odds": -120,
-      "fanduel_td_implied": 0.545,
+      "fanduel_td_odds": -115,
+      "fanduel_td_implied": 0.535,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -9685,8 +9409,8 @@
         "vacated_tgt": 0.04,
         "vacated_car": 0.17
       },
-      "fanduel_td_odds": 175,
-      "fanduel_td_implied": 0.364,
+      "fanduel_td_odds": 180,
+      "fanduel_td_implied": 0.357,
       "kickoff_utc": "2026-12-13T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -10516,7 +10240,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 2.1,
-        "implied_team_total": 26.5,
+        "implied_team_total": 27.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -10697,8 +10421,8 @@
       "week": 14,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4666,
-      "prob_over": 0.4666,
+      "model_prob": 0.4863,
+      "prob_over": 0.4863,
       "games_played": 19,
       "model_source": "v4_context",
       "td_context": {
@@ -10708,7 +10432,7 @@
         "rz_tgt_last3": 1.33,
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 1.72,
-        "implied_team_total": 24.0,
+        "implied_team_total": 24.5,
         "vacated_tgt": 0.01,
         "vacated_car": 0.0
       },
@@ -10731,8 +10455,8 @@
       "week": 14,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3404,
-      "prob_over": 0.3404,
+      "model_prob": 0.3496,
+      "prob_over": 0.3496,
       "games_played": 22,
       "model_source": "v4_context",
       "td_context": {
@@ -10742,12 +10466,12 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 1.72,
-        "implied_team_total": 24.0,
+        "implied_team_total": 24.5,
         "vacated_tgt": 0.01,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 105,
-      "fanduel_td_implied": 0.488,
+      "fanduel_td_odds": 110,
+      "fanduel_td_implied": 0.476,
       "kickoff_utc": "2026-12-14T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -10773,7 +10497,7 @@
         "rz_tgt_last3": 1.0,
         "ez_tgt_last3": 0.67,
         "def_rz_td_pg": 2.1,
-        "implied_team_total": 26.5,
+        "implied_team_total": 27.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -10793,8 +10517,8 @@
       "week": 14,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3175,
-      "prob_over": 0.3175,
+      "model_prob": 0.3277,
+      "prob_over": 0.3277,
       "games_played": 26,
       "model_source": "v4_context",
       "td_context": {
@@ -10804,7 +10528,7 @@
         "rz_tgt_last3": 0.67,
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.72,
-        "implied_team_total": 24.0,
+        "implied_team_total": 24.5,
         "vacated_tgt": 0.01,
         "vacated_car": 0.0
       },
@@ -10835,7 +10559,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 2.1,
-        "implied_team_total": 26.5,
+        "implied_team_total": 27.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
