@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:50:48+00:00",
+  "generated_at_utc": "2026-12-14T17:15:52+00:00",
   "season": 2026,
   "week": 14,
   "scheduled_games": [
@@ -83,7 +83,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-14T14:50:48.463387+00:00",
+    "checked_at_utc": "2026-12-14T17:15:52.130586+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -173,7 +173,7 @@
     "rushing_yards": {
       "eligible": 28,
       "platt": {
-        "a": 1.897045114899828,
+        "a": 1.8970451148998277,
         "b": 0.4009517949063066
       },
       "calibration_pool": {
@@ -189,19 +189,19 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 92,
+        "eligible": 94,
         "in_season_sim": 22,
-        "prior_season_sim": 25,
-        "blended_sim": 45,
-        "no_real_line_matched": 89,
-        "fixed_line_fallback_used": 89
+        "prior_season_sim": 26,
+        "blended_sim": 46,
+        "no_real_line_matched": 90,
+        "fixed_line_fallback_used": 90
       }
     },
     "receiving_yards": {
       "eligible": 55,
       "platt": {
-        "a": 1.4563871985235817,
-        "b": 0.09660948051968177
+        "a": 1.4563871985235814,
+        "b": 0.09660948051968178
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -217,19 +217,19 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 145,
+        "eligible": 155,
         "in_season_sim": 46,
-        "prior_season_sim": 46,
-        "blended_sim": 53,
-        "no_real_line_matched": 138,
-        "fixed_line_fallback_used": 138
+        "prior_season_sim": 49,
+        "blended_sim": 60,
+        "no_real_line_matched": 148,
+        "fixed_line_fallback_used": 148
       }
     },
     "sacks": {
       "eligible": 120,
       "platt": {
         "a": 0.9316829692058083,
-        "b": 0.04894235218670102
+        "b": 0.048942352186701024
       },
       "calibration_pool": {
         "policy": "growing",
@@ -245,8 +245,8 @@
       ]
     },
     "anytime_touchdowns": {
-      "eligible": 64,
-      "scored": 164,
+      "eligible": 63,
+      "scored": 165,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -259,7 +259,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 88,
+      "filtered_unsupported_no_line_yardage": 99,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -369,6 +369,98 @@
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
+    },
+    {
+      "market": "rushing_yards",
+      "player_id": "4241985",
+      "player": "J.K. Dobbins",
+      "team": "JAX",
+      "opponent": "PIT",
+      "season": 2026,
+      "week": 14,
+      "line": 10.5,
+      "pick": "OVER 10.5",
+      "model_prob": 0.796,
+      "projected_median": 28.0,
+      "projected_mean": 31.6,
+      "projected_low": 4.0,
+      "projected_high": 63.0,
+      "games_played": 18,
+      "model_source": "in_season_sim",
+      "odds": -113,
+      "book": "fanduel",
+      "fair_prob": 0.5,
+      "value_edge": 0.592,
+      "kelly_fraction": 0.25,
+      "whole_projection": 28,
+      "projection_reach_probability": 0.5101,
+      "projection_within_10_probability": 0.2934,
+      "nba_style_whole_mean_projection": 32,
+      "nba_style_reach_probability": 0.457,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 30,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 30,
+            "probability": 0.4813,
+            "wilson_lower_95": 0.4731
+          },
+          {
+            "yards": 35,
+            "probability": 0.4243,
+            "wilson_lower_95": 0.4162
+          },
+          {
+            "yards": 40,
+            "probability": 0.3634,
+            "wilson_lower_95": 0.3555
+          },
+          {
+            "yards": 45,
+            "probability": 0.2998,
+            "wilson_lower_95": 0.2923
+          },
+          {
+            "yards": 50,
+            "probability": 0.2405,
+            "wilson_lower_95": 0.2335
+          },
+          {
+            "yards": 55,
+            "probability": 0.1858,
+            "wilson_lower_95": 0.1795
+          },
+          {
+            "yards": 60,
+            "probability": 0.1325,
+            "wilson_lower_95": 0.127
+          },
+          {
+            "yards": 65,
+            "probability": 0.0884,
+            "wilson_lower_95": 0.0838
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 10.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 17.5,
+      "kickoff_utc": "2026-12-15T01:15:00Z",
+      "current_team_role_source": "UNVERIFIED_SOURCE_IDENTITY"
     },
     {
       "market": "receiving_yards",
@@ -700,8 +792,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 175,
-      "fanduel_td_implied": 0.364,
+      "fanduel_td_odds": 190,
+      "fanduel_td_implied": 0.345,
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -731,8 +823,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 330,
-      "fanduel_td_implied": 0.233,
+      "fanduel_td_odds": 370,
+      "fanduel_td_implied": 0.213,
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -765,92 +857,6 @@
       "kickoff_utc": "2026-12-15T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "4241985",
-      "player": "J.K. Dobbins",
-      "team": "JAX",
-      "opponent": "PIT",
-      "season": 2026,
-      "week": 14,
-      "pick": "Projected 28 yards",
-      "projected_median": 28.0,
-      "projected_mean": 31.6,
-      "projected_low": 4.0,
-      "projected_high": 63.0,
-      "games_played": 18,
-      "model_source": "in_season_sim",
-      "unagraded": true,
-      "confidence": "MEDIUM",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "whole_projection": 28,
-      "projection_reach_probability": 0.5101,
-      "projection_within_10_probability": 0.2934,
-      "nba_style_whole_mean_projection": 32,
-      "nba_style_reach_probability": 0.457,
-      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
-      "projection_simulation_n": 10000,
-      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
-      "nfl_model_target_grid": {
-        "schema": "nfl_meaningful_yardage_targets_v1",
-        "simulation_n": 10000,
-        "minimum_absolute_yards": 30,
-        "minimum_relative_mean_fraction": 0.55,
-        "required_wilson_lower_95": 0.6,
-        "grid_step_yards": 5,
-        "conditional_on_modeled_opportunities": true,
-        "forward_calibrated": false,
-        "official_active_status_verified": false,
-        "chosen_target": null,
-        "grid": [
-          {
-            "yards": 30,
-            "probability": 0.4813,
-            "wilson_lower_95": 0.4731
-          },
-          {
-            "yards": 35,
-            "probability": 0.4243,
-            "wilson_lower_95": 0.4162
-          },
-          {
-            "yards": 40,
-            "probability": 0.3634,
-            "wilson_lower_95": 0.3555
-          },
-          {
-            "yards": 45,
-            "probability": 0.2998,
-            "wilson_lower_95": 0.2923
-          },
-          {
-            "yards": 50,
-            "probability": 0.2405,
-            "wilson_lower_95": 0.2335
-          },
-          {
-            "yards": 55,
-            "probability": 0.1858,
-            "wilson_lower_95": 0.1795
-          },
-          {
-            "yards": 60,
-            "probability": 0.1325,
-            "wilson_lower_95": 0.127
-          },
-          {
-            "yards": 65,
-            "probability": 0.0884,
-            "wilson_lower_95": 0.0838
-          }
-        ]
-      },
-      "nfl_model_target": null,
-      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "kickoff_utc": "2026-12-15T01:15:00Z",
-      "current_team_role_source": "UNVERIFIED_SOURCE_IDENTITY"
     },
     {
       "market": "rushing_yards",
