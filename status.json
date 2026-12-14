@@ -1,120 +1,120 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 808.65,
+  "gap_before_this_invocation_min": 877.06,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2026-12-13T14:57:35.727416Z",
+  "last_invocation_utc": "2026-12-14T05:34:39.305109Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
  "counts_by_horizon_and_status": {
   "T10": {
    "COMPLETE_VALID": 60,
-   "MISSED_HORIZON_CUTOFF": 447,
-   "OPEN": 40
+   "MISSED_HORIZON_CUTOFF": 451,
+   "OPEN": 45
   },
   "T2": {
    "COMPLETE_VALID": 97,
-   "MISSED_HORIZON_CUTOFF": 410,
-   "OPEN": 40
+   "MISSED_HORIZON_CUTOFF": 414,
+   "OPEN": 45
   },
   "T24H": {
    "COMPLETE_VALID": 81,
-   "MISSED_HORIZON_CUTOFF": 430,
-   "OPEN": 36
+   "MISSED_HORIZON_CUTOFF": 435,
+   "OPEN": 40
   },
   "T30": {
    "COMPLETE_VALID": 80,
-   "MISSED_HORIZON_CUTOFF": 427,
-   "OPEN": 40
+   "MISSED_HORIZON_CUTOFF": 431,
+   "OPEN": 45
   },
   "T90": {
    "COMPLETE_VALID": 81,
-   "MISSED_HORIZON_CUTOFF": 426,
-   "OPEN": 40
+   "MISSED_HORIZON_CUTOFF": 430,
+   "OPEN": 45
   }
  },
- "distinct_game_dates_with_truth": 70,
- "groups_processed": 5,
+ "distinct_game_dates_with_truth": 71,
+ "groups_processed": 18,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
-  "delay_from_intended_slot_min": 5.46,
-  "intended_slot_utc": "2026-12-13T14:52:00.000000Z",
+  "delay_from_intended_slot_min": 12.13,
+  "intended_slot_utc": "2026-12-14T05:22:00.000000Z",
   "invoker": "primary",
-  "run_id": "49124588573",
+  "run_id": "49220343520",
   "scheduled_cron": "7,22,37,52 * * * *",
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2026-12-13T14:57:35.727411Z",
+ "last_invocation_utc": "2026-12-14T05:34:39.305104Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
-  "blob_stored": false,
+  "blob_stored": true,
   "http_status": 200,
-  "n_games": 53,
-  "new_keys": 0,
-  "retrieval_completed_at": "2026-12-13T14:57:27.604406Z",
-  "retrieval_started_at": "2026-12-13T14:57:27.393447Z",
-  "schedule_sha256": "a30fd3ca2c8b979f50edc3aaff43cd23a4987ee00a34b614a7f9497631a3594b",
+  "n_games": 49,
+  "new_keys": 45,
+  "retrieval_completed_at": "2026-12-14T05:34:08.038256Z",
+  "retrieval_started_at": "2026-12-14T05:34:07.806602Z",
+  "schedule_sha256": "a363996aa2cdeb543a400dcbdb30db856dacca6926c36089e7dd497e6cd61e49",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
- "new_keys": 0,
+ "new_keys": 45,
  "next_planned_cutoffs": [
   {
-   "cutoff": "2026-12-13T16:30:00.000000Z",
+   "cutoff": "2026-12-14T17:30:00.000000Z",
    "horizon": "T90",
-   "key": "2026020527|T90|2026-12-13T18:00:00.000000Z"
+   "key": "2026020531|T90|2026-12-14T19:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T17:30:00.000000Z",
+   "cutoff": "2026-12-14T18:30:00.000000Z",
    "horizon": "T30",
-   "key": "2026020527|T30|2026-12-13T18:00:00.000000Z"
+   "key": "2026020531|T30|2026-12-14T19:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T17:50:00.000000Z",
+   "cutoff": "2026-12-14T18:50:00.000000Z",
    "horizon": "T10",
-   "key": "2026020527|T10|2026-12-13T18:00:00.000000Z"
+   "key": "2026020531|T10|2026-12-14T19:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T17:58:00.000000Z",
+   "cutoff": "2026-12-14T18:58:00.000000Z",
    "horizon": "T2",
-   "key": "2026020527|T2|2026-12-13T18:00:00.000000Z"
+   "key": "2026020531|T2|2026-12-14T19:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T19:00:00.000000Z",
-   "horizon": "T24H",
-   "key": "2026020531|T24H|2026-12-14T19:00:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-13T21:30:00.000000Z",
+   "cutoff": "2026-12-14T22:30:00.000000Z",
    "horizon": "T90",
-   "key": "2026020528|T90|2026-12-13T23:00:00.000000Z"
+   "key": "2026020532|T90|2026-12-15T00:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T22:30:00.000000Z",
+   "cutoff": "2026-12-14T23:00:00.000000Z",
+   "horizon": "T90",
+   "key": "2026020533|T90|2026-12-15T00:30:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-14T23:30:00.000000Z",
    "horizon": "T30",
-   "key": "2026020528|T30|2026-12-13T23:00:00.000000Z"
+   "key": "2026020532|T30|2026-12-15T00:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T22:30:00.000000Z",
-   "horizon": "T90",
-   "key": "2026020529|T90|2026-12-14T00:00:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-13T22:50:00.000000Z",
+   "cutoff": "2026-12-14T23:50:00.000000Z",
    "horizon": "T10",
-   "key": "2026020528|T10|2026-12-13T23:00:00.000000Z"
+   "key": "2026020532|T10|2026-12-15T00:00:00.000000Z"
   },
   {
-   "cutoff": "2026-12-13T22:58:00.000000Z",
+   "cutoff": "2026-12-14T23:58:00.000000Z",
    "horizon": "T2",
-   "key": "2026020528|T2|2026-12-13T23:00:00.000000Z"
+   "key": "2026020532|T2|2026-12-15T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-15T00:00:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020533|T30|2026-12-15T00:30:00.000000Z"
   }
  ],
- "planned_keys": 2735,
- "postgame_captured_this_tick": 9,
- "postgame_truth_count": 507,
+ "planned_keys": 2780,
+ "postgame_captured_this_tick": 4,
+ "postgame_truth_count": 511,
  "protocol_version": "nhl-forward-capture-protocol-2",
  "readiness": {
   "READY": true,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 10543702
+ "state_blob_bytes": 10613535
 }
