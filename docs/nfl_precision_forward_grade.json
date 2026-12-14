@@ -2,14 +2,14 @@
   "schema": "NFL_NUMERIC_PRECISION_FORWARD_GRADE_V1",
   "not_a_calibrated_betting_system": true,
   "summary": {
-    "n_firstseen": 86,
-    "n_graded": 83,
-    "n_unresolved": 3,
+    "n_firstseen": 88,
+    "n_graded": 86,
+    "n_unresolved": 2,
     "n_graded_name_crosswalk": 30,
-    "mean_abs_error_yards": 25.012,
-    "observed_within_10_rate": 0.253,
-    "predicted_within_10_mean": 0.3288,
-    "within_10_brier": 0.2105
+    "mean_abs_error_yards": 25.43,
+    "observed_within_10_rate": 0.2442,
+    "predicted_within_10_mean": 0.3238,
+    "within_10_brier": 0.2044
   },
   "results": [
     {
@@ -1425,16 +1425,62 @@
     },
     {
       "key": "2026|13|2026-12-08T01:15:00Z|DAL|rushing_yards|00-0036997",
+      "result": "GRADED",
+      "market": "rushing_yards",
+      "player": "Javonte Williams",
+      "week": 13,
+      "actual": 32.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 76,
+      "abs_error": 44.0,
+      "within_10": 0,
+      "reach_own_projection": 0,
+      "p_within_10": 0.2457,
+      "p_reach": 0.5024,
+      "brier_within_10": 0.060368490000000004,
+      "brier_reach": 0.25240576
+    },
+    {
+      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0036358",
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "CeeDee Lamb",
+      "week": 13,
+      "actual": 99.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 88,
+      "abs_error": 11.0,
+      "within_10": 0,
+      "reach_own_projection": 1,
+      "p_within_10": 0.1724,
+      "p_reach": 0.5061,
+      "brier_within_10": 0.02972176,
+      "brier_reach": 0.24393721000000002
+    },
+    {
+      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0037247",
+      "result": "GRADED",
+      "market": "receiving_yards",
+      "player": "George Pickens",
+      "week": 13,
+      "actual": 23.0,
+      "identity_method": "EXACT_PLAYER_ID_GAME_TEAM",
+      "forecast": 79,
+      "abs_error": 56.0,
+      "within_10": 0,
+      "reach_own_projection": 0,
+      "p_within_10": 0.1405,
+      "p_reach": 0.5034,
+      "brier_within_10": 0.019740250000000004,
+      "brier_reach": 0.25341156
+    },
+    {
+      "key": "2026|14|2026-12-15T01:15:00Z|PIT|rushing_yards|00-0037228",
       "result": "UNRESOLVED_ID_OR_MISSING_BOX",
       "market": "rushing_yards"
     },
     {
-      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0036358",
-      "result": "UNRESOLVED_ID_OR_MISSING_BOX",
-      "market": "receiving_yards"
-    },
-    {
-      "key": "2026|13|2026-12-08T01:15:00Z|DAL|receiving_yards|00-0037247",
+      "key": "2026|14|2026-12-15T01:15:00Z|PIT|receiving_yards|4685261",
       "result": "UNRESOLVED_ID_OR_MISSING_BOX",
       "market": "receiving_yards"
     }
