@@ -1,25 +1,25 @@
 {
  "counts_by_state": {
-  "DONE": 207,
+  "DONE": 208,
   "FAILED": 18,
   "MISSED_REAL_CUTOFF": 110,
-  "PLANNED": 128,
-  "STARTED": 1
+  "PLANNED": 128
  },
- "last_invocation_utc": "2026-12-14T23:41:11.656827Z",
+ "last_invocation_utc": "2026-12-14T23:45:30.292077Z",
  "last_operational_event": {
-  "at": "2026-12-14T10:17:42.805249Z",
+  "at": "2026-12-14T23:45:30.289087Z",
+  "error": "MISSED_CUTOFF: overdue or failed ledger keys; never backfilled",
   "scheduler_version": "phase1e-scheduler-4",
-  "status": "OK",
+  "status": "FAILED",
   "summary": {
-   "done": 0,
-   "expired": 0,
+   "done": 1,
+   "expired": 4,
    "failed": 0,
    "missed": 0,
-   "now": "2026-12-14T10:17:42.478450Z",
-   "planned": 0,
-   "started": 0,
-   "waiting": 129
+   "now": "2026-12-14T23:31:11.487470Z",
+   "planned": 4,
+   "started": 1,
+   "waiting": 128
   }
  },
  "last_schedule_probe_utc": "2026-12-14T23:31:11.487470Z",
@@ -27,12 +27,6 @@
  "last_successful_schedule_capture_utc": "2026-12-14T23:31:11.487470Z",
  "last_successful_source_audit_utc": "2026-10-09T18:47:05.806073Z",
  "next_cutoffs": [
-  {
-   "cutoff": "2026-12-14T23:45:00.000000Z",
-   "key": "2026_14_PIT_JAX|T90|2026-12-14T23:45:00.000000Z",
-   "kickoff": "2026-12-15T01:15:00.000000Z",
-   "state": "STARTED"
-  },
   {
    "cutoff": "2026-12-17T01:15:00.000000Z",
    "key": "2026_15_SF_LAC|T24|2026-12-17T01:15:00.000000Z",
@@ -86,15 +80,22 @@
    "key": "2026_15_IND_TEN|T24|2026-12-19T18:00:00.000000Z",
    "kickoff": "2026-12-20T18:00:00.000000Z",
    "state": "PLANNED"
+  },
+  {
+   "cutoff": "2026-12-19T18:00:00.000000Z",
+   "key": "2026_15_JAX_HOU|T24|2026-12-19T18:00:00.000000Z",
+   "kickoff": "2026-12-20T18:00:00.000000Z",
+   "state": "PLANNED"
   }
  ],
  "ops_version": "phase1e-ops-1",
  "planned_keys": 464,
  "readiness": {
   "READY": false,
-  "checked_at": "2026-12-14T23:41:11.656827Z",
+  "checked_at": "2026-12-14T23:45:30.292077Z",
   "failing": [
-   "frozen_v2_ready"
+   "frozen_v2_ready",
+   "fresh_successful_schedule_capture"
   ]
  },
  "scheduler_version": "phase1e-scheduler-4"
