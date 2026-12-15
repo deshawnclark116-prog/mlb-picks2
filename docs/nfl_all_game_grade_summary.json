@@ -1,14 +1,14 @@
 {
   "completed_games_audit": {
     "archived_game_horizons_missing_from_grade": 0,
-    "completed_games_with_published_source_checks": 13,
+    "completed_games_with_published_source_checks": 14,
     "late_cutoff_original_pregame_rows": 4677,
-    "original_forecast_batches_missing": 5,
-    "player_outcomes_unverified": 2231,
+    "original_forecast_batches_missing": 4,
+    "player_outcomes_unverified": 2497,
     "status": "ALL_ORIGINAL_PREDICTIONS_ACCOUNTED_PARTIAL_ACTUAL_VERIFICATION"
   },
-  "created_from_source_utc": "2026-12-14T04:35:29.897990+00:00",
-  "game_count": 196,
+  "created_from_source_utc": "2026-12-15T10:59:35.884850+00:00",
+  "game_count": 212,
   "games": [
     {
       "game_id": "2026_01_ARI_LAC",
@@ -36084,191 +36084,200 @@
       "week": 14
     },
     {
+      "final": {
+        "away": "BUF",
+        "final_away_score": 40,
+        "final_home_score": 37,
+        "home": "GB",
+        "independently_completed": true
+      },
       "game_id": "2026_14_BUF_GB",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
+            "actual_verified": 6,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 6,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_FINAL_NOT_IN_SOURCE": 6
+              "GRADED": 6
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 29.52,
+            "actual_verified": 5,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 5,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_FINAL_NOT_IN_SOURCE": 5
+              "GRADED": 5
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 10.25,
+            "actual_verified": 4,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_FINAL_NOT_IN_SOURCE": 5
+              "GRADED": 4,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
+            "actual_verified": 7,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 7,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 10,
             "status_counts": {
-              "GAME_FINAL_NOT_IN_SOURCE": 10
+              "GRADED": 7,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 3
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 26,
-        "unverified_actuals": 26,
-        "verified_actuals": 0
+        "unverified_actuals": 4,
+        "verified_actuals": 22
       },
       "v2_cohorts": {
         "T90": {
-          "actuals_unverified": 312,
-          "actuals_verified": 0,
+          "actuals_unverified": 92,
+          "actuals_verified": 220,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 23,
+              "mean_mae": 0.33,
+              "median_mae": 0.35,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.05,
+              "median_mae": 0.03,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.48,
+              "median_mae": 0.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 2.22,
+              "median_mae": 2.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 50.96,
+              "median_mae": 56.0,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 1.19,
+              "median_mae": 1.24,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.35,
+              "median_mae": 0.33,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 11.6,
+              "median_mae": 12.31,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.38,
+              "median_mae": 0.43,
               "original_forecasts": 11,
-              "unverified": 11,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 11.71,
+              "median_mae": 12.82,
               "original_forecasts": 11,
-              "unverified": 11,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.09,
+              "median_mae": 0.0,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 36,
+              "mean_mae": 1.31,
+              "median_mae": 1.5,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -38370,13 +38379,6 @@
       "week": 14
     },
     {
-      "final": {
-        "away": "MIN",
-        "final_away_score": 10,
-        "final_home_score": 9,
-        "home": "NE",
-        "independently_completed": true
-      },
       "game_id": "2026_14_MIN_NE",
       "season": 2026,
       "serving": {
@@ -38983,196 +38985,335 @@
       "week": 14
     },
     {
+      "final": {
+        "away": "PIT",
+        "final_away_score": 9,
+        "final_home_score": 27,
+        "home": "JAX",
+        "independently_completed": true
+      },
       "game_id": "2026_14_PIT_JAX",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 3,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 3,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 20.0143,
+            "actual_verified": 7,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 5,
+            "numeric_predictions_scored": 7,
+            "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 7
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 15.075,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 4,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 7,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 6,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 7
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
-        "original_predictions": 21,
-        "unverified_actuals": 21,
-        "verified_actuals": 0
+        "original_predictions": 23,
+        "unverified_actuals": 2,
+        "verified_actuals": 21
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 298,
-          "actuals_verified": 0,
+          "actuals_unverified": 87,
+          "actuals_verified": 211,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 23,
+              "mean_mae": 0.25,
+              "median_mae": 0.13,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.08,
+              "median_mae": 0.03,
               "original_forecasts": 46,
-              "unverified": 46,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 46
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.31,
+              "median_mae": 0.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.73,
+              "median_mae": 0.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 23.69,
+              "median_mae": 18.43,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 1.05,
+              "median_mae": 0.95,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.14,
+              "median_mae": 0.05,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 11.59,
+              "median_mae": 11.19,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 10,
+              "mean_mae": 0.29,
+              "median_mae": 0.2,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 10,
+              "mean_mae": 18.89,
+              "median_mae": 19.3,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.16,
+              "median_mae": 0.09,
               "original_forecasts": 46,
-              "unverified": 46,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 46
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 1.37,
+              "median_mae": 1.68,
               "original_forecasts": 46,
-              "unverified": 46,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 46
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 15
               }
             }
           },
           "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
           "original_horizon": "T24",
+          "original_model_stat_predictions": 298,
+          "strict_horizon_qualified": true
+        },
+        "T90": {
+          "actuals_unverified": 87,
+          "actuals_verified": 211,
+          "markets": {
+            "atd": {
+              "graded": 23,
+              "mean_mae": 0.23,
+              "median_mae": 0.13,
+              "original_forecasts": 33,
+              "unverified": 10,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
+              }
+            },
+            "def_int": {
+              "graded": 34,
+              "mean_mae": 0.08,
+              "median_mae": 0.03,
+              "original_forecasts": 46,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "int": {
+              "graded": 2,
+              "mean_mae": 0.3,
+              "median_mae": 0.5,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_td": {
+              "graded": 2,
+              "mean_mae": 0.76,
+              "median_mae": 0.5,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_yds": {
+              "graded": 2,
+              "mean_mae": 25.27,
+              "median_mae": 17.77,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "rec": {
+              "graded": 21,
+              "mean_mae": 1.08,
+              "median_mae": 0.95,
+              "original_forecasts": 29,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_td": {
+              "graded": 21,
+              "mean_mae": 0.14,
+              "median_mae": 0.05,
+              "original_forecasts": 29,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_yds": {
+              "graded": 21,
+              "mean_mae": 12.05,
+              "median_mae": 11.75,
+              "original_forecasts": 29,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rush_td": {
+              "graded": 10,
+              "mean_mae": 0.26,
+              "median_mae": 0.2,
+              "original_forecasts": 14,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "rush_yds": {
+              "graded": 10,
+              "mean_mae": 15.23,
+              "median_mae": 14.1,
+              "original_forecasts": 14,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "sacks": {
+              "graded": 34,
+              "mean_mae": 0.16,
+              "median_mae": 0.09,
+              "original_forecasts": 46,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "tackles": {
+              "graded": 31,
+              "mean_mae": 1.32,
+              "median_mae": 1.58,
+              "original_forecasts": 46,
+              "unverified": 15,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 15
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T90",
           "original_model_stat_predictions": 298,
           "strict_horizon_qualified": true
         }
@@ -39849,18 +39990,1057 @@
         }
       },
       "week": 14
+    },
+    {
+      "game_id": "2026_15_ATL_WAS",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 2,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 2
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 2,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 2
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 12,
+        "unverified_actuals": 12,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_BAL_PIT",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 8,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 8
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 19,
+        "unverified_actuals": 19,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 2,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 2
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 17,
+        "unverified_actuals": 17,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_CIN_CAR",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 18,
+        "unverified_actuals": 18,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_CLE_NYG",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 19,
+        "unverified_actuals": 19,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_DAL_LA",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 9,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 9
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 24,
+        "unverified_actuals": 24,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_DEN_LV",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 2,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 2
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 8,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 8
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 19,
+        "unverified_actuals": 19,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_DET_MIN",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 7
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 9,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 9
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 23,
+        "unverified_actuals": 23,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_IND_TEN",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 2,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 2
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 16,
+        "unverified_actuals": 16,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_JAX_HOU",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 8,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 8
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 22,
+        "unverified_actuals": 22,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_MIA_GB",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 7
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 17,
+        "unverified_actuals": 17,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_NE_KC",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 20,
+        "unverified_actuals": 20,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_NO_TB",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 7
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 6,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 6
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 21,
+        "unverified_actuals": 21,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 7
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 3,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 3
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 19,
+        "unverified_actuals": 19,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 8,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 8
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 23,
+        "unverified_actuals": 23,
+        "verified_actuals": 0
+      },
+      "week": 15
+    },
+    {
+      "game_id": "2026_15_SF_LAC",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 5
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 4,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 4
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 0,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GAME_NOT_YET_MATURE": 7
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 21,
+        "unverified_actuals": 21,
+        "verified_actuals": 0
+      },
+      "week": 15
     }
   ],
   "interpretation": "Numeric stat forecasts: compare projected yards/count with actual, not arbitrary win/loss. Original directional forecasts: W/L/push at originally saved thresholds. T24/T90: research only; late snapshot cohort is never falsely counted as on-time. No certified gambling ROI.",
   "original_v2": {
     "actual_missing_reasons": {
       "INVALID_TIMESTAMP_OR_KICKOFF": 603,
-      "NOT_FINAL_OR_NOT_INGESTED": 610,
-      "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 18326,
-      "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 8825
+      "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 18548,
+      "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 8869
     },
-    "actuals_unverified": 28364,
-    "actuals_verified": 36088,
+    "actuals_unverified": 28020,
+    "actuals_verified": 36730,
     "late_but_pregame_originals_not_on_time_T24_T90": 18830,
     "late_horizon_projection_errors": {
       "T24_LATE": {
@@ -39892,47 +41072,46 @@
     },
     "on_time_horizon_projection_errors": {
       "T24": {
-        "mean_mae": 3.57,
+        "mean_mae": 3.56,
         "median_absolute_error": 0.0,
-        "median_mae": 3.51,
-        "n": 12724,
+        "median_mae": 3.49,
+        "n": 12935,
         "p10_p90_coverage_pct": 93.6,
         "paired_last3_mae": 3.85,
-        "paired_last3_n": 12154,
-        "paired_model_mae": 3.52,
-        "signed_bias_median_minus_actual": -1.8,
-        "within_10_pct": 91.9,
+        "paired_last3_n": 12330,
+        "paired_model_mae": 3.51,
+        "signed_bias_median_minus_actual": -1.79,
+        "within_10_pct": 92.0,
         "within_20_pct": 95.0
       },
       "T90": {
-        "mean_mae": 3.62,
+        "mean_mae": 3.58,
         "median_absolute_error": 0.0,
-        "median_mae": 3.55,
-        "n": 12367,
+        "median_mae": 3.51,
+        "n": 12798,
         "p10_p90_coverage_pct": 93.8,
-        "paired_last3_mae": 3.89,
-        "paired_last3_n": 11874,
-        "paired_model_mae": 3.58,
-        "signed_bias_median_minus_actual": -1.93,
+        "paired_last3_mae": 3.86,
+        "paired_last3_n": 12234,
+        "paired_model_mae": 3.55,
+        "signed_bias_median_minus_actual": -1.91,
         "within_10_pct": 92.1,
-        "within_20_pct": 94.9
+        "within_20_pct": 95.0
       }
     },
-    "original_saved": 64452
+    "original_saved": 64750
   },
   "production": {
-    "actuals_unverified": 953,
-    "actuals_verified": 3906,
-    "original_recorded_direction_losses": 968,
+    "actuals_unverified": 1222,
+    "actuals_verified": 3949,
+    "original_recorded_direction_losses": 973,
     "original_recorded_direction_pushes": 39,
-    "original_recorded_direction_wins": 1156,
-    "original_saved": 4859,
+    "original_recorded_direction_wins": 1179,
+    "original_saved": 5171,
     "unverified_reasons": {
-      "GAME_FINAL_NOT_IN_SOURCE": 26,
-      "GAME_NOT_YET_MATURE": 21,
-      "GRADED": 3906,
+      "GAME_NOT_YET_MATURE": 310,
+      "GRADED": 3949,
       "NOT_PROVABLY_SAVED_BEFORE_KICKOFF": 106,
-      "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 745,
+      "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 751,
       "ORIGINAL_GAME_KICKOFF_MISMATCH": 55
     }
   },
@@ -39941,7 +41120,7 @@
     "production": "nfl_all_original_predictions_grade.json",
     "v2": "nfl_v2_firstseen_real_stat_backtest.json"
   },
-  "recent_completed_game_count": 13,
+  "recent_completed_game_count": 14,
   "schema": "NFL_ALL_ORIGINAL_PREDICTIONS_PER_GAME_SUMMARY_V1",
   "scope": "EVERY_SAVED_ORIGINAL_NFL_GAME_PREDICTION_NOT_JUST_BET_CARDS"
 }
