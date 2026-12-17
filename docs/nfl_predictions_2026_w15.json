@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T18:19:53+00:00",
+  "generated_at_utc": "2026-12-17T19:18:51+00:00",
   "season": 2026,
   "week": 15,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-17T18:19:53.678420+00:00",
+    "checked_at_utc": "2026-12-17T19:18:50.857923+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -103,13 +103,92 @@
     "schema": "NFL_SLEEPER_DAILY_INJURY_SNAPSHOT_V1",
     "source_status": "CAPTURED",
     "source": "https://api.sleeper.app/v1/players/nfl",
-    "captured_at_utc": "2026-12-16T06:32:36.907755+00:00",
+    "captured_at_utc": "2026-12-17T18:24:20.554961+00:00",
     "source_player_count": 12229,
-    "injured_player_count": 623,
+    "injured_player_count": 534,
     "suppressed_current_out_or_ir": 0,
-    "uncertain_participation_picks": 0,
+    "uncertain_participation_picks": 13,
     "suppressed": [],
-    "uncertainties": [],
+    "uncertainties": [
+      {
+        "player": "DeMarcus Lawrence",
+        "team": "SEA",
+        "market": "sacks",
+        "status": "questionable"
+      },
+      {
+        "player": "Derrick Brown",
+        "team": "CAR",
+        "market": "sacks",
+        "status": "questionable"
+      },
+      {
+        "player": "Maliek Collins",
+        "team": "CLE",
+        "market": "sacks",
+        "status": "questionable"
+      },
+      {
+        "player": "Kaden Elliss",
+        "team": "NO",
+        "market": "sacks",
+        "status": "questionable"
+      },
+      {
+        "player": "Josh Jacobs",
+        "team": "GB",
+        "market": "rushing_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "market": "rushing_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Mike Evans",
+        "team": "SF",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "market": "receiving_yards",
+        "status": "questionable"
+      },
+      {
+        "player": "Mike Evans",
+        "team": "SF",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      },
+      {
+        "player": "Deebo Samuel Sr.",
+        "team": "SF",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      },
+      {
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      },
+      {
+        "player": "Josh Jacobs",
+        "team": "GB",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      },
+      {
+        "player": "T.J. Hockenson",
+        "team": "MIN",
+        "market": "anytime_touchdowns",
+        "status": "questionable"
+      }
+    ],
     "source_does_not_verify_official_inactives": true,
     "source_status_reported_at_unknown": true,
     "no_numerical_model_change": true
@@ -920,6 +999,9 @@
       "fanduel_line": 53.5,
       "fanduel_over_odds": -113,
       "vs_fanduel": 8.5,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-18T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -1188,8 +1270,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -300,
-      "fanduel_td_implied": 0.75,
+      "fanduel_td_odds": -290,
+      "fanduel_td_implied": 0.744,
       "kickoff_utc": "2026-12-18T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -1252,6 +1334,9 @@
       },
       "fanduel_td_odds": 190,
       "fanduel_td_implied": 0.345,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-18T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -1283,6 +1368,9 @@
       },
       "fanduel_td_odds": 140,
       "fanduel_td_implied": 0.417,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-18T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2301,9 +2389,9 @@
       "safe_number": 25,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 56.5,
+      "fanduel_line": 59.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -8.4,
+      "vs_fanduel": -11.4,
       "kickoff_utc": "2026-12-20T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2368,6 +2456,9 @@
       },
       "fanduel_td_odds": -195,
       "fanduel_td_implied": 0.661,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2459,6 +2550,9 @@
       },
       "fanduel_td_odds": -175,
       "fanduel_td_implied": 0.636,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2488,8 +2582,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -230,
-      "fanduel_td_implied": 0.697,
+      "fanduel_td_odds": -210,
+      "fanduel_td_implied": 0.677,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2550,8 +2644,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 145,
-      "fanduel_td_implied": 0.408,
+      "fanduel_td_odds": 140,
+      "fanduel_td_implied": 0.417,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3170,8 +3264,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 220,
-      "fanduel_td_implied": 0.312,
+      "fanduel_td_odds": 210,
+      "fanduel_td_implied": 0.323,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3486,6 +3580,9 @@
       "fanduel_line": 65.5,
       "fanduel_over_odds": -114,
       "vs_fanduel": -14.8,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3582,9 +3679,9 @@
       "safe_number": 34,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 73.5,
+      "fanduel_line": 64.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -18.0,
+      "vs_fanduel": -9.0,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3715,6 +3812,9 @@
       "fanduel_line": 75.5,
       "fanduel_over_odds": -114,
       "vs_fanduel": 2.5,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4218,9 +4318,9 @@
       "safe_number": 12,
       "safe_number_probability": 0.782,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 23.5,
+      "fanduel_line": 28.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 2.3,
+      "vs_fanduel": -2.7,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4703,9 +4803,9 @@
       "safe_number": 21,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 33.5,
+      "fanduel_line": 29.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 5.7,
+      "vs_fanduel": 9.7,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5308,9 +5408,9 @@
       "whole_projection_measured": 12,
       "projection_reach_probability_measured": 0.512,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 28.5,
+      "fanduel_line": 29.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -16.1,
+      "vs_fanduel": -17.1,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5668,9 +5768,9 @@
       "whole_projection_measured": 17,
       "projection_reach_probability_measured": 0.512,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 30.5,
+      "fanduel_line": 27.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -13.6,
+      "vs_fanduel": -10.6,
       "kickoff_utc": "2026-12-20T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7123,6 +7223,9 @@
       },
       "fanduel_td_odds": 165,
       "fanduel_td_implied": 0.377,
+      "game_day_availability_uncertain": true,
+      "game_day_availability_source": "Sleeper current player injury snapshot",
+      "game_day_availability_reported_status": "questionable",
       "kickoff_utc": "2026-12-21T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7522,8 +7625,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 490,
-      "fanduel_td_implied": 0.169,
+      "fanduel_td_odds": 480,
+      "fanduel_td_implied": 0.172,
       "kickoff_utc": "2026-12-22T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7748,9 +7851,9 @@
       "safe_number": 16,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 31.5,
+      "fanduel_line": 29.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 2.0,
+      "vs_fanduel": 4.0,
       "kickoff_utc": "2026-12-22T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -7847,9 +7950,9 @@
       "safe_number": 11,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 21.5,
+      "fanduel_line": 20.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 2.7,
+      "vs_fanduel": 3.7,
       "kickoff_utc": "2026-12-22T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
