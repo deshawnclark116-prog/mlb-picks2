@@ -1,23 +1,23 @@
 {
   "schema": "TENNIS_FIRSTSEEN_PRODUCTION_TRUTH_AUDIT_V1",
   "status": "RETROSPECTIVE_AUDIT_OF_ORIGINAL_PREGAME_LEDGER_RESEARCH_NOT_VALIDATED_BETS",
-  "generated_at_utc": "2026-12-16T19:54:47.272778+00:00",
-  "ledger_firstseen_entries": 1572,
-  "scored": 1437,
+  "generated_at_utc": "2026-12-17T16:30:23.581650+00:00",
+  "ledger_firstseen_entries": 1574,
+  "scored": 1440,
   "excluded_by_reason": {
     "ESPN_FINAL_PLAYERS_NOT_ORIGINAL_PICK_PLAYERS": 51,
     "FINAL_INCOMPLETE_RETIREMENT_OR_WALKOVER": 75,
-    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 9
+    "NO_UNAMBIGUOUS_FINAL_ESPN_COMPETITION": 8
   },
   "by_market": {
     "moneyline": {
-      "graded": 1024,
-      "wins": 653,
+      "graded": 1027,
+      "wins": 656,
       "losses": 371,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 63.8,
+      "hit_rate_ex_pushes_pct": 63.9,
       "mean_model_probability_pct": 66.7,
-      "brier_selected_outcome": 0.2305
+      "brier_selected_outcome": 0.2304
     },
     "total_games": {
       "graded": 181,
@@ -108,13 +108,13 @@
     },
     "wta": {
       "moneyline": {
-        "graded": 586,
-        "wins": 361,
+        "graded": 589,
+        "wins": 364,
         "losses": 225,
         "pushes": 0,
-        "hit_rate_ex_pushes_pct": 61.6,
-        "mean_model_probability_pct": 65.2,
-        "brier_selected_outcome": 0.2404
+        "hit_rate_ex_pushes_pct": 61.8,
+        "mean_model_probability_pct": 65.1,
+        "brier_selected_outcome": 0.2402
       },
       "total_games": {
         "graded": 0,
@@ -137,24 +137,6 @@
     }
   },
   "recent_moneyline_by_match_date": {
-    "2026-11-24": {
-      "graded": 3,
-      "wins": 2,
-      "losses": 1,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 66.7,
-      "mean_model_probability_pct": 58.8,
-      "brier_selected_outcome": 0.2053
-    },
-    "2026-11-25": {
-      "graded": 2,
-      "wins": 1,
-      "losses": 1,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 50.0,
-      "mean_model_probability_pct": 67.7,
-      "brier_selected_outcome": 0.2043
-    },
     "2026-11-26": {
       "graded": 2,
       "wins": 1,
@@ -262,32 +244,50 @@
       "hit_rate_ex_pushes_pct": 50.0,
       "mean_model_probability_pct": 70.2,
       "brier_selected_outcome": 0.2487
+    },
+    "2026-12-16": {
+      "graded": 2,
+      "wins": 2,
+      "losses": 0,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 100.0,
+      "mean_model_probability_pct": 61.0,
+      "brier_selected_outcome": 0.1608
+    },
+    "2026-12-17": {
+      "graded": 1,
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 100.0,
+      "mean_model_probability_pct": 50.6,
+      "brier_selected_outcome": 0.2435
     }
   },
   "moneyline_surface_evidence_coverage": {
-    "unverified_hard_fallback": 1023,
+    "unverified_hard_fallback": 1026,
     "verified": 1
   },
   "forward_overall_elo_challenger": {
     "status": "UNPROMOTED_RESEARCH_ONLY",
-    "same_match_pair_count": 469,
+    "same_match_pair_count": 472,
     "frozen_original": {
-      "graded": 469,
-      "wins": 292,
+      "graded": 472,
+      "wins": 295,
       "losses": 177,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 62.3,
-      "mean_model_probability_pct": 66.5,
-      "brier_selected_outcome": 0.2306
+      "hit_rate_ex_pushes_pct": 62.5,
+      "mean_model_probability_pct": 66.4,
+      "brier_selected_outcome": 0.2303
     },
     "overall_only": {
-      "graded": 469,
-      "wins": 301,
+      "graded": 472,
+      "wins": 304,
       "losses": 168,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.2,
-      "mean_model_probability_pct": 66.9,
-      "brier_selected_outcome": 0.2294
+      "hit_rate_ex_pushes_pct": 64.4,
+      "mean_model_probability_pct": 66.8,
+      "brier_selected_outcome": 0.2291
     },
     "different_winner_selections": 37
   },
@@ -295,6 +295,84 @@
   "method": "ESPN FINAL competition ID + strict ORIGINAL two-player identity, original pre-kickoff timestamp + saved original line and side. Outcomes only if final and complete. Unknown results excluded.",
   "caveat": "A published moneyline outcome without a matched historical bookmaker quote is not a certified bet. Model-projected total-games lines and exact-score model selections are NOT sportsbook wagers. Archived book quote does not establish real-time availability or settled profit.",
   "results": [
+    {
+      "competition_id": "187607",
+      "tour": "wta",
+      "tourney": "Open BLS de Limoges",
+      "player1": "Anna-Lena Friedsam",
+      "player2": "Jessika Ponchet",
+      "pick": "Jessika Ponchet ML",
+      "market": "moneyline",
+      "model_prob": 0.5065,
+      "logged_at": "2026-12-16T21:46:56Z",
+      "scheduled_start_original": "2026-12-17T13:00Z",
+      "provider_start_now": "2026-12-17T13:50Z",
+      "actual": "Jessika Ponchet 2-0 (19.0 games)",
+      "winner": "Jessika Ponchet",
+      "actual_games": 19.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "WIN",
+      "overall_elo_research_challenger": {
+        "pick": "Jessika Ponchet ML",
+        "model_prob": 0.5172,
+        "result": "WIN"
+      }
+    },
+    {
+      "competition_id": "187609",
+      "tour": "wta",
+      "tourney": "Open BLS de Limoges",
+      "player1": "Maria Timofeeva",
+      "player2": "Greet Minnen",
+      "pick": "Greet Minnen ML",
+      "market": "moneyline",
+      "model_prob": 0.5161,
+      "logged_at": "2026-12-15T21:40:26Z",
+      "scheduled_start_original": "2026-12-16T18:00Z",
+      "provider_start_now": "2026-12-16T19:50Z",
+      "actual": "Greet Minnen 2-0 (21.0 games)",
+      "winner": "Greet Minnen",
+      "actual_games": 21.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "WIN",
+      "overall_elo_research_challenger": {
+        "pick": "Greet Minnen ML",
+        "model_prob": 0.5686,
+        "result": "WIN"
+      }
+    },
+    {
+      "competition_id": "187608",
+      "tour": "wta",
+      "tourney": "Open BLS de Limoges",
+      "player1": "Ekaterine Gorgodze",
+      "player2": "Joanna Garland",
+      "pick": "Joanna Garland ML",
+      "market": "moneyline",
+      "model_prob": 0.7044,
+      "logged_at": "2026-12-15T13:08:30Z",
+      "scheduled_start_original": "2026-12-16T05:00Z",
+      "provider_start_now": "2026-12-17T09:05Z",
+      "actual": "Joanna Garland 2-0 (21.0 games)",
+      "winner": "Joanna Garland",
+      "actual_games": 21.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "WIN",
+      "overall_elo_research_challenger": {
+        "pick": "Joanna Garland ML",
+        "model_prob": 0.6817,
+        "result": "WIN"
+      }
+    },
     {
       "competition_id": "187594",
       "tour": "wta",
