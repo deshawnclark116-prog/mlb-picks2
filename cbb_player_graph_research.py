@@ -24,14 +24,27 @@ def rotation(history):
     denom=sum(total.values())
     return {p:x/denom for p,x in total.items()} if denom else {}
 
-def build(schedule, team, player):
+def build(schedule, team, player, receipts=()):
     boxes, players=box_data(team,player)
     schedule=schedule.copy()
     schedule["tip"]=pd.to_datetime(schedule["game_date_time"],utc=True,errors="coerce")
     schedule=schedule.dropna(subset=["tip","home_id","away_id","game_id"]).sort_values("tip").drop_duplicates("game_id",keep="last")
     schedule["day"]=schedule["tip"].dt.date
     hist=defaultdict(lambda:deque(maxlen=5));rows=[]
-    for day, games in schedule.groupby("day",sort=True):
+    # Conservative receipt cutoff: omit the entire immediately preceding UTC tip-day
+    # as historical records do not carry verified final-publication timestamps.
+    from cbb_competitive_research import dt
+    requests=defaultdict(list)
+    for r in receipts: requests[dt(r["seen"]).date()-timedelta(days=1)].append(r)
+    byday={day:g for day,g in schedule.groupby("day",sort=True)}
+    snapshots=[]
+    for day in sorted(set(byday)|set(requests)):
+        for r in requests[day]:
+            h,a=r["h"],r["a"]
+            snapshots.append(dict(id=r["id"],day=day,season=2027,h=h,a=a,neutral=r["neutral"],
+                hp=rotation(hist[(2027,h)]),ap=rotation(hist[(2027,a)])))
+        games=byday.get(day)
+        if games is None:continue
         updates=[]
         for g in games.to_dict("records"):
             if not boolean(g.get("status_type_completed")): continue
@@ -48,7 +61,7 @@ def build(schedule, team, player):
                 # Exclude badly incomplete rotations from minute history, not from game evaluation.
                 if 180<=sum(m.values())<=255:updates.append(((season,t),m))
         for key,m in updates:hist[key].append(m)
-    return sorted(rows,key=lambda r:(r["day"],r["id"]))
+    return sorted(rows,key=lambda r:(r["day"],r["id"])),snapshots
 
 def inputs(rows, kind, index=None):
     # Training keyspace only; unknown future players shrink to zero, never outcome-derived.
@@ -82,6 +95,49 @@ def fit(train, kind, cutoff):
     co=lsqr(A,y,atol=1e-5,btol=1e-5,iter_lim=150)[0]
     return co,ix
 
+def exact_receipt_comparison(rows, snapshots, receipts, historical):
+    """Reconstruct a conservative match before original receipt cutoff, not game tip.
+    Historical probabilities trained from seasons 2025/26 only, fit before 2027.
+    Never changes original receipts; historical source was downloaded retrospectively.
+    """
+    from sklearn.linear_model import LogisticRegression
+    from cbb_competitive_research import competitive, actual, metrics, day as receipt_day
+    kinds=("teams","players","teams_players")
+    prior=[r for r in historical if r["season"] in (2025,2026)]
+    calibration={k:LogisticRegression(C=1000.,fit_intercept=False).fit(
+        np.array([[r[k]] for r in prior]), np.array([r["actual"]>0 for r in prior])) for k in kinds}
+    week_groups=defaultdict(list)
+    for r in snapshots:week_groups[r["day"]-timedelta(days=r["day"].weekday())].append(r)
+    joined={r["id"]:r for r in receipts}; source={r["id"]:r for r in rows}; out=[]
+    for week,group in sorted(week_groups.items()):
+        train=[r for r in rows if 0<(week-r["day"]).days<=730]
+        pred={}
+        for k in kinds:
+            co,ix=fit(train,k,week);X,_=inputs(group,k,ix)
+            pred[k]=calibration[k].predict_proba((X@co).reshape(-1,1))[:,1]
+        for i,r in enumerate(group):
+            o=joined[r["id"]];s=source.get(r["id"])
+            if o["g"] is None or s is None:continue
+            if s["margin"]!=actual(o) or (s["h"],s["a"])!=(o["h"],o["a"]):continue
+            p=o["p"];q=float(pred["teams_players"][i])
+            # Pre-specified conservative combination, not tuned on current archive.
+            # Preserve every champion >=80% game in the candidate model.
+            combo=.75*p+.25*q if competitive(o) else p
+            out.append(dict(id=r["id"],day=receipt_day(o),actual=actual(o),champion=p,
+                teams=float(pred["teams"][i]),players=float(pred["players"][i]),teams_players=q,
+                blend_75_25=combo,rotation_covered=bool(r["hp"] and r["ap"])))
+    result=dict(matched=len(out),archive_grades=sum(r["g"] is not None for r in receipts),
+                probability_training_seasons=[2025,2026],receipt_final_availability_buffer_days=1,calibration_coefficients={k:float(v.coef_[0,0]) for k,v in calibration.items()})
+    for group,rr in {
+        "all":out,
+        "champion_competitive":[r for r in out if max(r["champion"],1-r["champion"])<.8],
+        "validation_competitive":[r for r in out if max(r["champion"],1-r["champion"])<.8 and "2026-12-08"<=r["day"]<"2026-12-13"],
+        "holdout_competitive":[r for r in out if max(r["champion"],1-r["champion"])<.8 and "2026-12-13"<=r["day"]<"2026-12-18"],
+    }.items():
+        y=[r["actual"]>0 for r in rr]
+        result[group]={k:metrics([r[k] for r in rr],y) for k in ("champion",*kinds,"blend_75_25")} if rr else {}
+    return result,out
+
 def evaluate(rows):
     kinds=("teams","players","teams_players"); predictions=[]
     weeks=defaultdict(list)
@@ -112,8 +168,10 @@ def evaluate(rows):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for key in ("schedule","team-box","player-box"):p.add_argument("--"+key,action="append",required=True)
-    p.add_argument("--out",type=Path,required=True);a=p.parse_args()
-    rows=build(read_data(a.schedule),read_data(a.team_box),read_data(a.player_box))
+    p.add_argument("--out",type=Path,required=True);p.add_argument("--archive",type=Path);a=p.parse_args()
+    from cbb_competitive_research import load
+    receipts=load(a.archive) if a.archive else []
+    rows,snapshots=build(read_data(a.schedule),read_data(a.team_box),read_data(a.player_box),receipts)
     if len(rows)<5000:raise ValueError("Insufficient real historical sample")
     summary,preds=evaluate(rows)
     a.out.mkdir(parents=True,exist_ok=True)
@@ -121,3 +179,9 @@ if __name__=="__main__":
     with (a.out/"player_graph_predictions.jsonl").open("w") as f:
         for r in preds:f.write(json.dumps(r)+"\n")
     print(json.dumps(summary,indent=2))
+    if receipts:
+        comparison,matched=exact_receipt_comparison(rows,snapshots,receipts,preds)
+        (a.out/"exact_receipt_comparison.json").write_text(json.dumps(comparison,indent=2)+"\n")
+        with (a.out/"exact_receipt_predictions.jsonl").open("w") as f:
+            for r in matched:f.write(json.dumps(r)+"\n")
+        print("EXACT_RECEIPT_COMPARISON "+json.dumps(comparison))

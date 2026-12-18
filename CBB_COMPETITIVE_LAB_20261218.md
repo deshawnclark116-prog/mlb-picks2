@@ -35,3 +35,13 @@ Independent team/player identity graph using verified official final margins, wi
 Workflow on this research branch downloads source parquet (2023–27), runs leakage guards, reconstructs the pinned live archive and executes historical graph trials, with evidence artifacts. No production deploy or state writes. Results pending a successful run.
 
 Reproduce archive: `python cbb_competitive_research.py /path/to/cbb_forward/champion_v1 --out lab.json`.
+
+### Historical trial completed successfully
+Workflow run 50337376375, artifact 17245735254. 15,012 games in seasons 2025–27, built from five source seasons. The combined team/player graph beat its team-only baseline in each evaluation season and was better calibrated at the fixed score scale, but it is not yet better than the live champion. Close subset results (defined by team-only margin):
+- 2025: 2476/3901 (63.47%) vs team-only 2366/3901 (60.65%).
+- 2026: 2297/3665 (62.67%) vs team-only 2200/3665 (60.03%).
+- 2027: 749/1126 (66.52%) vs team-only 727/1126 (64.56%).
+
+An approximate same-game comparison (by game ID and final margin) on 876 of 878 real receipts gave 668/876 for combined vs 670/876 champion; on 455 sub-80% games, 274/455 vs 276/455, worse Brier. Those historical reconstructions had game-day rather than receipt-time snapshots, so do not treat as equivalent first-seen forecasts. Next run uses conservative original receipt cutoffs (previous entire UTC day omitted), weekly past-only graph fits, and probability calibration on 2025 and 2026 only. A fixed 75/25 champion/graph combination is a further retrospective hypothesis, not a tuned promotion. The historical summary file records the completed first run.
+
+Source gap: all 950 archived champion receipts had unconfirmed lineups and no verified injury source. Past player availability probe also found no confirmed lineups or injury reports among 64 games (run 46200902322). More boxscore-derived rotation features cannot alone solve this source gap.

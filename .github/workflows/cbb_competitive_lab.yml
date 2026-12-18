@@ -70,7 +70,7 @@ jobs:
               --player-box "/tmp/cbb_data/player_box_$y.parquet" \
               --schedule "/tmp/cbb_data/mbb_schedule_$y.parquet"
           done
-          python cbb_player_graph_research.py "$@" --out lab
+          python cbb_player_graph_research.py "$@" --out lab --archive state/cbb_forward/champion_v1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
