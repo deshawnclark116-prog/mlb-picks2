@@ -41,7 +41,7 @@ def reports(path):
                         number=number,name=name,status=status))
     return out
 
-def check(rows,schedule,teams,players):
+def check(rows,schedule,teams,players,mapped=None):
     schedule=schedule.copy();schedule["tip"]=pd.to_datetime(schedule["game_date_time"],utc=True,errors="coerce")
     schedule=schedule.dropna(subset=["tip","game_id","home_id","away_id"]).sort_values("tip").drop_duplicates("game_id",keep="last")
     schedule["day"]=schedule["tip"].dt.tz_convert("America/New_York").dt.date
@@ -73,6 +73,8 @@ def check(rows,schedule,teams,players):
             if len(ids)!=1:
                 missed["no_unique_prior_player_identity"]+=1;continue
             pid=next(iter(ids))
+            if mapped is not None:
+                mapped.append(dict(game_id=gid,team_id=tid,player_id=pid,status=r["status"],game_day=str(day)))
             own,other=pbox.get((gid,tid),{}),pbox.get((gid,opp),{})
             if (gid,tid) not in boxes or (gid,opp) not in boxes or not (180<=sum(x[0] for x in own.values())<=255 and 180<=sum(x[0] for x in other.values())<=255):
                 missed["incomplete_game_box"]+=1;continue
@@ -94,8 +96,10 @@ def check(rows,schedule,teams,players):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("report","schedule","team-box","player-box","out"):p.add_argument("--"+k,type=Path,required=True)
-    a=p.parse_args();r=reports(a.report)
-    result=check(r,pd.read_parquet(a.schedule),pd.read_parquet(a.team_box),pd.read_parquet(a.player_box))
+    p.add_argument("--mapped-out",type=Path);a=p.parse_args();r=reports(a.report)
+    mapped=[]
+    result=check(r,pd.read_parquet(a.schedule),pd.read_parquet(a.team_box),pd.read_parquet(a.player_box),mapped)
+    if a.mapped_out:a.mapped_out.write_text(json.dumps(mapped)+"\n")
     result["report_sha256"]=hashlib.sha256(a.report.read_bytes()).hexdigest()
     a.out.write_text(json.dumps(result,indent=2)+"\n")
     print("BIGEAST_AVAILABILITY_DIAGNOSTIC "+json.dumps(result))

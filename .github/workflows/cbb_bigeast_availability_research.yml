@@ -2,7 +2,7 @@ name: CBB Big East historical availability verification
 on:
   push:
     branches: ['research/cbb-competitive-lab-20261218']
-    paths: ['cbb_bigeast_availability_research.py', '.github/workflows/cbb_bigeast_availability_research.yml']
+    paths: ['cbb_bigeast_availability_research.py', 'cbb_availability_rotation_trial.py', '.github/workflows/cbb_bigeast_availability_research.yml']
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -17,6 +17,9 @@ jobs:
           sparse-checkout: |
             cbb_game_engine_v0.py
             cbb_bigeast_availability_research.py
+            cbb_player_graph_research.py
+            cbb_competitive_research.py
+            cbb_availability_rotation_trial.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/download-artifact@v4
@@ -28,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy pandas pyarrow scikit-learn
+      - run: python -m pip install numpy pandas pyarrow scikit-learn scipy
       - name: Obtain official 2025-26 player, team and schedule source
         run: |
           set -euo pipefail
@@ -45,10 +48,32 @@ jobs:
         run: |
           python cbb_bigeast_availability_research.py --report evidence/BIGEAST_2025_26_archive_3.txt \
             --schedule mbb_schedule.parquet --team-box team_box.parquet --player-box player_box.parquet \
-            --out bigeast_diagnostic.json
+            --out bigeast_diagnostic.json --mapped-out mapped_reports.json
+      - name: Fetch older historical graph training inputs
+        run: |
+          set -euo pipefail
+          for y in 2023 2024 2025; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              curl --fail --location --silent --show-error --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_${y}.parquet" -o "${stem}_${y}.parquet"
+            done
+          done
+      - name: Test same-game rotation adjustment with fixed graph model
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          set -- --schedule mbb_schedule.parquet --team-box team_box.parquet --player-box player_box.parquet
+          for y in 2023 2024 2025; do
+            set -- "$@" --schedule "mbb_schedule_$y.parquet" --team-box "team_box_$y.parquet" --player-box "player_box_$y.parquet"
+          done
+          python cbb_availability_rotation_trial.py "$@" --mapped mapped_reports.json --out rotation_trial.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bigeast-availability-diagnostic
-          path: bigeast_diagnostic.json
+          path: |
+            bigeast_diagnostic.json
+            rotation_trial.json
           retention-days: 30
