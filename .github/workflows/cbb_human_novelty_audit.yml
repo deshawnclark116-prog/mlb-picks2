@@ -5,6 +5,8 @@ on:
     paths:
       - 'cbb_human_novelty_audit.py'
       - 'test_cbb_human_novelty_audit.py'
+      - 'cbb_human_novelty_features.py'
+      - 'test_cbb_human_novelty_features.py'
       - 'CBB_HUMAN_NOVELTY_REVIEW_20261218.json'
       - 'CBB_HUMAN_NOVELTY_ADDENDUM_20261218.json'
       - '.github/workflows/cbb_human_novelty_audit.yml'
@@ -21,7 +23,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas pyarrow numpy scipy requests lxml
-      - run: python -m unittest -v test_cbb_human_novelty_audit test_cbb_human_intelligence test_cbb_human_snapshot_grader test_cbb_human_news_triage
+      - run: python -m unittest -v test_cbb_human_novelty_features test_cbb_human_novelty_audit test_cbb_human_intelligence test_cbb_human_snapshot_grader test_cbb_human_news_triage
       - run: python cbb_human_intelligence.py CBB_HUMAN_NOVELTY_ADDENDUM_20261218.json
       - name: Retrieve current-season schedule and prior player boxes 
         run: |
@@ -32,7 +34,10 @@ jobs:
             sha256sum "${stem}.parquet"
           done
       - run: python cbb_human_novelty_audit.py --review CBB_HUMAN_NOVELTY_REVIEW_20261218.json --schedule mbb_schedule.parquet --player player_box.parquet --out novelty-audit.json
+      - run: python cbb_human_novelty_features.py novelty-audit.json novelty-features.json
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-human-novelty-audit
-          path: novelty-audit.json
+          path: |
+            novelty-audit.json
+            novelty-features.json
