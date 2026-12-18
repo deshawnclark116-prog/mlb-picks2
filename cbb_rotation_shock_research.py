@@ -13,7 +13,7 @@ from cbb_human_novelty_audit import ident
 from cbb_competitive_research import load,metrics,dt
 
 def valid_box(b):
-    return 180<=sum(m for m,p in b.values())<=255
+    return 180<=sum(v[0] for v in b.values())<=255
 def core_features(hist,active=None):
     """hist: most recent first, prior complete boxes only. Core = >=20 min
     in each recent 3 games; return = absent >=2 recent, prior 3 mean >=20.
