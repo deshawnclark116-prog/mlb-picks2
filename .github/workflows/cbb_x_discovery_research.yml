@@ -5,6 +5,9 @@ on:
     paths:
       - 'cbb_human_x_discovery.py'
       - 'test_cbb_human_x_discovery.py'
+      - 'cbb_human_manifest_builder.py'
+      - 'cbb_human_snapshot_grader.py'
+      - 'test_cbb_human_snapshot_grader.py'
       - 'CBB_X_DISCOVERY_MANIFEST_20261218.json'
       - '.github/workflows/cbb_x_discovery_research.yml'
   workflow_dispatch:
@@ -19,8 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests lxml
-      - run: python -m unittest -v test_cbb_human_x_discovery test_cbb_human_x_research
+      - run: pip install requests lxml numpy scipy
+      - run: python -m unittest -v test_cbb_human_x_discovery test_cbb_human_x_research test_cbb_human_snapshot_grader
       - run: python cbb_human_x_discovery.py CBB_X_DISCOVERY_MANIFEST_20261218.json x-discovery.json
       - uses: actions/upload-artifact@v4
         with:

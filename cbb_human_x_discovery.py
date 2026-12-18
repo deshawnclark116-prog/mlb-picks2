@@ -62,6 +62,12 @@ def page_post_links(page,source,known_accounts):
     return list(found.values())
 
 def pretip(tip,at): return at<dt(tip)
+def recent_status(id,at):
+    # X snowflake ID contains an approximate creation time; use only as a
+    # conservative filter, never as an independently verified publication date.
+    try: t=datetime.fromtimestamp(((int(id)>>22)+1288834974657)/1000,tz=timezone.utc)
+    except (ValueError,OverflowError,OSError): return False
+    return at-timedelta(days=14)<=t<=at
 
 def get_robots(url,session,allowed):
     p=urlsplit(url)
@@ -119,6 +125,7 @@ def crawl_team(row,clock=now):
     unique={}
     for u,(page,at) in pages.items():
         for c in page_post_links(page,u,verified):
+            if not recent_status(c["post_id"],at): continue
             c.update(discovered_at=at.isoformat(),account_verification=verified[c["account"]])
             if c["post_id"] not in unique or c["method"]=="public_publisher_embed": unique[c["post_id"]]=c
     # Limit probes and reject records fetched after tip. Raw content is not logged.

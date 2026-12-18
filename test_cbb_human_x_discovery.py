@@ -1,7 +1,7 @@
 import unittest,json
 from pathlib import Path
 from datetime import date,datetime,timezone
-from cbb_human_x_discovery import page_links,page_post_links,pretip,crawl_team,safe_site
+from cbb_human_x_discovery import page_links,page_post_links,pretip,crawl_team,safe_site,recent_status
 BASE="https://school.test/news/2026/12/17/mens-basketball-preview"
 ALLOWED={"school.test"}
 POST="https://x.com/SchoolMBB/status/2133369656824279223"
@@ -28,6 +28,11 @@ class TestDiscovery(unittest.TestCase):
     def test_missing_source(self):
         t=datetime(2026,12,18,17,tzinfo=timezone.utc);row=dict(game_id="1",team_id="2",team="team",side="h",tip="2026-12-18T18:00:00Z",receipt_sha="0"*64,source_urls=[])
         self.assertEqual(crawl_team(row,lambda:t)["status"],"no_verified_school_source")
+    def test_status_recent(self):
+        at=datetime(2026,12,18,17,tzinfo=timezone.utc)
+        self.assertTrue(recent_status("2133369656824279223",at))
+        self.assertFalse(recent_status("1234567890123456789",at))
+        self.assertFalse(recent_status("9999999999999999999",at))
     def test_host(self):
         self.assertTrue(safe_site("https://www.school.test/path",ALLOWED));self.assertFalse(safe_site("https://school.test.evil.test/",ALLOWED))
     def test_manifest(self):
