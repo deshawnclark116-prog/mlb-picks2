@@ -7,6 +7,7 @@ class Test(unittest.TestCase):
     return {str(i):(20,a,m) for i in range(10)}
  def test_matches_team_attempts(self):
     self.assertTrue(valid_box(self.box(),[30,15,30,10]))
+    self.assertIs(type(valid_box(self.box(),np.array([30,15,30,10]))),bool)
     self.assertFalse(valid_box(self.box(),[30,15,31,10]))
  def test_missing_is_not_absence(self):
     c=np.array([30,15,30,10]);hist=[(c,c,self.box())]*5

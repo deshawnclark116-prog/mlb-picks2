@@ -28,7 +28,7 @@ def read_players(path):
         out[k][i]=v
     return {k:v for k,v in out.items() if k not in bad}
 def valid_box(box,counts):
-    return bool(box) and 180<=sum(v[0] for v in box.values())<=255 and sum(v[1] for v in box.values())==counts[2] and sum(v[2] for v in box.values())==counts[3]
+    return bool(box and 180<=sum(v[0] for v in box.values())<=255 and sum(v[1] for v in box.values())==counts[2] and sum(v[2] for v in box.values())==counts[3])
 def team_rate(rows,ix):
     # fixed 5-game pseudo-prior, trailing 12 game weighting.
     x=rows[-12:];w=.88**np.arange(len(x)-1,-1,-1)
@@ -139,5 +139,5 @@ if __name__=="__main__":
     games=[];boxes={};coverage={}
     for y in (2024,2025,2026,2027):
         g=read_games(a.data,y);games+=g;bb=read_players(a.data/f"player_box_{y}.parquet");boxes.update(bb)
-        coverage[y]=dict(official_games=len(g),complete_both=sum(valid_box(bb.get((v["id"],v["h"])),v["hc"]) and valid_box(bb.get((v["id"],v["a"])),v["ac"]) for v in g))
+        coverage[y]=dict(official_games=len(g),complete_both=int(sum(valid_box(bb.get((v["id"],v["h"])),v["hc"]) and valid_box(bb.get((v["id"],v["a"])),v["ac"]) for v in g)))
     rows,exact=build(games,boxes,load(a.archive));out=evaluate(rows,exact);out["coverage"]=coverage;a.out.write_text(json.dumps(out,indent=2)+"\n")
