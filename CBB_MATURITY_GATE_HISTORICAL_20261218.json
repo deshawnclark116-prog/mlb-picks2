@@ -1,0 +1,768 @@
+{
+  "scope": "historical date-forward reconstruction. Fixed raw-model confidence cohorts, no moneylines, HGB is team-only approximation (no player features / neutral specialist), not exact production. Maturity gate hypothesized after prior season results",
+  "train": 11034,
+  "seasons": {
+    "2026": {
+      "all": {
+        "raw": {
+          "n": 5591,
+          "wins": 4089,
+          "accuracy": 0.7313539617241996,
+          "brier": 0.18243158653054284,
+          "mae": 12.018465802176454,
+          "fixed_vs_hgb": 177,
+          "broken_vs_hgb": 178
+        },
+        "team_hgb_reconstruction": {
+          "n": 5591,
+          "wins": 4090,
+          "accuracy": 0.731532820604543,
+          "brier": 0.17253006459241127,
+          "mae": 10.32120630796793,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 5591,
+          "wins": 4071,
+          "accuracy": 0.7281345018780182,
+          "brier": 0.17722750262833847,
+          "mae": 11.509916007627714,
+          "fixed_vs_hgb": 315,
+          "broken_vs_hgb": 334
+        },
+        "robust_schedule": {
+          "n": 5591,
+          "wins": 4116,
+          "accuracy": 0.7361831514934717,
+          "brier": 0.17393207491855187,
+          "mae": 11.293117352132834,
+          "fixed_vs_hgb": 235,
+          "broken_vs_hgb": 209
+        },
+        "maturity_gate": {
+          "n": 5591,
+          "wins": 4153,
+          "accuracy": 0.7428009300661778,
+          "brier": 0.16817285551779415,
+          "mae": 10.190591215278841,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      },
+      "raw_50_69": {
+        "raw": {
+          "n": 3577,
+          "wins": 2312,
+          "accuracy": 0.6463516913614761,
+          "brier": 0.22606677062136882,
+          "mae": 11.124935050082787,
+          "fixed_vs_hgb": 175,
+          "broken_vs_hgb": 175
+        },
+        "team_hgb_reconstruction": {
+          "n": 3577,
+          "wins": 2312,
+          "accuracy": 0.6463516913614761,
+          "brier": 0.2147258191204517,
+          "mae": 10.155870006433274,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 3577,
+          "wins": 2294,
+          "accuracy": 0.6413195415152362,
+          "brier": 0.22220656286076426,
+          "mae": 10.951840930536006,
+          "fixed_vs_hgb": 313,
+          "broken_vs_hgb": 331
+        },
+        "robust_schedule": {
+          "n": 3577,
+          "wins": 2338,
+          "accuracy": 0.6536203522504892,
+          "brier": 0.21739912179718798,
+          "mae": 10.688835384195102,
+          "fixed_vs_hgb": 233,
+          "broken_vs_hgb": 207
+        },
+        "maturity_gate": {
+          "n": 3577,
+          "wins": 2375,
+          "accuracy": 0.6639642158233157,
+          "brier": 0.20881283842013953,
+          "mae": 9.966217915717605,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      },
+      "raw_under80": {
+        "raw": {
+          "n": 4720,
+          "wins": 3254,
+          "accuracy": 0.6894067796610169,
+          "brier": 0.2075793805192064,
+          "mae": 11.093421175203432,
+          "fixed_vs_hgb": 177,
+          "broken_vs_hgb": 178
+        },
+        "team_hgb_reconstruction": {
+          "n": 4720,
+          "wins": 3255,
+          "accuracy": 0.6896186440677966,
+          "brier": 0.19697090770956338,
+          "mae": 10.116831634798233,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 4720,
+          "wins": 3236,
+          "accuracy": 0.6855932203389831,
+          "brier": 0.2025035317349193,
+          "mae": 10.83246026955107,
+          "fixed_vs_hgb": 315,
+          "broken_vs_hgb": 334
+        },
+        "robust_schedule": {
+          "n": 4720,
+          "wins": 3281,
+          "accuracy": 0.6951271186440678,
+          "brier": 0.1987749013768305,
+          "mae": 10.634439896264066,
+          "fixed_vs_hgb": 235,
+          "broken_vs_hgb": 209
+        },
+        "maturity_gate": {
+          "n": 4720,
+          "wins": 3318,
+          "accuracy": 0.7029661016949152,
+          "brier": 0.19181877641854886,
+          "mae": 9.963293658921437,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      },
+      "mature_raw_50_69": {
+        "raw": {
+          "n": 2924,
+          "wins": 1820,
+          "accuracy": 0.6224350205198358,
+          "brier": 0.23132811730519803,
+          "mae": 9.571657118843289,
+          "fixed_vs_hgb": 137,
+          "broken_vs_hgb": 93
+        },
+        "team_hgb_reconstruction": {
+          "n": 2924,
+          "wins": 1776,
+          "accuracy": 0.6073871409028728,
+          "brier": 0.23241055415277886,
+          "mae": 9.572435728082928,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 2924,
+          "wins": 1839,
+          "accuracy": 0.6289329685362517,
+          "brier": 0.225085469808932,
+          "mae": 9.32125497826037,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        },
+        "robust_schedule": {
+          "n": 2924,
+          "wins": 1813,
+          "accuracy": 0.6200410396716827,
+          "brier": 0.2286645619809794,
+          "mae": 9.409412900869713,
+          "fixed_vs_hgb": 229,
+          "broken_vs_hgb": 192
+        },
+        "maturity_gate": {
+          "n": 2924,
+          "wins": 1839,
+          "accuracy": 0.6289329685362517,
+          "brier": 0.2251770616886829,
+          "mae": 9.340429733387326,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      },
+      "baseline_50_69": {
+        "raw": {
+          "n": 2654,
+          "wins": 1607,
+          "accuracy": 0.6055011303692539,
+          "brier": 0.23651071375044805,
+          "mae": 9.534100418860449,
+          "fixed_vs_hgb": 171,
+          "broken_vs_hgb": 134
+        },
+        "team_hgb_reconstruction": {
+          "n": 2654,
+          "wins": 1570,
+          "accuracy": 0.5915599095704597,
+          "brier": 0.23729618076420864,
+          "mae": 9.538812079861327,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 2654,
+          "wins": 1614,
+          "accuracy": 0.6081386586284853,
+          "brier": 0.23215298978792906,
+          "mae": 9.414601039680377,
+          "fixed_vs_hgb": 291,
+          "broken_vs_hgb": 247
+        },
+        "robust_schedule": {
+          "n": 2654,
+          "wins": 1605,
+          "accuracy": 0.6047475508666165,
+          "brier": 0.23433719981968165,
+          "mae": 9.443903692434558,
+          "fixed_vs_hgb": 231,
+          "broken_vs_hgb": 196
+        },
+        "maturity_gate": {
+          "n": 2654,
+          "wins": 1627,
+          "accuracy": 0.6130369253956293,
+          "brier": 0.231047228795826,
+          "mae": 9.356867343631192,
+          "fixed_vs_hgb": 257,
+          "broken_vs_hgb": 200
+        }
+      },
+      "baseline_under80": {
+        "raw": {
+          "n": 3710,
+          "wins": 2401,
+          "accuracy": 0.6471698113207547,
+          "brier": 0.22274500338090078,
+          "mae": 9.634373369939045,
+          "fixed_vs_hgb": 176,
+          "broken_vs_hgb": 146
+        },
+        "team_hgb_reconstruction": {
+          "n": 3710,
+          "wins": 2371,
+          "accuracy": 0.6390835579514825,
+          "brier": 0.22158876100654798,
+          "mae": 9.57282362002777,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 3710,
+          "wins": 2405,
+          "accuracy": 0.6482479784366577,
+          "brier": 0.21746523030195308,
+          "mae": 9.48337238560275,
+          "fixed_vs_hgb": 310,
+          "broken_vs_hgb": 276
+        },
+        "robust_schedule": {
+          "n": 3710,
+          "wins": 2406,
+          "accuracy": 0.6485175202156335,
+          "brier": 0.21807959240670027,
+          "mae": 9.502923437245302,
+          "fixed_vs_hgb": 234,
+          "broken_vs_hgb": 199
+        },
+        "maturity_gate": {
+          "n": 3710,
+          "wins": 2434,
+          "accuracy": 0.6560646900269542,
+          "brier": 0.21502241169760342,
+          "mae": 9.375985619158584,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      },
+      "baseline_80plus": {
+        "raw": {
+          "n": 1881,
+          "wins": 1688,
+          "accuracy": 0.8973950026581605,
+          "brier": 0.10291921198783789,
+          "mae": 16.720742741889786,
+          "fixed_vs_hgb": 1,
+          "broken_vs_hgb": 32
+        },
+        "team_hgb_reconstruction": {
+          "n": 1881,
+          "wins": 1719,
+          "accuracy": 0.9138755980861244,
+          "brier": 0.07576889303661785,
+          "mae": 11.797282741916886,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 1881,
+          "wins": 1666,
+          "accuracy": 0.885699096225412,
+          "brier": 0.09786441402168758,
+          "mae": 15.5069797172038,
+          "fixed_vs_hgb": 5,
+          "broken_vs_hgb": 58
+        },
+        "robust_schedule": {
+          "n": 1881,
+          "wins": 1710,
+          "accuracy": 0.9090909090909091,
+          "brier": 0.08685749231300662,
+          "mae": 14.824015504303357,
+          "fixed_vs_hgb": 1,
+          "broken_vs_hgb": 10
+        },
+        "maturity_gate": {
+          "n": 1881,
+          "wins": 1719,
+          "accuracy": 0.9138755980861244,
+          "brier": 0.07576889303661785,
+          "mae": 11.797282741916886,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        }
+      },
+      "eligible_mature": {
+        "raw": {
+          "n": 3397,
+          "wins": 2186,
+          "accuracy": 0.6435089785104504,
+          "brier": 0.2234195355565417,
+          "mae": 9.425451920958873,
+          "fixed_vs_hgb": 137,
+          "broken_vs_hgb": 93
+        },
+        "team_hgb_reconstruction": {
+          "n": 3397,
+          "wins": 2142,
+          "accuracy": 0.6305563732705328,
+          "brier": 0.2243501717277402,
+          "mae": 9.438902741058296,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 3397,
+          "wins": 2205,
+          "accuracy": 0.6491021489549602,
+          "brier": 0.21717879818161587,
+          "mae": 9.223928062452265,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        },
+        "robust_schedule": {
+          "n": 3397,
+          "wins": 2179,
+          "accuracy": 0.6414483367677363,
+          "brier": 0.2204290715862171,
+          "mae": 9.327118361806063,
+          "fixed_vs_hgb": 229,
+          "broken_vs_hgb": 192
+        },
+        "maturity_gate": {
+          "n": 3397,
+          "wins": 2205,
+          "accuracy": 0.6491021489549602,
+          "brier": 0.21717879818161587,
+          "mae": 9.223928062452265,
+          "fixed_vs_hgb": 265,
+          "broken_vs_hgb": 202
+        }
+      }
+    },
+    "2027": {
+      "all": {
+        "raw": {
+          "n": 1225,
+          "wins": 974,
+          "accuracy": 0.7951020408163265,
+          "brier": 0.15201821253577727,
+          "mae": 17.674611475480532,
+          "fixed_vs_hgb": 50,
+          "broken_vs_hgb": 97
+        },
+        "team_hgb_reconstruction": {
+          "n": 1225,
+          "wins": 1021,
+          "accuracy": 0.833469387755102,
+          "brier": 0.12092176635482853,
+          "mae": 12.767241576362467,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 1225,
+          "wins": 974,
+          "accuracy": 0.7951020408163265,
+          "brier": 0.15416310860248006,
+          "mae": 16.970475075760184,
+          "fixed_vs_hgb": 71,
+          "broken_vs_hgb": 118
+        },
+        "robust_schedule": {
+          "n": 1225,
+          "wins": 1009,
+          "accuracy": 0.8236734693877551,
+          "brier": 0.13518138445814157,
+          "mae": 15.877301061425966,
+          "fixed_vs_hgb": 11,
+          "broken_vs_hgb": 23
+        },
+        "maturity_gate": {
+          "n": 1225,
+          "wins": 1026,
+          "accuracy": 0.8375510204081633,
+          "brier": 0.1193297708524981,
+          "mae": 12.716483808935575,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      },
+      "raw_50_69": {
+        "raw": {
+          "n": 655,
+          "wins": 456,
+          "accuracy": 0.6961832061068702,
+          "brier": 0.21186865500811236,
+          "mae": 16.657584642633292,
+          "fixed_vs_hgb": 50,
+          "broken_vs_hgb": 95
+        },
+        "team_hgb_reconstruction": {
+          "n": 655,
+          "wins": 501,
+          "accuracy": 0.7648854961832061,
+          "brier": 0.16325364680676355,
+          "mae": 12.31911411894366,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 655,
+          "wins": 456,
+          "accuracy": 0.6961832061068702,
+          "brier": 0.2191326510105949,
+          "mae": 16.628788536296362,
+          "fixed_vs_hgb": 71,
+          "broken_vs_hgb": 116
+        },
+        "robust_schedule": {
+          "n": 655,
+          "wins": 490,
+          "accuracy": 0.7480916030534351,
+          "brier": 0.18905522070359357,
+          "mae": 15.34866799218309,
+          "fixed_vs_hgb": 9,
+          "broken_vs_hgb": 20
+        },
+        "maturity_gate": {
+          "n": 655,
+          "wins": 506,
+          "accuracy": 0.7725190839694657,
+          "brier": 0.16072495070533308,
+          "mae": 12.228460593052052,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      },
+      "raw_under80": {
+        "raw": {
+          "n": 884,
+          "wins": 646,
+          "accuracy": 0.7307692307692307,
+          "brier": 0.19512331467765984,
+          "mae": 16.281760930796352,
+          "fixed_vs_hgb": 50,
+          "broken_vs_hgb": 97
+        },
+        "team_hgb_reconstruction": {
+          "n": 884,
+          "wins": 693,
+          "accuracy": 0.7839366515837104,
+          "brier": 0.15425986783087772,
+          "mae": 12.395647450807035,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 884,
+          "wins": 646,
+          "accuracy": 0.7307692307692307,
+          "brier": 0.19824409795675346,
+          "mae": 16.039253334387567,
+          "fixed_vs_hgb": 71,
+          "broken_vs_hgb": 118
+        },
+        "robust_schedule": {
+          "n": 884,
+          "wins": 681,
+          "accuracy": 0.7703619909502263,
+          "brier": 0.17296146933773557,
+          "mae": 14.816689230705869,
+          "fixed_vs_hgb": 11,
+          "broken_vs_hgb": 23
+        },
+        "maturity_gate": {
+          "n": 884,
+          "wins": 698,
+          "accuracy": 0.7895927601809954,
+          "brier": 0.15205376546622307,
+          "mae": 12.325310046850085,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      },
+      "mature_raw_50_69": {
+        "raw": {
+          "n": 87,
+          "wins": 59,
+          "accuracy": 0.6781609195402298,
+          "brier": 0.21175374831111554,
+          "mae": 11.712906706592195,
+          "fixed_vs_hgb": 9,
+          "broken_vs_hgb": 6
+        },
+        "team_hgb_reconstruction": {
+          "n": 87,
+          "wins": 56,
+          "accuracy": 0.6436781609195402,
+          "brier": 0.2173358652147579,
+          "mae": 11.656885172131377,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 87,
+          "wins": 61,
+          "accuracy": 0.7011494252873564,
+          "brier": 0.19950375909530083,
+          "mae": 11.071341731714204,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        },
+        "robust_schedule": {
+          "n": 87,
+          "wins": 53,
+          "accuracy": 0.6091954022988506,
+          "brier": 0.22772873048591358,
+          "mae": 11.813839274138944,
+          "fixed_vs_hgb": 2,
+          "broken_vs_hgb": 5
+        },
+        "maturity_gate": {
+          "n": 87,
+          "wins": 61,
+          "accuracy": 0.7011494252873564,
+          "brier": 0.1982979807729535,
+          "mae": 10.974378741568126,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      },
+      "baseline_50_69": {
+        "raw": {
+          "n": 198,
+          "wins": 105,
+          "accuracy": 0.5303030303030303,
+          "brier": 0.25427466005909205,
+          "mae": 11.33445530848003,
+          "fixed_vs_hgb": 41,
+          "broken_vs_hgb": 56
+        },
+        "team_hgb_reconstruction": {
+          "n": 198,
+          "wins": 120,
+          "accuracy": 0.6060606060606061,
+          "brier": 0.23497582427647676,
+          "mae": 10.842638784941222,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 198,
+          "wins": 113,
+          "accuracy": 0.5707070707070707,
+          "brier": 0.2713065952808473,
+          "mae": 11.683233198989338,
+          "fixed_vs_hgb": 51,
+          "broken_vs_hgb": 58
+        },
+        "robust_schedule": {
+          "n": 198,
+          "wins": 112,
+          "accuracy": 0.5656565656565656,
+          "brier": 0.25164378008852584,
+          "mae": 11.243173630398884,
+          "fixed_vs_hgb": 7,
+          "broken_vs_hgb": 15
+        },
+        "maturity_gate": {
+          "n": 198,
+          "wins": 124,
+          "accuracy": 0.6262626262626263,
+          "brier": 0.22850997917832955,
+          "mae": 10.595998920480096,
+          "fixed_vs_hgb": 12,
+          "broken_vs_hgb": 8
+        }
+      },
+      "baseline_under80": {
+        "raw": {
+          "n": 377,
+          "wins": 224,
+          "accuracy": 0.5941644562334217,
+          "brier": 0.2388466633423675,
+          "mae": 12.109524651303971,
+          "fixed_vs_hgb": 46,
+          "broken_vs_hgb": 71
+        },
+        "team_hgb_reconstruction": {
+          "n": 377,
+          "wins": 249,
+          "accuracy": 0.6604774535809018,
+          "brier": 0.21876377348734857,
+          "mae": 11.2240562992509,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 377,
+          "wins": 223,
+          "accuracy": 0.5915119363395226,
+          "brier": 0.25250106112257575,
+          "mae": 12.34363062580707,
+          "fixed_vs_hgb": 60,
+          "broken_vs_hgb": 86
+        },
+        "robust_schedule": {
+          "n": 377,
+          "wins": 241,
+          "accuracy": 0.6392572944297082,
+          "brier": 0.22956836088785096,
+          "mae": 11.606611631634136,
+          "fixed_vs_hgb": 8,
+          "broken_vs_hgb": 16
+        },
+        "maturity_gate": {
+          "n": 377,
+          "wins": 254,
+          "accuracy": 0.6737400530503979,
+          "brier": 0.21359084380471002,
+          "mae": 11.059127214110466,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      },
+      "baseline_80plus": {
+        "raw": {
+          "n": 848,
+          "wins": 750,
+          "accuracy": 0.8844339622641509,
+          "brier": 0.11341641306162101,
+          "mae": 20.14871257537978,
+          "fixed_vs_hgb": 4,
+          "broken_vs_hgb": 26
+        },
+        "team_hgb_reconstruction": {
+          "n": 848,
+          "wins": 772,
+          "accuracy": 0.910377358490566,
+          "brier": 0.07742360988199824,
+          "mae": 13.453303898851926,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 848,
+          "wins": 751,
+          "accuracy": 0.8856132075471698,
+          "brier": 0.11044446697503185,
+          "mae": 19.02745662957189,
+          "fixed_vs_hgb": 11,
+          "broken_vs_hgb": 32
+        },
+        "robust_schedule": {
+          "n": 848,
+          "wins": 768,
+          "accuracy": 0.9056603773584906,
+          "brier": 0.09321924988974478,
+          "mae": 17.775944829151815,
+          "fixed_vs_hgb": 3,
+          "broken_vs_hgb": 7
+        },
+        "maturity_gate": {
+          "n": 848,
+          "wins": 772,
+          "accuracy": 0.910377358490566,
+          "brier": 0.07742360988199824,
+          "mae": 13.453303898851926,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        }
+      },
+      "eligible_mature": {
+        "raw": {
+          "n": 77,
+          "wins": 49,
+          "accuracy": 0.6363636363636364,
+          "brier": 0.22533680000382947,
+          "mae": 10.744034992593937,
+          "fixed_vs_hgb": 9,
+          "broken_vs_hgb": 6
+        },
+        "team_hgb_reconstruction": {
+          "n": 77,
+          "wins": 46,
+          "accuracy": 0.5974025974025974,
+          "brier": 0.2380352998288185,
+          "mae": 11.251610913198164,
+          "fixed_vs_hgb": 0,
+          "broken_vs_hgb": 0
+        },
+        "schedule_adjusted": {
+          "n": 77,
+          "wins": 51,
+          "accuracy": 0.6623376623376623,
+          "brier": 0.21270809865538046,
+          "mae": 10.444100976861234,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        },
+        "robust_schedule": {
+          "n": 77,
+          "wins": 44,
+          "accuracy": 0.5714285714285714,
+          "brier": 0.2426781959463232,
+          "mae": 11.306023112959746,
+          "fixed_vs_hgb": 3,
+          "broken_vs_hgb": 5
+        },
+        "maturity_gate": {
+          "n": 77,
+          "wins": 51,
+          "accuracy": 0.6623376623376623,
+          "brier": 0.21270809865538046,
+          "mae": 10.444100976861234,
+          "fixed_vs_hgb": 13,
+          "broken_vs_hgb": 8
+        }
+      }
+    }
+  },
+  "matched_schedule_box_counts": {
+    "2024": 6240,
+    "2025": 6285,
+    "2026": 6299,
+    "2027": 2428
+  }
+}
