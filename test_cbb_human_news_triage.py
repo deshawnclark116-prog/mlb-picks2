@@ -26,7 +26,8 @@ class TestTriage(unittest.TestCase):
             self.assertEqual(test_page(page,u),[])
         self.assertEqual(test_page(page,at=datetime(2026,12,18,23,tzinfo=timezone.utc)),[])
     def test_unstructured(self):
-        self.assertEqual(test_page('<main><p>He will miss the next game because of injury.</p></main>'),[])
+        x=test_page('<main><p>He will miss the next game because of injury.</p></main>')
+        self.assertEqual(len(x),1);self.assertEqual(x[0]["scope"],"page_context_unverified");self.assertEqual(x[0]["facts"],{})
     def test_sidearm_direct_body(self):
         x=test_page('<div class="sidearm-story-body">The starting guard will miss Friday with an injury.<br/>Coach Smith said the team practiced transition defense.</div>')
         self.assertEqual(len(x),2)

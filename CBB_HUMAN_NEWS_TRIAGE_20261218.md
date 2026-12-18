@@ -7,3 +7,5 @@ Two new reviewed pretip snapshots append evidence about Florida–Grand Canyon a
 Workflow executes tests and official-site retrieval; the complete candidate ledger is an artifact, not a production feed.
 
 First live run 50347591004, 44 tests passed, 141 pages read on 35 teams, but zero article candidates: functional acceptance failed. Extend known body selectors and support explicit direct-text/BR and JSON-LD articleBody; record per-article layout counts and whether cue terms appeared anywhere. Sort crawl dates numerically rather than lexicographically. These are still unreviewed candidates, and a zero-candidate rerun remains a failure rather than evidence of no news.
+
+Second run 50347953936: 140 pages read, 92 dated articles, 48 documents contained cue terms but zero structured candidates; many site article tags actually wrapped schedule/related items. Add a distinct low-confidence page-context retrieval fallback for dated men's-basketball article URLs; never equate its cues to evidence about the team. Exclude event/related wrappers and compare candidate scopes. No fact creation from either path.

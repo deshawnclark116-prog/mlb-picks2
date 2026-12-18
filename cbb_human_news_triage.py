@@ -37,7 +37,8 @@ def triage(page,url,at,row,diagnostic=None):
         doc=html.fromstring(page)
     except (ValueError,TypeError): return []
     bodies=doc.xpath('//*[@itemprop="articleBody"]')+[a for a in doc.xpath('//*[@class]') if BODY.search(a.get("class",""))]
-    if not bodies: bodies=doc.xpath("//article")
+    if not bodies: bodies=[a for a in doc.xpath("//article") if not re.search(r"events|related|stats-leader",a.get("class",""),re.I)]
+    bodies=[a for a in bodies if not excluded(a)]
     if diagnostic is not None:
         diagnostic.update(article_url=True,body_nodes=len(bodies),paragraphs=len(doc.xpath("//p")),
             page_cue_categories=[k for k,v in PATTERNS.items() if v.search(doc.text_content())],
@@ -72,7 +73,7 @@ def triage(page,url,at,row,diagnostic=None):
                 for seg in re.split(r"\n+|(?<=[.!?])\s+",body):
                     p=html.Element("p");p.text=seg;section.append(p)
                 doc.append(section);bodies.append(section)
-        if not bodies: return []
+        if not bodies: return page_context_candidates(doc,url,at,row,published)
     result=[]; seen=set()
     # Iterate paragraphs in document order; nested selectors cannot duplicate candidates.
     for idx,p in enumerate(doc.xpath("//p|//li|//blockquote[not(.//p)]")):
@@ -89,7 +90,28 @@ def triage(page,url,at,row,diagnostic=None):
         seen.add(digest)
         result.append(dict(game_id=row["game_id"],team_id=row["team_id"],side=row["side"],receipt_sha=row["receipt_sha"],
             source_url=url,source_date_from_url=published.isoformat(),observed_at=at.isoformat(),paragraph_index=idx,
-            paragraph_sha256=digest,categories=categories,status="unreviewed_candidate",facts={}))
+            paragraph_sha256=digest,categories=categories,status="unreviewed_candidate",scope="structured_article_candidate",facts={}))
+    # Publisher layouts can hide article copy in unlabelled DIVs. Retain a
+    # distinct, lower-trust page candidate rather than pretending we located
+    # its article body. No automatic fact or team attribution is permitted.
+    if not result:
+        result.extend(page_context_candidates(doc,url,at,row,published))
+    return result
+
+def page_context_candidates(doc,url,at,row,published):
+    result=[];seen=set()
+    for idx,p in enumerate(doc.xpath("//p|//li|//div[not(.//div) and not(.//p)]|//section[not(.//div) and not(.//p)]")):
+        if excluded(p) or p.xpath(".//a") and len(p.xpath(".//a"))>=4: continue
+        raw=" ".join(p.text_content().split())
+        if len(raw)<30 or len(raw)>4000 or PROMO.search(raw): continue
+        cats=[k for k,v in PATTERNS.items() if v.search(raw)]
+        if not cats: continue
+        digest=hashlib.sha256(raw.encode()).hexdigest()
+        if digest in seen: continue
+        seen.add(digest)
+        result.append(dict(game_id=row["game_id"],team_id=row["team_id"],side=row["side"],receipt_sha=row["receipt_sha"],
+            source_url=url,source_date_from_url=published.isoformat(),observed_at=at.isoformat(),paragraph_index=idx,
+            paragraph_sha256=digest,categories=cats,status="unreviewed_candidate",scope="page_context_unverified",facts={}))
     return result
 
 def scan(row):
@@ -121,7 +143,7 @@ def run(manifest, workers=6):
             "structured_body" if d["body_nodes"] else "no_structured_body"
             for r in rows for d in r.get("news_diagnostics",[]))),
         articles_with_page_cues=sum(bool(d["page_cue_categories"]) for r in rows for d in r.get("news_diagnostics",[])),
-        verified_facts=0)
+        candidate_scope_counts=dict(Counter(c["scope"] for c in unique.values())),verified_facts=0)
     return dict(scope="pregame unreviewed article retrieval only",summary=summary,teams=rows,candidates=list(unique.values()))
 
 if __name__=="__main__":
