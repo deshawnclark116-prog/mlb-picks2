@@ -1,0 +1,30 @@
+name: CBB human news triage research
+on:
+  push:
+    branches: [research/cbb-competitive-lab-20261218]
+    paths:
+      - 'cbb_human_news_triage.py'
+      - 'test_cbb_human_news_triage.py'
+      - 'CBB_HUMAN_NEWS_TRIAGE_MANIFEST_20261218.json'
+      - 'CBB_HUMAN_NEWS_ADDENDUM_20261218.json'
+      - '.github/workflows/cbb_human_news_triage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests lxml numpy scipy
+      - run: python -m unittest -v test_cbb_human_news_triage test_cbb_human_x_discovery test_cbb_human_intelligence test_cbb_human_snapshot_grader test_cbb_human_x_research
+      - run: python cbb_human_intelligence.py CBB_HUMAN_NEWS_ADDENDUM_20261218.json
+      - run: python cbb_human_news_triage.py CBB_HUMAN_NEWS_TRIAGE_MANIFEST_20261218.json news-triage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-human-news-triage
+          path: news-triage.json

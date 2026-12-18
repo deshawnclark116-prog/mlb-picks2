@@ -79,9 +79,10 @@ def get_robots(url,session,allowed):
         rp=RobotFileParser(robots); rp.parse(r.text.splitlines()); return rp
     except requests.RequestException: return False
 
-def crawl_team(row,clock=now):
+def crawl_team(row,clock=now,page_analyzer=None,probe_social=True):
     result={k:row[k] for k in ("game_id","team_id","team","side","tip","receipt_sha")}
     result["started_at"]=clock().isoformat(); result["pages"]=[]; result["candidates"]=[]
+    if page_analyzer: result["news_candidates"]=[]
     if not pretip(row["tip"],clock()): result["status"]="already_tipped"; return result
     if not row["source_urls"]: result["status"]="no_verified_school_source"; return result
     allowed={sitekey(u) for u in row["source_urls"]}
@@ -115,6 +116,7 @@ def crawl_team(row,clock=now):
             verified.update(a);recaps.update(b);pages[u]=(r.text,at)
             rec.update(status="read",article_links=len(b),verified_account_links=len(a))
             result["pages"].append(rec)
+            if page_analyzer: result["news_candidates"].extend(page_analyzer(r.text,u,at,row))
         except requests.RequestException as e: result["pages"].append(dict(url=u,status="network_error",error=type(e).__name__))
     for u in row["source_urls"][:3]: get(u)
     base=urlsplit(row["source_urls"][0]); origin=base.scheme+"://"+base.netloc
@@ -123,7 +125,7 @@ def crawl_team(row,clock=now):
     for u in sorted(recaps,reverse=True)[:4]: get(u)
     result["verified_accounts"]=list(verified.values())
     unique={}
-    for u,(page,at) in pages.items():
+    for u,(page,at) in pages.items() if probe_social else []:
         for c in page_post_links(page,u,verified):
             if not recent_status(c["post_id"],at): continue
             c.update(discovered_at=at.isoformat(),account_verification=verified[c["account"]])

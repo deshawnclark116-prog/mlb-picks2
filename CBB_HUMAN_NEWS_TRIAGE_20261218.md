@@ -1,0 +1,7 @@
+# CBB human evidence research: article triage
+
+Research branch only. Reuse official-site discovery, respect robots, restrict to verified school hosts and pretip observation. Detect potentially useful availability, player role, preparation, tactical execution, and coach-attribution paragraphs. Require structured article bodies, exclude promotion/nav/embedded posts, deduplicate and preserve hashes, source URLs and exact original game receipt identity. Keywords are candidate cues; they are not verified facts, team-specific assertions or probability adjustments. Coverage is bounded to the known dated men's-basketball URL schema; absence of a candidate is not absence of a player injury. Cross-team attribution, conditional language and outdated references require human review.
+
+Two new reviewed pretip snapshots append evidence about Florida–Grand Canyon and Pittsburgh–Georgia State. Florida: Fland absent, Lloyd role increase, specific defensive practice emphasis, and documented defensive issue. Georgia State: Jackson uncertain (not marked out), positional adjustment. Pitt: improved practice observations without coding an unproven specific change. No outcome known at capture. Original predictions and previous snapshots unchanged. The existing exact receipt join enables prospective grading and the walk-forward comparison; 19 unique games remain pending in the local archive. No predictive improvement established.
+
+Workflow executes tests and official-site retrieval; the complete candidate ledger is an artifact, not a production feed.
