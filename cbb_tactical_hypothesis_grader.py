@@ -32,8 +32,9 @@ def metric(b,o,kind):
         a=b["or"]+b["dr"];c=o["or"]+o["dr"]
         return a/(a+c) if a+c>0 else None
     raise ValueError(kind)
-def grade(events,receipts,games,boxes):
+def grade(events,receipts,games,boxes,frozen_baselines=None):
     out=[];seen=set();byid={g["id"]:g for g in games}
+    frozen={(x["game_id"],x["team_id"],x["metric"]):x for x in (frozen_baselines or [])}
     for e in events:
         r=receipts[e["game_id"]];validate(e,r)
         k=(e["game_id"],e["team_id"],e["metric"])
@@ -46,16 +47,22 @@ def grade(events,receipts,games,boxes):
             ot=g["a"] if g["h"]==t else g["h"]
             vals.append(metric(boxes.get((g["id"],t)),boxes.get((g["id"],ot)),e["metric"]))
         ref=.5 if e["reference"]=="half_share" else (sum(vals)/3 if len(vals)==3 and all(v is not None for v in vals) else None)
+        reference_ids=[g["id"] for g in earlier]
+        if frozen_baselines is not None:
+            old=frozen.get(k)
+            if old is None or any(old.get(key)!=e.get(key) for key in ("receipt_sha","frozen_at","direction","reference","source_url")):raise ValueError("Frozen baseline mismatch")
+            ref=old["reference_value"];vals=old["prior_values"];reference_ids=old["reference_game_ids"]
         g=byid.get(e["game_id"]);actual=None
         if r["g"] is None or not g or not g["completed"]:status="pending"
         else:
+            if frozen_baselines is None:raise ValueError("Final grading requires frozen baseline artifact")
             if (g["h"],g["a"])!=(r["h"],r["a"]) or (g["hs"],g["as"])!=(r["g"][1],r["g"][2]):raise ValueError("Game outcome mismatch")
             actual=metric(boxes.get((g["id"],t)),boxes.get((g["id"],opp)),e["metric"])
             if actual is None or ref is None:status="missing_metric_or_baseline"
             elif abs(actual-ref)<1e-9:status="tie"
             elif (actual<ref)==(e["direction"]=="lower"):status="supported"
             else:status="not_supported"
-        out.append(dict(**e,baseline_cutoff_exclusive=str(cutoff),reference_game_ids=[g["id"] for g in earlier],
+        out.append(dict(**e,baseline_cutoff_exclusive=str(cutoff),reference_game_ids=reference_ids,
                         prior_values=vals,reference_value=ref,actual_value=actual,status=status))
     return out
 def load_data(schedule,team):
@@ -78,6 +85,6 @@ def load_data(schedule,team):
         games[-1]["as"]=games[-1].pop("as_")
     return games,boxes
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--hypotheses",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--schedule",type=Path,required=True);p.add_argument("--team",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--hypotheses",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--schedule",type=Path,required=True);p.add_argument("--team",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--frozen-baselines",type=Path);a=p.parse_args()
     games,boxes=load_data(a.schedule,a.team);r={r["id"]:r for r in load(a.archive)}
-    d=grade(json.loads(a.hypotheses.read_text())["events"],r,games,boxes);a.out.write_text(json.dumps(d,indent=2)+"\n");print(json.dumps(d,indent=2))
+    d=grade(json.loads(a.hypotheses.read_text())["events"],r,games,boxes,json.loads(a.frozen_baselines.read_text()) if a.frozen_baselines else None);a.out.write_text(json.dumps(d,indent=2)+"\n");print(json.dumps(d,indent=2))
