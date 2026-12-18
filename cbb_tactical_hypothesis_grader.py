@@ -23,12 +23,15 @@ def metric(b,o,kind):
         if b.get("half") is None or o.get("half") is None:return None
         return b["half"]-o["half"]
     if kind=="opponent_two_point_pct":
+        if not {"fga","fgm","tpa","tpm"}<=o.keys():return None
         denom=o["fga"]-o["tpa"]
         return (o["fgm"]-o["tpm"])/denom if denom>0 else None
     if kind=="own_turnover_rate":
+        if not {"poss","to"}<=b.keys() or "poss" not in o:return None
         pace=(b["poss"]+o["poss"])/2
         return b["to"]/pace if pace>0 else None
     if kind=="rebound_share":
+        if not {"or","dr"}<=b.keys() or not {"or","dr"}<=o.keys():return None
         a=b["or"]+b["dr"];c=o["or"]+o["dr"]
         return a/(a+c) if a+c>0 else None
     raise ValueError(kind)
@@ -51,6 +54,9 @@ def grade(events,receipts,games,boxes,frozen_baselines=None):
         if frozen_baselines is not None:
             old=frozen.get(k)
             if old is None or any(old.get(key)!=e.get(key) for key in ("receipt_sha","frozen_at","direction","reference","source_url")):raise ValueError("Frozen baseline mismatch")
+            if "baseline_supplement_observed_at" in old:
+                if e["metric"]!="first_half_margin" or not dt(e["frozen_at"])<=dt(old["baseline_supplement_observed_at"])<dt(r["tip"]) or not https(old.get("baseline_source","")):
+                    raise ValueError("Invalid or late baseline supplement")
             ref=old["reference_value"];vals=old["prior_values"];reference_ids=old["reference_game_ids"]
         g=byid.get(e["game_id"]);actual=None
         if r["g"] is None or not g or not g["completed"]:status="pending"
@@ -65,6 +71,18 @@ def grade(events,receipts,games,boxes,frozen_baselines=None):
         out.append(dict(**e,baseline_cutoff_exclusive=str(cutoff),reference_game_ids=reference_ids,
                         prior_values=vals,reference_value=ref,actual_value=actual,status=status))
     return out
+def attach_halves(games,boxes,pbp_games):
+    """Use only validated play-by-play whose participants and final scores match."""
+    byid={g["id"]:g for g in games if g["completed"]}
+    for g in pbp_games:
+        old=byid.get(g["id"]);state=g.get("state")
+        if not old or not state:continue
+        if (old["h"],old["a"],old["hs"],old["as"])!=(g["h"],g["a"],g["hs"],g["as_"]):continue
+        for side in ("h","a"):
+            half=state["half_home" if side=="h" else "half_away"]
+            if not 0<=half<=g["hs" if side=="h" else "as_"]:raise ValueError("Invalid halftime score")
+            boxes.setdefault((g["id"],g[side]),{})["half"]=half
+
 def load_data(schedule,team):
     import pandas as pd
     s=pd.read_parquet(schedule);p=pd.read_parquet(team);boxes={}
@@ -85,6 +103,9 @@ def load_data(schedule,team):
         games[-1]["as"]=games[-1].pop("as_")
     return games,boxes
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--hypotheses",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--schedule",type=Path,required=True);p.add_argument("--team",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--frozen-baselines",type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--hypotheses",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--schedule",type=Path,required=True);p.add_argument("--team",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--frozen-baselines",type=Path);p.add_argument("--pbp-data",type=Path);p.add_argument("--pbp-season",type=int,default=2027);a=p.parse_args()
     games,boxes=load_data(a.schedule,a.team);r={r["id"]:r for r in load(a.archive)}
+    if a.pbp_data:
+        from cbb_game_state_research import load_season
+        attach_halves(games,boxes,load_season(a.pbp_data,a.pbp_season))
     d=grade(json.loads(a.hypotheses.read_text())["events"],r,games,boxes,json.loads(a.frozen_baselines.read_text()) if a.frozen_baselines else None);a.out.write_text(json.dumps(d,indent=2)+"\n");print(json.dumps(d,indent=2))
