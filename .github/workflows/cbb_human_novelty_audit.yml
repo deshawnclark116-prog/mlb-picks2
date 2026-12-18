@@ -1,0 +1,38 @@
+name: CBB human novelty audit research
+on:
+  push:
+    branches: [research/cbb-competitive-lab-20261218]
+    paths:
+      - 'cbb_human_novelty_audit.py'
+      - 'test_cbb_human_novelty_audit.py'
+      - 'CBB_HUMAN_NOVELTY_REVIEW_20261218.json'
+      - 'CBB_HUMAN_NOVELTY_ADDENDUM_20261218.json'
+      - '.github/workflows/cbb_human_novelty_audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas pyarrow numpy scipy requests lxml
+      - run: python -m unittest -v test_cbb_human_novelty_audit test_cbb_human_intelligence test_cbb_human_snapshot_grader test_cbb_human_news_triage
+      - run: python cbb_human_intelligence.py CBB_HUMAN_NOVELTY_ADDENDUM_20261218.json
+      - name: Retrieve current-season schedule and prior player boxes 
+        run: |
+          set -euo pipefail
+          for spec in "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+            read -r tag stem <<< "$spec"
+            curl --fail --location --silent --show-error --retry 3 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/${stem}_2027.parquet" -o "${stem}.parquet"
+            sha256sum "${stem}.parquet"
+          done
+      - run: python cbb_human_novelty_audit.py --review CBB_HUMAN_NOVELTY_REVIEW_20261218.json --schedule mbb_schedule.parquet --player player_box.parquet --out novelty-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-human-novelty-audit
+          path: novelty-audit.json
