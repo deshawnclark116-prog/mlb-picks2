@@ -1,0 +1,37 @@
+name: CBB historical moneyline source probe
+on:
+  push:
+    branches: [research/cbb-competitive-lab-20261218]
+    paths:
+      - 'cbb_market_price_probe.py'
+      - 'test_cbb_market_price_probe.py'
+      - '.github/workflows/cbb_market_price_probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0eb2236310a3b2bfd4c5578e0e2d555e987266cc
+          path: state
+          sparse-checkout: cbb_forward/champion_v1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy scipy scikit-learn
+      - run: python -m unittest -v test_cbb_market_price_probe
+      - run: python cbb_market_price_probe.py --archive state/cbb_forward/champion_v1 --out market-probe.json --quotes-out quotes.json --limit 120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-market-price-probe
+          path: |
+            market-probe.json
+            quotes.json
