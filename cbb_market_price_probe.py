@@ -97,16 +97,18 @@ def grade(receipts,quotes,phase):
     groups={"all":rows,"target_-300_to_+300":[v for v in rows if -300<=v["odds"]<=300],"moderate_favorite":[v for v in rows if -300<=v["odds"]<=-100],"underdog":[v for v in rows if 100<=v["odds"]<=300],"heavy_favorite":[v for v in rows if v["odds"]<-500],"target_under80":[v for v in rows if -300<=v["odds"]<=300 and v["p"]<.8]}
     return {k:stats(v) for k,v in groups.items()}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--quotes-out",type=Path,required=True);p.add_argument("--limit",type=int,default=120);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--quotes-out",type=Path,required=True);p.add_argument("--limit",type=int,default=120);p.add_argument("--resume",type=Path);a=p.parse_args()
     r=[v for v in load(a.archive) if v["g"]]
     # Deterministic selection by immutable ID hash, not by outcome or price.
     sample=sorted(r,key=lambda v:hashlib.sha256(("CBB-price-probe-v1:"+v["id"]).encode()).hexdigest())[:a.limit]
-    quotes=[]
+    previous=json.loads(a.resume.read_text()) if a.resume else []
+    allowed={v["id"] for v in sample};cached={q["id"]:q for q in previous if q["id"] in allowed and q["status"] in ("matched","no_explicit_price")}
+    quotes=list(cached.values());sample_remaining=[v for v in sample if v["id"] not in cached]
     # Four requests in a batch, then pause. Stop rather than hammer rate limit.
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for i in range(0,len(sample),4):
-            batch=list(pool.map(fetch,sample[i:i+4]));quotes+=batch
+        for i in range(0,len(sample_remaining),4):
+            batch=list(pool.map(fetch,sample_remaining[i:i+4]));quotes+=batch
             if any(v["status"] in ("429","403") for v in batch):break
             time.sleep(1.)
-    d=dict(scope="historical explicitly labeled opening/closing quote benchmark, source lacks established quote availability at receipt time; not realized bets or performance proof",archive_n=len(r),sample_requested=len(sample),queried=len(quotes),status=dict(Counter(x["status"] for x in quotes)),open=grade(r,quotes,"open"),close=grade(r,quotes,"close"),schema_samples=[dict(id=v["id"],schema=v.get("schema")) for v in quotes if v.get("schema")][:2])
+    d=dict(scope="historical explicitly labeled opening/closing quote benchmark, source lacks established quote availability at receipt time; not realized bets or performance proof",archive_n=len(r),sample_requested=len(sample),queried=len(quotes),reused_cached=len(cached),status=dict(Counter(x["status"] for x in quotes)),open=grade(r,quotes,"open"),close=grade(r,quotes,"close"),schema_samples=[dict(id=v["id"],schema=v.get("schema")) for v in quotes if v.get("schema")][:2])
     a.out.write_text(json.dumps(d,indent=2)+"\n");a.quotes_out.write_text(json.dumps([{k:v for k,v in q.items() if k!="schema"} for q in quotes],indent=2)+"\n")
