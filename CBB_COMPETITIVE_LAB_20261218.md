@@ -1,0 +1,37 @@
+# CBB competitive lab — Dec 18, 2026 (research only)
+
+Goal: discriminate winners in the champion's sub-80% games, earn genuine high-confidence coverage without inflating percentages; moneyline only, no market inputs. Leave production champion and receipts untouched.
+
+## Immutable archive, measured locally
+
+State pinned to 0eb2236310a3b2bfd4c5578e0e2d555e987266cc. Complete T24 tree: 950 first-seen originals and 878 graded official finals, all joined on source receipt SHA. Counted winners from actual scores, not ambiguous `moneyline_home_correct`. Missing Dec 1 and ungraded latest slates are not invented.
+
+| Champion band | Correct / graded | Accuracy |
+|---|---:|---:|
+| 50–60% | 82/162 | 50.6% |
+| 60–70% | 91/156 | 58.3% |
+| 70–80% | 103/138 | 74.6% |
+| 80–90% | 128/147 | 87.1% |
+| 90%+ | 266/275 | 96.7% |
+
+Champion below 80%: 276/456 (60.5%). Above threshold: 394/422 (93.4%).
+
+Fixed candidate definitions: direct matchup classifier, direct matchup + player-rotation + schedule-network classifier, hybrid of that classifier with champion margin, dynamic opponent-linked residual graph. Train only on finals whose grading timestamp predates the earliest receipt in the evaluation block. At feature construction use only grades strictly before each receipt, and for prior roster comparisons only earlier capture batches. Preserve all champion 80%+ forecasts. No market fields read. Older retired close-game rule is a descriptive reference only; it was designed using portions of this archive.
+
+| Under-80% cohort | Dec 8–12 (125) | Dec 13–16 (57) |
+|---|---:|---:|
+| Champion | 79 | 37 |
+| Opponent residual graph | 75 | 39 |
+| Direct matchup | 75 | 35 |
+| Direct player + graph | 72 | 36 |
+| Hybrid player + graph | 72 | 36 |
+| Retired close-game rule (reference) | 81 | 36 |
+
+No candidate qualified on both validation accuracy and Brier. **No promotion.** The graph's post-hoc 80%+ subset among 182 competitive games had 26/31 correct (83.9%), but the champion selected the same winners in all 31. Brier 0.1355 vs 0.1418 on that subset. This is a selection/calibration hypothesis, not an independently validated win-selection improvement; freeze before prospectively testing. Sample is small, and even the chronological holdout is from a previously examined archive. No claim of profitable wagering or additional actual winner accuracy.
+
+## Next architecture (historical trial)
+Independent team/player identity graph using verified official final margins, with player exposure from trailing 5 completed games only. No champion regressors and no odds. Team-only, player-only, and combined sparse regularized graph models compete against identical games with weekly forward cutoffs. Compare season by season, full slate, close subset defined by team-only benchmark, and rotation-covered subset. Future athlete identities cannot be fit on later results; unknown players have zero (shrunk) coefficients. Estimated minutes are prior observation, not proof of availability. This does not yet compare directly to champion on identical historical games and does not authorize promotion.
+
+Workflow on this research branch downloads source parquet (2023–27), runs leakage guards, reconstructs the pinned live archive and executes historical graph trials, with evidence artifacts. No production deploy or state writes. Results pending a successful run.
+
+Reproduce archive: `python cbb_competitive_research.py /path/to/cbb_forward/champion_v1 --out lab.json`.
