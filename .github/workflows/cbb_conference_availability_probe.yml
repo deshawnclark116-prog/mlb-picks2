@@ -1,0 +1,31 @@
+name: CBB official conference availability source discovery
+on:
+  push:
+    branches: ['research/cbb-competitive-lab-20261218']
+    paths: ['cbb_conference_availability_probe.py', '.github/workflows/cbb_conference_availability_probe.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: cbb_conference_availability_probe.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python cbb_conference_availability_probe.py --out conference_evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-conference-availability-evidence
+          path: conference_evidence/
+          retention-days: 14
