@@ -1,10 +1,10 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 204.46,
+  "gap_before_this_invocation_min": 321.58,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2026-12-18T01:58:03.723218Z",
+  "last_invocation_utc": "2026-12-18T07:19:38.288959Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
@@ -21,8 +21,8 @@
   },
   "T24H": {
    "COMPLETE_VALID": 82,
-   "MISSED_HORIZON_CUTOFF": 464,
-   "OPEN": 35
+   "MISSED_HORIZON_CUTOFF": 465,
+   "OPEN": 34
   },
   "T30": {
    "COMPLETE_VALID": 82,
@@ -35,37 +35,32 @@
    "OPEN": 42
   }
  },
- "distinct_game_dates_with_truth": 74,
- "groups_processed": 15,
+ "distinct_game_dates_with_truth": 75,
+ "groups_processed": 1,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
-  "delay_from_intended_slot_min": 5.58,
-  "intended_slot_utc": "2026-12-18T01:37:00.000000Z",
+  "delay_from_intended_slot_min": 12.59,
+  "intended_slot_utc": "2026-12-18T07:07:00.000000Z",
   "invoker": "primary",
-  "run_id": "50203359911",
+  "run_id": "50247129261",
   "scheduled_cron": "7,22,37,52 * * * *",
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2026-12-18T01:58:03.723215Z",
+ "last_invocation_utc": "2026-12-18T07:19:38.288953Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
   "blob_stored": false,
   "http_status": 200,
   "n_games": 50,
   "new_keys": 0,
-  "retrieval_completed_at": "2026-12-18T01:58:00.300316Z",
-  "retrieval_started_at": "2026-12-18T01:58:00.000222Z",
-  "schedule_sha256": "d59ae98f9b22e2f16d80d127dad80af473a8ccfe4282a94eb83aa5b1c31f0ef9",
+  "retrieval_completed_at": "2026-12-18T07:19:35.746808Z",
+  "retrieval_started_at": "2026-12-18T07:19:35.653215Z",
+  "schedule_sha256": "5542c1e3ed650cb55bee5e340e9845b8573d6fc616c26c9b5235f68945b851e5",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
  "new_keys": 0,
  "next_planned_cutoffs": [
-  {
-   "cutoff": "2026-12-18T03:00:00.000000Z",
-   "horizon": "T24H",
-   "key": "2026020566|T24H|2026-12-19T03:00:00.000000Z"
-  },
   {
    "cutoff": "2026-12-18T16:30:00.000000Z",
    "horizon": "T90",
@@ -110,11 +105,16 @@
    "cutoff": "2026-12-18T22:30:00.000000Z",
    "horizon": "T90",
    "key": "2026020562|T90|2026-12-19T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-18T22:30:00.000000Z",
+   "horizon": "T90",
+   "key": "2026020563|T90|2026-12-19T00:00:00.000000Z"
   }
  ],
  "planned_keys": 2905,
- "postgame_captured_this_tick": 0,
- "postgame_truth_count": 531,
+ "postgame_captured_this_tick": 8,
+ "postgame_truth_count": 539,
  "protocol_version": "nhl-forward-capture-protocol-2",
  "readiness": {
   "READY": true,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 10980815
+ "state_blob_bytes": 11102398
 }
