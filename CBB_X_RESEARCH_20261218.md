@@ -15,3 +15,6 @@ A later probe is deliberately labeled only an accessibility test. The frozen man
 
 ## Validation
 Run `python -m unittest -v test_cbb_human_intelligence test_cbb_human_x_research` with requests, lxml, numpy and scipy. Research workflow attempts real retrieval, stores diagnostic JSON, and validates the addendum. No regular schedule or production changes. No new accuracy evidence; use same-time later baseline and independent walk-forward before promotion.
+
+## Initial live access result
+GitHub Actions run 50344295571: 6/6 known X post URLs produced valid oEmbed text candidates with matching expected handles and post IDs (HTTP 200); both publishers yielded a total of 6 matching-ID embedded candidates. All six date labels matched. One raw text hash was exactly identical; five were not, which may reflect formatting or media differences but are deliberately not called content matches without review. The improved code additionally compares URL-normalized hashes; this still does not establish correctness of claims. The first diagnostic is preserved in CBB_X_ACCESS_DIAGNOSTIC_20261218.json. This demonstrates a working **known-post embed** route, not automatic account timeline access or a proven predictive feature.

@@ -2,7 +2,7 @@
 Candidate extraction is not verification or a numerical forecast. Do not store
 full copyrighted posts in public artifacts; record hashes, IDs and access status.
 """
-import argparse, hashlib, json, re
+import argparse, hashlib, json, re, unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,6 +19,13 @@ def parse_status(url):
     if p.scheme!="https" or p.netloc.lower() not in X_HOSTS or not m: return None
     return m.group(1).lower(),m.group(2)
 def digest(text): return hashlib.sha256(text.encode()).hexdigest()
+def normalized_text(text):
+    # Different embeds may render t.co or media links differently. Preserve all
+    # words, numbers, hashtags, emojis and punctuation; normalize only URLs,
+    # Unicode representation, whitespace and nonprinting variation characters.
+    text=unicodedata.normalize("NFC",text)
+    text=re.sub(r"(?:https?://|pic\.twitter\.com/|t\.co/)\S+"," ",text)
+    return " ".join(text.replace("\u200b","").replace("\ufe0f","").split())
 def extract_embeds(html, account=None):
     soup=lxml_html.fromstring(html or "<html/>"); out={}
     for el in soup.xpath("//blockquote[contains(concat(' ',normalize-space(@class),' '),' twitter-tweet ') or contains(concat(' ',normalize-space(@class),' '),' x-post ') or @data-twitter-extracted-i]"):
@@ -30,7 +37,7 @@ def extract_embeds(html, account=None):
             identity=parse_status(link.get("href"))
             if not identity or (account and identity[0]!=account.lower()): continue
             handle,id=identity
-            out[id]={"post_id":id,"account":handle,"url":f"https://x.com/{handle}/status/{id}","text_sha256":digest(body),
+            out[id]={"post_id":id,"account":handle,"url":f"https://x.com/{handle}/status/{id}","text_sha256":digest(body),"normalized_text_sha256":digest(normalized_text(body)),
                      "rendered_date_label":" ".join(link.text_content().split()),"status":"embedded_text_candidate_unreviewed"}
     return list(out.values())
 def parse_oembed(payload,expected_url):
@@ -80,11 +87,24 @@ if __name__=="__main__":
         publisher=list(e.map(publisher_probe,pubs.values()))
         # A bounded probe of known post URLs, not a timeline scraper.
         direct=list(e.map(oembed_probe,posts))
+    published={c["post_id"]:c for row in publisher for c in row.get("candidates",[])}
+    comparisons=[]
+    for r in direct:
+        c=published.get(r.get("post_id"))
+        if not c or r.get("status")!="x_oembed_text_candidate_unreviewed": continue
+        exact=c["text_sha256"]==r["text_sha256"]
+        normalized=c["normalized_text_sha256"]==r["normalized_text_sha256"]
+        comparisons.append(dict(post_id=r["post_id"],exact_text_match=exact,normalized_text_match=normalized,
+                                rendered_date_match=c["rendered_date_label"]==r["rendered_date_label"]))
     report={"purpose":"access test, NOT pregame evidence or verified prediction signals",
             "reviewed_publisher_posts_in_seed":len(posts),
             "public_publishers_probed":len(publisher),"official_embed_urls_probed":len(direct),
             "publisher_candidates":sum(len(r.get("candidates",[])) for r in publisher),
             "official_embed_text_candidates":sum(r.get("status")=="x_oembed_text_candidate_unreviewed" for r in direct),
-            "publisher":publisher,"direct":direct}
+            "cross_source_pairs":len(comparisons),
+            "exact_text_matches":sum(c["exact_text_match"] for c in comparisons),
+            "normalized_text_matches":sum(c["normalized_text_match"] for c in comparisons),
+            "matching_date_labels":sum(c["rendered_date_match"] for c in comparisons),
+            "comparisons":comparisons,"publisher":publisher,"direct":direct}
     args.output.write_text(json.dumps(report,indent=2))
-    print(json.dumps({k:v for k,v in report.items() if k not in ("publisher","direct")},indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ("publisher","direct","comparisons")},indent=2))
