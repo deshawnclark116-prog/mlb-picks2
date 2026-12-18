@@ -4,7 +4,7 @@ historical final publication times are unavailable. No current-game statistics u
 """
 import argparse,json,math
 from collections import defaultdict
-from datetime import date,timedelta
+from datetime import date,timedelta,datetime,timezone
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
@@ -79,12 +79,16 @@ def load_data(root,y):
             neutral=str(r.get("neutral_site")).lower() in {"true","1","1.0"},h_style=observe(bh,ba),a_style=observe(ba,bh)))
     return games
 
-def build(games,receipts=()):
+def build(games,receipts=(),prospective_at=None):
     byday=defaultdict(list);req=defaultdict(list);gm={g["id"]:g for g in games}
     for g in games:byday[(g["season"],g["day"])].append(g)
     for r in receipts:
         if r["g"] and r["id"] in gm:
             g=gm[r["id"]];req[(g["season"],dt(r["seen"]).date())].append((r,g))
+        elif prospective_at is not None and not r["g"] and dt(r["seen"])<=prospective_at<dt(r["tip"]) and r["id"] not in gm:
+            # Synthetic fixture contains only immutable pregame fields; no result required.
+            g=dict(id=r["id"],season=2027,h=r["h"],a=r["a"],neutral=r["neutral"],margin=None)
+            req[(2027,dt(r["seen"]).date())].append((r,g))
     rows=[];rr=[];last=None;hist={};elo={};pending=[];pending_obs={}
     for season,day in sorted(set(byday)|set(req)):
         if season!=last:
@@ -106,12 +110,12 @@ def build(games,receipts=()):
             am=np.mean([x["residual"] for x in hist[a][-6:]]) if hist[a] else 0.
             base=np.r_[(elo[h]-elo[a])/10,float(not g["neutral"]),(hp-ap)/SCALE,(hp+ap-2*CENTER)/SCALE,(hm-am)/10]
             # Separate contextual response and general adaptation to avoid double count.
-            return dict(id=g["id"],season=season,day=str(day),y=int(g["margin"]>0),base=base.tolist(),style=(hv[:5]-av[:5]).tolist(),
+            return dict(id=g["id"],season=season,day=str(day),y=None if g["margin"] is None else int(g["margin"]>0),base=base.tolist(),style=(hv[:5]-av[:5]).tolist(),
                 adaptation=(hv[5:]-av[5:]).tolist(),covered=len(hist[h])>=5 and len(hist[a])>=5)
         for r,g in req.get((season,day),[]):
-            if (g["h"],g["a"])!=(r["h"],r["a"]) or g["margin"]!=r["g"][1]-r["g"][2]:continue
+            if (g["h"],g["a"])!=(r["h"],r["a"]) or (r["g"] and g["margin"]!=r["g"][1]-r["g"][2]):continue
             v=make(g)
-            if v["covered"]:rr.append(dict(v,p=r["p"],sha=r["sha"]))
+            if v["covered"]:rr.append(dict(v,p=r["p"],sha=r["sha"],tip=r["tip"],seen=r["seen"]))
         group=byday.get((season,day),[])
         for g in group:
             h,a=g["h"],g["a"];hp,ap=profile(hist[h]),profile(hist[a])
@@ -149,11 +153,22 @@ def evaluate(rows,rr):
     for season in (2026,2027):
         rs=[r for r in rows if r["season"]==season]
         if rs:result["historical"][str(season)]=score(rs,base.predict_proba(x(rs,"base"))[:,1])
-    if rr:result["exact_t24"]=score(rr,[r["p"] for r in rr])
+    graded=[r for r in rr if r["y"] is not None]
+    if graded:result["exact_t24"]=score(graded,[r["p"] for r in graded])
     return result
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--shadow",type=Path);a=p.parse_args()
     games=[]
     for y in (2024,2025,2026,2027):games+=load_data(a.data,y)
-    receipts=load(a.archive);rows,rr=build(games,receipts);out=evaluate(rows,rr);out["t24_graded"]=sum(r["g"] is not None for r in receipts)
+    receipts=load(a.archive);start=datetime.now(timezone.utc)
+    rows,rr=build(games,receipts,prospective_at=start if a.shadow else None);out=evaluate(rows,rr);out["t24_graded"]=sum(r["g"] is not None for r in receipts)
+    if a.shadow:
+        at=datetime.now(timezone.utc);w=np.array(out["weights"]["adaptation"]);shadow=[]
+        for r in rr:
+            if r["y"] is not None or not at<dt(r["tip"]):continue
+            p=r["p"];q=float(expit(logit(np.clip(p,1e-6,1-1e-6))+np.array(r["adaptation"])@w)) if .2<p<.8 else p
+            shadow.append(dict(game_id=r["id"],receipt_sha=r["sha"],baseline_observed=r["seen"],tip=r["tip"],observed_at=at.isoformat(),
+                champion=p,challenger=q,features=r["adaptation"],is_competitive=.2<p<.8))
+        a.shadow.write_text(json.dumps(dict(scope="prospective shadow only, no production change",observed_at=at.isoformat(),weights=w.tolist(),games=shadow),indent=2)+"\n")
+        print("SHADOW_SUMMARY",json.dumps(dict(games=len(shadow),competitive=sum(r["is_competitive"] for r in shadow),winner_changes=sum((r["champion"]>=.5)!=(r["challenger"]>=.5) for r in shadow))))
     a.out.write_text(json.dumps(out,indent=2)+"\n");print(json.dumps(out,indent=2))

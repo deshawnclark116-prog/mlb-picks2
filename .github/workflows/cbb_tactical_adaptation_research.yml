@@ -5,6 +5,9 @@ on:
     paths:
       - 'cbb_tactical_adaptation_research.py'
       - 'test_cbb_tactical_adaptation_research.py'
+      - 'cbb_tactical_hypothesis_grader.py'
+      - 'test_cbb_tactical_hypothesis_grader.py'
+      - 'CBB_TACTICAL_HYPOTHESES_20261218.json'
       - '.github/workflows/cbb_tactical_adaptation_research.yml'
   workflow_dispatch:
 permissions:
@@ -31,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install pandas pyarrow numpy scipy scikit-learn
-      - run: python -m unittest -v test_cbb_tactical_adaptation_research
+      - run: python -m unittest -v test_cbb_tactical_adaptation_research test_cbb_tactical_hypothesis_grader
       - name: Download actual historical data
         run: |
           set -euo pipefail
@@ -44,8 +47,12 @@ jobs:
               sha256sum "data/$file"
             done
           done
-      - run: python cbb_tactical_adaptation_research.py --data data --archive state/cbb_forward/champion_v1 --out tactical-adaptation.json
+      - run: python cbb_tactical_adaptation_research.py --data data --archive state/cbb_forward/champion_v1 --out tactical-adaptation.json --shadow tactical-shadow.json
+      - run: python cbb_tactical_hypothesis_grader.py --hypotheses CBB_TACTICAL_HYPOTHESES_20261218.json --archive state/cbb_forward/champion_v1 --schedule data/mbb_schedule_2027.parquet --team data/team_box_2027.parquet --out tactical-hypotheses.json
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-tactical-adaptation-research
-          path: tactical-adaptation.json
+          path: |
+            tactical-adaptation.json
+            tactical-shadow.json
+            tactical-hypotheses.json
