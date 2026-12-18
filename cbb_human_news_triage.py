@@ -21,13 +21,13 @@ PATTERNS={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
 PROMO=re.compile(r"\b(?:buy tickets|purchase tickets|ticket giveaway|promo code|tickets are|season tickets|follow us|giveaway|shop now|watch live|live stats|subscribe|sponsored by)\b",re.I)
 BLOCKED={"nav","aside","footer","header","script","style","noscript","form"}
 BAD_CLASS=re.compile(r"(?:related[-_ ]|social[-_ ]|twitter-tweet|share[-_ ]|sidebar|boxscore|ticket[-_ ]|footer|navigation)",re.I)
-BODY=re.compile(r"(?:article[-_ ]body|story[-_ ]body|story[-_ ]content|article[-_ ]content|news[-_ ]body)",re.I)
+BODY=re.compile(r"(?:article[-_ ]body|story[-_ ]body|story[-_ ]content|article[-_ ]content|news[-_ ]body|storybody|articlebody|rich[-_ ]?text|story[-_ ]text)",re.I)
 COACH=re.compile(r"\b(?:coach|head coach)\b.{0,150}\b(?:said|explained|noted|added|stressed|emphasized)\b|\b(?:said|explained|noted|added)\b.{0,80}\bcoach\b",re.I)
 
 def excluded(p):
     return any(a.tag in BLOCKED or BAD_CLASS.search(a.get("class","")) for a in [p,*p.iterancestors()] if isinstance(a.tag,str))
 
-def triage(page,url,at,row):
+def triage(page,url,at,row,diagnostic=None):
     if not pretip(row["tip"],at) or not safe_site(url,{sitekey(s) for s in row["source_urls"]}): return []
     m=ARTICLE.search(urlsplit(url).path)
     if not m or not re.match(r"mens-basketball(?:-|$)|men-s-basketball(?:-|$)",m[4],re.I): return []
@@ -38,8 +38,41 @@ def triage(page,url,at,row):
     except (ValueError,TypeError): return []
     bodies=doc.xpath('//*[@itemprop="articleBody"]')+[a for a in doc.xpath('//*[@class]') if BODY.search(a.get("class",""))]
     if not bodies: bodies=doc.xpath("//article")
+    if diagnostic is not None:
+        diagnostic.update(article_url=True,body_nodes=len(bodies),paragraphs=len(doc.xpath("//p")),
+            page_cue_categories=[k for k,v in PATTERNS.items() if v.search(doc.text_content())],
+            body_text_chars=sum(len(a.text_content()) for a in bodies),
+            body_classes=sorted({a.get("class","")[:100] for a in bodies})[:10])
+    # Many Sidearm articles are direct text plus BR elements rather than P tags.
+    # A bounded, explicit article body permits these; never use all-page text.
+    if bodies:
+        for body in bodies:
+            if body.xpath(".//p|.//li|.//blockquote"): continue
+            runs=re.split(r"[\r\n]+",body.text_content())
+            # Extract text nodes and preserve explicit BR splits.
+            if body.xpath(".//br"):
+                for br in body.xpath(".//br"): br.tail="\n"+(br.tail or "")
+                runs=re.split(r"[\r\n]+",body.text_content())
+            for idx,t in enumerate(runs):
+                if len(t.strip())<30: continue
+                elem=html.Element("p");elem.text=t;body.append(elem)
     # Refuse unstructured whole-page text: menu, recirculation and other sports can leak in.
-    if not bodies: return []
+    if not bodies:
+        for raw in doc.xpath('//script[@type="application/ld+json"]/text()'):
+            try: parsed=json.loads(raw)
+            except (ValueError,TypeError): continue
+            nodes=parsed if isinstance(parsed,list) else [parsed]
+            nodes=[n for n in nodes if isinstance(n,dict)]
+            nodes += [v for n in nodes for v in n.get("@graph",[]) if isinstance(v,dict)]
+            for n in nodes:
+                if n.get("@type") not in ("NewsArticle","Article","SportsArticle"): continue
+                body=n.get("articleBody")
+                if not isinstance(body,str) or len(body)>40000: continue
+                section=html.Element("article")
+                for seg in re.split(r"\n+|(?<=[.!?])\s+",body):
+                    p=html.Element("p");p.text=seg;section.append(p)
+                doc.append(section);bodies.append(section)
+        if not bodies: return []
     result=[]; seen=set()
     # Iterate paragraphs in document order; nested selectors cannot duplicate candidates.
     for idx,p in enumerate(doc.xpath("//p|//li|//blockquote[not(.//p)]")):
@@ -60,7 +93,15 @@ def triage(page,url,at,row):
     return result
 
 def scan(row):
-    return crawl_team(row,page_analyzer=triage,probe_social=False)
+    diagnostics=[]
+    def analyzer(page,url,at,row):
+        d={"url":url}
+        result=triage(page,url,at,row,d)
+        if d.get("article_url"): d["candidates"]=len(result);diagnostics.append(d)
+        return result
+    result=crawl_team(row,page_analyzer=analyzer,probe_social=False)
+    result["news_diagnostics"]=diagnostics
+    return result
 
 def run(manifest, workers=6):
     with ThreadPoolExecutor(max_workers=min(8,max(workers,1))) as ex:
@@ -76,6 +117,10 @@ def run(manifest, workers=6):
         teams_with_candidates=len({(c["game_id"],c["team_id"]) for c in unique.values()}),
         games_with_candidates=len({c["game_id"] for c in unique.values()}),
         unique_candidates=len(unique),category_counts=dict(Counter(k for c in unique.values() for k in c["categories"])),
+        article_diagnostic_counts=dict(Counter(
+            "structured_body" if d["body_nodes"] else "no_structured_body"
+            for r in rows for d in r.get("news_diagnostics",[]))),
+        articles_with_page_cues=sum(bool(d["page_cue_categories"]) for r in rows for d in r.get("news_diagnostics",[])),
         verified_facts=0)
     return dict(scope="pregame unreviewed article retrieval only",summary=summary,teams=rows,candidates=list(unique.values()))
 

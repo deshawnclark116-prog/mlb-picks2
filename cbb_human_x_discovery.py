@@ -122,7 +122,7 @@ def crawl_team(row,clock=now,page_analyzer=None,probe_social=True):
     base=urlsplit(row["source_urls"][0]); origin=base.scheme+"://"+base.netloc
     get(origin+"/sports/mens-basketball")
     get(origin+"/sports/mens-basketball/news")
-    for u in sorted(recaps,reverse=True)[:4]: get(u)
+    for u in sorted(recaps,key=lambda u: tuple(map(int,ARTICLE.search(urlsplit(u).path).groups()[:3])),reverse=True)[:4]: get(u)
     result["verified_accounts"]=list(verified.values())
     unique={}
     for u,(page,at) in pages.items() if probe_social else []:

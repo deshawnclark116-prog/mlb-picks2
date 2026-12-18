@@ -27,6 +27,12 @@ class TestTriage(unittest.TestCase):
         self.assertEqual(test_page(page,at=datetime(2026,12,18,23,tzinfo=timezone.utc)),[])
     def test_unstructured(self):
         self.assertEqual(test_page('<main><p>He will miss the next game because of injury.</p></main>'),[])
+    def test_sidearm_direct_body(self):
+        x=test_page('<div class="sidearm-story-body">The starting guard will miss Friday with an injury.<br/>Coach Smith said the team practiced transition defense.</div>')
+        self.assertEqual(len(x),2)
+    def test_jsonld_article_body(self):
+        x=test_page('<html><script type="application/ld+json">{"@type":"NewsArticle","articleBody":"The starting guard will miss Friday with an injury. Coach Smith said the team practiced transition defense."}</script></html>')
+        self.assertEqual(len(x),2)
     def test_identity(self):
         x=test_page('<article><p>Coach said the team has been working on transition defense.</p></article>')[0]
         self.assertEqual(x["receipt_sha"],ROW["receipt_sha"]);self.assertEqual(x["team_id"],ROW["team_id"]); self.assertEqual(len(x["paragraph_sha256"]),64)
