@@ -2,8 +2,9 @@ import unittest
 from cbb_market_price_probe import parse,grade,implied,result
 class Tests(unittest.TestCase):
  def test_only_explicit_phases(self):
-    p={"items":[{"provider":{"name":"DraftKings"},"homeTeamOdds":{"moneyLine":-150,"close":{"moneyLine":-140}},"awayTeamOdds":{"moneyLine":130,"close":{"moneyLine":120}}}]}
+    p={"items":[{"provider":{"name":"Draft Kings"},"homeTeamOdds":{"team":{"$ref":"https://example.test/teams/1?lang=en"},"moneyLine":-150,"close":{"moneyLine":{"american":"-140"}}},"awayTeamOdds":{"team":{"$ref":"https://example.test/teams/2?lang=en"},"moneyLine":130,"close":{"moneyLine":{"american":"+120"}}}}]}
     x=parse(p,{"h":"1","a":"2"});self.assertNotIn("open",x["phases"]);self.assertEqual(x["phases"]["close"]["home"],-140)
+    self.assertIsNone(parse(p,{"h":"2","a":"1"}))
  def test_live_rejected(self):
     p={"items":[{"provider":{"name":"DraftKings - Live Odds"},"homeTeamOdds":{"close":{"moneyLine":-140}},"awayTeamOdds":{"close":{"moneyLine":120}}}]}
     self.assertIsNone(parse(p,{"h":"1","a":"2"}))

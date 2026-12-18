@@ -2,7 +2,7 @@
 No sportsbook odds into prediction inputs; explicit archived opening/closing
 lines only, never treat 'current' or live odds as historical pregame prices.
 """
-import argparse,json,hashlib,time,math
+import argparse,json,hashlib,time,math,re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
@@ -49,14 +49,16 @@ def parse(payload,receipt):
     items=payload.get("items") or [];out=[]
     for item in items:
         provider=item.get("provider") or {};name=str(provider.get("name",""));pid=str(provider.get("id",""))
-        if "draftkings" not in name.lower() or "live" in name.lower():continue
+        if re.sub(r"[^a-z]","",name.lower())!="draftkings":continue
         # Verify explicit team identifiers if supplied; event path already
         # uses the immutable ESPN competition ID. No fuzzy matching.
         mismatch=False
         for side,key in (("home","h"),("away","a")):
             team=(item.get(side+"TeamOdds") or {}).get("team") or {}
             tid=team.get("id") if isinstance(team,dict) else None
-            if tid and str(tid)!=receipt[key]:mismatch=True
+            if not tid and isinstance(team,dict):
+                m=re.search(r"/teams/(\d+)(?:[/?]|$)",str(team.get("$ref","")));tid=m.group(1) if m else None
+            if not tid or str(tid)!=receipt[key]:mismatch=True
         if mismatch:continue
         phases={}
         for phase in ("open","close"):

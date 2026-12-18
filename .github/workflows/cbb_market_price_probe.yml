@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
       - run: pip install requests numpy scipy scikit-learn
       - run: python -m unittest -v test_cbb_market_price_probe
-      - run: python cbb_market_price_probe.py --archive state/cbb_forward/champion_v1 --out market-probe.json --quotes-out quotes.json --limit 120
+      - run: python cbb_market_price_probe.py --archive state/cbb_forward/champion_v1 --out market-probe.json --quotes-out quotes.json --limit 240
       - uses: actions/upload-artifact@v4
         with:
           name: cbb-market-price-probe
