@@ -1,0 +1,48 @@
+name: CBB shot volume diagnosis
+on:
+  push:
+    branches: [research/cbb-competitive-lab-20261218]
+    paths:
+      - 'cbb_shot_volume_diagnostic.py'
+      - 'test_cbb_shot_volume_diagnostic.py'
+      - '.github/workflows/cbb_shot_volume_diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0eb2236310a3b2bfd4c5578e0e2d555e987266cc
+          path: state
+          sparse-checkout: cbb_forward/champion_v1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas pyarrow numpy scipy scikit-learn
+      - run: python -m unittest -v test_cbb_shot_volume_diagnostic
+      - run: |
+          set -euo pipefail
+          mkdir -p data
+          for y in 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="${stem}_${y}.parquet"
+              curl --fail --location --silent --show-error --retry 3 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "data/$file"
+            done
+          done
+          python cbb_shot_volume_diagnostic.py --data data --archive state/cbb_forward/champion_v1 --out shot-volume-diagnostic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-shot-volume-diagnostic
+          path: shot-volume-diagnostic.json
