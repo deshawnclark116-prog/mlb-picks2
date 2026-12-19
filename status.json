@@ -1,23 +1,23 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 292.68,
+  "gap_before_this_invocation_min": 151.05,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2026-12-19T17:58:03.848992Z",
+  "last_invocation_utc": "2026-12-19T20:29:06.688508Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
  "counts_by_horizon_and_status": {
   "T10": {
    "COMPLETE_VALID": 63,
-   "MISSED_HORIZON_CUTOFF": 486,
-   "OPEN": 32
+   "MISSED_HORIZON_CUTOFF": 487,
+   "OPEN": 31
   },
   "T2": {
    "COMPLETE_VALID": 100,
-   "MISSED_HORIZON_CUTOFF": 449,
-   "OPEN": 32
+   "MISSED_HORIZON_CUTOFF": 450,
+   "OPEN": 31
   },
   "T24H": {
    "COMPLETE_VALID": 83,
@@ -26,61 +26,41 @@
   },
   "T30": {
    "COMPLETE_VALID": 82,
-   "MISSED_HORIZON_CUTOFF": 467,
-   "OPEN": 32
+   "MISSED_HORIZON_CUTOFF": 468,
+   "OPEN": 31
   },
   "T90": {
    "COMPLETE_VALID": 85,
-   "MISSED_HORIZON_CUTOFF": 464,
-   "OPEN": 32
+   "MISSED_HORIZON_CUTOFF": 465,
+   "OPEN": 31
   }
  },
- "distinct_game_dates_with_truth": 76,
- "groups_processed": 2,
+ "distinct_game_dates_with_truth": 77,
+ "groups_processed": 4,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
-  "delay_from_intended_slot_min": 12.2,
-  "intended_slot_utc": "2026-12-19T17:22:00.000000Z",
+  "delay_from_intended_slot_min": 7.0,
+  "intended_slot_utc": "2026-12-19T20:22:00.000000Z",
   "invoker": "primary",
-  "run_id": "50517973689",
+  "run_id": "50535965448",
   "scheduled_cron": "7,22,37,52 * * * *",
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2026-12-19T17:58:03.848988Z",
+ "last_invocation_utc": "2026-12-19T20:29:06.688504Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
   "blob_stored": false,
   "http_status": 200,
   "n_games": 34,
   "new_keys": 0,
-  "retrieval_completed_at": "2026-12-19T17:58:00.235092Z",
-  "retrieval_started_at": "2026-12-19T17:58:00.000160Z",
-  "schedule_sha256": "1975beed5a9499da001c8a64de733b02457f614942e34c5d07477a73092d1983",
+  "retrieval_completed_at": "2026-12-19T20:29:00.335886Z",
+  "retrieval_started_at": "2026-12-19T20:29:00.225173Z",
+  "schedule_sha256": "cb3351022e5b6c390d224873af98fded2f25a9d55f448597acfd1e06fe0d2dbd",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
  "new_keys": 0,
  "next_planned_cutoffs": [
-  {
-   "cutoff": "2026-12-19T19:00:00.000000Z",
-   "horizon": "T90",
-   "key": "2026020569|T90|2026-12-19T20:30:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-19T20:00:00.000000Z",
-   "horizon": "T30",
-   "key": "2026020569|T30|2026-12-19T20:30:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-19T20:20:00.000000Z",
-   "horizon": "T10",
-   "key": "2026020569|T10|2026-12-19T20:30:00.000000Z"
-  },
-  {
-   "cutoff": "2026-12-19T20:28:00.000000Z",
-   "horizon": "T2",
-   "key": "2026020569|T2|2026-12-19T20:30:00.000000Z"
-  },
   {
    "cutoff": "2026-12-19T22:00:00.000000Z",
    "horizon": "T24H",
@@ -110,11 +90,31 @@
    "cutoff": "2026-12-19T22:30:00.000000Z",
    "horizon": "T90",
    "key": "2026020573|T90|2026-12-20T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-19T22:30:00.000000Z",
+   "horizon": "T90",
+   "key": "2026020574|T90|2026-12-20T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-19T23:00:00.000000Z",
+   "horizon": "T24H",
+   "key": "2026020579|T24H|2026-12-20T23:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-19T23:30:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020570|T30|2026-12-20T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-19T23:30:00.000000Z",
+   "horizon": "T30",
+   "key": "2026020571|T30|2026-12-20T00:00:00.000000Z"
   }
  ],
  "planned_keys": 2905,
- "postgame_captured_this_tick": 0,
- "postgame_truth_count": 547,
+ "postgame_captured_this_tick": 1,
+ "postgame_truth_count": 548,
  "protocol_version": "nhl-forward-capture-protocol-2",
  "readiness": {
   "READY": true,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 11269753
+ "state_blob_bytes": 11285183
 }
