@@ -1,10 +1,10 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 198.98,
+  "gap_before_this_invocation_min": 206.97,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2026-12-19T01:48:03.957119Z",
+  "last_invocation_utc": "2026-12-19T01:56:03.348713Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
@@ -15,9 +15,9 @@
    "OPEN": 35
   },
   "T2": {
-   "COMPLETE_VALID": 98,
+   "COMPLETE_VALID": 99,
    "MISSED_HORIZON_CUTOFF": 447,
-   "OPEN": 36
+   "OPEN": 35
   },
   "T24H": {
    "COMPLETE_VALID": 82,
@@ -36,7 +36,7 @@
   }
  },
  "distinct_game_dates_with_truth": 76,
- "groups_processed": 12,
+ "groups_processed": 1,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
   "delay_from_intended_slot_min": 14.34,
@@ -47,25 +47,20 @@
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2026-12-19T01:48:03.957116Z",
+ "last_invocation_utc": "2026-12-19T01:56:03.348710Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
   "blob_stored": false,
   "http_status": 200,
   "n_games": 42,
   "new_keys": 0,
-  "retrieval_completed_at": "2026-12-19T01:48:00.293868Z",
-  "retrieval_started_at": "2026-12-19T01:48:00.000169Z",
+  "retrieval_completed_at": "2026-12-19T01:56:00.538329Z",
+  "retrieval_started_at": "2026-12-19T01:56:00.000162Z",
   "schedule_sha256": "4ddf8d0d6855033f2f8a02185125b22ad39284d2bb54c69f6bbb302cf803b6a9",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
  "new_keys": 0,
  "next_planned_cutoffs": [
-  {
-   "cutoff": "2026-12-19T01:58:00.000000Z",
-   "horizon": "T2",
-   "key": "2026020565|T2|2026-12-19T02:00:00.000000Z"
-  },
   {
    "cutoff": "2026-12-19T02:30:00.000000Z",
    "horizon": "T30",
@@ -110,6 +105,11 @@
    "cutoff": "2026-12-19T16:50:00.000000Z",
    "horizon": "T10",
    "key": "2026020567|T10|2026-12-19T17:00:00.000000Z"
+  },
+  {
+   "cutoff": "2026-12-19T16:58:00.000000Z",
+   "horizon": "T2",
+   "key": "2026020567|T2|2026-12-19T17:00:00.000000Z"
   }
  ],
  "planned_keys": 2905,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 11148400
+ "state_blob_bytes": 11148465
 }
