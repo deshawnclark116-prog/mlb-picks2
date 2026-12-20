@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T19:59:38+00:00",
+  "generated_at_utc": "2026-12-20T20:20:03+00:00",
   "season": 2026,
   "week": 15,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-20T19:59:38.521010+00:00",
+    "checked_at_utc": "2026-12-20T20:20:03.595455+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -125,7 +125,7 @@
     "source": "game_day_independent_from_t24_t90",
     "scheduled_games": 16,
     "pregame_filtered": {
-      "kickoff_passed": 165,
+      "kickoff_passed": 160,
       "unresolved_schedule": 0,
       "invalid_kickoff": 0
     }
@@ -134,9 +134,9 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 15,
-    "input_rows": 113,
-    "published_rows": 108,
-    "source_current_team_verified": 106,
+    "input_rows": 112,
+    "published_rows": 107,
+    "source_current_team_verified": 105,
     "source_identity_unresolved_retained_unverified": 2,
     "removed_count": 5,
     "removed_by_market_reason": {
@@ -260,12 +260,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 163,
+        "eligible": 160,
         "in_season_sim": 57,
-        "prior_season_sim": 46,
-        "blended_sim": 60,
-        "no_real_line_matched": 98,
-        "fixed_line_fallback_used": 98
+        "prior_season_sim": 45,
+        "blended_sim": 58,
+        "no_real_line_matched": 95,
+        "fixed_line_fallback_used": 95
       }
     },
     "sacks": {
@@ -289,7 +289,7 @@
     },
     "anytime_touchdowns": {
       "eligible": 76,
-      "scored": 183,
+      "scored": 182,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -302,7 +302,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 76,
+      "filtered_unsupported_no_line_yardage": 74,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -1681,9 +1681,9 @@
         "wilson_lower_95": 0.6097
       },
       "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
-      "fanduel_line": 61.5,
+      "fanduel_line": 60.5,
       "fanduel_over_odds": -113,
-      "vs_fanduel": 12.5,
+      "vs_fanduel": 13.5,
       "kickoff_utc": "2026-12-20T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2634,37 +2634,6 @@
     },
     {
       "market": "anytime_touchdowns",
-      "player_id": "00-0036997",
-      "player": "Javonte Williams",
-      "team": "DAL",
-      "opponent": "LA",
-      "season": 2026,
-      "week": 15,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4528,
-      "prob_over": 0.4528,
-      "games_played": 29,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 1.24,
-        "rz_car_last3": 4.67,
-        "gl_car_last3": 2.33,
-        "rz_tgt_last3": 0.67,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.33,
-        "implied_team_total": 24.0,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": -165,
-      "fanduel_td_implied": 0.623,
-      "kickoff_utc": "2026-12-20T21:25:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
       "player_id": "00-0037840",
       "player": "Kyren Williams",
       "team": "LA",
@@ -2690,6 +2659,37 @@
       },
       "fanduel_td_odds": 105,
       "fanduel_td_implied": 0.488,
+      "kickoff_utc": "2026-12-20T21:25:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0036997",
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "opponent": "LA",
+      "season": 2026,
+      "week": 15,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.4401,
+      "prob_over": 0.4401,
+      "games_played": 29,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 1.24,
+        "rz_car_last3": 4.67,
+        "gl_car_last3": 2.33,
+        "rz_tgt_last3": 0.67,
+        "ez_tgt_last3": 0.0,
+        "def_rz_td_pg": 1.33,
+        "implied_team_total": 24.0,
+        "vacated_tgt": 0.02,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": -165,
+      "fanduel_td_implied": 0.623,
       "kickoff_utc": "2026-12-20T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2735,8 +2735,8 @@
       "week": 15,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3484,
-      "prob_over": 0.3484,
+      "model_prob": 0.3552,
+      "prob_over": 0.3552,
       "games_played": 30,
       "model_source": "v4_context",
       "td_context": {
@@ -2747,7 +2747,7 @@
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.35,
         "implied_team_total": 19.0,
-        "vacated_tgt": 0.0,
+        "vacated_tgt": 0.13,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": 140,
@@ -2766,8 +2766,8 @@
       "week": 15,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3457,
-      "prob_over": 0.3457,
+      "model_prob": 0.3341,
+      "prob_over": 0.3341,
       "games_played": 26,
       "model_source": "v4_context",
       "td_context": {
@@ -2778,7 +2778,7 @@
         "ez_tgt_last3": 1.33,
         "def_rz_td_pg": 1.33,
         "implied_team_total": 24.0,
-        "vacated_tgt": 0.0,
+        "vacated_tgt": 0.02,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": -110,
@@ -2797,8 +2797,8 @@
       "week": 15,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3317,
-      "prob_over": 0.3317,
+      "model_prob": 0.3204,
+      "prob_over": 0.3204,
       "games_played": 29,
       "model_source": "v4_context",
       "td_context": {
@@ -2809,7 +2809,7 @@
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 1.33,
         "implied_team_total": 24.0,
-        "vacated_tgt": 0.0,
+        "vacated_tgt": 0.02,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": 130,
@@ -2828,8 +2828,8 @@
       "week": 15,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3264,
-      "prob_over": 0.3264,
+      "model_prob": 0.3151,
+      "prob_over": 0.3151,
       "games_played": 14,
       "model_source": "v4_context",
       "td_context": {
@@ -2840,7 +2840,7 @@
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.33,
         "implied_team_total": 24.0,
-        "vacated_tgt": 0.0,
+        "vacated_tgt": 0.02,
         "vacated_car": 0.0
       },
       "kickoff_utc": "2026-12-20T21:25:00Z",
@@ -2931,35 +2931,6 @@
       "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
       "kickoff_utc": "2026-12-20T21:25:00Z",
       "current_team_role_source": "UNVERIFIED_SOURCE_IDENTITY"
-    },
-    {
-      "market": "receiving_yards",
-      "player_id": "4603186",
-      "player": "Jack Bech",
-      "team": "LV",
-      "opponent": "DEN",
-      "season": 2026,
-      "week": 15,
-      "pick": "Projected 13 yards",
-      "projected_median": 13.2,
-      "projected_mean": 13.2,
-      "projected_low": 0.3,
-      "projected_high": 34.0,
-      "games_played": 19,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "LOW",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 0.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 13,
-      "projection_reach_probability_measured": 0.512,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "kickoff_utc": "2026-12-20T21:25:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
     },
     {
       "market": "receiving_yards",
