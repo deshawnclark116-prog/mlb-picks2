@@ -1,9 +1,9 @@
 {
   "schema": "TENNIS_FIRSTSEEN_PRODUCTION_TRUTH_AUDIT_V1",
   "status": "RETROSPECTIVE_AUDIT_OF_ORIGINAL_PREGAME_LEDGER_RESEARCH_NOT_VALIDATED_BETS",
-  "generated_at_utc": "2026-12-19T15:27:53.767559+00:00",
-  "ledger_firstseen_entries": 1576,
-  "scored": 1443,
+  "generated_at_utc": "2026-12-20T15:40:39.364931+00:00",
+  "ledger_firstseen_entries": 1577,
+  "scored": 1444,
   "excluded_by_reason": {
     "ESPN_FINAL_PLAYERS_NOT_ORIGINAL_PICK_PLAYERS": 51,
     "FINAL_INCOMPLETE_RETIREMENT_OR_WALKOVER": 75,
@@ -11,8 +11,8 @@
   },
   "by_market": {
     "moneyline": {
-      "graded": 1030,
-      "wins": 659,
+      "graded": 1031,
+      "wins": 660,
       "losses": 371,
       "pushes": 0,
       "hit_rate_ex_pushes_pct": 64.0,
@@ -108,11 +108,11 @@
     },
     "wta": {
       "moneyline": {
-        "graded": 592,
-        "wins": 367,
+        "graded": 593,
+        "wins": 368,
         "losses": 225,
         "pushes": 0,
-        "hit_rate_ex_pushes_pct": 62.0,
+        "hit_rate_ex_pushes_pct": 62.1,
         "mean_model_probability_pct": 65.2,
         "brier_selected_outcome": 0.2393
       },
@@ -137,15 +137,6 @@
     }
   },
   "recent_moneyline_by_match_date": {
-    "2026-11-27": {
-      "graded": 1,
-      "wins": 0,
-      "losses": 1,
-      "pushes": 0,
-      "hit_rate_ex_pushes_pct": 0.0,
-      "mean_model_probability_pct": 62.4,
-      "brier_selected_outcome": 0.3898
-    },
     "2026-11-28": {
       "graded": 1,
       "wins": 0,
@@ -262,39 +253,74 @@
       "hit_rate_ex_pushes_pct": 100.0,
       "mean_model_probability_pct": 66.7,
       "brier_selected_outcome": 0.1111
+    },
+    "2026-12-19": {
+      "graded": 1,
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "hit_rate_ex_pushes_pct": 100.0,
+      "mean_model_probability_pct": 53.0,
+      "brier_selected_outcome": 0.2204
     }
   },
   "moneyline_surface_evidence_coverage": {
-    "unverified_hard_fallback": 1029,
+    "unverified_hard_fallback": 1030,
     "verified": 1
   },
   "forward_overall_elo_challenger": {
     "status": "UNPROMOTED_RESEARCH_ONLY",
-    "same_match_pair_count": 475,
+    "same_match_pair_count": 476,
     "frozen_original": {
-      "graded": 475,
-      "wins": 298,
+      "graded": 476,
+      "wins": 299,
       "losses": 177,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 62.7,
+      "hit_rate_ex_pushes_pct": 62.8,
       "mean_model_probability_pct": 66.4,
       "brier_selected_outcome": 0.2294
     },
     "overall_only": {
-      "graded": 475,
+      "graded": 476,
       "wins": 307,
-      "losses": 168,
+      "losses": 169,
       "pushes": 0,
-      "hit_rate_ex_pushes_pct": 64.6,
-      "mean_model_probability_pct": 66.9,
+      "hit_rate_ex_pushes_pct": 64.5,
+      "mean_model_probability_pct": 66.8,
       "brier_selected_outcome": 0.2281
     },
-    "different_winner_selections": 37
+    "different_winner_selections": 38
   },
   "actual_verified_book_bets": 0,
   "method": "ESPN FINAL competition ID + strict ORIGINAL two-player identity, original pre-kickoff timestamp + saved original line and side. Outcomes only if final and complete. Unknown results excluded.",
   "caveat": "A published moneyline outcome without a matched historical bookmaker quote is not a certified bet. Model-projected total-games lines and exact-score model selections are NOT sportsbook wagers. Archived book quote does not establish real-time availability or settled profit.",
   "results": [
+    {
+      "competition_id": "187616",
+      "tour": "wta",
+      "tourney": "Open BLS de Limoges",
+      "player1": "Greet Minnen",
+      "player2": "Joanna Garland",
+      "pick": "Joanna Garland ML",
+      "market": "moneyline",
+      "model_prob": 0.5305,
+      "logged_at": "2026-12-18T18:10:40Z",
+      "scheduled_start_original": "2026-12-19T17:30Z",
+      "provider_start_now": "2026-12-19T17:40Z",
+      "actual": "Joanna Garland 2-0 (24.0 games)",
+      "winner": "Joanna Garland",
+      "actual_games": 24.0,
+      "source": "original_firstseen_ledger_and_final_espn_singles_event_identity",
+      "bet_evidence": "not_applicable",
+      "surface_confirmed_original": false,
+      "surface_evidence_original": "UNVERIFIED_SURFACE_HARD_COURT_ASSUMPTION",
+      "result": "WIN",
+      "overall_elo_research_challenger": {
+        "pick": "Greet Minnen ML",
+        "model_prob": 0.5134,
+        "result": "LOSS"
+      }
+    },
     {
       "competition_id": "187605",
       "tour": "wta",
