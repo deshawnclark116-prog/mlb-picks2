@@ -2,8 +2,8 @@
   "all_nfl_games_scanned": true,
   "board_source": "docs/nfl_phase1_shadow.json",
   "detection_rule": "No QB with p_active >=.50 OR two QB passing medians >=10 yards; operational heuristic, not calibrated probabilities",
-  "flagged_team_horizons": 3,
-  "generated_at_utc": "2026-12-20T16:12:43.105535+00:00",
+  "flagged_team_horizons": 1,
+  "generated_at_utc": "2026-12-20T20:09:01.245749+00:00",
   "official_bets_created": 0,
   "original_forecasts_not_changed": true,
   "research_only": true,
@@ -13,84 +13,26 @@
       "flags": [
         "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
       ],
-      "game_id": "2026_15_ATL_WAS",
-      "horizon": "T24",
-      "kickoff_utc": "2026-12-20T18:00:00.000000Z",
+      "game_id": "2026_15_DEN_LV",
+      "horizon": "T90",
+      "kickoff_utc": "2026-12-20T21:25:00.000000Z",
       "quarterbacks": [
         {
-          "p_active": 0.8587,
-          "pass_yds_median": 128.25,
-          "player": "andy dalton"
+          "p_active": 0.9745,
+          "pass_yds_median": 154.2705,
+          "player": "fernando mendoza"
         },
         {
-          "p_active": 0.5735,
-          "pass_yds_median": 34.0,
-          "player": "daniel jones"
-        },
-        {
-          "p_active": 0.0221,
-          "pass_yds_median": 0.0,
-          "player": "michael penix"
+          "p_active": 0.5439,
+          "pass_yds_median": 17.0,
+          "player": "aidan oconnell"
         }
       ],
       "reason": "Source-certified starter role required before treating player medians as actionable",
       "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "ATL"
-    },
-    {
-      "automatic_starter_selection": false,
-      "flags": [
-        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
-      ],
-      "game_id": "2026_15_IND_TEN",
-      "horizon": "T24",
-      "kickoff_utc": "2026-12-20T18:00:00.000000Z",
-      "quarterbacks": [
-        {
-          "p_active": 0.9308,
-          "pass_yds_median": 126.0,
-          "player": "anthony richardson"
-        },
-        {
-          "p_active": 0.5502,
-          "pass_yds_median": 16.0,
-          "player": "daniel jones"
-        },
-        {
-          "p_active": 0.2579,
-          "pass_yds_median": 0.0,
-          "player": "riley leonard"
-        }
-      ],
-      "reason": "Source-certified starter role required before treating player medians as actionable",
-      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "IND"
-    },
-    {
-      "automatic_starter_selection": false,
-      "flags": [
-        "NO_QB_WITH_MAJORITY_PLAY_PROBABILITY"
-      ],
-      "game_id": "2026_15_JAX_HOU",
-      "horizon": "T24",
-      "kickoff_utc": "2026-12-20T18:00:00.000000Z",
-      "quarterbacks": [
-        {
-          "p_active": 0.4095,
-          "pass_yds_median": 0.0,
-          "player": "quinn ewers"
-        },
-        {
-          "p_active": 0.0043,
-          "pass_yds_median": 0.0,
-          "player": "trevor lawrence"
-        }
-      ],
-      "reason": "Source-certified starter role required before treating player medians as actionable",
-      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "JAX"
+      "team": "LV"
     }
   ],
   "schema": "NFL_V2_ALL_GAMES_QB_ROLE_CONTRADICTIONS_V1",
-  "teams_horizons_with_qb_projections": 24
+  "teams_horizons_with_qb_projections": 14
 }
