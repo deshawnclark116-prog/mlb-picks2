@@ -1,7 +1,31 @@
 {
-  "asof_utc": "2026-12-19T17:50:31.730688+00:00",
-  "grade_source_asof_utc": "2026-12-19T17:50:27.380379+00:00",
+  "asof_utc": "2026-12-20T17:58:34.707846+00:00",
+  "grade_source_asof_utc": "2026-12-20T17:58:28.074099+00:00",
   "graded": [
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "grade_lane": "T24",
+      "graded": 200,
+      "horizon": "T24",
+      "original_forecasts": 313,
+      "unverified": 113
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "grade_lane": "T90",
+      "graded": 200,
+      "horizon": "T90",
+      "original_forecasts": 313,
+      "unverified": 113
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "grade_lane": "T90",
+      "graded": 205,
+      "horizon": "T90",
+      "original_forecasts": 340,
+      "unverified": 135
+    },
     {
       "game_id": "2026_15_SF_LAC",
       "grade_lane": "T24",
@@ -20,10 +44,43 @@
     }
   ],
   "late_cutoff_originals": [],
-  "no_original_forecast": [],
+  "no_original_forecast": [
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "horizon": "T24",
+      "reason": "NO_GENUINE_FROZEN_PREGAME_BATCH_NOT_A_GRADING_FAILURE"
+    }
+  ],
   "not_yet_graded": [],
-  "original_scorecard_outcomes": 36412,
+  "original_scorecard_outcomes": 37017,
   "partially_verified": [
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "grade_lane": "T24",
+      "graded": 200,
+      "horizon": "T24",
+      "original_forecasts": 313,
+      "reason": "ALL_ORIGINAL_PREDICTIONS_ACCOUNTED_BUT_SOME_ACTUALS_UNVERIFIED",
+      "unverified": 113
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "grade_lane": "T90",
+      "graded": 200,
+      "horizon": "T90",
+      "original_forecasts": 313,
+      "reason": "ALL_ORIGINAL_PREDICTIONS_ACCOUNTED_BUT_SOME_ACTUALS_UNVERIFIED",
+      "unverified": 113
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "grade_lane": "T90",
+      "graded": 205,
+      "horizon": "T90",
+      "original_forecasts": 340,
+      "reason": "ALL_ORIGINAL_PREDICTIONS_ACCOUNTED_BUT_SOME_ACTUALS_UNVERIFIED",
+      "unverified": 135
+    },
     {
       "game_id": "2026_15_SF_LAC",
       "grade_lane": "T24",
@@ -43,8 +100,28 @@
       "unverified": 119
     }
   ],
-  "recent_completed_game_count": 1,
+  "recent_completed_game_count": 3,
   "recent_completed_games": [
+    {
+      "away": "SEA",
+      "away_score": 25,
+      "espn_id": "401873125",
+      "game_id": "2026_15_SEA_PHI",
+      "home": "PHI",
+      "home_score": 17,
+      "kickoff_utc": "2026-12-19T22:00:00+00:00",
+      "week": 15
+    },
+    {
+      "away": "CHI",
+      "away_score": 28,
+      "espn_id": "401873126",
+      "game_id": "2026_15_CHI_BUF",
+      "home": "BUF",
+      "home_score": 34,
+      "kickoff_utc": "2026-12-20T01:20:00+00:00",
+      "week": 15
+    },
     {
       "away": "SF",
       "away_score": 31,
@@ -56,13 +133,13 @@
       "week": 15
     }
   ],
-  "recent_frozen_game_horizons_graded": 2,
+  "recent_frozen_game_horizons_graded": 5,
   "recent_frozen_game_horizons_ungraded": 0,
-  "recent_frozen_game_horizons_unverified": 2,
-  "recent_game_horizons_missing_original_forecast": 0,
+  "recent_frozen_game_horizons_unverified": 5,
+  "recent_game_horizons_missing_original_forecast": 1,
   "recent_late_cutoff_pregame_batches_accounted": 0,
   "recent_late_cutoff_pregame_original_predictions": 0,
-  "recent_unverified_original_predictions": 238,
+  "recent_unverified_original_predictions": 599,
   "research_only_no_bookmaker_wagers": true,
   "schema": "NFL_V2_POSTGAME_GRADING_COVERAGE_V1",
   "source": "Independent final ESPN game list + SHA-verified original T24/T90 player predictions + every actual/unverified row",
