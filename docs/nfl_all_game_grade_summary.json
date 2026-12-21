@@ -1,13 +1,13 @@
 {
   "completed_games_audit": {
     "archived_game_horizons_missing_from_grade": 0,
-    "completed_games_with_published_source_checks": 3,
-    "late_cutoff_original_pregame_rows": 0,
+    "completed_games_with_published_source_checks": 15,
+    "late_cutoff_original_pregame_rows": 4029,
     "original_forecast_batches_missing": 1,
-    "player_outcomes_unverified": 599,
+    "player_outcomes_unverified": 3195,
     "status": "ALL_ORIGINAL_PREDICTIONS_ACCOUNTED_PARTIAL_ACTUAL_VERIFICATION"
   },
-  "created_from_source_utc": "2026-12-20T17:58:34.707846+00:00",
+  "created_from_source_utc": "2026-12-21T21:52:46.374655+00:00",
   "game_count": 212,
   "games": [
     {
@@ -39894,191 +39894,199 @@
       "week": 14
     },
     {
+      "final": {
+        "away": "ATL",
+        "final_away_score": 22,
+        "final_home_score": 21,
+        "home": "WAS",
+        "independently_completed": true
+      },
       "game_id": "2026_15_ATL_WAS",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 4,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 45.58,
+            "actual_verified": 5,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 5,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 5
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 14.375,
+            "actual_verified": 4,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 3,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 3,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 17,
-        "unverified_actuals": 17,
-        "verified_actuals": 0
+        "unverified_actuals": 1,
+        "verified_actuals": 16
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 314,
-          "actuals_verified": 0,
+          "actuals_unverified": 97,
+          "actuals_verified": 217,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 24,
+              "mean_mae": 0.31,
+              "median_mae": 0.21,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.11,
+              "median_mae": 0.08,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.71,
+              "median_mae": 1.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 1.06,
+              "median_mae": 1.33,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 61.07,
+              "median_mae": 70.15,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 1.3,
+              "median_mae": 1.43,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.27,
+              "median_mae": 0.24,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 18.87,
+              "median_mae": 20.4,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 0.22,
+              "median_mae": 0.0,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 9.94,
+              "median_mae": 6.62,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.19,
+              "median_mae": 0.11,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 2.15,
+              "median_mae": 2.19,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 17
               }
             }
           },
@@ -40088,127 +40096,127 @@
           "strict_horizon_qualified": true
         },
         "T90": {
-          "actuals_unverified": 314,
-          "actuals_verified": 0,
+          "actuals_unverified": 97,
+          "actuals_verified": 217,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 24,
+              "mean_mae": 0.31,
+              "median_mae": 0.21,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.11,
+              "median_mae": 0.08,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.65,
+              "median_mae": 1.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.98,
+              "median_mae": 1.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 46.89,
+              "median_mae": 48.82,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 1.28,
+              "median_mae": 1.38,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.27,
+              "median_mae": 0.24,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 18.73,
+              "median_mae": 20.14,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 0.22,
+              "median_mae": 0.0,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 10.37,
+              "median_mae": 7.0,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.19,
+              "median_mae": 0.11,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 2.08,
+              "median_mae": 2.06,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 17
               }
             }
           },
@@ -40221,191 +40229,199 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "BAL",
+        "final_away_score": 13,
+        "final_home_score": 13,
+        "home": "PIT",
+        "independently_completed": true
+      },
       "game_id": "2026_15_BAL_PIT",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 3,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 23.76,
+            "actual_verified": 5,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 5,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 5
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 18.95,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
+            "actual_verified": 7,
             "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_push": 2,
+            "explicit_direction_win": 5,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 8,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 8
+              "GRADED": 7,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 21,
-        "unverified_actuals": 21,
-        "verified_actuals": 0
+        "unverified_actuals": 1,
+        "verified_actuals": 20
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 309,
-          "actuals_verified": 0,
+          "actuals_unverified": 116,
+          "actuals_verified": 193,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.2,
+              "median_mae": 0.05,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.07,
+              "median_mae": 0.03,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.67,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.18,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 2.53,
+              "median_mae": 4.65,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 1.33,
+              "median_mae": 1.42,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.13,
+              "median_mae": 0.0,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 11.58,
+              "median_mae": 11.3,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.27,
+              "median_mae": 0.29,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 17.46,
+              "median_mae": 16.7,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.2,
+              "median_mae": 0.12,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.77,
+              "median_mae": 1.97,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 18,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 18
               }
             }
           },
@@ -40415,127 +40431,127 @@
           "strict_horizon_qualified": false
         },
         "T90": {
-          "actuals_unverified": 309,
-          "actuals_verified": 0,
+          "actuals_unverified": 116,
+          "actuals_verified": 193,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.2,
+              "median_mae": 0.05,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.07,
+              "median_mae": 0.03,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.68,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.16,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 3.24,
+              "median_mae": 7.22,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 1.33,
+              "median_mae": 1.37,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.13,
+              "median_mae": 0.0,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 11.76,
+              "median_mae": 11.15,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 10,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 10
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.27,
+              "median_mae": 0.29,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 17.53,
+              "median_mae": 16.84,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.19,
+              "median_mae": 0.12,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.78,
+              "median_mae": 1.97,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 18,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 18
               }
             }
           },
@@ -40882,191 +40898,188 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "CIN",
+        "final_away_score": 20,
+        "final_home_score": 45,
+        "home": "CAR",
+        "independently_completed": true
+      },
       "game_id": "2026_15_CIN_CAR",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 6,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 4,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 6
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 38.4833,
+            "actual_verified": 6,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 6,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 6
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 23.275,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 5,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 4,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 5
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 21,
-        "unverified_actuals": 21,
-        "verified_actuals": 0
+        "unverified_actuals": 0,
+        "verified_actuals": 21
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 286,
-          "actuals_verified": 0,
+          "actuals_unverified": 54,
+          "actuals_verified": 232,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 25,
+              "mean_mae": 0.25,
+              "median_mae": 0.24,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.06,
+              "median_mae": 0.03,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 0.3,
+              "median_mae": 0.25,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 0.83,
+              "median_mae": 1.0,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 32.67,
+              "median_mae": 39.18,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.99,
+              "median_mae": 0.86,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.29,
+              "median_mae": 0.29,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 20.35,
+              "median_mae": 20.1,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 0.22,
+              "median_mae": 0.18,
               "original_forecasts": 11,
-              "unverified": 11,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 11.97,
+              "median_mae": 11.64,
               "original_forecasts": 11,
-              "unverified": 11,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.16,
+              "median_mae": 0.06,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 32,
+              "mean_mae": 1.08,
+              "median_mae": 1.41,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 12
               }
             }
           },
@@ -41076,127 +41089,117 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 286,
-          "actuals_verified": 0,
+          "actuals_unverified": 54,
+          "actuals_verified": 232,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 25,
+              "mean_mae": 0.26,
+              "median_mae": 0.24,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.06,
+              "median_mae": 0.03,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 0.3,
+              "median_mae": 0.25,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 0.82,
+              "median_mae": 1.0,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 4,
+              "mean_mae": 32.02,
+              "median_mae": 38.75,
               "original_forecasts": 4,
-              "unverified": 4,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.99,
+              "median_mae": 0.95,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.3,
+              "median_mae": 0.29,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 20.29,
+              "median_mae": 20.28,
               "original_forecasts": 29,
-              "unverified": 29,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 29
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 0.23,
+              "median_mae": 0.18,
               "original_forecasts": 11,
-              "unverified": 11,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 13.66,
+              "median_mae": 13.64,
               "original_forecasts": 11,
-              "unverified": 11,
-              "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 11
-              }
+              "unverified": 0,
+              "unverified_reasons": {}
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 39,
+              "mean_mae": 0.16,
+              "median_mae": 0.05,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 32,
+              "mean_mae": 1.07,
+              "median_mae": 1.31,
               "original_forecasts": 44,
-              "unverified": 44,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 44
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 12
               }
             }
           },
@@ -41209,191 +41212,200 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "CLE",
+        "final_away_score": 13,
+        "final_home_score": 21,
+        "home": "NYG",
+        "independently_completed": true
+      },
       "game_id": "2026_15_CLE_NYG",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 15.7167,
+            "actual_verified": 6,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 6,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 6,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 30.04,
+            "actual_verified": 5,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 5,
+            "numeric_predictions_scored": 5,
+            "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 5,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 6,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 5,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 6
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
-        "original_predictions": 22,
-        "unverified_actuals": 22,
-        "verified_actuals": 0
+        "original_predictions": 23,
+        "unverified_actuals": 2,
+        "verified_actuals": 21
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 317,
-          "actuals_verified": 0,
+          "actuals_unverified": 121,
+          "actuals_verified": 196,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.24,
+              "median_mae": 0.19,
               "original_forecasts": 37,
-              "unverified": 37,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 37
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.08,
+              "median_mae": 0.03,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.75,
+              "median_mae": 0.67,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.45,
+              "median_mae": 0.33,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 33.68,
+              "median_mae": 18.98,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 1.12,
+              "median_mae": 0.94,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 0.15,
+              "median_mae": 0.06,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 15.9,
+              "median_mae": 13.44,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 0.35,
+              "median_mae": 0.38,
               "original_forecasts": 17,
-              "unverified": 17,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 17
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 24.44,
+              "median_mae": 24.62,
               "original_forecasts": 17,
-              "unverified": 17,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 17
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.18,
+              "median_mae": 0.09,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 28,
+              "mean_mae": 1.38,
+              "median_mae": 1.43,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 17
               }
             }
           },
@@ -41403,127 +41415,127 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 317,
-          "actuals_verified": 0,
+          "actuals_unverified": 121,
+          "actuals_verified": 196,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.24,
+              "median_mae": 0.19,
               "original_forecasts": 37,
-              "unverified": 37,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 37
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.08,
+              "median_mae": 0.03,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.77,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.47,
+              "median_mae": 0.33,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 36.7,
+              "median_mae": 25.34,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 1.15,
+              "median_mae": 1.0,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 0.15,
+              "median_mae": 0.06,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 16.36,
+              "median_mae": 12.68,
               "original_forecasts": 31,
-              "unverified": 31,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 31
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 0.35,
+              "median_mae": 0.38,
               "original_forecasts": 17,
-              "unverified": 17,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 17
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 24.59,
+              "median_mae": 24.88,
               "original_forecasts": 17,
-              "unverified": 17,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 17
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 34,
+              "mean_mae": 0.19,
+              "median_mae": 0.09,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 28,
+              "mean_mae": 1.37,
+              "median_mae": 1.46,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 17
               }
             }
           },
@@ -41536,191 +41548,200 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "DAL",
+        "final_away_score": 23,
+        "final_home_score": 30,
+        "home": "LA",
+        "independently_completed": true
+      },
       "game_id": "2026_15_DAL_LA",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 5,
+            "explicit_direction_loss": 3,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 5,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 20.8333,
+            "actual_verified": 6,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 6,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 6,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 32.9,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 9,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 8,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 9,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 9
+              "GRADED": 9
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 26,
-        "unverified_actuals": 26,
-        "verified_actuals": 0
+        "unverified_actuals": 2,
+        "verified_actuals": 24
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 324,
-          "actuals_verified": 0,
+          "actuals_unverified": 117,
+          "actuals_verified": 207,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 0.31,
+              "median_mae": 0.25,
               "original_forecasts": 37,
-              "unverified": 37,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 37
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.04,
+              "median_mae": 0.0,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.61,
+              "median_mae": 0.0,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.96,
+              "median_mae": 1.0,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 40.59,
+              "median_mae": 40.66,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 1.24,
+              "median_mae": 1.22,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 0.23,
+              "median_mae": 0.11,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 13.42,
+              "median_mae": 12.16,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 0.55,
+              "median_mae": 0.5,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 8,
+              "mean_mae": 18.15,
+              "median_mae": 18.5,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 0.14,
+              "median_mae": 0.08,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 37,
+              "mean_mae": 1.54,
+              "median_mae": 1.7,
               "original_forecasts": 50,
-              "unverified": 50,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 50
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 13
               }
             }
           },
@@ -41728,196 +41749,335 @@
           "original_horizon": "T24",
           "original_model_stat_predictions": 324,
           "strict_horizon_qualified": true
+        },
+        "T90": {
+          "actuals_unverified": 117,
+          "actuals_verified": 207,
+          "markets": {
+            "atd": {
+              "graded": 20,
+              "mean_mae": 0.33,
+              "median_mae": 0.25,
+              "original_forecasts": 37,
+              "unverified": 17,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
+              }
+            },
+            "def_int": {
+              "graded": 37,
+              "mean_mae": 0.04,
+              "median_mae": 0.0,
+              "original_forecasts": 50,
+              "unverified": 13,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
+              }
+            },
+            "int": {
+              "graded": 2,
+              "mean_mae": 0.61,
+              "median_mae": 0.0,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_td": {
+              "graded": 2,
+              "mean_mae": 0.96,
+              "median_mae": 1.0,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_yds": {
+              "graded": 2,
+              "mean_mae": 40.29,
+              "median_mae": 38.52,
+              "original_forecasts": 4,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "rec": {
+              "graded": 18,
+              "mean_mae": 1.3,
+              "median_mae": 1.22,
+              "original_forecasts": 33,
+              "unverified": 15,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
+              }
+            },
+            "rec_td": {
+              "graded": 18,
+              "mean_mae": 0.23,
+              "median_mae": 0.11,
+              "original_forecasts": 33,
+              "unverified": 15,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
+              }
+            },
+            "rec_yds": {
+              "graded": 18,
+              "mean_mae": 13.94,
+              "median_mae": 12.25,
+              "original_forecasts": 33,
+              "unverified": 15,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
+              }
+            },
+            "rush_td": {
+              "graded": 8,
+              "mean_mae": 0.57,
+              "median_mae": 0.5,
+              "original_forecasts": 13,
+              "unverified": 5,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
+              }
+            },
+            "rush_yds": {
+              "graded": 8,
+              "mean_mae": 18.87,
+              "median_mae": 17.25,
+              "original_forecasts": 13,
+              "unverified": 5,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
+              }
+            },
+            "sacks": {
+              "graded": 37,
+              "mean_mae": 0.14,
+              "median_mae": 0.08,
+              "original_forecasts": 50,
+              "unverified": 13,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
+              }
+            },
+            "tackles": {
+              "graded": 37,
+              "mean_mae": 1.52,
+              "median_mae": 1.68,
+              "original_forecasts": 50,
+              "unverified": 13,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 13
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T90",
+          "original_model_stat_predictions": 324,
+          "strict_horizon_qualified": true
         }
       },
       "week": 15
     },
     {
+      "final": {
+        "away": "DEN",
+        "final_away_score": 31,
+        "final_home_score": 30,
+        "home": "LV",
+        "independently_completed": true
+      },
       "game_id": "2026_15_DEN_LV",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
+            "actual_verified": 2,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 2,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 2
+              "GRADED": 2
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 23.975,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 4,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 2
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "absolute_error_mean": 16.3,
+            "actual_verified": 4,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 7,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 5,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 8,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 8
+              "GRADED": 7,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 20,
-        "unverified_actuals": 20,
-        "verified_actuals": 0
+        "unverified_actuals": 3,
+        "verified_actuals": 17
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 301,
-          "actuals_verified": 0,
+          "actuals_unverified": 90,
+          "actuals_verified": 211,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 22,
+              "mean_mae": 0.31,
+              "median_mae": 0.32,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 11,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 35,
+              "mean_mae": 0.11,
+              "median_mae": 0.09,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.01,
+              "median_mae": 1.5,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.36,
+              "median_mae": 1.5,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 87.72,
+              "median_mae": 89.79,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 1.36,
+              "median_mae": 1.2,
               "original_forecasts": 28,
-              "unverified": 28,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 28
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 0.26,
+              "median_mae": 0.25,
               "original_forecasts": 28,
-              "unverified": 28,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 28
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 20.9,
+              "median_mae": 20.0,
               "original_forecasts": 28,
-              "unverified": 28,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 28
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 10,
+              "mean_mae": 0.22,
+              "median_mae": 0.2,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 10,
+              "mean_mae": 14.69,
+              "median_mae": 13.81,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 35,
+              "mean_mae": 0.21,
+              "median_mae": 0.13,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 1.71,
+              "median_mae": 1.79,
               "original_forecasts": 47,
-              "unverified": 47,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 47
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -41925,196 +42085,335 @@
           "original_horizon": "T24",
           "original_model_stat_predictions": 301,
           "strict_horizon_qualified": true
+        },
+        "T90": {
+          "actuals_unverified": 90,
+          "actuals_verified": 211,
+          "markets": {
+            "atd": {
+              "graded": 22,
+              "mean_mae": 0.31,
+              "median_mae": 0.32,
+              "original_forecasts": 33,
+              "unverified": 11,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 11
+              }
+            },
+            "def_int": {
+              "graded": 35,
+              "mean_mae": 0.11,
+              "median_mae": 0.09,
+              "original_forecasts": 47,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "int": {
+              "graded": 2,
+              "mean_mae": 1.05,
+              "median_mae": 1.5,
+              "original_forecasts": 5,
+              "unverified": 3,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
+              }
+            },
+            "pass_td": {
+              "graded": 2,
+              "mean_mae": 1.42,
+              "median_mae": 1.5,
+              "original_forecasts": 5,
+              "unverified": 3,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
+              }
+            },
+            "pass_yds": {
+              "graded": 2,
+              "mean_mae": 101.36,
+              "median_mae": 106.39,
+              "original_forecasts": 5,
+              "unverified": 3,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
+              }
+            },
+            "rec": {
+              "graded": 20,
+              "mean_mae": 1.36,
+              "median_mae": 1.15,
+              "original_forecasts": 28,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_td": {
+              "graded": 20,
+              "mean_mae": 0.26,
+              "median_mae": 0.25,
+              "original_forecasts": 28,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_yds": {
+              "graded": 20,
+              "mean_mae": 20.85,
+              "median_mae": 19.92,
+              "original_forecasts": 28,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rush_td": {
+              "graded": 10,
+              "mean_mae": 0.22,
+              "median_mae": 0.2,
+              "original_forecasts": 14,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "rush_yds": {
+              "graded": 10,
+              "mean_mae": 14.54,
+              "median_mae": 13.8,
+              "original_forecasts": 14,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "sacks": {
+              "graded": 35,
+              "mean_mae": 0.21,
+              "median_mae": 0.13,
+              "original_forecasts": 47,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "tackles": {
+              "graded": 33,
+              "mean_mae": 1.69,
+              "median_mae": 1.79,
+              "original_forecasts": 47,
+              "unverified": 14,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T90",
+          "original_model_stat_predictions": 301,
+          "strict_horizon_qualified": true
         }
       },
       "week": 15
     },
     {
+      "final": {
+        "away": "DET",
+        "final_away_score": 27,
+        "final_home_score": 24,
+        "home": "MIN",
+        "independently_completed": true
+      },
       "game_id": "2026_15_DET_MIN",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 7,
+            "explicit_direction_loss": 5,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 8,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 8
+              "GRADED": 7,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 21.1143,
+            "actual_verified": 7,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 7,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 7
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 8.8667,
+            "actual_verified": 3,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 3,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 3,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "actual_verified": 9,
+            "explicit_direction_loss": 1,
+            "explicit_direction_push": 2,
+            "explicit_direction_win": 6,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 9,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 9
+              "GRADED": 9
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 28,
-        "unverified_actuals": 28,
-        "verified_actuals": 0
+        "unverified_actuals": 2,
+        "verified_actuals": 26
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 318,
-          "actuals_verified": 0,
+          "actuals_unverified": 124,
+          "actuals_verified": 194,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 0.26,
+              "median_mae": 0.2,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 35,
+              "mean_mae": 0.09,
+              "median_mae": 0.06,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.94,
+              "median_mae": 1.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.68,
+              "median_mae": 1.5,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 75.0,
+              "median_mae": 76.14,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 1.36,
+              "median_mae": 1.56,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 0.23,
+              "median_mae": 0.17,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 18,
+              "mean_mae": 12.53,
+              "median_mae": 13.63,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.32,
+              "median_mae": 0.29,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 21.65,
+              "median_mae": 17.14,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 35,
+              "mean_mae": 0.27,
+              "median_mae": 0.23,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 30,
+              "mean_mae": 1.39,
+              "median_mae": 1.43,
               "original_forecasts": 48,
-              "unverified": 48,
+              "unverified": 18,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 48
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 18
               }
             }
           },
@@ -42122,196 +42421,335 @@
           "original_horizon": "T24",
           "original_model_stat_predictions": 318,
           "strict_horizon_qualified": true
+        },
+        "T90": {
+          "actuals_unverified": 124,
+          "actuals_verified": 194,
+          "markets": {
+            "atd": {
+              "graded": 20,
+              "mean_mae": 0.24,
+              "median_mae": 0.15,
+              "original_forecasts": 36,
+              "unverified": 16,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
+              }
+            },
+            "def_int": {
+              "graded": 35,
+              "mean_mae": 0.09,
+              "median_mae": 0.06,
+              "original_forecasts": 48,
+              "unverified": 13,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
+              }
+            },
+            "int": {
+              "graded": 2,
+              "mean_mae": 1.0,
+              "median_mae": 1.0,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "pass_td": {
+              "graded": 2,
+              "mean_mae": 1.78,
+              "median_mae": 1.5,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "pass_yds": {
+              "graded": 2,
+              "mean_mae": 93.32,
+              "median_mae": 96.21,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "rec": {
+              "graded": 18,
+              "mean_mae": 1.35,
+              "median_mae": 1.5,
+              "original_forecasts": 30,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rec_td": {
+              "graded": 18,
+              "mean_mae": 0.23,
+              "median_mae": 0.17,
+              "original_forecasts": 30,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rec_yds": {
+              "graded": 18,
+              "mean_mae": 13.23,
+              "median_mae": 13.29,
+              "original_forecasts": 30,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rush_td": {
+              "graded": 7,
+              "mean_mae": 0.27,
+              "median_mae": 0.14,
+              "original_forecasts": 15,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rush_yds": {
+              "graded": 7,
+              "mean_mae": 15.98,
+              "median_mae": 13.14,
+              "original_forecasts": 15,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "sacks": {
+              "graded": 35,
+              "mean_mae": 0.27,
+              "median_mae": 0.23,
+              "original_forecasts": 48,
+              "unverified": 13,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
+              }
+            },
+            "tackles": {
+              "graded": 30,
+              "mean_mae": 1.37,
+              "median_mae": 1.4,
+              "original_forecasts": 48,
+              "unverified": 18,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 18
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T90",
+          "original_model_stat_predictions": 318,
+          "strict_horizon_qualified": true
         }
       },
       "week": 15
     },
     {
+      "final": {
+        "away": "IND",
+        "final_away_score": 14,
+        "final_home_score": 20,
+        "home": "TEN",
+        "independently_completed": true
+      },
       "game_id": "2026_15_IND_TEN",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 4,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 19.2625,
+            "actual_verified": 8,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 3,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 8,
             "original_predictions": 8,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 8
+              "GRADED": 8
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 61.5,
+            "actual_verified": 2,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 2,
             "original_predictions": 3,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 3
+              "GRADED": 2,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 3,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 4,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 20,
-        "unverified_actuals": 20,
-        "verified_actuals": 0
+        "unverified_actuals": 2,
+        "verified_actuals": 18
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 331,
-          "actuals_verified": 0,
+          "actuals_unverified": 140,
+          "actuals_verified": 191,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.34,
+              "median_mae": 0.21,
               "original_forecasts": 38,
-              "unverified": 38,
+              "unverified": 19,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 38
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 19
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 36,
+              "mean_mae": 0.03,
+              "median_mae": 0.0,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.49,
+              "median_mae": 0.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.7,
+              "median_mae": 0.5,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 27.86,
+              "median_mae": 33.29,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 1.29,
+              "median_mae": 1.29,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.2,
+              "median_mae": 0.12,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 14.38,
+              "median_mae": 13.98,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 6,
+              "mean_mae": 0.51,
+              "median_mae": 0.33,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 6,
+              "mean_mae": 31.86,
+              "median_mae": 32.33,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 36,
+              "mean_mae": 0.2,
+              "median_mae": 0.14,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 1.6,
+              "median_mae": 1.74,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 20,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 20
               }
             }
           },
@@ -42321,127 +42759,127 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 331,
-          "actuals_verified": 0,
+          "actuals_unverified": 140,
+          "actuals_verified": 191,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.34,
+              "median_mae": 0.21,
               "original_forecasts": 38,
-              "unverified": 38,
+              "unverified": 19,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 38
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 19
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 36,
+              "mean_mae": 0.04,
+              "median_mae": 0.0,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.57,
+              "median_mae": 0.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.83,
+              "median_mae": 1.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 35.15,
+              "median_mae": 36.99,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 3,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 3
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 1.28,
+              "median_mae": 1.29,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.2,
+              "median_mae": 0.12,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 14.29,
+              "median_mae": 14.0,
               "original_forecasts": 33,
-              "unverified": 33,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 33
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 6,
+              "mean_mae": 0.51,
+              "median_mae": 0.33,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 6,
+              "mean_mae": 31.95,
+              "median_mae": 32.33,
               "original_forecasts": 13,
-              "unverified": 13,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 13
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 36,
+              "mean_mae": 0.2,
+              "median_mae": 0.14,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 1.56,
+              "median_mae": 1.61,
               "original_forecasts": 51,
-              "unverified": 51,
+              "unverified": 20,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 51
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 20
               }
             }
           },
@@ -42454,191 +42892,200 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "JAX",
+        "final_away_score": 16,
+        "final_home_score": 10,
+        "home": "HOU",
+        "independently_completed": true
+      },
       "game_id": "2026_15_JAX_HOU",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 6,
+            "explicit_direction_loss": 5,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 6
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 23.475,
+            "actual_verified": 8,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 8,
             "original_predictions": 8,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 8
+              "GRADED": 8
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 23.5,
+            "actual_verified": 3,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 3,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 3,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 5,
+            "explicit_direction_loss": 2,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 3,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 6,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 6
+              "GRADED": 5,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 24,
-        "unverified_actuals": 24,
-        "verified_actuals": 0
+        "unverified_actuals": 2,
+        "verified_actuals": 22
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 301,
-          "actuals_verified": 0,
+          "actuals_unverified": 112,
+          "actuals_verified": 189,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.21,
+              "median_mae": 0.1,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.09,
+              "median_mae": 0.06,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.06,
+              "median_mae": 1.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.47,
+              "median_mae": 0.0,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 12.5,
+              "median_mae": 45.85,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 1.13,
+              "median_mae": 1.16,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.16,
+              "median_mae": 0.05,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 14.83,
+              "median_mae": 12.14,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.22,
+              "median_mae": 0.14,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 19.31,
+              "median_mae": 19.71,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.19,
+              "median_mae": 0.1,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.84,
+              "median_mae": 1.93,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -42648,127 +43095,127 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 301,
-          "actuals_verified": 0,
+          "actuals_unverified": 112,
+          "actuals_verified": 189,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 21,
+              "mean_mae": 0.21,
+              "median_mae": 0.1,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 15
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.09,
+              "median_mae": 0.06,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 1.08,
+              "median_mae": 1.5,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.46,
+              "median_mae": 0.0,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 7.78,
+              "median_mae": 45.14,
               "original_forecasts": 4,
-              "unverified": 4,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 4
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 1.17,
+              "median_mae": 1.21,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 0.16,
+              "median_mae": 0.05,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 19,
+              "mean_mae": 14.96,
+              "median_mae": 12.11,
               "original_forecasts": 32,
-              "unverified": 32,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 32
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 13
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.22,
+              "median_mae": 0.14,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 20.13,
+              "median_mae": 20.14,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.19,
+              "median_mae": 0.1,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.8,
+              "median_mae": 1.97,
               "original_forecasts": 43,
-              "unverified": 43,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 43
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -42781,191 +43228,198 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "MIA",
+        "final_away_score": 7,
+        "final_home_score": 28,
+        "home": "GB",
+        "independently_completed": true
+      },
       "game_id": "2026_15_MIA_GB",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 3,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 3,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 3
+              "GRADED": 3
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 18.2714,
+            "actual_verified": 7,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 7,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 7
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 20.55,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 1,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 4,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 4,
+            "explicit_direction_loss": 1,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 3,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 4,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
+              "GRADED": 4
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 18,
-        "unverified_actuals": 18,
-        "verified_actuals": 0
+        "unverified_actuals": 0,
+        "verified_actuals": 18
       },
       "v2_cohorts": {
         "T24_LATE": {
-          "actuals_unverified": 333,
-          "actuals_verified": 0,
+          "actuals_unverified": 140,
+          "actuals_verified": 193,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 0.28,
+              "median_mae": 0.25,
               "original_forecasts": 39,
-              "unverified": 39,
+              "unverified": 19,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 39
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 19
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.04,
+              "median_mae": 0.0,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.23,
+              "median_mae": 0.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.55,
+              "median_mae": 0.67,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 44.86,
+              "median_mae": 47.43,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.98,
+              "median_mae": 1.0,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.24,
+              "median_mae": 0.18,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 13.22,
+              "median_mae": 11.12,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 9,
+              "mean_mae": 0.23,
+              "median_mae": 0.22,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 6,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 6
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 9,
+              "mean_mae": 18.12,
+              "median_mae": 18.67,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 6,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 6
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.24,
+              "median_mae": 0.18,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.6,
+              "median_mae": 1.72,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 20,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 20
               }
             }
           },
@@ -42975,127 +43429,127 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 333,
-          "actuals_verified": 0,
+          "actuals_unverified": 140,
+          "actuals_verified": 193,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 20,
+              "mean_mae": 0.28,
+              "median_mae": 0.25,
               "original_forecasts": 39,
-              "unverified": 39,
+              "unverified": 19,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 39
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 19
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.04,
+              "median_mae": 0.0,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.23,
+              "median_mae": 0.0,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.57,
+              "median_mae": 0.67,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 47.5,
+              "median_mae": 47.47,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.97,
+              "median_mae": 0.94,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 0.25,
+              "median_mae": 0.18,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 17,
+              "mean_mae": 13.67,
+              "median_mae": 11.22,
               "original_forecasts": 34,
-              "unverified": 34,
+              "unverified": 17,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 34
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 17
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 9,
+              "mean_mae": 0.23,
+              "median_mae": 0.22,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 6,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 6
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 9,
+              "mean_mae": 18.4,
+              "median_mae": 19.13,
               "original_forecasts": 15,
-              "unverified": 15,
+              "unverified": 6,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 15
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 6
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 33,
+              "mean_mae": 0.24,
+              "median_mae": 0.18,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 16,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 16
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 29,
+              "mean_mae": 1.66,
+              "median_mae": 1.79,
               "original_forecasts": 49,
-              "unverified": 49,
+              "unverified": 20,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 49
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 20
               }
             }
           },
@@ -43170,74 +43624,9 @@
         "unverified_actuals": 20,
         "verified_actuals": 0
       },
-      "week": 15
-    },
-    {
-      "game_id": "2026_15_NO_TB",
-      "season": 2026,
-      "serving": {
-        "by_market": {
-          "anytime_touchdowns": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
-            "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 7,
-            "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
-            }
-          },
-          "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
-            "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 7,
-            "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
-            }
-          },
-          "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
-            "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 4,
-            "status_counts": {
-              "GAME_NOT_YET_MATURE": 4
-            }
-          },
-          "sacks": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
-            "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
-            "original_predictions": 5,
-            "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
-            }
-          }
-        },
-        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
-        "original_predictions": 23,
-        "unverified_actuals": 23,
-        "verified_actuals": 0
-      },
       "v2_cohorts": {
-        "T24_LATE": {
-          "actuals_unverified": 292,
+        "T24": {
+          "actuals_unverified": 321,
           "actuals_verified": 0,
           "markets": {
             "atd": {
@@ -43254,110 +43643,316 @@
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 40,
-              "unverified": 40,
+              "original_forecasts": 49,
+              "unverified": 49,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NOT_FINAL_OR_NOT_INGESTED": 49
               }
             },
             "int": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 6,
-              "unverified": 6,
+              "original_forecasts": 5,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NOT_FINAL_OR_NOT_INGESTED": 5
               }
             },
             "pass_td": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 6,
-              "unverified": 6,
+              "original_forecasts": 5,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NOT_FINAL_OR_NOT_INGESTED": 5
               }
             },
             "pass_yds": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 6,
-              "unverified": 6,
+              "original_forecasts": 5,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NOT_FINAL_OR_NOT_INGESTED": 5
               }
             },
             "rec": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 30,
-              "unverified": 30,
+              "original_forecasts": 31,
+              "unverified": 31,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NOT_FINAL_OR_NOT_INGESTED": 31
               }
             },
             "rec_td": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 30,
-              "unverified": 30,
+              "original_forecasts": 31,
+              "unverified": 31,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NOT_FINAL_OR_NOT_INGESTED": 31
               }
             },
             "rec_yds": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 30,
-              "unverified": 30,
+              "original_forecasts": 31,
+              "unverified": 31,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NOT_FINAL_OR_NOT_INGESTED": 31
               }
             },
             "rush_td": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 14,
-              "unverified": 14,
+              "original_forecasts": 15,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NOT_FINAL_OR_NOT_INGESTED": 15
               }
             },
             "rush_yds": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 14,
-              "unverified": 14,
+              "original_forecasts": 15,
+              "unverified": 15,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NOT_FINAL_OR_NOT_INGESTED": 15
               }
             },
             "sacks": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 40,
-              "unverified": 40,
+              "original_forecasts": 49,
+              "unverified": 49,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NOT_FINAL_OR_NOT_INGESTED": 49
               }
             },
             "tackles": {
               "graded": 0,
               "mean_mae": null,
               "median_mae": null,
-              "original_forecasts": 40,
-              "unverified": 40,
+              "original_forecasts": 49,
+              "unverified": 49,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NOT_FINAL_OR_NOT_INGESTED": 49
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T24",
+          "original_model_stat_predictions": 321,
+          "strict_horizon_qualified": true
+        }
+      },
+      "week": 15
+    },
+    {
+      "final": {
+        "away": "NO",
+        "final_away_score": 32,
+        "final_home_score": 20,
+        "home": "TB",
+        "independently_completed": true
+      },
+      "game_id": "2026_15_NO_TB",
+      "season": 2026,
+      "serving": {
+        "by_market": {
+          "anytime_touchdowns": {
+            "absolute_error_mean": null,
+            "actual_verified": 6,
+            "explicit_direction_loss": 3,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 3,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 7,
+            "status_counts": {
+              "GRADED": 6,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
+            }
+          },
+          "receiving_yards": {
+            "absolute_error_mean": 19.1143,
+            "actual_verified": 7,
+            "explicit_direction_loss": 0,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 1,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 7,
+            "original_predictions": 7,
+            "status_counts": {
+              "GRADED": 7
+            }
+          },
+          "rushing_yards": {
+            "absolute_error_mean": 35.9,
+            "actual_verified": 3,
+            "explicit_direction_loss": 1,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 0,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 3,
+            "original_predictions": 4,
+            "status_counts": {
+              "GRADED": 3,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
+            }
+          },
+          "sacks": {
+            "absolute_error_mean": null,
+            "actual_verified": 5,
+            "explicit_direction_loss": 1,
+            "explicit_direction_push": 0,
+            "explicit_direction_win": 4,
+            "not_a_bet_if_only_numeric": true,
+            "numeric_predictions_scored": 0,
+            "original_predictions": 5,
+            "status_counts": {
+              "GRADED": 5
+            }
+          }
+        },
+        "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
+        "original_predictions": 23,
+        "unverified_actuals": 2,
+        "verified_actuals": 21
+      },
+      "v2_cohorts": {
+        "T24_LATE": {
+          "actuals_unverified": 94,
+          "actuals_verified": 198,
+          "markets": {
+            "atd": {
+              "graded": 24,
+              "mean_mae": 0.25,
+              "median_mae": 0.17,
+              "original_forecasts": 36,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "def_int": {
+              "graded": 31,
+              "mean_mae": 0.13,
+              "median_mae": 0.1,
+              "original_forecasts": 40,
+              "unverified": 9,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
+              }
+            },
+            "int": {
+              "graded": 2,
+              "mean_mae": 0.84,
+              "median_mae": 1.0,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "pass_td": {
+              "graded": 2,
+              "mean_mae": 0.7,
+              "median_mae": 0.5,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "pass_yds": {
+              "graded": 2,
+              "mean_mae": 15.03,
+              "median_mae": 10.0,
+              "original_forecasts": 6,
+              "unverified": 4,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
+              }
+            },
+            "rec": {
+              "graded": 22,
+              "mean_mae": 1.14,
+              "median_mae": 1.23,
+              "original_forecasts": 30,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_td": {
+              "graded": 22,
+              "mean_mae": 0.15,
+              "median_mae": 0.05,
+              "original_forecasts": 30,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rec_yds": {
+              "graded": 22,
+              "mean_mae": 12.63,
+              "median_mae": 12.64,
+              "original_forecasts": 30,
+              "unverified": 8,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
+              }
+            },
+            "rush_td": {
+              "graded": 7,
+              "mean_mae": 0.7,
+              "median_mae": 0.71,
+              "original_forecasts": 14,
+              "unverified": 7,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
+              }
+            },
+            "rush_yds": {
+              "graded": 7,
+              "mean_mae": 15.78,
+              "median_mae": 17.14,
+              "original_forecasts": 14,
+              "unverified": 7,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
+              }
+            },
+            "sacks": {
+              "graded": 31,
+              "mean_mae": 0.3,
+              "median_mae": 0.23,
+              "original_forecasts": 40,
+              "unverified": 9,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
+              }
+            },
+            "tackles": {
+              "graded": 26,
+              "mean_mae": 1.89,
+              "median_mae": 1.92,
+              "original_forecasts": 40,
+              "unverified": 14,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -43367,127 +43962,127 @@
           "strict_horizon_qualified": false
         },
         "T90_LATE": {
-          "actuals_unverified": 292,
-          "actuals_verified": 0,
+          "actuals_unverified": 94,
+          "actuals_verified": 198,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 24,
+              "mean_mae": 0.25,
+              "median_mae": 0.17,
               "original_forecasts": 36,
-              "unverified": 36,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 36
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.13,
+              "median_mae": 0.1,
               "original_forecasts": 40,
-              "unverified": 40,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.89,
+              "median_mae": 1.5,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 0.6,
+              "median_mae": 0.5,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 2,
+              "mean_mae": 18.91,
+              "median_mae": 17.0,
               "original_forecasts": 6,
-              "unverified": 6,
+              "unverified": 4,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 6
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 4
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 22,
+              "mean_mae": 1.13,
+              "median_mae": 1.18,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 22,
+              "mean_mae": 0.15,
+              "median_mae": 0.05,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 22,
+              "mean_mae": 12.5,
+              "median_mae": 12.48,
               "original_forecasts": 30,
-              "unverified": 30,
+              "unverified": 8,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 30
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 8
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 0.71,
+              "median_mae": 0.71,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 7,
+              "mean_mae": 16.53,
+              "median_mae": 18.29,
               "original_forecasts": 14,
-              "unverified": 14,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 14
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 31,
+              "mean_mae": 0.3,
+              "median_mae": 0.23,
               "original_forecasts": 40,
-              "unverified": 40,
+              "unverified": 9,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 9
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 26,
+              "mean_mae": 1.91,
+              "median_mae": 1.92,
               "original_forecasts": 40,
-              "unverified": 40,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 14
               }
             }
           },
@@ -43500,196 +44095,334 @@
       "week": 15
     },
     {
+      "final": {
+        "away": "NYJ",
+        "final_away_score": 35,
+        "final_home_score": 14,
+        "home": "ARI",
+        "independently_completed": true
+      },
       "game_id": "2026_15_NYJ_ARI",
       "season": 2026,
       "serving": {
         "by_market": {
           "anytime_touchdowns": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
-            "explicit_direction_loss": 0,
+            "actual_verified": 5,
+            "explicit_direction_loss": 3,
             "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_win": 2,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 5
             }
           },
           "receiving_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 23.4,
+            "actual_verified": 7,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 7,
             "original_predictions": 7,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 7
+              "GRADED": 7
             }
           },
           "rushing_yards": {
-            "absolute_error_mean": null,
-            "actual_verified": 0,
+            "absolute_error_mean": 14.4667,
+            "actual_verified": 3,
             "explicit_direction_loss": 0,
             "explicit_direction_push": 0,
             "explicit_direction_win": 0,
             "not_a_bet_if_only_numeric": true,
-            "numeric_predictions_scored": 0,
+            "numeric_predictions_scored": 3,
             "original_predictions": 3,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 3
+              "GRADED": 3
             }
           },
           "sacks": {
             "absolute_error_mean": null,
-            "actual_verified": 0,
+            "actual_verified": 4,
             "explicit_direction_loss": 0,
-            "explicit_direction_push": 0,
-            "explicit_direction_win": 0,
+            "explicit_direction_push": 1,
+            "explicit_direction_win": 3,
             "not_a_bet_if_only_numeric": true,
             "numeric_predictions_scored": 0,
             "original_predictions": 5,
             "status_counts": {
-              "GAME_NOT_YET_MATURE": 5
+              "GRADED": 4,
+              "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 1
             }
           }
         },
         "note": "An originally numeric prediction has STAT ERROR but no artificial win or loss",
         "original_predictions": 20,
-        "unverified_actuals": 20,
-        "verified_actuals": 0
+        "unverified_actuals": 1,
+        "verified_actuals": 19
       },
       "v2_cohorts": {
         "T24": {
-          "actuals_unverified": 327,
-          "actuals_verified": 0,
+          "actuals_unverified": 93,
+          "actuals_verified": 234,
           "markets": {
             "atd": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 26,
+              "mean_mae": 0.3,
+              "median_mae": 0.23,
               "original_forecasts": 40,
-              "unverified": 40,
+              "unverified": 14,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 40
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
               }
             },
             "def_int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 38,
+              "mean_mae": 0.1,
+              "median_mae": 0.08,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "int": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.33,
+              "median_mae": 0.67,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 0.88,
+              "median_mae": 0.67,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "pass_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 3,
+              "mean_mae": 31.66,
+              "median_mae": 36.23,
               "original_forecasts": 5,
-              "unverified": 5,
+              "unverified": 2,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 5
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
               }
             },
             "rec": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 23,
+              "mean_mae": 0.86,
+              "median_mae": 0.83,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rec_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 23,
+              "mean_mae": 0.25,
+              "median_mae": 0.22,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rec_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 23,
+              "mean_mae": 13.2,
+              "median_mae": 13.53,
               "original_forecasts": 35,
-              "unverified": 35,
+              "unverified": 12,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 35
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
               }
             },
             "rush_td": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 0.18,
+              "median_mae": 0.09,
               "original_forecasts": 16,
-              "unverified": 16,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 16
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "rush_yds": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 11,
+              "mean_mae": 9.14,
+              "median_mae": 6.82,
               "original_forecasts": 16,
-              "unverified": 16,
+              "unverified": 5,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 16
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
               }
             },
             "sacks": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 38,
+              "mean_mae": 0.19,
+              "median_mae": 0.09,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 7,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
               }
             },
             "tackles": {
-              "graded": 0,
-              "mean_mae": null,
-              "median_mae": null,
+              "graded": 32,
+              "mean_mae": 1.79,
+              "median_mae": 1.81,
               "original_forecasts": 45,
-              "unverified": 45,
+              "unverified": 13,
               "unverified_reasons": {
-                "NOT_FINAL_OR_NOT_INGESTED": 45
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 13
               }
             }
           },
           "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
           "original_horizon": "T24",
+          "original_model_stat_predictions": 327,
+          "strict_horizon_qualified": true
+        },
+        "T90": {
+          "actuals_unverified": 93,
+          "actuals_verified": 234,
+          "markets": {
+            "atd": {
+              "graded": 26,
+              "mean_mae": 0.3,
+              "median_mae": 0.23,
+              "original_forecasts": 40,
+              "unverified": 14,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 14
+              }
+            },
+            "def_int": {
+              "graded": 38,
+              "mean_mae": 0.1,
+              "median_mae": 0.08,
+              "original_forecasts": 45,
+              "unverified": 7,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
+              }
+            },
+            "int": {
+              "graded": 3,
+              "mean_mae": 0.3,
+              "median_mae": 0.67,
+              "original_forecasts": 5,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_td": {
+              "graded": 3,
+              "mean_mae": 0.93,
+              "median_mae": 1.0,
+              "original_forecasts": 5,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "pass_yds": {
+              "graded": 3,
+              "mean_mae": 41.3,
+              "median_mae": 52.0,
+              "original_forecasts": 5,
+              "unverified": 2,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 2
+              }
+            },
+            "rec": {
+              "graded": 23,
+              "mean_mae": 0.86,
+              "median_mae": 0.87,
+              "original_forecasts": 35,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rec_td": {
+              "graded": 23,
+              "mean_mae": 0.26,
+              "median_mae": 0.22,
+              "original_forecasts": 35,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rec_yds": {
+              "graded": 23,
+              "mean_mae": 13.38,
+              "median_mae": 13.79,
+              "original_forecasts": 35,
+              "unverified": 12,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 12
+              }
+            },
+            "rush_td": {
+              "graded": 11,
+              "mean_mae": 0.19,
+              "median_mae": 0.09,
+              "original_forecasts": 16,
+              "unverified": 5,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
+              }
+            },
+            "rush_yds": {
+              "graded": 11,
+              "mean_mae": 9.96,
+              "median_mae": 7.55,
+              "original_forecasts": 16,
+              "unverified": 5,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 5
+              }
+            },
+            "sacks": {
+              "graded": 38,
+              "mean_mae": 0.19,
+              "median_mae": 0.09,
+              "original_forecasts": 45,
+              "unverified": 7,
+              "unverified_reasons": {
+                "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 7
+              }
+            },
+            "tackles": {
+              "graded": 32,
+              "mean_mae": 1.8,
+              "median_mae": 1.84,
+              "original_forecasts": 45,
+              "unverified": 13,
+              "unverified_reasons": {
+                "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 13
+              }
+            }
+          },
+          "note": "Original immutable on-time model forecast; NOT a bookmaker bet",
+          "original_horizon": "T90",
           "original_model_stat_predictions": 327,
           "strict_horizon_qualified": true
         }
@@ -44242,83 +44975,83 @@
   "original_v2": {
     "actual_missing_reasons": {
       "INVALID_TIMESTAMP_OR_KICKOFF": 603,
-      "NOT_FINAL_OR_NOT_INGESTED": 6236,
-      "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 19068,
-      "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 9688
+      "NOT_FINAL_OR_NOT_INGESTED": 321,
+      "NO_UNIQUE_PLAYER_ACTUAL_NOT_ZERO": 21284,
+      "TACKLES_TOTAL_ACTUAL_NOT_AVAILABLE_IN_THIS_SOURCE": 10068
     },
-    "actuals_unverified": 35595,
-    "actuals_verified": 37017,
+    "actuals_unverified": 32276,
+    "actuals_verified": 41927,
     "late_but_pregame_originals_not_on_time_T24_T90": 22859,
     "late_horizon_projection_errors": {
       "T24_LATE": {
-        "mean_mae": 3.79,
-        "median_absolute_error": 0.0,
-        "median_mae": 3.76,
-        "n": 5274,
-        "p10_p90_coverage_pct": 92.7,
-        "paired_last3_mae": 4.24,
-        "paired_last3_n": 5118,
-        "paired_model_mae": 3.8,
-        "signed_bias_median_minus_actual": -2.15,
-        "within_10_pct": 91.7,
-        "within_20_pct": 94.4
-      },
-      "T90_LATE": {
-        "mean_mae": 3.6,
-        "median_absolute_error": 0.0,
-        "median_mae": 3.5,
-        "n": 5262,
-        "p10_p90_coverage_pct": 93.2,
-        "paired_last3_mae": 4.0,
-        "paired_last3_n": 5102,
-        "paired_model_mae": 3.51,
-        "signed_bias_median_minus_actual": -1.82,
-        "within_10_pct": 91.9,
-        "within_20_pct": 94.8
-      }
-    },
-    "on_time_horizon_projection_errors": {
-      "T24": {
-        "mean_mae": 3.61,
-        "median_absolute_error": 0.0,
-        "median_mae": 3.54,
-        "n": 13189,
-        "p10_p90_coverage_pct": 93.5,
-        "paired_last3_mae": 3.87,
-        "paired_last3_n": 12676,
-        "paired_model_mae": 3.55,
-        "signed_bias_median_minus_actual": -1.85,
-        "within_10_pct": 91.9,
-        "within_20_pct": 94.9
-      },
-      "T90": {
         "mean_mae": 3.62,
         "median_absolute_error": 0.0,
-        "median_mae": 3.55,
-        "n": 13292,
-        "p10_p90_coverage_pct": 93.8,
-        "paired_last3_mae": 3.88,
-        "paired_last3_n": 12752,
-        "paired_model_mae": 3.59,
-        "signed_bias_median_minus_actual": -1.98,
+        "median_mae": 3.58,
+        "n": 6666,
+        "p10_p90_coverage_pct": 92.9,
+        "paired_last3_mae": 4.17,
+        "paired_last3_n": 6288,
+        "paired_model_mae": 3.68,
+        "signed_bias_median_minus_actual": -1.96,
+        "within_10_pct": 92.0,
+        "within_20_pct": 94.7
+      },
+      "T90_LATE": {
+        "mean_mae": 3.52,
+        "median_absolute_error": 0.0,
+        "median_mae": 3.42,
+        "n": 6461,
+        "p10_p90_coverage_pct": 93.2,
+        "paired_last3_mae": 3.98,
+        "paired_last3_n": 6112,
+        "paired_model_mae": 3.48,
+        "signed_bias_median_minus_actual": -1.72,
         "within_10_pct": 92.1,
         "within_20_pct": 95.0
       }
     },
-    "original_saved": 72612
+    "on_time_horizon_projection_errors": {
+      "T24": {
+        "mean_mae": 3.58,
+        "median_absolute_error": 0.0,
+        "median_mae": 3.51,
+        "n": 14252,
+        "p10_p90_coverage_pct": 93.5,
+        "paired_last3_mae": 3.85,
+        "paired_last3_n": 13544,
+        "paired_model_mae": 3.54,
+        "signed_bias_median_minus_actual": -1.84,
+        "within_10_pct": 92.0,
+        "within_20_pct": 95.0
+      },
+      "T90": {
+        "mean_mae": 3.58,
+        "median_absolute_error": 0.0,
+        "median_mae": 3.51,
+        "n": 14548,
+        "p10_p90_coverage_pct": 93.7,
+        "paired_last3_mae": 3.86,
+        "paired_last3_n": 13780,
+        "paired_model_mae": 3.57,
+        "signed_bias_median_minus_actual": -1.94,
+        "within_10_pct": 92.2,
+        "within_20_pct": 95.0
+      }
+    },
+    "original_saved": 74203
   },
   "production": {
-    "actuals_unverified": 1196,
-    "actuals_verified": 4016,
-    "original_recorded_direction_losses": 996,
-    "original_recorded_direction_pushes": 40,
-    "original_recorded_direction_wins": 1197,
-    "original_saved": 5212,
+    "actuals_unverified": 954,
+    "actuals_verified": 4259,
+    "original_recorded_direction_losses": 1050,
+    "original_recorded_direction_pushes": 45,
+    "original_recorded_direction_wins": 1283,
+    "original_saved": 5213,
     "unverified_reasons": {
-      "GAME_NOT_YET_MATURE": 280,
-      "GRADED": 4016,
+      "GAME_NOT_YET_MATURE": 20,
+      "GRADED": 4259,
       "NOT_PROVABLY_SAVED_BEFORE_KICKOFF": 106,
-      "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 755,
+      "NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO": 773,
       "ORIGINAL_GAME_KICKOFF_MISMATCH": 55
     }
   },
@@ -44327,7 +45060,7 @@
     "production": "nfl_all_original_predictions_grade.json",
     "v2": "nfl_v2_firstseen_real_stat_backtest.json"
   },
-  "recent_completed_game_count": 3,
+  "recent_completed_game_count": 15,
   "schema": "NFL_ALL_ORIGINAL_PREDICTIONS_PER_GAME_SUMMARY_V1",
   "scope": "EVERY_SAVED_ORIGINAL_NFL_GAME_PREDICTION_NOT_JUST_BET_CARDS"
 }
