@@ -1,0 +1,41 @@
+name: NFL Phase 0 provider identity crosswalk (research)
+on:
+  push:
+    branches: [research/nfl-v3-phase0-20261220]
+    paths: [.github/workflows/nfl_phase0_identity_crosswalk.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/nfl_v3_phase0
+            docs/nfl_v2_firstseen_real_stat_backtest.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Pinned archive and provider crosswalk
+        run: |
+          test "$(git hash-object docs/nfl_v2_firstseen_real_stat_backtest.json)" = 5a04b2fa572f201558d085f34ee4f5915fd3b714
+          python research/nfl_v3_phase0/nfl_v3_identity_crosswalk.py \
+            --unmatched research/nfl_v3_phase0/results/unmatched_audit.csv \
+            --v2 docs/nfl_v2_firstseen_real_stat_backtest.json \
+            --out research/nfl_v3_phase0/canonical_crosswalk_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase0-crosswalk-${{ github.run_id }}
+          path: research/nfl_v3_phase0/canonical_crosswalk_results
+      - name: Append crosswalk supplement to research branch
+        if: github.ref_name == 'research/nfl-v3-phase0-20261220'
+        run: |
+          git config user.name "nfl-phase0-research-bot"
+          git config user.email "nfl-phase0-research-bot@users.noreply.github.com"
+          git add research/nfl_v3_phase0/canonical_crosswalk_results
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'NFL Phase 0: verify cross-provider identity and zero-stat availability'
+          git push origin HEAD:research/nfl-v3-phase0-20261220
