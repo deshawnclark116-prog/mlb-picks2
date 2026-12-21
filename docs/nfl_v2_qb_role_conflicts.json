@@ -3,7 +3,7 @@
   "board_source": "docs/nfl_phase1_shadow.json",
   "detection_rule": "No QB with p_active >=.50 OR two QB passing medians >=10 yards; operational heuristic, not calibrated probabilities",
   "flagged_team_horizons": 1,
-  "generated_at_utc": "2026-12-21T00:50:41.409691+00:00",
+  "generated_at_utc": "2026-12-21T02:44:45.315038+00:00",
   "official_bets_created": 0,
   "original_forecasts_not_changed": true,
   "research_only": true,
@@ -11,38 +11,33 @@
     {
       "automatic_starter_selection": false,
       "flags": [
-        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
+        "NO_QB_WITH_MAJORITY_PLAY_PROBABILITY"
       ],
-      "game_id": "2026_15_DET_MIN",
-      "horizon": "T90",
-      "kickoff_utc": "2026-12-21T01:20:00.000000Z",
+      "game_id": "2026_15_NE_KC",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-22T01:15:00.000000Z",
       "quarterbacks": [
         {
-          "p_active": 0.9675,
-          "pass_yds_median": 125.2858,
-          "player": "kirk cousins"
-        },
-        {
-          "p_active": 0.7006,
-          "pass_yds_median": 15.0,
-          "player": "carson wentz"
-        },
-        {
-          "p_active": 0.5543,
+          "p_active": 0.3622,
           "pass_yds_median": 0.0,
-          "player": "kyler murray"
+          "player": "tommy devito"
         },
         {
-          "p_active": 0.5494,
+          "p_active": 0.2568,
           "pass_yds_median": 0.0,
-          "player": "max brosmer"
+          "player": "behren morton"
+        },
+        {
+          "p_active": 0.0067,
+          "pass_yds_median": 0.0,
+          "player": "drake maye"
         }
       ],
       "reason": "Source-certified starter role required before treating player medians as actionable",
       "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "MIN"
+      "team": "NE"
     }
   ],
   "schema": "NFL_V2_ALL_GAMES_QB_ROLE_CONTRADICTIONS_V1",
-  "teams_horizons_with_qb_projections": 4
+  "teams_horizons_with_qb_projections": 2
 }
