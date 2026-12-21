@@ -1,0 +1,1611 @@
+{
+  "status": "READ_ONLY_RETROSPECTIVE_DIAGNOSTIC",
+  "sources": {
+    "research_ref": "cb61abecaa8ca067e336552ac04db490f46d2aed",
+    "main_code_ref": "ee32217fb560dd64fe9e3cb9f79f1535623e8626",
+    "shadow_ref": "a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38",
+    "coverage_csv_blob": "96473de17787ec3f80633304e7126f5bba0432eb",
+    "canonical_rows_blob": "db5c29f87a904b6c5057b6209d4a0adcc0154533"
+  },
+  "coverage_cross_join": {
+    "missing": 0,
+    "duplicates": 0,
+    "cross": {
+      "NO_T90_GAME_COVERAGE|NO_DISPATCH_RECORD": {
+        "rows": 353,
+        "zeros": 42,
+        "games": 36
+      },
+      "NO_T90_GAME_COVERAGE|MISSED_REAL_CUTOFF": {
+        "rows": 475,
+        "zeros": 101,
+        "games": 55
+      },
+      "HORIZON_MISMATCH|DONE_NO_STRICT_T90": {
+        "rows": 127,
+        "zeros": 3,
+        "games": 29
+      },
+      "VERIFIED_ID_MISMATCH_SHARED_MEDIAN|STRICT_T90": {
+        "rows": 530,
+        "zeros": 138,
+        "games": 76
+      },
+      "NO_T90_GAME_COVERAGE|DONE_NO_STRICT_T90": {
+        "rows": 211,
+        "zeros": 49,
+        "games": 29
+      },
+      "NO_CANONICAL_FORECAST_IN_ARCHIVE|STRICT_T90": {
+        "rows": 14,
+        "zeros": 5,
+        "games": 12
+      },
+      "HORIZON_MISMATCH|MISSED_REAL_CUTOFF": {
+        "rows": 164,
+        "zeros": 8,
+        "games": 33
+      }
+    },
+    "window": {
+      "THU": {
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 56,
+          "zeros": 7,
+          "games": 6
+        },
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 52,
+          "zeros": 13,
+          "games": 8
+        },
+        "HORIZON_MISMATCH": {
+          "rows": 12,
+          "zeros": 0,
+          "games": 2
+        }
+      },
+      "SUN_EARLY": {
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 54,
+          "zeros": 13,
+          "games": 5
+        },
+        "HORIZON_MISMATCH": {
+          "rows": 11,
+          "zeros": 0,
+          "games": 2
+        },
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 8,
+          "zeros": 2,
+          "games": 1
+        }
+      },
+      "SUN_13": {
+        "HORIZON_MISMATCH": {
+          "rows": 234,
+          "zeros": 9,
+          "games": 50
+        },
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 109,
+          "zeros": 30,
+          "games": 15
+        },
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 528,
+          "zeros": 117,
+          "games": 65
+        },
+        "NO_CANONICAL_FORECAST_IN_ARCHIVE": {
+          "rows": 3,
+          "zeros": 2,
+          "games": 3
+        }
+      },
+      "MON": {
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 63,
+          "zeros": 20,
+          "games": 9
+        },
+        "NO_CANONICAL_FORECAST_IN_ARCHIVE": {
+          "rows": 2,
+          "zeros": 2,
+          "games": 2
+        },
+        "HORIZON_MISMATCH": {
+          "rows": 10,
+          "zeros": 0,
+          "games": 2
+        },
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 11,
+          "zeros": 2,
+          "games": 2
+        }
+      },
+      "SUN_NIGHT": {
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 71,
+          "zeros": 23,
+          "games": 11
+        },
+        "NO_CANONICAL_FORECAST_IN_ARCHIVE": {
+          "rows": 1,
+          "zeros": 0,
+          "games": 1
+        }
+      },
+      "SUN_LATE": {
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 214,
+          "zeros": 46,
+          "games": 29
+        },
+        "NO_CANONICAL_FORECAST_IN_ARCHIVE": {
+          "rows": 8,
+          "zeros": 1,
+          "games": 6
+        },
+        "HORIZON_MISMATCH": {
+          "rows": 24,
+          "zeros": 2,
+          "games": 6
+        },
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 43,
+          "zeros": 12,
+          "games": 6
+        }
+      },
+      "FRI": {
+        "NO_T90_GAME_COVERAGE": {
+          "rows": 8,
+          "zeros": 0,
+          "games": 1
+        }
+      },
+      "WED": {
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 2,
+          "zeros": 1,
+          "games": 1
+        }
+      },
+      "SAT": {
+        "VERIFIED_ID_MISMATCH_SHARED_MEDIAN": {
+          "rows": 11,
+          "zeros": 3,
+          "games": 2
+        }
+      }
+    }
+  },
+  "batch_summary": {
+    "late_headers_verified": 29,
+    "strict_sunday_13_headers_verified": 15,
+    "late_with_pre_cutoff_first_record_retrieval": 29,
+    "late_serving_rows": 338,
+    "late_seconds": {
+      "min": 2.685,
+      "median": 69.384,
+      "max": 231.824
+    },
+    "sunday_13_done_but_late": 28,
+    "sunday_13_done_strict": 15,
+    "run_groups": [
+      {
+        "run_id": "live-2026-10-04T15:26:00.009730Z",
+        "window": "SUN_13",
+        "n": 8,
+        "strict": 4,
+        "late": 4,
+        "first_delay_seconds": -106.425,
+        "last_delay_seconds": 87.972,
+        "elapsed_start_to_last_seconds": 327.963,
+        "game_ids_in_generation_order": [
+          "2026_04_ARI_NYG",
+          "2026_04_DAL_HOU",
+          "2026_04_GB_TB",
+          "2026_04_JAX_CIN",
+          "2026_04_LA_PHI",
+          "2026_04_NE_BUF",
+          "2026_04_NYJ_CHI",
+          "2026_04_TEN_BAL"
+        ]
+      },
+      {
+        "run_id": "live-2026-11-08T16:26:00.009086Z",
+        "window": "SUN_13",
+        "n": 7,
+        "strict": 2,
+        "late": 5,
+        "first_delay_seconds": -68.887,
+        "last_delay_seconds": 146.403,
+        "elapsed_start_to_last_seconds": 386.394,
+        "game_ids_in_generation_order": [
+          "2026_09_CLE_NO",
+          "2026_09_DAL_IND",
+          "2026_09_DEN_CAR",
+          "2026_09_DET_MIA",
+          "2026_09_LA_WAS",
+          "2026_09_NYG_PHI",
+          "2026_09_NYJ_KC"
+        ]
+      },
+      {
+        "run_id": "live-2026-11-15T16:26:00.085251Z",
+        "window": "SUN_13",
+        "n": 7,
+        "strict": 3,
+        "late": 4,
+        "first_delay_seconds": -93.006,
+        "last_delay_seconds": 97.412,
+        "elapsed_start_to_last_seconds": 337.327,
+        "game_ids_in_generation_order": [
+          "2026_10_BUF_NYJ",
+          "2026_10_CAR_NO",
+          "2026_10_HOU_CLE",
+          "2026_10_JAX_TEN",
+          "2026_10_KC_ATL",
+          "2026_10_MIA_IND",
+          "2026_10_MIN_GB"
+        ]
+      },
+      {
+        "run_id": "live-2026-11-22T16:26:00.008450Z",
+        "window": "SUN_13",
+        "n": 6,
+        "strict": 2,
+        "late": 4,
+        "first_delay_seconds": -62.308,
+        "last_delay_seconds": 173.878,
+        "elapsed_start_to_last_seconds": 413.87,
+        "game_ids_in_generation_order": [
+          "2026_11_ARI_KC",
+          "2026_11_BAL_CAR",
+          "2026_11_MIA_BUF",
+          "2026_11_NO_CHI",
+          "2026_11_TB_DET",
+          "2026_11_TEN_DAL"
+        ]
+      },
+      {
+        "run_id": "live-2026-11-29T16:26:00.006855Z",
+        "window": "SUN_13",
+        "n": 6,
+        "strict": 2,
+        "late": 4,
+        "first_delay_seconds": -64.765,
+        "last_delay_seconds": 154.754,
+        "elapsed_start_to_last_seconds": 394.748,
+        "game_ids_in_generation_order": [
+          "2026_12_ATL_MIN",
+          "2026_12_BAL_HOU",
+          "2026_12_NO_CIN",
+          "2026_12_NYG_IND",
+          "2026_12_NYJ_MIA",
+          "2026_12_TEN_JAX"
+        ]
+      },
+      {
+        "run_id": "live-2026-12-13T16:26:00.016300Z",
+        "window": "SUN_13",
+        "n": 9,
+        "strict": 2,
+        "late": 7,
+        "first_delay_seconds": -65.048,
+        "last_delay_seconds": 231.824,
+        "elapsed_start_to_last_seconds": 471.808,
+        "game_ids_in_generation_order": [
+          "2026_14_ATL_CLE",
+          "2026_14_CHI_MIA",
+          "2026_14_DEN_NYJ",
+          "2026_14_HOU_WAS",
+          "2026_14_IND_PHI",
+          "2026_14_KC_CIN",
+          "2026_14_NO_CAR",
+          "2026_14_TB_BAL",
+          "2026_14_TEN_DET"
+        ]
+      },
+      {
+        "run_id": "live-2026-11-15T19:32:17.355420Z",
+        "window": "SUN_LATE",
+        "n": 1,
+        "strict": 0,
+        "late": 1,
+        "first_delay_seconds": 35.103,
+        "last_delay_seconds": 35.103,
+        "elapsed_start_to_last_seconds": 197.748,
+        "game_ids_in_generation_order": [
+          "2026_10_SEA_LV"
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "game_id": "2026_04_ARI_NYG",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "12",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.607529Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_ARI_NYG",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_ARI_NYG",
+        "generated_at": "2026-10-04T15:28:13.575973+00:00",
+        "horizon": "T90",
+        "n": 306,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "66d4c5b8694b8924c5a6b4edec11268a5aa3987b",
+      "delay_seconds": -106.425,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_ARI_NYG.jsonl"
+    },
+    {
+      "game_id": "2026_04_DAL_HOU",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "13",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.608645Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_DAL_HOU",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_DAL_HOU",
+        "generated_at": "2026-10-04T15:28:43.561470+00:00",
+        "horizon": "T90",
+        "n": 306,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "49e79bd0e7e051f2b35b0b207fd0dc36522d8c97",
+      "delay_seconds": -76.439,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_DAL_HOU.jsonl"
+    },
+    {
+      "game_id": "2026_04_GB_TB",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "15",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.609547Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_GB_TB",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_GB_TB",
+        "generated_at": "2026-10-04T15:29:12.111234+00:00",
+        "horizon": "T90",
+        "n": 289,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "cb665eead1a2c94b4f61049f91ed64bc546e50b0",
+      "delay_seconds": -47.889,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_GB_TB.jsonl"
+    },
+    {
+      "game_id": "2026_04_JAX_CIN",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "14",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.610432Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_JAX_CIN",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_JAX_CIN",
+        "generated_at": "2026-10-04T15:29:39.436533+00:00",
+        "horizon": "T90",
+        "n": 285,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "8bcc76c5dc68152db8012e7dab87c5fb77d3b7e1",
+      "delay_seconds": -20.564,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_JAX_CIN.jsonl"
+    },
+    {
+      "game_id": "2026_09_CLE_NO",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "13",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.252210Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_CLE_NO",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_CLE_NO",
+        "generated_at": "2026-11-08T16:28:51.113858+00:00",
+        "horizon": "T90",
+        "n": 310,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "2c868217caa164445da98147fd3b823bee521431",
+      "delay_seconds": -68.887,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_CLE_NO.jsonl"
+    },
+    {
+      "game_id": "2026_09_DAL_IND",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "12",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.253485Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_DAL_IND",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_DAL_IND",
+        "generated_at": "2026-11-08T16:29:27.599687+00:00",
+        "horizon": "T90",
+        "n": 324,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "c27c88904d8753f5fa30f573db7b461c35f1c81d",
+      "delay_seconds": -32.401,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_DAL_IND.jsonl"
+    },
+    {
+      "game_id": "2026_10_BUF_NYJ",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "15",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.886153Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_BUF_NYJ",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_BUF_NYJ",
+        "generated_at": "2026-11-15T16:28:26.994139+00:00",
+        "horizon": "T90",
+        "n": 295,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "ea293900d2f0055674af2c67722e3e826915b2e4",
+      "delay_seconds": -93.006,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_BUF_NYJ.jsonl"
+    },
+    {
+      "game_id": "2026_10_CAR_NO",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "13",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.887597Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_CAR_NO",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_CAR_NO",
+        "generated_at": "2026-11-15T16:29:00.448946+00:00",
+        "horizon": "T90",
+        "n": 321,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "bebb069e9a84b20c88ad85aaeffea8f832516413",
+      "delay_seconds": -59.552,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_CAR_NO.jsonl"
+    },
+    {
+      "game_id": "2026_10_HOU_CLE",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "13",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.888656Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_HOU_CLE",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_HOU_CLE",
+        "generated_at": "2026-11-15T16:29:32.350420+00:00",
+        "horizon": "T90",
+        "n": 321,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "a7a00e6205d67db3fece939213a0cf6fd605e3f8",
+      "delay_seconds": -27.65,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_HOU_CLE.jsonl"
+    },
+    {
+      "game_id": "2026_11_ARI_KC",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "13",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.475870Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_ARI_KC",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_ARI_KC",
+        "generated_at": "2026-11-22T16:28:57.692535+00:00",
+        "horizon": "T90",
+        "n": 323,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "10cc663d40e655ac62d6896ed199a57b5b651747",
+      "delay_seconds": -62.308,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_ARI_KC.jsonl"
+    },
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "12",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.477100Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_BAL_CAR",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_BAL_CAR",
+        "generated_at": "2026-11-22T16:29:36.207814+00:00",
+        "horizon": "T90",
+        "n": 310,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "754b7406722dcc8f4ccea4dd9e338e678a1f0a79",
+      "delay_seconds": -23.793,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_BAL_CAR.jsonl"
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "9",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.528395Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_ATL_MIN",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_ATL_MIN",
+        "generated_at": "2026-11-29T16:28:55.235297+00:00",
+        "horizon": "T90",
+        "n": 327,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "9557b80e9f4f2c2ba10fa1b91539a81eba9d9b02",
+      "delay_seconds": -64.765,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_ATL_MIN.jsonl"
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "9",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.529513Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_BAL_HOU",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_BAL_HOU",
+        "generated_at": "2026-11-29T16:29:38.499098+00:00",
+        "horizon": "T90",
+        "n": 323,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "8ce2975b7d4c28d6a6ce39744e1ff92863da43fd",
+      "delay_seconds": -21.501,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_BAL_HOU.jsonl"
+    },
+    {
+      "game_id": "2026_14_ATL_CLE",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "8",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.512271Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_ATL_CLE",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_ATL_CLE",
+        "generated_at": "2026-12-13T16:28:54.952742+00:00",
+        "horizon": "T90",
+        "n": 309,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "0abb3e929ece1ccbdef5712a126d1004da45104f",
+      "delay_seconds": -65.048,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_ATL_CLE.jsonl"
+    },
+    {
+      "game_id": "2026_14_CHI_MIA",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "9",
+      "reason": "STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.513426Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_CHI_MIA",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_CHI_MIA",
+        "generated_at": "2026-12-13T16:29:31.187382+00:00",
+        "horizon": "T90",
+        "n": 331,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "3de2a9fb9c8d749cff8019ce7149de6bcf0c2b58",
+      "delay_seconds": -28.813,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_CHI_MIA.jsonl"
+    },
+    {
+      "game_id": "2026_04_LA_PHI",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "15",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.611304Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_LA_PHI",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_LA_PHI",
+        "generated_at": "2026-10-04T15:30:07.022435+00:00",
+        "horizon": "T90",
+        "n": 284,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "21179978c64c13b0a96c0fbd3556066367d0ef17",
+      "delay_seconds": 7.022,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_LA_PHI.jsonl",
+      "sample_row": {
+        "id": "ff5159c04c8ffaa850fd4d0ae9e65003",
+        "game_id": "2026_04_LA_PHI",
+        "cutoff": "2026-10-04T15:30:00.000000Z",
+        "retrieval_ts": "2026-10-04T15:26:07.182123Z",
+        "time_travel": false,
+        "source_cutoff": "2026-10-04T15:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.818
+    },
+    {
+      "game_id": "2026_04_NE_BUF",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "15",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.612190Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_NE_BUF",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_NE_BUF",
+        "generated_at": "2026-10-04T15:30:34.073965+00:00",
+        "horizon": "T90",
+        "n": 312,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "e2ae2b4d7e536809d38bab65ed1e9be2b3d691a9",
+      "delay_seconds": 34.073,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_NE_BUF.jsonl",
+      "sample_row": {
+        "id": "edc6d94873a510188aef8a33dd07ad4f",
+        "game_id": "2026_04_NE_BUF",
+        "cutoff": "2026-10-04T15:30:00.000000Z",
+        "retrieval_ts": "2026-10-04T15:26:07.182123Z",
+        "time_travel": false,
+        "source_cutoff": "2026-10-04T15:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.818
+    },
+    {
+      "game_id": "2026_04_NYJ_CHI",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.613106Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_NYJ_CHI",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_NYJ_CHI",
+        "generated_at": "2026-10-04T15:31:02.258633+00:00",
+        "horizon": "T90",
+        "n": 286,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "af9f99b92699d4a99c8cdebe88bbe8bc0d3e05cd",
+      "delay_seconds": 62.258,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_NYJ_CHI.jsonl",
+      "sample_row": {
+        "id": "aa8f3ba35454e689ccb4cc72d5d0a8b6",
+        "game_id": "2026_04_NYJ_CHI",
+        "cutoff": "2026-10-04T15:30:00.000000Z",
+        "retrieval_ts": "2026-10-04T15:26:07.182123Z",
+        "time_travel": false,
+        "source_cutoff": "2026-10-04T15:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.818
+    },
+    {
+      "game_id": "2026_04_TEN_BAL",
+      "week": "4",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-10-04T17:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-10-04T15:31:30.614124Z",
+      "last_cutoff": "2026-10-04T15:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk04_T90_2026_04_TEN_BAL",
+        "code_sha": "b0d48c8d71e9206b2f6c118b2711030db999977e",
+        "game_id": "2026_04_TEN_BAL",
+        "generated_at": "2026-10-04T15:31:27.972807+00:00",
+        "horizon": "T90",
+        "n": 286,
+        "run_id": "live-2026-10-04T15:26:00.009730Z"
+      },
+      "blob": "bd39eb821cd2ecc06dec9f4a5f61c77e81884815",
+      "delay_seconds": 87.972,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk04_T90_2026_04_TEN_BAL.jsonl",
+      "sample_row": {
+        "id": "bfa9cb5ffcd3149983ebce11f588c7fc",
+        "game_id": "2026_04_TEN_BAL",
+        "cutoff": "2026-10-04T15:30:00.000000Z",
+        "retrieval_ts": "2026-10-04T15:26:07.182123Z",
+        "time_travel": false,
+        "source_cutoff": "2026-10-04T15:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.818
+    },
+    {
+      "game_id": "2026_09_DEN_CAR",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.254711Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_DEN_CAR",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_DEN_CAR",
+        "generated_at": "2026-11-08T16:30:03.335129+00:00",
+        "horizon": "T90",
+        "n": 307,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "9bbfd96ae5cdd74b99211a845f227144933285dc",
+      "delay_seconds": 3.335,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_DEN_CAR.jsonl",
+      "sample_row": {
+        "id": "b8dd5f95d42a20c5b440df928a0f2875",
+        "game_id": "2026_09_DEN_CAR",
+        "cutoff": "2026-11-08T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-08T16:26:12.348725Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-08T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 227.652
+    },
+    {
+      "game_id": "2026_09_DET_MIA",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "12",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.255752Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_DET_MIA",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_DET_MIA",
+        "generated_at": "2026-11-08T16:30:38.020690+00:00",
+        "horizon": "T90",
+        "n": 302,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "67510e0ae8b6499bfd691d0a994a341d7e1672d9",
+      "delay_seconds": 38.02,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_DET_MIA.jsonl",
+      "sample_row": {
+        "id": "5448c2bf32b35cdcf6806c79b5136023",
+        "game_id": "2026_09_DET_MIA",
+        "cutoff": "2026-11-08T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-08T16:26:12.348725Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-08T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 227.652
+    },
+    {
+      "game_id": "2026_09_LA_WAS",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.257054Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_LA_WAS",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_LA_WAS",
+        "generated_at": "2026-11-08T16:31:14.538804+00:00",
+        "horizon": "T90",
+        "n": 290,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "eca2b141d289d8cd53a984399b5ce11aef9cba4d",
+      "delay_seconds": 74.538,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_LA_WAS.jsonl",
+      "sample_row": {
+        "id": "c32b0ca38167bfe466fbd7f8d01443ed",
+        "game_id": "2026_09_LA_WAS",
+        "cutoff": "2026-11-08T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-08T16:26:12.348725Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-08T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 227.652
+    },
+    {
+      "game_id": "2026_09_NYG_PHI",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "10",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.258054Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_NYG_PHI",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_NYG_PHI",
+        "generated_at": "2026-11-08T16:31:50.729315+00:00",
+        "horizon": "T90",
+        "n": 326,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "46fce4ce88dc23edec342591c7371e9a7c7db689",
+      "delay_seconds": 110.729,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_NYG_PHI.jsonl",
+      "sample_row": {
+        "id": "b64d1098377421418bd6d1ef58a309f1",
+        "game_id": "2026_09_NYG_PHI",
+        "cutoff": "2026-11-08T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-08T16:26:12.348725Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-08T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 227.652
+    },
+    {
+      "game_id": "2026_09_NYJ_KC",
+      "week": "9",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-08T18:00:00Z",
+      "rows": "12",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-08T16:32:37.259801Z",
+      "last_cutoff": "2026-11-08T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk09_T90_2026_09_NYJ_KC",
+        "code_sha": "9d5b3cc6cfb7b6d8cbc99a79dbdf4fc57cf27bf4",
+        "game_id": "2026_09_NYJ_KC",
+        "generated_at": "2026-11-08T16:32:26.403999+00:00",
+        "horizon": "T90",
+        "n": 282,
+        "run_id": "live-2026-11-08T16:26:00.009086Z"
+      },
+      "blob": "f2c2060518dcfd81910f61fc39362763131a954a",
+      "delay_seconds": 146.403,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk09_T90_2026_09_NYJ_KC.jsonl",
+      "sample_row": {
+        "id": "2aa58ea79c1c59ae9e459a0996a88aee",
+        "game_id": "2026_09_NYJ_KC",
+        "cutoff": "2026-11-08T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-08T16:26:12.348725Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-08T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 227.652
+    },
+    {
+      "game_id": "2026_10_JAX_TEN",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.889821Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_JAX_TEN",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_JAX_TEN",
+        "generated_at": "2026-11-15T16:30:02.685732+00:00",
+        "horizon": "T90",
+        "n": 291,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "2e7262eaaf34ad1a68a90f917b3f07e17c42bc04",
+      "delay_seconds": 2.685,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_JAX_TEN.jsonl",
+      "sample_row": {
+        "id": "760ccc9150822cc02e6f891c91de784f",
+        "game_id": "2026_10_JAX_TEN",
+        "cutoff": "2026-11-15T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-15T16:26:15.759417Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-15T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 224.241
+    },
+    {
+      "game_id": "2026_10_KC_ATL",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "12",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.890814Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_KC_ATL",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_KC_ATL",
+        "generated_at": "2026-11-15T16:30:33.725465+00:00",
+        "horizon": "T90",
+        "n": 310,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "dbb1d864f8f7f8bb2f835db6bca8a467b131ae05",
+      "delay_seconds": 33.725,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_KC_ATL.jsonl",
+      "sample_row": {
+        "id": "d1e40a8315cca66a658917c89c588b3d",
+        "game_id": "2026_10_KC_ATL",
+        "cutoff": "2026-11-15T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-15T16:26:15.759417Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-15T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 224.241
+    },
+    {
+      "game_id": "2026_10_MIA_IND",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "14",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.891900Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_MIA_IND",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_MIA_IND",
+        "generated_at": "2026-11-15T16:31:05.238281+00:00",
+        "horizon": "T90",
+        "n": 324,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "b70a33e3a8f71acc778161a25a710c37e492fda3",
+      "delay_seconds": 65.238,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_MIA_IND.jsonl",
+      "sample_row": {
+        "id": "e3d7df564c6591ae6ba00a487524194f",
+        "game_id": "2026_10_MIA_IND",
+        "cutoff": "2026-11-15T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-15T16:26:15.759417Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-15T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 224.241
+    },
+    {
+      "game_id": "2026_10_MIN_GB",
+      "week": "10",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-15T18:00:00Z",
+      "rows": "17",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T16:33:35.893144Z",
+      "last_cutoff": "2026-11-15T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_MIN_GB",
+        "code_sha": "60448c3d0a5dde7bbcd625f451b4cbbc77a189c7",
+        "game_id": "2026_10_MIN_GB",
+        "generated_at": "2026-11-15T16:31:37.412657+00:00",
+        "horizon": "T90",
+        "n": 320,
+        "run_id": "live-2026-11-15T16:26:00.085251Z"
+      },
+      "blob": "5a1cabaed9b2fda0175a3e89091c292adb74ad0e",
+      "delay_seconds": 97.412,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_MIN_GB.jsonl",
+      "sample_row": {
+        "id": "2c1546c81e0f742bcbd62c1573c3da77",
+        "game_id": "2026_10_MIN_GB",
+        "cutoff": "2026-11-15T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-15T16:26:15.759417Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-15T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 224.241
+    },
+    {
+      "game_id": "2026_10_SEA_LV",
+      "week": "10",
+      "window": "SUN_LATE",
+      "kickoff_utc": "2026-11-15T21:05:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-15T19:38:01.219459Z",
+      "last_cutoff": "2026-11-15T19:35:00.000000Z",
+      "header": {
+        "_batch": "2026_wk10_T90_2026_10_SEA_LV",
+        "code_sha": "dd48a35018045ebe8aa04d904f317bdc1b75a2fa",
+        "game_id": "2026_10_SEA_LV",
+        "generated_at": "2026-11-15T19:35:35.103372+00:00",
+        "horizon": "T90",
+        "n": 321,
+        "run_id": "live-2026-11-15T19:32:17.355420Z"
+      },
+      "blob": "5fc5f28e79c4c2978f1fcac594e323abf25bba51",
+      "delay_seconds": 35.103,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk10_T90_2026_10_SEA_LV.jsonl",
+      "sample_row": {
+        "id": "775245ff5740a8bbbf9de4d1a0923f09",
+        "game_id": "2026_10_SEA_LV",
+        "cutoff": "2026-11-15T19:35:00.000000Z",
+        "retrieval_ts": "2026-11-15T19:32:29.016504Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-15T19:35:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 150.984
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "16",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.478100Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_MIA_BUF",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_MIA_BUF",
+        "generated_at": "2026-11-22T16:30:13.567615+00:00",
+        "horizon": "T90",
+        "n": 320,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "508f4ae32bd7d94468b7c2965744146c5b04415b",
+      "delay_seconds": 13.567,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_MIA_BUF.jsonl",
+      "sample_row": {
+        "id": "d8347f6eafe142a1002156d53ef85f21",
+        "game_id": "2026_11_MIA_BUF",
+        "cutoff": "2026-11-22T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-22T16:26:07.229177Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-22T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.771
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "14",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.479568Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_NO_CHI",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_NO_CHI",
+        "generated_at": "2026-11-22T16:30:54.972840+00:00",
+        "horizon": "T90",
+        "n": 323,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "0ce87b2d143ea9ff20d6e8eee93a7db9070c9cab",
+      "delay_seconds": 54.972,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_NO_CHI.jsonl",
+      "sample_row": {
+        "id": "caa16f219eaeeb1230c5a1198df3b090",
+        "game_id": "2026_11_NO_CHI",
+        "cutoff": "2026-11-22T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-22T16:26:07.229177Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-22T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.771
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "12",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.481806Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_TB_DET",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_TB_DET",
+        "generated_at": "2026-11-22T16:32:13.378999+00:00",
+        "horizon": "T90",
+        "n": 301,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "fcf9da94a536e850a7a64c1d882e0ead67e56d4f",
+      "delay_seconds": 133.378,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_TB_DET.jsonl",
+      "sample_row": {
+        "id": "cc07575b94791e4988e489f25aa1e45e",
+        "game_id": "2026_11_TB_DET",
+        "cutoff": "2026-11-22T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-22T16:26:07.229177Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-22T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.771
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "week": "11",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-22T18:00:00Z",
+      "rows": "13",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-22T16:35:24.482968Z",
+      "last_cutoff": "2026-11-22T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk11_T90_2026_11_TEN_DAL",
+        "code_sha": "69c36f27b67de5e7edb207145c575bd7bf4784d6",
+        "game_id": "2026_11_TEN_DAL",
+        "generated_at": "2026-11-22T16:32:53.878969+00:00",
+        "horizon": "T90",
+        "n": 319,
+        "run_id": "live-2026-11-22T16:26:00.008450Z"
+      },
+      "blob": "c5c32f3e126acb5f33ec87eee8369aa6c6a49a98",
+      "delay_seconds": 173.878,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk11_T90_2026_11_TEN_DAL.jsonl",
+      "sample_row": {
+        "id": "2eeaeeb3886fc966fd61b9a4d760c5e4",
+        "game_id": "2026_11_TEN_DAL",
+        "cutoff": "2026-11-22T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-22T16:26:07.229177Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-22T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 232.771
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "7",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.530739Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_NO_CIN",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_NO_CIN",
+        "generated_at": "2026-11-29T16:30:25.061012+00:00",
+        "horizon": "T90",
+        "n": 291,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "0239ec129fff70543ce08549e9152db69ee1406c",
+      "delay_seconds": 25.061,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_NO_CIN.jsonl",
+      "sample_row": {
+        "id": "85e75c47275128beb2be25d081e0f82d",
+        "game_id": "2026_12_NO_CIN",
+        "cutoff": "2026-11-29T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-29T16:26:10.984464Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-29T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 229.016
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "7",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.531807Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_NYG_IND",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_NYG_IND",
+        "generated_at": "2026-11-29T16:31:09.384439+00:00",
+        "horizon": "T90",
+        "n": 314,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "de429a2844de2f2aaaebdf3079681c82342ee6d1",
+      "delay_seconds": 69.384,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_NYG_IND.jsonl",
+      "sample_row": {
+        "id": "505130a5e2e3ed8580a436f36f7cde43",
+        "game_id": "2026_12_NYG_IND",
+        "cutoff": "2026-11-29T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-29T16:26:10.984464Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-29T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 229.016
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "8",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.532709Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_NYJ_MIA",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_NYJ_MIA",
+        "generated_at": "2026-11-29T16:31:52.348663+00:00",
+        "horizon": "T90",
+        "n": 325,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "f42ae7a029e6dc948b74a8dd42b15d3511eb3e87",
+      "delay_seconds": 112.348,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_NYJ_MIA.jsonl",
+      "sample_row": {
+        "id": "810ad86d1fa64ec2bb69c77a0d0f45e0",
+        "game_id": "2026_12_NYJ_MIA",
+        "cutoff": "2026-11-29T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-29T16:26:10.984464Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-29T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 229.016
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "week": "12",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "rows": "10",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-11-29T16:34:54.533924Z",
+      "last_cutoff": "2026-11-29T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk12_T90_2026_12_TEN_JAX",
+        "code_sha": "63033f7403b397ca77f602473a29add0bb15e853",
+        "game_id": "2026_12_TEN_JAX",
+        "generated_at": "2026-11-29T16:32:34.754774+00:00",
+        "horizon": "T90",
+        "n": 294,
+        "run_id": "live-2026-11-29T16:26:00.006855Z"
+      },
+      "blob": "24be11d4d6fe21e7dbca3f9f8dadbb5181cf63e7",
+      "delay_seconds": 154.754,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk12_T90_2026_12_TEN_JAX.jsonl",
+      "sample_row": {
+        "id": "a691d9c15d48f1816782782b4d438bd4",
+        "game_id": "2026_12_TEN_JAX",
+        "cutoff": "2026-11-29T16:30:00.000000Z",
+        "retrieval_ts": "2026-11-29T16:26:10.984464Z",
+        "time_travel": false,
+        "source_cutoff": "2026-11-29T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 229.016
+    },
+    {
+      "game_id": "2026_14_DEN_NYJ",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "9",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.514314Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_DEN_NYJ",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_DEN_NYJ",
+        "generated_at": "2026-12-13T16:30:08.117386+00:00",
+        "horizon": "T90",
+        "n": 301,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "0040f7386a0c593024777735211722eabe086a0e",
+      "delay_seconds": 8.117,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_DEN_NYJ.jsonl",
+      "sample_row": {
+        "id": "6182ecadbe561b011f073922dfe90c8a",
+        "game_id": "2026_14_DEN_NYJ",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_HOU_WAS",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "9",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.515495Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_HOU_WAS",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_HOU_WAS",
+        "generated_at": "2026-12-13T16:30:45.367550+00:00",
+        "horizon": "T90",
+        "n": 295,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "5c782b4eb6a00435f136adb456c2b32676236ced",
+      "delay_seconds": 45.367,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_HOU_WAS.jsonl",
+      "sample_row": {
+        "id": "5a60f239f55fe23d39ab5ea0dcd1759f",
+        "game_id": "2026_14_HOU_WAS",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_IND_PHI",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "10",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.516413Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_IND_PHI",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_IND_PHI",
+        "generated_at": "2026-12-13T16:31:22.095400+00:00",
+        "horizon": "T90",
+        "n": 346,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "792a6adab75cc06f04704ec5b19867acfdf6cec3",
+      "delay_seconds": 82.095,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_IND_PHI.jsonl",
+      "sample_row": {
+        "id": "ef6ecfad2dd33f31679ca27e4aafef82",
+        "game_id": "2026_14_IND_PHI",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_KC_CIN",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "9",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.518523Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_KC_CIN",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_KC_CIN",
+        "generated_at": "2026-12-13T16:32:00.744099+00:00",
+        "horizon": "T90",
+        "n": 302,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "0f450b900ad340ad050d77ef29638b003d257dda",
+      "delay_seconds": 120.744,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_KC_CIN.jsonl",
+      "sample_row": {
+        "id": "09d5f836c68c1ba480990d45838cc369",
+        "game_id": "2026_14_KC_CIN",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_NO_CAR",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "10",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.519511Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_NO_CAR",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_NO_CAR",
+        "generated_at": "2026-12-13T16:32:38.970815+00:00",
+        "horizon": "T90",
+        "n": 300,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "8f04ad3755524dfeeae5284d8937fabcf20c4ce3",
+      "delay_seconds": 158.97,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_NO_CAR.jsonl",
+      "sample_row": {
+        "id": "c68581101aac5996d479731335b988ef",
+        "game_id": "2026_14_NO_CAR",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_TB_BAL",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "9",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.520430Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_TB_BAL",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_TB_BAL",
+        "generated_at": "2026-12-13T16:33:15.207911+00:00",
+        "horizon": "T90",
+        "n": 322,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "f0efbaf4352b67becddefa778f298dea5e4eed24",
+      "delay_seconds": 195.207,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_TB_BAL.jsonl",
+      "sample_row": {
+        "id": "5c2d5baaaad24f67cf747473d9bccbc4",
+        "game_id": "2026_14_TB_BAL",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    },
+    {
+      "game_id": "2026_14_TEN_DET",
+      "week": "14",
+      "window": "SUN_13",
+      "kickoff_utc": "2026-12-13T18:00:00Z",
+      "rows": "10",
+      "reason": "DONE_NO_STRICT_T90",
+      "last_state": "DONE",
+      "last_at": "2026-12-13T16:36:00.521536Z",
+      "last_cutoff": "2026-12-13T16:30:00.000000Z",
+      "header": {
+        "_batch": "2026_wk14_T90_2026_14_TEN_DET",
+        "code_sha": "72fca483d41eeadc9a4793a29556ffcbe2447e1f",
+        "game_id": "2026_14_TEN_DET",
+        "generated_at": "2026-12-13T16:33:51.824540+00:00",
+        "horizon": "T90",
+        "n": 307,
+        "run_id": "live-2026-12-13T16:26:00.016300Z"
+      },
+      "blob": "24a9dc56c0e48b7276f61b10250863fbf57434fd",
+      "delay_seconds": 231.824,
+      "source_url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/a3f5d507aabe0ecc63ff0d3e66ad1fc786fc3f38/forecasts/batches/2026_wk14_T90_2026_14_TEN_DET.jsonl",
+      "sample_row": {
+        "id": "f3c2fba9c1c433e9fdc3f1e8ccc06788",
+        "game_id": "2026_14_TEN_DET",
+        "cutoff": "2026-12-13T16:30:00.000000Z",
+        "retrieval_ts": "2026-12-13T16:26:09.401277Z",
+        "time_travel": false,
+        "source_cutoff": "2026-12-13T16:30:00.000000Z"
+      },
+      "sample_retrieval_lead_seconds": 230.599
+    }
+  ],
+  "limitations": [
+    "Retrieved archived header and one sample row for each DONE_NO_STRICT_T90 batch; no independent full-batch footer or every-row validation in this diagnostic.",
+    "Generated timestamps were compared with the exact archived dispatch cutoff; pre-cutoff retrieval on a sample row does not certify all inputs or forecast rows.",
+    "A completed group is not equivalent to strict on-time generation; original late labels and archives stay intact.",
+    "These observations strongly support serial processing capacity/order bias on the 1 PM slate, not a quantified forecast-accuracy effect. No timing, model, threshold, workflow or publication changes were made."
+  ],
+  "next_test": "After MNF receipts are checked, benchmark isolated read-only deterministic per-game execution on full historical 1pm slates; preserve fixed capture window, input hashes, seed and exact cutoff, and serialize durable commits. Do not relax strict generation deadline or promote V3."
+}
