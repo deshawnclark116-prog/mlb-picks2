@@ -1,0 +1,25 @@
+{
+  "status": "LOCKED_CANDIDATE_PROTOCOL_PENDING_PHASE0_COMPLETION",
+  "development": "historical training through 2023 unless earlier registered development protocol differs",
+  "retrospective": "2024, 2025 and inspected completed 2026 forecasts; any examined or tuned-on prospect becomes retrospective",
+  "prospective": "Only after immutable commit + first successful pre-kickoff capture; no backfill. Week 16 onward target, not guaranteed.",
+  "identity": ["game_id","canonical_player_id","stat_type","snapshot_ts","model_sha"],
+  "timestamps": ["VERIFIED_EXACT","DATE_ONLY","UNVERIFIED_RETRO"],
+  "pregame": "source publication, capture, forecast generation, kickoff, hash and original quote time; no actual/closing outcomes in model inputs",
+  "odds": "book/source, exact line, both prices, quote timestamp, pulled status; missing is unknown; same point needed for no-vig and price CLV",
+  "primary_cluster_retrospective": "season-week paired blocks; game_id sensitivity",
+  "primary_cluster_prospective_player_metrics": "game_id paired blocks; season-week sensitivity; disclose few weeks",
+  "game_outcome_prospective": "season-week paired blocks with game sensitivity; continue until 200 unseen games or end 2027 week 9 review, whichever comes first; reassess not automatic promotion",
+  "thresholds": {
+    "V3-0": "hold until paired benchmark, full forecast distributions or explicit alternative, point-in-time gates and freeze deployment verified",
+    "V3-1": "usage-share primary: >=5% paired relative carry/target-share MAE improvement; <3% reject; 3–5% continue",
+    "V3-2": "key-starter-out share MAE; compare interpretables vs learned embeddings; retain simpler if not superior",
+    "V3-3": "rushing/receiving proper-score CRPS; noninferiority <=1% relative overall CRPS degradation; <=1% relative competitive-game Brier degradation",
+    "V3-4": ">=2.5% relative CRPS improvement at MVP aggregate; 80% interval coverage 77–83% on sufficiently large overall pool; spread-skill association positive; report tercile uncertainty",
+    "V3-5": "downside tail Brier improvement on preregistered fragility group; no separate win-probability engine",
+    "V3-6": "shadow-only; one pre-registered primary score per tag; no arbitrary live adjustment",
+    "V3-7": "rank calibration and rank monotonicity measured on all pregame-eligible original candidates; market EV only on valid two-way quotes"
+  },
+  "decision": "Promote only after materiality, paired 95% CI supporting improvement, non-inferiority guardrails and prospective verification. Reject adverse evidence. Continue when inconclusive. No live deployment from retrospective results.",
+  "multiple_testing": "one primary endpoint per preregistered phase; secondary analyses exploratory or guardrails; no tuning using prospective outcomes"
+}

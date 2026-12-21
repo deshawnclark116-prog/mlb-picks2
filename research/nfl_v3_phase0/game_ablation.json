@@ -1,0 +1,940 @@
+{
+  "training_n": 1629,
+  "protocol": "fixed fit 2016\u20132023; prior date only, no odds input; inspected retrospective 2024\u201326; ties/early no-history games excluded",
+  "windows": {
+    "2024": {
+      "metrics": {
+        "season_logistic": {
+          "n": 224,
+          "wins": 147,
+          "accuracy": 0.65625,
+          "brier": 0.21307,
+          "logloss": 0.61493,
+          "underdog_calls": 45,
+          "correct_underdog_calls": 13,
+          "actual_underdogs_won": 58,
+          "upset_recall": 0.22414
+        },
+        "rolling_logistic": {
+          "n": 224,
+          "wins": 149,
+          "accuracy": 0.66518,
+          "brier": 0.21763,
+          "logloss": 0.62584,
+          "underdog_calls": 49,
+          "correct_underdog_calls": 16,
+          "actual_underdogs_won": 58,
+          "upset_recall": 0.27586
+        },
+        "season_tree": {
+          "n": 224,
+          "wins": 143,
+          "accuracy": 0.63839,
+          "brier": 0.21769,
+          "logloss": 0.62365,
+          "underdog_calls": 47,
+          "correct_underdog_calls": 12,
+          "actual_underdogs_won": 58,
+          "upset_recall": 0.2069
+        },
+        "rolling_tree": {
+          "n": 224,
+          "wins": 149,
+          "accuracy": 0.66518,
+          "brier": 0.21587,
+          "logloss": 0.6214,
+          "underdog_calls": 49,
+          "correct_underdog_calls": 16,
+          "actual_underdogs_won": 58,
+          "upset_recall": 0.27586
+        }
+      },
+      "comparisons": {
+        "season_logistic__rolling_logistic": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.01091559844879711,
+              "CI95": [
+                -7.855710896797712e-05,
+                0.022988043352992232
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004562687973688684,
+              "CI95": [
+                -0.0003123136123042377,
+                0.010179849110312536
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.01091559844879711,
+              "CI95": [
+                -0.003674243721269481,
+                0.02556799385033208
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004562687973688684,
+              "CI95": [
+                -0.002047149483033363,
+                0.011161061517622401
+              ]
+            },
+            "clusters": 224
+          }
+        },
+        "season_tree__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.002249795284144128,
+              "CI95": [
+                -0.025151026234661943,
+                0.022611691509650384
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0018169869937606907,
+              "CI95": [
+                -0.012128089925133792,
+                0.009271444829195988
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.002249795284144128,
+              "CI95": [
+                -0.025658115981540153,
+                0.022051033322940613
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0018169869937606907,
+              "CI95": [
+                -0.012235207568218085,
+                0.008810320087501568
+              ]
+            },
+            "clusters": 224
+          }
+        },
+        "season_logistic__season_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.008718714110859093,
+              "CI95": [
+                -0.008779163834716835,
+                0.027239914652288595
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004622877410093985,
+              "CI95": [
+                -0.0035061272371467505,
+                0.012785134796445647
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.008718714110859093,
+              "CI95": [
+                -0.013841079788261821,
+                0.03008855379844164
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004622877410093985,
+              "CI95": [
+                -0.0053877881516713804,
+                0.014157133487600128
+              ]
+            },
+            "clusters": 224
+          }
+        },
+        "rolling_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.004446679622082143,
+              "CI95": [
+                -0.023432572059956035,
+                0.01582679753209345
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0017567975573553917,
+              "CI95": [
+                -0.010382548717635201,
+                0.007299202843447272
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.004446679622082143,
+              "CI95": [
+                -0.03122212925325261,
+                0.021891180086305938
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0017567975573553917,
+              "CI95": [
+                -0.013385822275267044,
+                0.009924659818273852
+              ]
+            },
+            "clusters": 224
+          }
+        },
+        "season_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.006468918826714964,
+              "CI95": [
+                -0.012612970492540225,
+                0.026508327051067745
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.002805890416333292,
+              "CI95": [
+                -0.005969773330216409,
+                0.011957612786928522
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.006468918826714964,
+              "CI95": [
+                -0.020547441352112693,
+                0.032738668382708724
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.002805890416333292,
+              "CI95": [
+                -0.00884201757478639,
+                0.014233946919733311
+              ]
+            },
+            "clusters": 224
+          }
+        }
+      }
+    },
+    "2025": {
+      "metrics": {
+        "season_logistic": {
+          "n": 223,
+          "wins": 137,
+          "accuracy": 0.61435,
+          "brier": 0.22902,
+          "logloss": 0.6468,
+          "underdog_calls": 50,
+          "correct_underdog_calls": 23,
+          "actual_underdogs_won": 82,
+          "upset_recall": 0.28049
+        },
+        "rolling_logistic": {
+          "n": 223,
+          "wins": 131,
+          "accuracy": 0.58744,
+          "brier": 0.22799,
+          "logloss": 0.64341,
+          "underdog_calls": 56,
+          "correct_underdog_calls": 23,
+          "actual_underdogs_won": 82,
+          "upset_recall": 0.28049
+        },
+        "season_tree": {
+          "n": 223,
+          "wins": 139,
+          "accuracy": 0.62332,
+          "brier": 0.23275,
+          "logloss": 0.65887,
+          "underdog_calls": 48,
+          "correct_underdog_calls": 23,
+          "actual_underdogs_won": 82,
+          "upset_recall": 0.28049
+        },
+        "rolling_tree": {
+          "n": 223,
+          "wins": 131,
+          "accuracy": 0.58744,
+          "brier": 0.23693,
+          "logloss": 0.66528,
+          "underdog_calls": 48,
+          "correct_underdog_calls": 19,
+          "actual_underdogs_won": 82,
+          "upset_recall": 0.23171
+        }
+      },
+      "comparisons": {
+        "season_logistic__rolling_logistic": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.003393585572646265,
+              "CI95": [
+                -0.018827636911708533,
+                0.011151872855182257
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.00103220480432767,
+              "CI95": [
+                -0.00777191406087477,
+                0.00553435700586903
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.003393585572646265,
+              "CI95": [
+                -0.01760677401892922,
+                0.010625496111669542
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.00103220480432767,
+              "CI95": [
+                -0.0075006438365537945,
+                0.005362225108034441
+              ]
+            },
+            "clusters": 223
+          }
+        },
+        "season_tree__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.006413871933184662,
+              "CI95": [
+                -0.016022553347809537,
+                0.029471117761625195
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004180863648582649,
+              "CI95": [
+                -0.005532342189115752,
+                0.014195281804540452
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.006413871933184662,
+              "CI95": [
+                -0.01719903062038977,
+                0.029482385048791773
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.004180863648582649,
+              "CI95": [
+                -0.006282546779221036,
+                0.014220586493801984
+              ]
+            },
+            "clusters": 223
+          }
+        },
+        "season_logistic__season_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.012069614364577767,
+              "CI95": [
+                -0.0026202572945991333,
+                0.02603042204099423
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.0037248975978854963,
+              "CI95": [
+                -0.0031021447152923885,
+                0.010183906681686714
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.012069614364577767,
+              "CI95": [
+                -0.010985429747017965,
+                0.03490498611341426
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.0037248975978854963,
+              "CI95": [
+                -0.006570082875364627,
+                0.013875571747174825
+              ]
+            },
+            "clusters": 223
+          }
+        },
+        "rolling_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.021877071870408694,
+              "CI95": [
+                -0.00797694625139961,
+                0.05330934599662578
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.008937966050795814,
+              "CI95": [
+                -0.003951038538570071,
+                0.022332531948761867
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.021877071870408694,
+              "CI95": [
+                -0.0063481812412471365,
+                0.04905519594660202
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.008937966050795814,
+              "CI95": [
+                -0.003588039926337678,
+                0.020899306943080603
+              ]
+            },
+            "clusters": 223
+          }
+        },
+        "season_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.01848348629776243,
+              "CI95": [
+                -0.009166253163491666,
+                0.04753331239601744
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.007905761246468147,
+              "CI95": [
+                -0.004311122077591085,
+                0.02095717779874828
+              ]
+            },
+            "clusters": 15
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.01848348629776243,
+              "CI95": [
+                -0.007341694279374856,
+                0.04473471343882948
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.007905761246468147,
+              "CI95": [
+                -0.0035412829454041267,
+                0.01941772574861857
+              ]
+            },
+            "clusters": 223
+          }
+        }
+      }
+    },
+    "2026_w01_14": {
+      "metrics": {
+        "season_logistic": {
+          "n": 159,
+          "wins": 105,
+          "accuracy": 0.66038,
+          "brier": 0.22218,
+          "logloss": 0.63707,
+          "underdog_calls": 33,
+          "correct_underdog_calls": 15,
+          "actual_underdogs_won": 51,
+          "upset_recall": 0.29412
+        },
+        "rolling_logistic": {
+          "n": 159,
+          "wins": 107,
+          "accuracy": 0.67296,
+          "brier": 0.21433,
+          "logloss": 0.61825,
+          "underdog_calls": 29,
+          "correct_underdog_calls": 14,
+          "actual_underdogs_won": 51,
+          "upset_recall": 0.27451
+        },
+        "season_tree": {
+          "n": 159,
+          "wins": 103,
+          "accuracy": 0.6478,
+          "brier": 0.23197,
+          "logloss": 0.65888,
+          "underdog_calls": 29,
+          "correct_underdog_calls": 12,
+          "actual_underdogs_won": 51,
+          "upset_recall": 0.23529
+        },
+        "rolling_tree": {
+          "n": 159,
+          "wins": 96,
+          "accuracy": 0.60377,
+          "brier": 0.23007,
+          "logloss": 0.65549,
+          "underdog_calls": 34,
+          "correct_underdog_calls": 11,
+          "actual_underdogs_won": 51,
+          "upset_recall": 0.21569
+        }
+      },
+      "comparisons": {
+        "season_logistic__rolling_logistic": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.01881832217716771,
+              "CI95": [
+                -0.03288502016245502,
+                -0.006357819201165778
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.007845868584302855,
+              "CI95": [
+                -0.013916677284939533,
+                -0.0024407771567818318
+              ]
+            },
+            "clusters": 11
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.01881832217716771,
+              "CI95": [
+                -0.03303699987447897,
+                -0.0035791255819871194
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.007845868584302855,
+              "CI95": [
+                -0.014107275646785704,
+                -0.0010544829401991033
+              ]
+            },
+            "clusters": 159
+          }
+        },
+        "season_tree__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.003381664021553554,
+              "CI95": [
+                -0.03002115295330982,
+                0.01987715822028232
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0018939118490446153,
+              "CI95": [
+                -0.012075084981801692,
+                0.007210115868019325
+              ]
+            },
+            "clusters": 11
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.003381664021553554,
+              "CI95": [
+                -0.03489280654570452,
+                0.028396843705507616
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0018939118490446153,
+              "CI95": [
+                -0.014673284059483737,
+                0.011360744624413319
+              ]
+            },
+            "clusters": 159
+          }
+        },
+        "season_logistic__season_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.021810916028675905,
+              "CI95": [
+                -0.009331954302018663,
+                0.05377959528080814
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.009790729037315309,
+              "CI95": [
+                -0.003930581210203366,
+                0.023510192705493337
+              ]
+            },
+            "clusters": 11
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.021810916028675905,
+              "CI95": [
+                -0.00728558298207348,
+                0.05253523044984171
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.009790729037315309,
+              "CI95": [
+                -0.0034648182147393185,
+                0.023802384238075826
+              ]
+            },
+            "clusters": 159
+          }
+        },
+        "rolling_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.03724757418429007,
+              "CI95": [
+                0.004545162977160325,
+                0.0735840220123984
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.015742685772573546,
+              "CI95": [
+                0.001521494807219181,
+                0.03106004982869032
+              ]
+            },
+            "clusters": 11
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.03724757418429007,
+              "CI95": [
+                0.0018636713879157942,
+                0.07148469680531386
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.015742685772573546,
+              "CI95": [
+                0.00048530941473144316,
+                0.031012121735091228
+              ]
+            },
+            "clusters": 159
+          }
+        },
+        "season_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.018429252007122355,
+              "CI95": [
+                -0.007713121995083038,
+                0.04955101434746102
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.007896817188270693,
+              "CI95": [
+                -0.003172359945088257,
+                0.02054102446728806
+              ]
+            },
+            "clusters": 11
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.018429252007122355,
+              "CI95": [
+                -0.016778505121229338,
+                0.054208947663057235
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.007896817188270693,
+              "CI95": [
+                -0.0067228644142307,
+                0.023158168146456767
+              ]
+            },
+            "clusters": 159
+          }
+        }
+      }
+    },
+    "pooled": {
+      "metrics": {
+        "season_logistic": {
+          "n": 606,
+          "wins": 389,
+          "accuracy": 0.64191,
+          "brier": 0.22133,
+          "logloss": 0.63246,
+          "underdog_calls": 128,
+          "correct_underdog_calls": 51,
+          "actual_underdogs_won": 191,
+          "upset_recall": 0.26702
+        },
+        "rolling_logistic": {
+          "n": 606,
+          "wins": 387,
+          "accuracy": 0.63861,
+          "brier": 0.22058,
+          "logloss": 0.63031,
+          "underdog_calls": 134,
+          "correct_underdog_calls": 53,
+          "actual_underdogs_won": 191,
+          "upset_recall": 0.27749
+        },
+        "season_tree": {
+          "n": 606,
+          "wins": 385,
+          "accuracy": 0.63531,
+          "brier": 0.22698,
+          "logloss": 0.64585,
+          "underdog_calls": 124,
+          "correct_underdog_calls": 47,
+          "actual_underdogs_won": 191,
+          "upset_recall": 0.24607
+        },
+        "rolling_tree": {
+          "n": 606,
+          "wins": 376,
+          "accuracy": 0.62046,
+          "brier": 0.22735,
+          "logloss": 0.64649,
+          "underdog_calls": 131,
+          "correct_underdog_calls": 46,
+          "actual_underdogs_won": 191,
+          "upset_recall": 0.24084
+        }
+      },
+      "comparisons": {
+        "season_logistic__rolling_logistic": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": -0.002151466594619192,
+              "CI95": [
+                -0.011313670040770753,
+                0.0061354252178638735
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0007518690926781497,
+              "CI95": [
+                -0.004775579441913823,
+                0.0029629448264967585
+              ]
+            },
+            "clusters": 41
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": -0.002151466594619192,
+              "CI95": [
+                -0.01058395494345269,
+                0.0061313792366601335
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": -0.0007518690926781497,
+              "CI95": [
+                -0.004590733812869423,
+                0.0029670705469594734
+              ]
+            },
+            "clusters": 606
+          }
+        },
+        "season_tree__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.000641344419182971,
+              "CI95": [
+                -0.013674820061297518,
+                0.013971904041243396
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.0003699596089660765,
+              "CI95": [
+                -0.005819637137116103,
+                0.006408117959638356
+              ]
+            },
+            "clusters": 41
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.000641344419182971,
+              "CI95": [
+                -0.014300519786988599,
+                0.015333132492191042
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.0003699596089660765,
+              "CI95": [
+                -0.006212632043614008,
+                0.006595227251226048
+              ]
+            },
+            "clusters": 606
+          }
+        },
+        "season_logistic__season_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.013386883849327968,
+              "CI95": [
+                0.0008269979662280582,
+                0.025504395633419517
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.005648354160268402,
+              "CI95": [
+                1.1168982054948206e-05,
+                0.01096259452969509
+              ]
+            },
+            "clusters": 41
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.013386883849327968,
+              "CI95": [
+                -0.0007441182551588468,
+                0.027877373399454616
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.005648354160268402,
+              "CI95": [
+                -0.0007163552403911611,
+                0.012121030945932604
+              ]
+            },
+            "clusters": 606
+          }
+        },
+        "rolling_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.016179694863130128,
+              "CI95": [
+                7.626475600360534e-05,
+                0.03392263892078567
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.006770182861912628,
+              "CI95": [
+                -0.0004338196295652224,
+                0.014187003825605457
+              ]
+            },
+            "clusters": 41
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.016179694863130128,
+              "CI95": [
+                -0.0008122887388988498,
+                0.033268242784287014
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.006770182861912628,
+              "CI95": [
+                -0.0006332733305741324,
+                0.014362261872215294
+              ]
+            },
+            "clusters": 606
+          }
+        },
+        "season_logistic__rolling_tree": {
+          "week_cluster": {
+            "log": {
+              "delta_B_minus_A": 0.01402822826851094,
+              "CI95": [
+                -0.00012085044494032511,
+                0.028828013779179557
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.006018313769234479,
+              "CI95": [
+                -0.0003302092760739764,
+                0.012369614749667194
+              ]
+            },
+            "clusters": 41
+          },
+          "game_cluster_sensitivity": {
+            "log": {
+              "delta_B_minus_A": 0.01402822826851094,
+              "CI95": [
+                -0.0021730219514310765,
+                0.031127931412260213
+              ]
+            },
+            "brier": {
+              "delta_B_minus_A": 0.006018313769234479,
+              "CI95": [
+                -0.0010689741121790864,
+                0.013359986600920911
+              ]
+            },
+            "clusters": 606
+          }
+        }
+      }
+    }
+  },
+  "input_hashes": {
+    "games.csv": "e91dd76dc086bcd7f5f4febf4e1e4588176418e4b828b58c8162dc758061b160",
+    "team2016.csv": "b4e298d7df011471b82d202dd87cd8717ee88d0e1fa0ec01398a153a684ee59f",
+    "team2017.csv": "eced9fc2c1667322b1b486b73012fa71f6d0be8b472c36068cd203d08580175c",
+    "team2018.csv": "9fb91360aedd66794f31cbe1828c9f4bd9b9b69b1c575c88fa563c42be98ca8c",
+    "team2019.csv": "3644f4b8d2e0ddc16f01f2bc0ac0d64bdca2b0095d8c2f55d9df2f50d06b1426",
+    "team2020.csv": "573ac2cd37bf316c35f55a2ae602cf03d8190252079b92613575ed7b5d946d9d",
+    "team2021.csv": "a1ff086d9b220e547b7016ffe4d9090f28cd8c430e48509644e6dcd059c388bf",
+    "team2022.csv": "315e98e688cb25ba60edb9f139a942212465e8b597ead64883acb5aac53187e4",
+    "team2023.csv": "484ea1fd31d194177b51f734266c81bd1b32fbcd9e3d6f0bde0dca420fe5b038",
+    "team2024.csv": "8915efc58a0dfb03d49c1bf337bb71bd88895481fdff5e28986bfa4a900a3ecb",
+    "team2025.csv": "248fde03fe1520ca34a97f3e3dfb76433457616f7162d15b03ad488294dc075d",
+    "team2026.csv": "2d4de15239fd81189eb20ef8633d982c2e0af9113a278284bbe617615d2f7651"
+  }
+}

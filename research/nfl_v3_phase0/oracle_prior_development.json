@@ -1,0 +1,454 @@
+{
+  "protocol": {
+    "train": "2023 + 2024 wk1-12",
+    "valid": "2024 wk13-18",
+    "eval": [
+      "2025",
+      "2026 wk1-3"
+    ],
+    "eval_status": "BURNED development data (repeatedly examined); not a holdout",
+    "conditional_universe": "players who played (production given participation)",
+    "pregame_universe": "pre-game-only membership; see pregame_mixture"
+  },
+  "scope": "existing development component chains; not frozen serving/V2 six-swap waterfall; cannot identify injury-exit strata",
+  "markets": {
+    "rushing": {
+      "2025": {
+        "n": 854,
+        "baseline_mae": 25.7208,
+        "solo": {
+          "T": {
+            "mae": 22.6225,
+            "delta": 3.098300000000002
+          },
+          "S": {
+            "mae": 21.0541,
+            "delta": 4.666700000000002
+          },
+          "E": {
+            "mae": 22.4046,
+            "delta": 3.316200000000002
+          },
+          "X": {
+            "mae": 21.7111,
+            "delta": 4.009700000000002
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "T",
+            "mae": 22.6225,
+            "delta_from_baseline": 3.098300000000002
+          },
+          {
+            "oracle": "T+S",
+            "mae": 16.4251,
+            "delta_from_baseline": 9.2957
+          },
+          {
+            "oracle": "T+S+E",
+            "mae": 11.9875,
+            "delta_from_baseline": 13.7333
+          },
+          {
+            "oracle": "T+S+E+X",
+            "mae": 0,
+            "delta_from_baseline": 25.7208
+          }
+        ],
+        "shapley_share": {
+          "T": 0.216,
+          "S": 0.311,
+          "E": 0.218,
+          "X": 0.255
+        }
+      },
+      "2026": {
+        "n": 148,
+        "baseline_mae": 25.631,
+        "solo": {
+          "T": {
+            "mae": 21.9496,
+            "delta": 3.6814
+          },
+          "S": {
+            "mae": 17.989,
+            "delta": 7.6419999999999995
+          },
+          "E": {
+            "mae": 23.2733,
+            "delta": 2.3577000000000012
+          },
+          "X": {
+            "mae": 21.9607,
+            "delta": 3.670300000000001
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "T",
+            "mae": 21.9496,
+            "delta_from_baseline": 3.6814
+          },
+          {
+            "oracle": "T+S",
+            "mae": 13.0003,
+            "delta_from_baseline": 12.630700000000001
+          },
+          {
+            "oracle": "T+S+E",
+            "mae": 8.8861,
+            "delta_from_baseline": 16.7449
+          },
+          {
+            "oracle": "T+S+E+X",
+            "mae": 0,
+            "delta_from_baseline": 25.631
+          }
+        ],
+        "shapley_share": {
+          "T": 0.201,
+          "S": 0.424,
+          "E": 0.184,
+          "X": 0.191
+        }
+      }
+    },
+    "receiving_share": {
+      "2025": {
+        "n": 2294,
+        "baseline_mae": 22.8961,
+        "solo": {
+          "TT": {
+            "mae": 21.7959,
+            "delta": 1.100200000000001
+          },
+          "H": {
+            "mae": 17.8864,
+            "delta": 5.009700000000002
+          },
+          "C": {
+            "mae": 20.6015,
+            "delta": 2.294599999999999
+          },
+          "A": {
+            "mae": 21.2077,
+            "delta": 1.6884000000000015
+          },
+          "Y": {
+            "mae": 21.79,
+            "delta": 1.1061000000000014
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "TT",
+            "mae": 21.7959,
+            "delta_from_baseline": 1.100200000000001
+          },
+          {
+            "oracle": "TT+H",
+            "mae": 16.4223,
+            "delta_from_baseline": 6.473800000000001
+          },
+          {
+            "oracle": "TT+H+C",
+            "mae": 13.046,
+            "delta_from_baseline": 9.850100000000001
+          },
+          {
+            "oracle": "TT+H+C+A",
+            "mae": 8.6912,
+            "delta_from_baseline": 14.2049
+          },
+          {
+            "oracle": "TT+H+C+A+Y",
+            "mae": 0,
+            "delta_from_baseline": 22.8961
+          }
+        ],
+        "shapley_share": {
+          "TT": 0.127,
+          "H": 0.341,
+          "C": 0.183,
+          "A": 0.204,
+          "Y": 0.145
+        }
+      },
+      "2026": {
+        "n": 390,
+        "baseline_mae": 22.5919,
+        "solo": {
+          "TT": {
+            "mae": 21.8074,
+            "delta": 0.7844999999999978
+          },
+          "H": {
+            "mae": 15.7042,
+            "delta": 6.887699999999999
+          },
+          "C": {
+            "mae": 20.8888,
+            "delta": 1.7030999999999992
+          },
+          "A": {
+            "mae": 20.2553,
+            "delta": 2.3366000000000007
+          },
+          "Y": {
+            "mae": 22.1669,
+            "delta": 0.4250000000000007
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "TT",
+            "mae": 21.8074,
+            "delta_from_baseline": 0.7844999999999978
+          },
+          {
+            "oracle": "TT+H",
+            "mae": 15.1354,
+            "delta_from_baseline": 7.456499999999998
+          },
+          {
+            "oracle": "TT+H+C",
+            "mae": 12.0493,
+            "delta_from_baseline": 10.542599999999998
+          },
+          {
+            "oracle": "TT+H+C+A",
+            "mae": 7.8833,
+            "delta_from_baseline": 14.708599999999999
+          },
+          {
+            "oracle": "TT+H+C+A+Y",
+            "mae": 0,
+            "delta_from_baseline": 22.5919
+          }
+        ],
+        "shapley_share": {
+          "TT": 0.115,
+          "H": 0.401,
+          "C": 0.167,
+          "A": 0.207,
+          "Y": 0.111
+        }
+      }
+    },
+    "receiving_route": {
+      "2025": {
+        "n": 2292,
+        "baseline_mae": 22.6075,
+        "solo": {
+          "D": {
+            "mae": 21.83,
+            "delta": 0.7775000000000034
+          },
+          "R": {
+            "mae": 21.5644,
+            "delta": 1.0431000000000026
+          },
+          "P": {
+            "mae": 19.564,
+            "delta": 3.0435000000000016
+          },
+          "C": {
+            "mae": 20.5029,
+            "delta": 2.1046000000000014
+          },
+          "A": {
+            "mae": 20.9211,
+            "delta": 1.6864000000000026
+          },
+          "Y": {
+            "mae": 21.4965,
+            "delta": 1.1110000000000007
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "D",
+            "mae": 21.83,
+            "delta_from_baseline": 0.7775000000000034
+          },
+          {
+            "oracle": "D+R",
+            "mae": 20.8355,
+            "delta_from_baseline": 1.772000000000002
+          },
+          {
+            "oracle": "D+R+P",
+            "mae": 16.4258,
+            "delta_from_baseline": 6.181700000000003
+          },
+          {
+            "oracle": "D+R+P+C",
+            "mae": 13.0476,
+            "delta_from_baseline": 9.559900000000003
+          },
+          {
+            "oracle": "D+R+P+C+A",
+            "mae": 8.6845,
+            "delta_from_baseline": 13.923000000000002
+          },
+          {
+            "oracle": "D+R+P+C+A+Y",
+            "mae": 0,
+            "delta_from_baseline": 22.6075
+          }
+        ],
+        "shapley_share": {
+          "D": 0.107,
+          "R": 0.111,
+          "P": 0.264,
+          "C": 0.176,
+          "A": 0.201,
+          "Y": 0.14
+        }
+      }
+    },
+    "passing": {
+      "2025": {
+        "n": 538,
+        "baseline_mae": 66.5223,
+        "solo": {
+          "P": {
+            "mae": 61.3164,
+            "delta": 5.2059
+          },
+          "R": {
+            "mae": 62.2267,
+            "delta": 4.2956
+          },
+          "Q": {
+            "mae": 48.1272,
+            "delta": 18.3951
+          },
+          "C": {
+            "mae": 62.1698,
+            "delta": 4.352499999999999
+          },
+          "A": {
+            "mae": 60.4931,
+            "delta": 6.029200000000003
+          },
+          "Y": {
+            "mae": 67.643,
+            "delta": -1.1206999999999994
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "P",
+            "mae": 61.3164,
+            "delta_from_baseline": 5.2059
+          },
+          {
+            "oracle": "P+R",
+            "mae": 56.9537,
+            "delta_from_baseline": 9.568600000000004
+          },
+          {
+            "oracle": "P+R+Q",
+            "mae": 40.039,
+            "delta_from_baseline": 26.4833
+          },
+          {
+            "oracle": "P+R+Q+C",
+            "mae": 32.9742,
+            "delta_from_baseline": 33.5481
+          },
+          {
+            "oracle": "P+R+Q+C+A",
+            "mae": 24.5021,
+            "delta_from_baseline": 42.0202
+          },
+          {
+            "oracle": "P+R+Q+C+A+Y",
+            "mae": 0,
+            "delta_from_baseline": 66.5223
+          }
+        ],
+        "shapley_share": {
+          "P": 0.135,
+          "R": 0.157,
+          "Q": 0.302,
+          "C": 0.13,
+          "A": 0.186,
+          "Y": 0.09
+        }
+      },
+      "2026": {
+        "n": 96,
+        "baseline_mae": 69.4067,
+        "solo": {
+          "P": {
+            "mae": 63.7289,
+            "delta": 5.677799999999998
+          },
+          "R": {
+            "mae": 65.2966,
+            "delta": 4.110100000000003
+          },
+          "Q": {
+            "mae": 50.6709,
+            "delta": 18.735799999999998
+          },
+          "C": {
+            "mae": 63.0459,
+            "delta": 6.360799999999998
+          },
+          "A": {
+            "mae": 57.9745,
+            "delta": 11.432200000000002
+          },
+          "Y": {
+            "mae": 71.5522,
+            "delta": -2.1454999999999984
+          }
+        },
+        "cascade": [
+          {
+            "oracle": "P",
+            "mae": 63.7289,
+            "delta_from_baseline": 5.677799999999998
+          },
+          {
+            "oracle": "P+R",
+            "mae": 60.7702,
+            "delta_from_baseline": 8.636499999999998
+          },
+          {
+            "oracle": "P+R+Q",
+            "mae": 42.2993,
+            "delta_from_baseline": 27.1074
+          },
+          {
+            "oracle": "P+R+Q+C",
+            "mae": 36.3533,
+            "delta_from_baseline": 33.0534
+          },
+          {
+            "oracle": "P+R+Q+C+A",
+            "mae": 23.9566,
+            "delta_from_baseline": 45.4501
+          },
+          {
+            "oracle": "P+R+Q+C+A+Y",
+            "mae": 0,
+            "delta_from_baseline": 69.4067
+          }
+        ],
+        "shapley_share": {
+          "P": 0.128,
+          "R": 0.145,
+          "Q": 0.315,
+          "C": 0.127,
+          "A": 0.227,
+          "Y": 0.058
+        }
+      }
+    }
+  }
+}
