@@ -1,0 +1,47 @@
+name: NFL Phase 0 original QB share residual research (no V3)
+on:
+  push:
+    branches: [research/nfl-v3-phase0-20261220]
+    paths: [.github/workflows/nfl_phase0_qb_residual.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: nfl-phase0-qb-residual-research
+  cancel-in-progress: false
+jobs:
+  qb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/nfl_v3_phase0
+            nfl_player_outcome_error_budget_a.py
+            nfl_yardage_v2.py
+            nfl_yardage_v3.py
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy xgboost scikit-learn pandas
+      - name: Replay original passing share model (no serving publish)
+        run: |
+          python -u research/nfl_v3_phase0/nfl_v3_qb_share_diagnostic.py --data-dir /tmp/nfl_data --out research/nfl_v3_phase0/qb_residual_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-share-residuals-${{ github.run_id }}
+          path: research/nfl_v3_phase0/qb_residual_results
+          if-no-files-found: warn
+      - name: Commit source-hashed results to research branch only
+        if: github.ref_name == 'research/nfl-v3-phase0-20261220'
+        run: |
+          git config user.name "nfl-phase0-research-bot"
+          git config user.email "nfl-phase0-research-bot@users.noreply.github.com"
+          git add research/nfl_v3_phase0/qb_residual_results
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'NFL Phase 0: original QB share residual evidence'
+          git push origin HEAD:research/nfl-v3-phase0-20261220

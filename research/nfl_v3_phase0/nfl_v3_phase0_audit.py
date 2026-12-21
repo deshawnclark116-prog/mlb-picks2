@@ -66,6 +66,11 @@ def clustered_delta(keys,a,b,field,cluster):
         blocks[group].append(abs(b[k][field]-b[k]["actual"])-abs(a[k][field]-a[k]["actual"]))
     groups=[(sum(v),len(v)) for v in blocks.values()]
     if not groups:return {"n":0,"clusters":0,"delta":None,"ci95":None}
+    if len(groups)<30:
+        from nfl_v3_cluster_inference import cr2_intercept
+        values=[x for arr in blocks.values() for x in arr]
+        clusters=[g for g,arr in blocks.items() for _ in arr]
+        return cr2_intercept(values,clusters)
     rng=random.Random(741);rep=[]
     for _ in range(2000):
         z=rng.choices(groups,k=len(groups));rep.append(sum(x[0] for x in z)/sum(x[1] for x in z))
@@ -170,3 +175,4 @@ def main():
     d=audit(read(a.serving),read(a.v2));d["input_sha256"]={k:hashlib.sha256(Path(getattr(a,k)).read_bytes()).hexdigest() for k in ("serving","v2")}
     Path(a.out).write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
 if __name__=="__main__":main()
+
