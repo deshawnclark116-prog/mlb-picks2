@@ -21,12 +21,15 @@ def summarize(a):
             "predicted_q_quantiles":np.quantile([r["predicted_q"] for r in a if r["residual"] is not None],[.1,.5,.9]).tolist(),
             "actual_q_quantiles":np.quantile([r["actual_q"] for r in a if r["residual"] is not None],[.1,.5,.9]).tolist()}
 
-def run(data_dir, out, evidence_path=None):
+def run(data_dir, out, evidence_path=None, yardage_oracle=False):
     orig.download(data_dir)
     fb=orig.Football(data_dir)
-    rows,*_=orig.build_rows(fb)
+    rows,team_rows,*_=orig.build_rows(fb)
     qrows=rows["passing"]
     pred=orig.share_model(qrows,lambda r:orig.ratio(r["A"]["att"],r["A"]["team_dropbacks"]),"qb_attempt_share")
+    tp=None
+    if yardage_oracle:
+        tp,_=orig.team_models(team_rows)
     evidence=json.loads(Path(evidence_path).read_text()) if evidence_path else {}
     detail=[]
     # PBP player attempts from original universe; denominator is TEAM DROPBACKS, not all pass attempts.
@@ -43,14 +46,23 @@ def run(data_dir, out, evidence_path=None):
         if snap is None:proxy="SNAP_MISSING"
         elif snap>=.95:proxy="SNAP_SHARE_GE_95"
         else:proxy="SNAP_SHARE_LT_95"
-        detail.append({**k,"actual_q":float(share) if math.isfinite(share) else None,"predicted_q":float(q),
+        base_oracle={}
+        if tp is not None:
+            ix=(s,k["w"],k["team"]); F=r["F"]
+            factor=tp[ix+("plays",)]*tp[ix+("pass_rate",)]*F["cmp_pct"]*(F["air_pcmp"]+F["yac_pcmp"])
+            y=A["pass_yds"]; b=factor*q; o=factor*(share if math.isfinite(share) else q)
+            base_oracle={"actual_passing_yards":float(y),"baseline_prediction":float(b),"oracle_Q_prediction":float(o),"baseline_absolute_error":float(abs(b-y)),"oracle_Q_absolute_error":float(abs(o-y)),"oracle_Q_mae_gain":float(abs(b-y)-abs(o-y))}
+        detail.append({**k,**base_oracle,"actual_q":float(share) if math.isfinite(share) else None,"predicted_q":float(q),
                        "residual":float(share-q) if math.isfinite(share) else None,"attempts":A["att"],
                        "team_dropbacks":A["team_dropbacks"],"snap_share":snap,"snap_proxy":proxy,"verified_bucket":category,
                        "bucket_evidence":e if category!="UNKNOWN_EXIT_EVIDENCE" else None})
     rep={}
+    def oracle_stats(a):
+        if not a or tp is None:return None
+        return {"n":len(a),"baseline_mae":statistics.mean(r["baseline_absolute_error"] for r in a),"Q_oracle_mae":statistics.mean(r["oracle_Q_absolute_error"] for r in a),"mae_gain":statistics.mean(r["oracle_Q_mae_gain"] for r in a),"sum_absolute_error_gain":sum(r["oracle_Q_mae_gain"] for r in a)}
     for s in orig.EVAL_SEASONS:
         a=[r for r in detail if r["s"]==s]
-        rep[str(s)]={"overall":summarize(a),"unique_team_games":len({(r["w"],r["team"]) for r in a}),
+        rep[str(s)]={"overall":summarize(a),"Q_oracle_yardage":oracle_stats(a),"Q_oracle_yardage_by_snap_proxy":{k:oracle_stats([r for r in a if r["snap_proxy"]==k]) for k in sorted({r["snap_proxy"] for r in a})},"Q_oracle_yardage_100pct_snaps":oracle_stats([r for r in a if r["snap_share"]==1]),"unique_team_games":len({(r["w"],r["team"]) for r in a}),
                      "snap_proxy":{k:summarize([r for r in a if r["snap_proxy"]==k]) for k in sorted({r["snap_proxy"] for r in a})},
                      "verified_buckets":{k:summarize([r for r in a if r["verified_bucket"]==k]) for k in sorted({r["verified_bucket"] for r in a})}}
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
@@ -66,5 +78,5 @@ def run(data_dir, out, evidence_path=None):
     (out/"qb_share_summary.json").write_text(json.dumps({"status":"RETROSPECTIVE_ONLY","definition":"actual QB attempts / team dropbacks (includes sack/scramble dropbacks); not QB attempt allocation","results":rep},indent=2,allow_nan=False)+"\n")
     print(json.dumps(rep,indent=2,allow_nan=False))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--data-dir",required=True);p.add_argument("--out",required=True);p.add_argument("--evidence")
-    a=p.parse_args();run(a.data_dir,a.out,a.evidence)
+    p=argparse.ArgumentParser();p.add_argument("--data-dir",required=True);p.add_argument("--out",required=True);p.add_argument("--evidence");p.add_argument("--yardage-oracle",action="store_true")
+    a=p.parse_args();run(a.data_dir,a.out,a.evidence,a.yardage_oracle)

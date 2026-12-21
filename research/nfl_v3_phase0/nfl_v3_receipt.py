@@ -87,7 +87,14 @@ def parse_observer(raw,model,game,kickoff,cutoff,run_id,horizon,archive_sha):
             if len(match)!=1 or dt(match[0].get("kickoff_utc"))!=dt(kickoff):meta["observer_flags"].append("SCHEDULE_MISMATCH")
             rows=[r for r in doc.get("picks",[]) if set((r.get("team"),r.get("opponent")))=={"NE","KC"} and dt(r.get("kickoff_utc"))==dt(kickoff)]
         else:
-            h,*rows=[json.loads(x) for x in raw.splitlines() if x.strip()]
+            lines=raw.split(b"\n")
+            if lines and lines[-1]==b"":lines=lines[:-1]
+            if len(lines)<2:raise ValueError("missing batch footer")
+            h=json.loads(lines[0]);footer=json.loads(lines[-1])
+            rows=[json.loads(x) for x in lines[1:-1]]
+            if footer.get("_footer") is not True or footer.get("n")!=len(rows) or footer.get("sha256")!=digest(b"\n".join(lines[:-1])+b"\n"):
+                meta["observer_flags"].append("BATCH_CHECKSUM_INVALID")
+            else:meta["batch_footer_sha256_verified"]=True
             meta["generated_at"]=h.get("generated_at");meta["model_commit_sha"]=h.get("code_sha");meta["original_run_id"]=h.get("run_id")
             meta["original_horizon"]=h.get("horizon")
             if h.get("game_id")!=game or h.get("n")!=len(rows):meta["observer_flags"].append("BATCH_IDENTITY_MISMATCH")

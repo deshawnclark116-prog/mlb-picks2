@@ -1,9 +1,18 @@
 import tempfile,unittest,json
 from datetime import datetime,timezone
 from pathlib import Path
-from nfl_v3_receipt import write_receipt
+from nfl_v3_receipt import write_receipt,parse_observer,digest
 from nfl_v3_cluster_inference import cr2_intercept
 class Diagnostics(unittest.TestCase):
+    def test_valid_batch_footer_excluded(self):
+        header={"game_id":"2026_15_NE_KC","n":1,"code_sha":"a"*40,"generated_at":"2026-12-21T01:10:00Z","horizon":"T24"}
+        row={"game_id":"2026_15_NE_KC","kickoff":"2026-12-22T01:15:00Z","input_snapshots":{"retrieval_ts":"2026-12-21T01:09:00Z"}}
+        body=("\n".join(json.dumps(x) for x in (header,row))+"\n").encode()
+        raw=body+(json.dumps({"_footer":True,"n":1,"sha256":digest(body)})+"\n").encode()
+        m,rows=parse_observer(raw,"v2_joint","2026_15_NE_KC","2026-12-22T01:15:00Z","2026-12-21T01:15:00Z","1","T24","b"*40)
+        self.assertTrue(m["batch_footer_sha256_verified"]);self.assertEqual(len(rows),1);self.assertNotIn("BATCH_IDENTITY_MISMATCH",m["observer_flags"])
+        m,_=parse_observer(raw.replace(b'retrieval_ts',b'wrong_ts'),"v2_joint","2026_15_NE_KC","2026-12-22T01:15:00Z","2026-12-21T01:15:00Z","1","T24","b"*40)
+        self.assertIn("BATCH_CHECKSUM_INVALID",m["observer_flags"])
     def test_equal_cluster_cr2(self):
         x=cr2_intercept([1,2,3,4,8,9],[1,1,2,2,3,3])
         self.assertAlmostEqual(x["df"],2)
