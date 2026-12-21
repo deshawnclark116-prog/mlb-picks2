@@ -65,3 +65,40 @@ v2_all.jsonl). Then:
 python research/nfl_v3_phase0/nfl_v3_phase0_diagnostics.py --serving evaluator_only/serving.jsonl --v2 evaluator_only/v2_all.jsonl --out evaluator_only/phase0
 (cd research/nfl_v3_phase0 && python -m unittest test_nfl_v3_phase0 test_nfl_v3_diagnostics -v)
 ```
+
+## Execution follow-up (same night; no model promotion)
+- Official current nflverse player crosswalk verified all 479 suspected
+  ID mismatches plus 51 other name-missed rows; 530 rows had equal team,
+  actual and valid medians at canonical T90. Revised mutually exclusive
+  unmatched reasons: 1,039 no strict T90 game, 291 horizon, 530 verified
+  ID mismatch (138 zeros), 14 no canonical forecast in archive (5 zeros).
+  No exact canonical zero-truth unverified row in this classification.
+- Supplementally rejoining those 530 with the original 338 yields 868
+  candidate pairs, of which 10 collide under canonical keys and are
+  quarantined (5 duplicated game/player/stat keys). Of 858 unique
+  paired rows, rushing n=336 zero rate 11.31%, MAE 20.81 vs 20.38,
+  V2 minus serving week CR2 CI [-1.89,+1.03]; receiving n=522 zero
+  rate 19.92%, MAE 22.04 vs 22.23, CI [-0.56,+0.94]. These zero rates
+  are close to the native Serving zero rates 11.61% / 18.42%.
+  The source crosswalk is current and byte-hashed; this is a retrospective
+  sensitivity analysis, not a rewrite of the frozen original cohort.
+- QB residual replay completed successfully: 538 qualifying 2025
+  QB-player rows, 501 distinct team games. Overall median residual +3.66 pp;
+  >=95% offensive snaps (414) +5.56 pp, <95% (124) -15.52 pp.
+  Exactly 100% snaps (373) median +5.60 pp; 79.1% underpredicted.
+  Early 2026 current source n=98, not original n=96. All exit causes
+  remain unknown absent independently verified evidence.
+- Isolated Q oracle decomposition also executed. 2025 MAE 66.38 -> 48.40,
+  17.97 yd overall gain. Full/near-full participation 58.09 -> 53.42,
+  +4.67 yd gain; reduced participation 94.05 -> 31.67, +62.38 yd gain.
+  Reduced participation contributes 80.0% of total absolute error reduction;
+  this is oracle sensitivity, not expected pregame performance. Current
+  source replay differs slightly from original report's 66.52 -> 48.13.
+- Actual MNF T24 observer job 50708703563 and repeat 50708856961 succeeded,
+  both appended receipts to the dedicated archive branch. First pass
+  counted the V2 checksum footer as a row; fixed reader verified the exact
+  footer SHA and 321 forecast records, with 15 Serving rows. Both runs
+  preserve original raw bytes; all receipts uncertified because timing,
+  source publication and market/starter metadata are incomplete. The
+  T90/T30/T10 scheduled observer is active on main; it does not invoke
+  either model and cannot certify a new horizon from an older forecast.
