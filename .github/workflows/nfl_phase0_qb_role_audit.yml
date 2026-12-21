@@ -1,0 +1,33 @@
+name: NFL Phase 0 reduced-snap role evidence (research only)
+on:
+  push:
+    branches: [research/nfl-v3-phase0-20261220]
+    paths: [.github/workflows/nfl_phase0_qb_role_audit.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/nfl_v3_phase0
+      - name: Reconcile PBP and weekly injury report to frozen QB rows
+        run: |
+          python -u research/nfl_v3_phase0/nfl_v3_qb_role_audit.py --input research/nfl_v3_phase0/qb_residual_results/qb_share_residuals.json --manifest research/nfl_v3_phase0/qb_residual_results/qb_source_manifest.json --out research/nfl_v3_phase0/qb_role_results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-qb-role-evidence-${{ github.run_id }}
+          path: research/nfl_v3_phase0/qb_role_results
+      - name: Store role evidence in research branch only
+        if: github.ref_name == 'research/nfl-v3-phase0-20261220'
+        run: |
+          git config user.name nfl-phase0-research-bot
+          git config user.email nfl-phase0-research-bot@users.noreply.github.com
+          git add research/nfl_v3_phase0/qb_role_results
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'NFL Phase 0: reduced-snap role evidence, source hashed'
+          git push origin HEAD:research/nfl-v3-phase0-20261220
