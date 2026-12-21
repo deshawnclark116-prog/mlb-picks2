@@ -1,0 +1,83 @@
+{
+  "protocol": "retrospective fixed train through 2023; 2024-25 and 2026 weeks 1-14 separately; exclude ties; no odds inputs",
+  "training_games": 1629,
+  "models": {
+    "season_logistic": {
+      "2024": {
+        "n": 224,
+        "wins": 147,
+        "accuracy": 0.65625,
+        "brier": 0.21307,
+        "logloss": 0.61493,
+        "underdog_calls": 45,
+        "correct_underdog_calls": 13,
+        "actual_underdogs_won": 58,
+        "upset_recall": 0.22414
+      },
+      "2025": {
+        "n": 223,
+        "wins": 137,
+        "accuracy": 0.61435,
+        "brier": 0.22902,
+        "logloss": 0.6468,
+        "underdog_calls": 50,
+        "correct_underdog_calls": 23,
+        "actual_underdogs_won": 82,
+        "upset_recall": 0.28049
+      },
+      "2026_w01_14": {
+        "n": 159,
+        "wins": 105,
+        "accuracy": 0.66038,
+        "brier": 0.22218,
+        "logloss": 0.63707,
+        "underdog_calls": 33,
+        "correct_underdog_calls": 15,
+        "actual_underdogs_won": 51,
+        "upset_recall": 0.29412
+      }
+    },
+    "rolling_matchup_tree": {
+      "2024": {
+        "n": 224,
+        "wins": 149,
+        "accuracy": 0.66518,
+        "brier": 0.21587,
+        "logloss": 0.6214,
+        "underdog_calls": 49,
+        "correct_underdog_calls": 16,
+        "actual_underdogs_won": 58,
+        "upset_recall": 0.27586
+      },
+      "2025": {
+        "n": 223,
+        "wins": 131,
+        "accuracy": 0.58744,
+        "brier": 0.23693,
+        "logloss": 0.66528,
+        "underdog_calls": 48,
+        "correct_underdog_calls": 19,
+        "actual_underdogs_won": 82,
+        "upset_recall": 0.23171
+      },
+      "2026_w01_14": {
+        "n": 159,
+        "wins": 96,
+        "accuracy": 0.60377,
+        "brier": 0.23007,
+        "logloss": 0.65549,
+        "underdog_calls": 34,
+        "correct_underdog_calls": 11,
+        "actual_underdogs_won": 51,
+        "upset_recall": 0.21569
+      }
+    }
+  },
+  "limits": [
+    "Not a comparison with production player-prop model.",
+    "Pregame news, practice, QB injury, coordinator regime and motivation are not in this historical dataset.",
+    "Historical line is for retrospective upset labels only; no line timestamp or ROI validation.",
+    "Historical stats are not archived as-of snapshots; prior-date guard controls game-result leakage only.",
+    "Minimum 3 same-season prior games with stats for both teams; no early-slate coverage claim."
+  ]
+}
