@@ -1,0 +1,49 @@
+name: CBB zero-credit credential probe
+on:
+  push:
+    branches: ['research/cbb-odds-auth-probe-20261222']
+    paths: ['.github/workflows/cbb_odds_auth_probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Single free sports catalog request, no secret or raw body logging
+        env:
+          PRIMARY_ODDS_KEY: ${{ secrets.ODDS_API_KEY }}
+          ALTERNATE_ODDS_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from datetime import datetime,timezone
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError
+          primary=os.getenv('PRIMARY_ODDS_KEY','')
+          alternate=os.getenv('ALTERNATE_ODDS_KEY','')
+          raw=primary or alternate
+          key=raw.strip()
+          report=dict(checked_utc=datetime.now(timezone.utc).isoformat(),endpoint='GET /v4/sports/',selected_secret='ODDS_API_KEY' if primary else 'THE_ODDS_API_KEY' if alternate else None,alternate_present=bool(alternate.strip()),primary_present=bool(primary.strip()),status=None,error_code=None,remaining=None,used=None,cost=None)
+          def headers(h):
+              for k,n in [('remaining','x-requests-remaining'),('used','x-requests-used'),('cost','x-requests-last')]:
+                  try: report[k]=int(h.get(n))
+                  except (ValueError,TypeError): pass
+          def safe_code(data):
+              try:
+                  code=json.loads(data).get('error_code')
+                  return code if code in {'MISSING_KEY','INVALID_KEY','DEACTIVATED_KEY','OUT_OF_USAGE_CREDITS','RATE_LIMIT_EXCEEDED','INVALID_SPORT','INVALID_REGION','INVALID_MARKET'} else 'UNRECOGNIZED_OR_MISSING'
+              except Exception: return 'UNPARSEABLE'
+          if not key: report['error_code']='MISSING_LOCAL_SECRET'
+          else:
+              try:
+                  with urlopen(Request('https://api.the-odds-api.com/v4/sports/',headers={'x-api-key':key,'Accept':'application/json','User-Agent':'CBB research credential probe'}),timeout=10) as resp:
+                      report['status']=resp.status;headers(resp.headers)
+                      data=json.loads(resp.read())
+                      report['catalog_valid']=isinstance(data,list)
+                      report['cbb_catalog_listed']=isinstance(data,list) and any(isinstance(x,dict) and x.get('key')=='basketball_ncaab' for x in data)
+              except HTTPError as e:
+                  report['status']=e.code;headers(e.headers);report['error_code']=safe_code(e.read(65536))
+              except Exception as e: report['error_code']=type(e).__name__
+          print('SAFE_AUTH_PROBE',json.dumps(report,sort_keys=True))
+          PY
