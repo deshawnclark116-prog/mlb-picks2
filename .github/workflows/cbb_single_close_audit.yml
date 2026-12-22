@@ -1,0 +1,33 @@
+name: CBB single closing-price miss audit
+on:
+  push:
+    branches: ['research/cbb-single-close-miss-audit-20261222']
+    paths: ['.github/workflows/cbb_single_close_audit.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: cbb-checkpoint-state
+          path: checkpoint-state
+      - name: Inspect missing event's explicit close schema without altering receipts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from cbb_closing_attachment import get,odds_url,parse_close,phase_line,summary_url,parse_final
+          r=json.loads(next(Path('checkpoint-state/cbb_checkpoints/receipts').glob('401916323__*.json')).read_text())
+          j=r['job']; data,ts,digest=get(odds_url(j['game_id']))
+          items=data.get('items') or []
+          out=[]
+          for i in items:
+              p=i.get('provider') or {}
+              out.append(dict(provider=p.get('name'),provider_id=p.get('id'),home_keys=list((i.get('homeTeamOdds') or {}).keys()),away_keys=list((i.get('awayTeamOdds') or {}).keys()),home_team=(i.get('homeTeamOdds') or {}).get('team'),away_team=(i.get('awayTeamOdds') or {}).get('team'),explicit_home_close=phase_line(i,'home','close'),explicit_away_close=phase_line(i,'away','close')))
+          summary,_,_=get(summary_url(j['game_id']))
+          print('AUDIT_RESULT',json.dumps(dict(game_id=j['game_id'],home_id=j['home_team_id'],away_id=j['away_team_id'],status=parse_final(summary,j),retrieved_utc=ts,response_sha256=digest,provider_count=len(items),providers=out,matched=parse_close(data,j)),sort_keys=True))
+          PY
