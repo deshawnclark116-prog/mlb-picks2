@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/cbb-market-attachment-20261222
+      - fix/cbb-pregame-market-receipts-20261222
       - main
     paths:
       - cbb_closing_attachment.py
@@ -42,8 +43,8 @@ jobs:
           cd market-state
           git config user.name 'CBB market research worker'
           git config user.email 'cbb-market-worker@users.noreply.github.com'
-          if [ -d cbb_market/closing ]; then
-            git add cbb_market/closing
+          if [ -d cbb_market ]; then
+            git add cbb_market/closing cbb_market/finals 2>/dev/null || git add cbb_market
             if ! git diff --cached --quiet; then
               git commit -m 'Append verified explicit closing market benchmarks'
               git push origin HEAD:cbb-market-state

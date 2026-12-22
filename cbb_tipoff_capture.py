@@ -72,6 +72,10 @@ def certify(job,payload,now):
                 and price_ok(quote['home_ml_american']) and price_ok(quote['away_ml_american'])
                 and start<=qread<=capture and qtime<=qread and qread-qtime<=timedelta(minutes=30)
                 and abs((utc(quote['source_event_start_utc'])-utc(job['tip_utc'])).total_seconds())<=900)
+            if quote.get('provider')=='The Odds API':
+                mq=quote.get('market_last_update_utc')
+                ok=ok and qread<=model and quote.get('sport_key')=='basketball_ncaab' and quote.get('bookmaker')=='draftkings' and quote.get('price_phase')=='pregame_observed' and all(str(quote[k])==str(job[k]) for k in ('home_team_id','away_team_id')) and bool(re.fullmatch(r'[0-9a-f]{64}',str(quote.get('response_sha256',''))))
+                if mq is not None:ok=ok and utc(mq)<=qread and qread-utc(mq)<=timedelta(minutes=30)
         except (KeyError,TypeError,ValueError):ok=False
         quote_status='matched_two_way' if ok else 'invalid_or_stale'
     row=dict(schema='cbb_checkpoint_shadow_v1',job=job,first_seen_utc=capture.isoformat(),
@@ -100,3 +104,4 @@ def append_receipt(root,row):
             if original!=expected or old['job']['key']!=key:raise ValueError('existing receipt invalid')
             return 'unchanged_existing'
     finally:os.unlink(tmp)
+

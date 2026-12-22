@@ -114,48 +114,72 @@ def fetch_group(key,parents,out):
     if path.exists():read(path);return key,'existing'
     if now()<dt(j['tip_utc']):return key,'not_started'
     try:
-        summary,_,sh=get(summary_url(j['game_id']))
-        if parse_final(summary,j) is None:return key,'not_final'
+        summary,final_seen,sh=get(summary_url(j['game_id']))
+        scores=parse_final(summary,j)
+        if scores is None:return key,'not_final'
+        # A result receipt is independent of the presence of a closing quote.
+        result=dict(schema='cbb_final_result_v1',event_key=key,game_id=j['game_id'],tip_utc=j['tip_utc'],home_team_id=j['home_team_id'],away_team_id=j['away_team_id'],parent_receipt_sha256=sorted(r['receipt_sha256'] for r in parents),final_home_score=scores['home'],final_away_score=scores['away'],retrieved_utc=final_seen,summary_source=summary_url(j['game_id']),summary_response_sha256=sh)
+        result['receipt_sha256']=digest(result);append(out.parent/'finals'/(key+'.json'),result)
         odds,observed,oh=get(odds_url(j['game_id']))
         row,status=attachment(j,parents,summary,odds,observed,sh,oh)
         if row:status=append(path,row)
         return key,status
     except Exception as e:return key,'rejected_'+type(e).__name__+':'+str(e)[:100]
 def report(groups,root,shadowdir):
-    counts=Counter(); rows=defaultdict(list)
+    counts=Counter();event_coverage=Counter();rows=defaultdict(list);clv=defaultdict(list)
     for key,parents in groups.items():
-        path=root/(key+'.json')
-        if not path.exists():continue
-        q=read(path)
+        path=root/(key+'.json');result_path=root.parent/'finals'/(key+'.json')
+        q=read(path) if path.exists() else None
+        result=q or (read(result_path) if result_path.exists() else None)
+        if result is None:continue
+        scopes={(r['forecast'].get('checkpoint_scope') or {}).get('di_graph_training_edge_eligible') for r in parents}-{None}
+        scope='D_I' if scopes=={True} else 'non_D_I' if scopes=={False} else 'unverified_or_conflicting'
+        event_coverage[scope+'_finals']+=1
+        if q:event_coverage[scope+'_with_close']+=1
+        else:event_coverage[scope+'_without_close']+=1
         for r in parents:
             j=r['job'];scope=r['forecast'].get('checkpoint_scope') or {}
-            if r['receipt_sha256'] not in q['parent_receipt_sha256']:counts['unlinked_parent']+=1;continue
-            counts['closing_attached_parents']+=1
+            if r['receipt_sha256'] not in result['parent_receipt_sha256']:counts['unlinked_parent']+=1;continue
+            if q:counts['closing_attached_parents']+=1
             if scope.get('di_graph_training_edge_eligible') is not True:counts['scope_not_verified_D_I']+=1;continue
-            counts['D_I_closing_attached']+=1
+            counts['D_I_final_parents']+=1
+            if q:counts['D_I_closing_attached']+=1
             s=shadowdir/(j['key']+'.json')
             if not s.exists():counts['missing_shadow']+=1;continue
             ss=read(s)
-            if ss['parent_receipt_sha256']!=r['receipt_sha256'] or ss['job']!=j or not dt(r['first_seen_utc'])<=dt(ss['model_generated_utc'])<=dt(ss['first_seen_utc'])<=dt(j['cutoff_utc']):counts['shadow_mismatch']+=1;continue
+            if ss['parent_receipt_sha256']!=r['receipt_sha256'] or ss['job']!=j or ss.get('source_provenance')!=r['forecast'].get('checkpoint_source_provenance') or ss.get('input_retrieved_utc')!=r['input_retrieved_utc'] or not dt(r['first_seen_utc'])<=dt(ss['model_generated_utc'])<=dt(ss['first_seen_utc'])<=dt(j['cutoff_utc']):counts['shadow_mismatch']+=1;continue
             models={k:float(v['p_home_win']) for k,v in ss['models'].items()}
             if set(models)!= {'Original_Hybrid_V1','R2','R4','R4_net','G_raw_Elo50'} or not all(0<=p<=1 for p in models.values()):continue
-            market=q['p_home_no_vig'];y=int(q['final_home_score']>q['final_away_score'])
-            models['closing_market']=market
-            gap=abs(models['R4']-market)
-            buckets=['all_D_I']
-            if max(market,1-market)<=.65:buckets+=['market_competitive']+(['competitive_gap_ge_10pp'] if gap>=.10 else [])+(['competitive_gap_ge_15pp'] if gap>=.15 else [])
-            if gap>=.10:buckets+=['gap_ge_10pp']
-            if gap>=.15:buckets+=['gap_ge_15pp']
-            if (models['R4']>=.5)!=(models['G_raw_Elo50']>=.5):buckets+=['R4_vs_Elo_disagreement']
-            for b in buckets:rows[(j['horizon'],b)].append((models,y))
+            y=int(result['final_home_score']>result['final_away_score'])
+            h=j['horizon']
+            rows[(h,'outcome_only','all_D_I')].append((models,y))
+            if (models['R4']>=.5)!=(models['G_raw_Elo50']>=.5):rows[(h,'outcome_only','R4_vs_Elo_disagreement')].append((models,y))
+            entry=r.get('quote') or {};pre=None
+            if r.get('eligible_for_market_evaluation') is True and r.get('odds_status')=='matched_two_way' and entry.get('provider')=='The Odds API' and entry.get('bookmaker')=='draftkings':
+                try:
+                    ph,pa=implied(entry['home_ml_american']),implied(entry['away_ml_american'])
+                    if dt(entry['retrieved_utc'])<=dt(r['model_generated_utc']):pre=ph/(ph+pa)
+                except (KeyError,ValueError,TypeError,ZeroDivisionError):pass
+            for phase,market in [('closing',q['p_home_no_vig'] if q else None),('prediction_time',pre)]:
+                if market is None:continue
+                gap=abs(models['R4']-market);m=dict(models,market=market)
+                buckets=['all_D_I', 'gap_lt_10pp' if gap<.10 else 'gap_ge_10pp']
+                if gap>=.15:buckets+=['gap_ge_15pp']
+                if max(market,1-market)<=.65:
+                    buckets+=['market_competitive','competitive_gap_lt_10pp' if gap<.10 else 'competitive_gap_ge_10pp']
+                    if gap>=.15:buckets+=['competitive_gap_ge_15pp']
+                for b in buckets:rows[(h,phase,b)].append((m,y))
+            # Same-book probability movement, not proof of realized wagering edge.
+            if pre is not None and q and re.sub('[^a-z]','',str(q['bookmaker']).lower())=='draftkings':
+                for k,p in models.items():clv[(h,k)].append((q['p_home_no_vig']-pre)*(1 if p>=.5 else -1))
     metrics={}
-    for (h,b),pairs in rows.items():
+    for (h,phase,b),pairs in rows.items():
         m={}
         for k in pairs[0][0]:
             pp=[(r[k],y) for r,y in pairs];n=len(pp)
             m[k]=dict(n=n,wins=sum((p>=.5)==bool(y) for p,y in pp),brier=sum((p-y)**2 for p,y in pp)/n,logloss=-sum(math.log(max(1e-15,p if y else 1-p)) for p,y in pp)/n)
-        metrics[f'T{h}:{b}']=m
-    return dict(coverage=dict(counts),paired_metrics=metrics)
+        metrics[f'T{h}:{phase}:{b}']=m
+    return dict(coverage=dict(counts),unique_final_game_closing_coverage=dict(event_coverage),paired_metrics=metrics,same_book_no_vig_closing_movement={f'T{h}:{k}':dict(n=len(v),mean_probability_points=100*sum(v)/len(v)) for (h,k),v in clv.items()})
 def main():
     p=argparse.ArgumentParser();p.add_argument('--checkpoints',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
     groups=defaultdict(list);invalid=0
@@ -168,3 +192,4 @@ def main():
     doc=dict(as_of=now().isoformat(),parent_count=sum(map(len,groups.values())),invalid_parents=invalid,event_count=len(groups),statuses=dict(Counter(s for _,s in statuses)),status_by_event=dict(statuses),**report(groups,a.out,a.checkpoints/'shadow_receipts'))
     a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(doc,indent=2,sort_keys=True));print(json.dumps(doc,sort_keys=True))
 if __name__=='__main__':main()
+
