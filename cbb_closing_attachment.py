@@ -172,8 +172,8 @@ def report(groups,root,shadowdir):
             if r.get('eligible_for_market_evaluation') is True and r.get('odds_status')=='matched_two_way' and entry.get('provider')=='The Odds API' and entry.get('bookmaker')=='draftkings':
                 try:
                     hp,ap=float(entry['home_ml_decimal']),float(entry['away_ml_decimal'])
-                    read=dt(entry['retrieved_utc']);mq=dt(entry['market_last_update_utc'])
-                    if entry.get('odds_format')=='decimal' and hp>1 and ap>1 and math.isfinite(hp) and math.isfinite(ap) and mq<=read<=dt(r['model_generated_utc']) and read-mq<=timedelta(minutes=30):pre=(1/hp)/(1/hp+1/ap)
+                    quote_read=dt(entry['retrieved_utc']);mq=dt(entry['market_last_update_utc'])
+                    if entry.get('odds_format')=='decimal' and hp>1 and ap>1 and math.isfinite(hp) and math.isfinite(ap) and mq<=quote_read<=dt(r['model_generated_utc']) and quote_read-mq<=timedelta(minutes=30):pre=(1/hp)/(1/hp+1/ap)
                 except (KeyError,ValueError,TypeError,ZeroDivisionError):pass
             for phase,market in [('closing',q['p_home_no_vig'] if q else None),('prediction_time',pre)]:
                 if market is None:continue
