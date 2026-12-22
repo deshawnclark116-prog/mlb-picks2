@@ -45,6 +45,10 @@ def price_ok(p):
     except (ValueError,TypeError):return False
     return math.isfinite(v) and abs(v)>=100
 
+def decimal_price_ok(p):
+    try:return not isinstance(p,bool) and isinstance(p,(int,float)) and math.isfinite(p) and p>1
+    except (ValueError,TypeError,OverflowError):return False
+
 def certify(job,payload,now):
     """Requires independently timestamped, pre-cutoff capture. A missing quote
     never invalidates a forecast, but is explicitly ineligible for value/CLV analysis.
@@ -66,16 +70,18 @@ def certify(job,payload,now):
     quote_status='missing'
     if quote:
         try:
-            qtime=utc(quote['bookmaker_last_update_utc']);qread=utc(quote['retrieved_utc'])
+            qread=utc(quote['retrieved_utc']);qtip=utc(quote['source_event_start_utc'])
             ok=(bool(quote['provider']) and bool(quote['bookmaker']) and bool(quote['event_id'])
                 and str(quote['game_id'])==str(job['game_id'])
-                and price_ok(quote['home_ml_american']) and price_ok(quote['away_ml_american'])
-                and start<=qread<=capture and qtime<=qread and qread-qtime<=timedelta(minutes=30)
-                and abs((utc(quote['source_event_start_utc'])-utc(job['tip_utc'])).total_seconds())<=900)
+                and start<=qread<=capture and abs((qtip-utc(job['tip_utc'])).total_seconds())<=900)
             if quote.get('provider')=='The Odds API':
-                mq=quote.get('market_last_update_utc')
-                ok=ok and qread<=model and quote.get('sport_key')=='basketball_ncaab' and quote.get('bookmaker')=='draftkings' and quote.get('price_phase')=='pregame_observed' and all(str(quote[k])==str(job[k]) for k in ('home_team_id','away_team_id')) and bool(re.fullmatch(r'[0-9a-f]{64}',str(quote.get('response_sha256',''))))
-                if mq is not None:ok=ok and utc(mq)<=qread and qread-utc(mq)<=timedelta(minutes=30)
+                mq=utc(quote['market_last_update_utc'])
+                hp,ap=quote['home_ml_decimal'],quote['away_ml_decimal']
+                ok=ok and qread<=model and qread<qtip and mq<=qread and qread-mq<=timedelta(minutes=30) and quote.get('odds_format')=='decimal' and decimal_price_ok(hp) and decimal_price_ok(ap) and quote.get('sport_key')=='basketball_ncaab' and quote.get('bookmaker')=='draftkings' and quote.get('price_phase')=='pregame_observed' and all(str(quote[k])==str(job[k]) for k in ('home_team_id','away_team_id')) and bool(re.fullmatch(r'[0-9a-f]{64}',str(quote.get('response_sha256',''))))
+                if ok:ok=abs(float(quote['p_home_no_vig'])-(1/hp)/(1/hp+1/ap))<1e-12
+            else:
+                qtime=utc(quote['bookmaker_last_update_utc'])
+                ok=ok and price_ok(quote['home_ml_american']) and price_ok(quote['away_ml_american']) and qtime<=qread and qread-qtime<=timedelta(minutes=30)
         except (KeyError,TypeError,ValueError):ok=False
         quote_status='matched_two_way' if ok else 'invalid_or_stale'
     row=dict(schema='cbb_checkpoint_shadow_v1',job=job,first_seen_utc=capture.isoformat(),
@@ -83,6 +89,7 @@ def certify(job,payload,now):
              forecast=forecast,quote=quote if quote_status=='matched_two_way' else None,
              odds_status=quote_status,eligible_for_market_evaluation=quote_status=='matched_two_way',
              research_only=True)
+    if 'odds_capture_reason' in payload:row['odds_capture_reason']=payload['odds_capture_reason']
     row['receipt_sha256']=hashlib.sha256(json.dumps(row,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     return row
 
