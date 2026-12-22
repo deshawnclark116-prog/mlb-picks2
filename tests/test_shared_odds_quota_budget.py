@@ -114,11 +114,24 @@ def test_tennis_empty_market_cache_remains_valid_and_prevents_repeat_spend(tmp_p
     assert len(calls)==1
 
 
-def test_all_three_sports_import_single_shared_guard():
+def test_managed_consumers_use_broker_unallocated_consume_no_shared_key():
     repo=Path(__file__).resolve().parents[1]
-    for name in ("api.py","nfl_serving_builder_a.py","tennis_serving_builder_a.py"):
+    for name in ("api.py","tennis_serving_builder_a.py"):
         source=(repo/name).read_text()
         assert "from shared_odds_api_quota_guard import the_odds_api_quota_locked" in source
         assert "if the_odds_api_quota_locked():" in source
+    nfl=(repo/"nfl_serving_builder_a.py").read_text()
+    cbb=(repo/"cbb_pregame_odds.py").read_text()
+    assert "from shared_odds_broker import Broker" in nfl
+    assert 'broker.call("NFL"' in nfl
+    assert "broker.discover_nfl()" in nfl
+    assert 'Broker(key).call("CBB"' in cbb
+    for name in ("all_sports_predictions","nfl_standalone_pregame_publish","nfl_run_now_20261122","cbb_event_checkpoints"):
+        workflow=(repo/".github/workflows"/(name+".yml")).read_text()
+        assert "ODDS_BROKER_TOKEN:" in workflow
     workflow=(repo/".github/workflows/nhl_v2_fanduel_live_source.yml").read_text()
     assert "github.event_name == 'workflow_dispatch'" in workflow
+    assert "THE_ODDS_API_KEY: ''" in workflow
+
+def test_unallocated_legacy_default_never_reopens_on_month_flip():
+    assert the_odds_api_quota_locked(now=datetime(2027,1,1,tzinfo=UTC))
