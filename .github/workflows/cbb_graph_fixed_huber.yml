@@ -1,0 +1,75 @@
+name: CBB Phase 0 fixed alpha Huber control
+on:
+  push:
+    branches: ['research/cbb-competitive-lab-20261218']
+    paths: ['.github/workflows/cbb_graph_fixed_huber.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  crossover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            cbb_game_engine_v0.py
+            cbb_neutral_challenger.py
+            cbb_probability_stress.py
+            cbb_crossover_ab.py
+            cbb_crossover_cd.py
+            cbb_cell_c_isolation.py
+            cbb_component_margin_audit.py
+            cbb_opponent_graph_v0.py
+            cbb_graph_hygiene.py
+            cbb_graph_regularization.py
+            cbb_graph_fixed_huber.py
+            CBB_PHASE0_OPPONENT_GRAPH_20261222.json
+            cbb_isolation_manifest.json
+            CBB_PHASE0_CELL_C_ISOLATION_20261222.json
+            research/cbb_crossover
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas scipy scikit-learn pyarrow
+      - name: Validate frozen cohort and neutral transformations
+        run: |
+          python - <<'PY'
+          import cbb_crossover_cd as cd
+          import numpy as np
+          assert len(cd.load_archive())==878
+          x=np.arange(22,dtype=float);x[2]=0
+          n=cd.neutral_x(x)
+          assert n[0]==x[0]-3.5 and n[2]==1 and x[2]==0
+          assert abs(cd.elo_neutral(1/(1+10**(-80/400)),False)-.5)<1e-9
+          assert cd.ns.neutral_swap(cd.ns.neutral_swap(n)).tolist()==n.tolist()
+          PY
+      - name: Download and hash historical sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cbb_data lab
+          for season in 2023 2024 2025 2026 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+              read -r tag stem <<< "$spec"
+              file="$stem"_"$season".parquet
+              curl --fail --location --silent --show-error --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb_data/$file"
+              test -s "/tmp/cbb_data/$file"
+              sha256sum "/tmp/cbb_data/$file" >> lab/source_hashes.txt
+            done
+            curl --fail --location --silent --show-error --retry 3 --max-time 90 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_crosswalk/mbb_team_crosswalk_${season}.parquet" -o "/tmp/cbb_data/mbb_team_crosswalk_${season}.parquet"
+          done
+      - name: Run fixed cohort Cell C isolation
+        run: |
+          python cbb_graph_fixed_huber.py --data /tmp/cbb_data --manifest cbb_isolation_manifest.json --out lab/fixed_huber.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-phase0-fixed-huber
+          path: lab/
+          retention-days: 30
