@@ -1,0 +1,36 @@
+name: Shared odds quota broker contract (mocked only)
+on:
+  push:
+    branches: [fix/shared-odds-quota-broker-20261222]
+    paths: ['.github/workflows/shared_odds_quota_contract.yml']
+  pull_request:
+    paths: ['shared_odds_broker.py','test_shared_odds_broker.py','cbb_pregame_odds.py','nfl_serving_builder_a.py','.github/workflows/shared_odds_quota_contract.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Mock transport / CAS contract, no provider keys or paid requests
+        run: |
+          python -m unittest -v test_shared_odds_broker test_cbb_pregame_odds
+          python -m py_compile shared_odds_broker.py nfl_serving_builder_a.py cbb_pregame_odds.py api.py
+      - name: Verify zero-credit December hold seed using read-only repository metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request
+          req=urllib.request.Request("https://api.github.com/repos/deshawnclark116-prog/mlb-picks2/contents/quota_ledger.json?ref=odds-quota-state",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req,timeout=8) as r:
+              s=json.loads(base64.b64decode(json.load(r)["content"]))
+          assert s["schema"]==1 and s["ledger_month"]=="2026-12" and s["remaining"]==0 and s["used"]==500 and s["hold"]=="verified_exhausted" and s["pending"] is None
+          print("DECEMBER_HOLD_SEED_VERIFIED")
+          PY
