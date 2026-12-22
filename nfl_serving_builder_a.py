@@ -80,7 +80,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from shared_odds_api_quota_guard import the_odds_api_quota_locked
+from shared_odds_broker import Broker, Blocked
 
 try:
     sys.stdout.reconfigure(line_buffering=True)
@@ -1453,14 +1453,11 @@ def fetch_nfl_props_odds(odds_api_key):
     market): {"line", "over_price", "under_price", "book"}}."""
     if not odds_api_key:
         return {}, "no odds api key configured"
-    if the_odds_api_quota_locked():
-        return {}, "shared The Odds API monthly quota exhausted (no request)"
     try:
-        r = requests.get(f"{ODDS_API_NFL_BASE}/events", params={"apiKey": odds_api_key}, timeout=20)
-        r.raise_for_status()
-        events = r.json()
+        broker = Broker(odds_api_key)
+        events = broker.discover_nfl()
     except Exception as e:
-        return {}, f"events fetch failed: {e}"
+        return {}, f"shared odds unavailable: {str(e) if isinstance(e, Blocked) else type(e).__name__}"
 
     today = datetime.now(ET).date()
     todays_events = []
@@ -1469,7 +1466,7 @@ def fetch_nfl_props_odds(odds_api_key):
             d = datetime.fromisoformat(str(ev.get("commence_time")).replace("Z", "+00:00"))
             if d.tzinfo is None:
                 d = d.replace(tzinfo=timezone.utc)
-            if d.astimezone(ET).date() == today:
+            if d.astimezone(ET).date() == today and d > datetime.now(timezone.utc):
                 todays_events.append(ev)
         except Exception:
             continue
@@ -1483,23 +1480,19 @@ def fetch_nfl_props_odds(odds_api_key):
         if not eid:
             continue
         try:
-            r2 = requests.get(f"{ODDS_API_NFL_BASE}/events/{eid}/odds",
-                              params={"apiKey": odds_api_key, "regions": "us", "markets": market_keys,
-                                      "oddsFormat": "american", "bookmakers": "fanduel"}, timeout=20)
-            r2.raise_for_status()
-        except requests.HTTPError as exc:
-            code = getattr(getattr(exc, "response", None), "status_code", None)
-            # Never reveal a URL containing a private API key in logs.
-            print(f"  odds: provider returned HTTP {code} on event {eid}")
+            raw, quota, retrieved, cached = broker.call("NFL", str(eid), ev["commence_time"])
+            payload = json.loads(raw)
+            print(f"  odds: shared broker event {eid} cached={cached} cost={quota['cost']} remaining={quota['remaining']}")
+        except Blocked as exc:
+            print(f"  odds: shared broker skipped event {eid}: {exc}")
             n_errors += 1
-            if code in (401, 403, 429):
-                print("  odds: stopping remaining NFL event requests on provider access/quota error")
+            if str(exc) not in ("outside_early_window", "event_refresh_cap", "not_pregame"):
                 break
             continue
-        except Exception:
+        except Exception as exc:
+            print(f"  odds: broker unavailable ({type(exc).__name__})")
             n_errors += 1
-            continue
-        payload = r2.json()
+            break
         from nfl_verified_quote_parser import parse_market_quotes
         for bm in payload.get("bookmakers") or []:
             # Main FanDuel pair only. Other books must never silently
@@ -2151,17 +2144,13 @@ def main():
     else:
         carry_con = sqlite3.connect(f"file:{args.carry_db}?mode=ro", uri=True)
         today_et_str = datetime.now(ET).date().isoformat()
-        cached = load_nfl_odds_cache(today_et_str)
-        if cached:
-            odds_by_key, cached_at = cached
-            print(f"  odds: cache hit ({len(odds_by_key)} lines, generated {cached_at}, "
-                  f"<{NFL_ODDS_CACHE_TTL_MINUTES}min old) -- no real request made")
-        else:
-            odds_by_key, odds_err = fetch_nfl_props_odds(odds_key)
-            if odds_err:
-                print(f"  odds fetch: {odds_err}")
-            if odds_by_key:
-                save_nfl_odds_cache(today_et_str, odds_by_key)
+        # Event-keyed shared cache controls freshness and cross-workflow dedup.
+        # The aggregate file is a compatibility/audit mirror, not a request gate.
+        odds_by_key, odds_err = fetch_nfl_props_odds(odds_key)
+        if odds_err:
+            print(f"  odds fetch: {odds_err}")
+        if odds_by_key:
+            save_nfl_odds_cache(today_et_str, odds_by_key)
         real_odds_picks, real_odds_meta = build_real_odds_yardage_picks(
             con, carry_con, season, week, schedule, odds_by_key)
         carry_con.close()
