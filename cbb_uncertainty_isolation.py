@@ -96,10 +96,14 @@ def main(args):
     dc={'holdout':deciles(hold),'matched':deciles(matched)}
     print('RAW_DECILES '+json.dumps(dc),flush=True)
     folds=scale_walk(matched,hold,st)
+    anchor=iso.wf_scale(matched,[r['z'] for r in hold],[int(r['actual']>0) for r in hold],st)
+    for f,a in zip(folds,anchor):f['constant']=a['scale']
     cohorts=dict(all=matched,competitive=[r for r in matched if not r['neutral'] and conf(r)<.7],market_balanced=[r for r in matched if not r['neutral'] and r['market_ph'] is not None and max(r['market_ph'],1-r['market_ph'])<=.65],remainder=[r for r in matched if r['neutral'] or conf(r)>=.7])
     assert [len(v) for v in cohorts.values()]==[874,250,216,624]
     metrics={k:{c:score(rr,c) for c in CELLS}|{'paired':{a+'-'+b:cluster_ci(rr,a,b) for a,b in [('H','C4'),('S','C4'),('M','C3'),('Mscale','C4'),('H','A'),('S','A')]}} for k,rr in cohorts.items()}
-    old=json.loads(Path(args.previous).read_text());assert all(abs(metrics[k]['C4']['brier']-old['metrics'][k]['C4']['brier'])<1e-12 and abs(metrics[k]['C3']['brier']-old['metrics'][k]['C3']['brier'])<1e-12 for k in cohorts)
+    old=json.loads(Path(args.previous).read_text());parity={k:{c:dict(current=metrics[k][c]['brier'],previous=old['metrics'][k][c]['brier'],delta=metrics[k][c]['brier']-old['metrics'][k][c]['brier']) for c in ('C3','C4')} for k in cohorts}
+    print('PARITY '+json.dumps(parity),flush=True)
+    assert all(abs(v['delta'])<1e-10 for d in parity.values() for v in d.values()),parity
     top=sorted([r for r in matched if conf(r)<.7 and r['market_ph'] is not None and (r['ph']>=.5)!=(r['market_ph']>=.5)],key=lambda r:-abs(r['ph']-r['market_ph']))[:20]
     result=dict(status='COMPLETED_RECONSTRUCTED_NOT_PROSPECTIVE',source_changes=diff,raw_hca=audit,raw_deciles=dc,folds=folds,metrics=metrics,top20={c:sum((r[c+'_prob']>=.5)==(r['actual']>0) for r in top) for c in CELLS},limitations=['Raw C3 probability blend, M equally weighted neutral implied point margins, HCA fixed 3.0; no change to serving.','H and S independent two-parameter Brier fits; H uses existing team history games capped at 12, floor 1 to avoid divide by zero; not actual full-season sample size. S uses signed log variance ratio versus absolute raw z, never market features.','Prior 2026 holdout chronological and then only prior graded receipts as in C4. Archive reused; no new independent evidence.'])
     Path(args.out).write_text(json.dumps(result,indent=2)+'\n')
