@@ -1,4 +1,4 @@
-name: Read-only Odds API source inventory
+name: Read-only historical NFL odds request audit
 on:
   push:
     branches:
@@ -11,59 +11,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Inventory public repository source and workflow metadata (no odds calls)
+      - name: Read existing workflow logs only, no provider calls
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import concurrent.futures as cf, json, os, re, urllib.request, urllib.parse, collections
-          owner="deshawnclark116-prog"
-          repos=["mlb-picks2","mlb-picks3","1st-Baskets","1st-quarter-","quiet-money-engine","prop-edge","mlb-picks","fantasy-gm","apex-flask-api","apex-flask-api2"]
-          def get(url, api=False):
-              headers={"User-Agent":"repo-source-inventory"}
-              if api: headers.update({"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
-              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=12) as r: return r.read()
-          def gh(path): return json.loads(get("https://api.github.com/repos/"+owner+"/"+path,True))
-          def safe_path(p): return p if re.fullmatch(r"[\w./ -]+",p) else "[nonstandard filename]"
-          def read_item(item):
-              repo,ref,node=item; p=node["path"]
+          import urllib.request, urllib.parse, json, os, re, collections, concurrent.futures as cf
+          BASE="https://api.github.com/repos/deshawnclark116-prog/mlb-picks2"
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  redirected=super().redirect_request(req,fp,code,msg,headers,newurl)
+                  if redirected and urllib.parse.urlsplit(newurl).hostname!="api.github.com":
+                      redirected.remove_header("Authorization")
+                  return redirected
+          opener=urllib.request.build_opener(SafeRedirect)
+          def get(path):
+              req=urllib.request.Request(BASE+path,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"read-only-nfl-run-inventory","Accept":"application/vnd.github+json"})
+              with opener.open(req,timeout=15) as r: return r.read()
+          def data(path): return json.loads(get(path))
+          runs=[]
+          for wf in ("all_sports_predictions.yml","nfl_standalone_pregame_publish.yml"):
+              for page in range(1,5):
+                  doc=data("/actions/workflows/"+wf+"/runs?created=2026-12-01..2026-12-22&per_page=100&page="+str(page))
+                  batch=doc.get("workflow_runs",[]); runs.extend((wf,r) for r in batch if r.get("status")=="completed")
+                  if len(batch)<100: break
+          # inspect Sunday and Monday game-day windows plus Thursday/Friday/Saturday game days and Dec 22
+          days={"03","06","07","10","13","14","17","19","20","21","22"}
+          eligible=[(wf,r) for wf,r in runs if r["created_at"][8:10] in days]
+          print("AUDIT_COVERAGE "+json.dumps({"completed_runs":len(runs),"selected_runs":len(eligible),"utc_days":sorted(days)}),flush=True)
+          def examine(pair):
+              wf,r=pair
+              row={"workflow":wf,"run":r["id"],"created":r["created_at"],"event":r.get("event")}
               try:
-                  src=get("https://raw.githubusercontent.com/"+owner+"/"+repo+"/"+ref+"/"+urllib.parse.quote(p)).decode("utf-8",errors="replace")
-              except Exception as e: return {"path":safe_path(p),"error":type(e).__name__}
-              flags=[]
-              for needle in ["api.the-odds-api.com","the-odds-api.com","ODDS_API_KEY","THE_ODDS_API_KEY","ODDS_API_IO_KEY","x-requests-last","x-requests-remaining","x-requests-used"]:
-                  if re.search(r"(?<![A-Za-z0-9_])"+re.escape(needle)+r"(?![A-Za-z0-9_])",src,re.I): flags.append(needle)
-              if p.startswith(".github/workflows/"):
-                  cron=re.findall(r"cron:\s*['\"]?([0-9*/,\- ]+)",src)
-                  scripts=sorted(set(re.findall(r"(?<![\w])(?:[\w.-]+/)*[\w.-]+\.py\b",src)))
-                  return {"path":safe_path(p),"flags":flags,"cron":cron,"scripts":[safe_path(s) for s in scripts][:35]}
-              if not flags: return None
-              return {"path":safe_path(p),"flags":flags,"odds_paths":len(re.findall(r"/(?:v4/)?(?:sports/[^/'\"\s]+/)?odds\b",src)),"markets_present":[m for m in ["h2h","spreads","totals","player_points","player_rebounds","player_assists","player_pass_yds"] if re.search(r"\b"+m+r"\b",src)],"region_tokens":[m for m in ["us,eu","us,us2","us,uk","us","eu"] if re.search(r"['\"]"+m+r"['\"]",src)]}
-          def inspect(repo):
-              try:
-                  meta=gh(repo); ref=meta["default_branch"]; branch=gh(repo+"/branches/"+urllib.parse.quote(ref,safe="")); sha=branch["commit"]["sha"]; tree=gh(repo+"/git/trees/"+sha+"?recursive=1")
-                  eligible=[n for n in tree["tree"] if n["type"]=="blob" and n.get("size",0)<=250000 and (n["path"].startswith(".github/workflows/") and n["path"].endswith((".yml",".yaml")) or n["path"].endswith((".py",".js",".ts",".sh",".yaml",".yml")) and not re.search(r"(^|/)(node_modules|vendor|tests?|data|archives?|backups?|dist|build|venv|\.venv)(/|$)",n["path"],re.I))]
-                  def priority(n):
-                      p=n["path"]; return (0 if p.startswith(".github/workflows/") else 1 if re.search(r"odds|market|gemini|elite|api\.py|render\.ya?ml|main\.py|app\.py|cron|schedul|worker",p,re.I) else 2 if "/" not in p else 3,p)
-                  sample=sorted(eligible,key=priority)[:400]
-                  with cf.ThreadPoolExecutor(max_workers=10) as ex: rows=[x for x in ex.map(read_item,[(repo,sha,n) for n in sample]) if x]
-                  matches=[x for x in rows if x.get("flags") and not x["path"].startswith(".github/workflows/")]
-                  wf=[x for x in rows if x["path"].startswith(".github/workflows/") and not x.get("error")]
-                  # Identify workflows that directly reference secret or matched scripts.
-                  match_names={x["path"].split("/")[-1] for x in matches}
-                  scheduled=[dict(x,linked=sorted({s for s in x["scripts"] if s.split("/")[-1] in match_names})) for x in wf if x.get("cron")]
-                  active=[x for x in scheduled if x["flags"] or x["linked"]]
-                  for x in active:
-                      try:
-                          wid=urllib.parse.quote(x["path"].split("/")[-1],safe="")
-                          runs=gh(repo+"/actions/workflows/"+wid+"/runs?created=2026-12-01..2026-12-22&per_page=1")
-                          x["dec_runs"]=runs.get("total_count")
-                          if runs.get("workflow_runs"):
-                              r=runs["workflow_runs"][0];x["latest_run"]={"id":r["id"],"created_at":r["created_at"],"conclusion":r["conclusion"]}
-                      except Exception as e: x["run_count_error"]=type(e).__name__
-                  return {"repo":repo,"sha":sha,"tree_truncated":tree.get("truncated"),"candidate_files":len(eligible),"scanned":len(sample),"errors":sum("error" in x for x in rows),"scheduled_total":len(scheduled),"matches":matches,"linked_scheduled":active,"other_secret_workflows":[x for x in wf if x.get("flags") and not x.get("cron")]}
-              except Exception as e: return {"repo":repo,"error":type(e).__name__}
-          with cf.ThreadPoolExecutor(max_workers=3) as ex:
-              for r in ex.map(inspect,repos): print("AUDIT_REPO "+json.dumps(r,separators=(",",":")),flush=True)
+                  jobs=data("/actions/runs/"+str(r["id"])+"/jobs?per_page=100")["jobs"]
+                  row["jobs"]=len(jobs)
+                  matches=[]
+                  for job in jobs:
+                      if job["name"] not in ("nfl-only","build"):continue
+                      log=get("/actions/jobs/"+str(job["id"])+"/logs").decode(errors="replace")
+                      events=re.findall(r"odds:\s*(\d+)\s+real games today \(ET\),\s*(\d+)\s+player-market lines matched,\s*(\d+)\s+event\(s\) errored",log)
+                      cache=len(re.findall(r"odds:\s*cache hit",log))
+                      auth_fail=len(re.findall(r"odds:\s*provider returned HTTP (?:401|403|429)",log))
+                      locked=len(re.findall(r"odds fetch: shared The Odds API monthly quota exhausted",log))
+                      matches.append({"events":[list(map(int,x)) for x in events],"cache_hits":cache,"auth_fail":auth_fail,"locked":locked})
+                  row["matches"]=matches
+              except Exception as e: row["error"]=type(e).__name__
+              return row
+          with cf.ThreadPoolExecutor(max_workers=10) as ex:
+              for row in ex.map(examine,eligible): print("NFL_AUDIT "+json.dumps(row,separators=(",",":")),flush=True)
           
           PY
