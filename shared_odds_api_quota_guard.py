@@ -1,15 +1,9 @@
-"""Shared, read-only The Odds API quota lock across MLB/NFL/Tennis/NHL.
+"""Legacy-provider guard: no default allocation in the NFL/CBB quota broker.
 
-No API calls, secret handling, or inference that a green workflow means
-usable credits. The authenticated NHL research diagnostic recorded a real
-provider OUT_OF_USAGE_CREDITS response. All sports using the SAME key
-must honor it. This is an immediate, repository-backed protection; it is
-not a replacement for a central atomic provider-budget service.
-
-Lock automatically expires only after the next UTC calendar month
-(allowing a single future refreshed probe; the provider billing reset
-may occur on a different date). Manual researched credential refresh can
-update/remove the provider status, never silently bypass this guard.
+Production NFL/CBB transport uses shared_odds_broker instead. Unallocated
+legacy MLB/tennis fallbacks stay closed until explicitly budgeted. Passing a
+status_file is supported solely for historical diagnostic/test evaluation;
+it is not a live permission to spend credits.
 """
 from __future__ import annotations
 
@@ -22,7 +16,7 @@ DEFAULT_STATUS_FILE = (Path(__file__).resolve().parent /
 
 
 def the_odds_api_quota_locked(*, now=None, status_file=None):
-    """Return True only for a verifiable shared provider quota exhaustion.
+    """Block unallocated default callers; inspect explicit historical reports.
 
     Fail open if evidence is missing/corrupt: this guard is not a source
     of invented provider-status claims, and missing telemetry is an
