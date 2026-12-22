@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 from cbb_tipoff_capture import schedule_jobs,certify,append_receipt,utc,ACCEPT_MINUTES
 from cbb_game_engine_v0 import boolean
+from cbb_checkpoint_scope import retrieve_membership,count_di_games,metadata
 UTC=timezone.utc
 SOURCES={'mbb_schedule':'espn_mens_college_basketball_schedules','team_box':'espn_mens_college_basketball_team_boxscores','player_box':'espn_mens_college_basketball_player_boxscores'}
 def now():return datetime.now(UTC)
@@ -40,6 +41,7 @@ def checkpoint(state):
     subprocess.run(['git','-C',str(state),'push','origin','HEAD:refs/heads/cbb-checkpoint-state'],check=True)
 def run(args):
     state=Path(args.state).resolve();receipts=state/'cbb_checkpoints'/'receipts';receipts.mkdir(parents=True,exist_ok=True)
+    members=None;membership_meta=None
     inputs={};attempted=set();started=now();end=started+timedelta(minutes=args.duration_min);folder=Path(args.data);folder.mkdir(parents=True,exist_ok=True)
     def f(stem,season):inputs[f'{stem}_{season}.parquet']=fetch(folder,stem,season)
     def schedule():
@@ -51,6 +53,11 @@ def run(args):
             ev=schedule();jobs=pending(ev,now(),receipts,attempted)
             upcoming=[j for j in jobs if utc(j['start_utc'])<=end]
             if not upcoming:emit('NO_PENDING_JOBS_IN_WINDOW',scheduled_games=len(ev));break
+            if membership_meta is None:
+                try:members,membership_meta=retrieve_membership(folder,2027)
+                except Exception as e:
+                    membership_meta=dict(status='crosswalk_unavailable',season=2027,error=type(e).__name__)
+                    emit('MEMBERSHIP_UNAVAILABLE',error=type(e).__name__)
             # Cache immutable previous-season inputs before the first due window.
             if not all(f'{s}_2026.parquet' in inputs for s in SOURCES):
                 for y in range(2023,2027):
@@ -72,13 +79,16 @@ def run(args):
             generated=now();doc=json.loads((folder/'forecast.json').read_text())
             if doc['primary_model']!='CBB_HYBRID_V1':raise ValueError('wrong champion')
             preds={str(p['game_id']):p for p in doc['game_predictions']}
+            try:counts,scope_cut=count_di_games(pd.read_parquet(folder/'mbb_schedule_2027.parquet'),pd.read_parquet(folder/'team_box_2027.parquet'),members,generated)
+            except Exception as e:
+                counts,scope_cut=None,None;emit('SCOPE_COUNTS_UNAVAILABLE',error=type(e).__name__)
             for j in due:
                 attempted.add(j['key'])
                 capture_at=utc(j['cutoff_utc'])-timedelta(minutes=ACCEPT_MINUTES)
                 if now()<capture_at:time.sleep(max(0,(capture_at-now()).total_seconds()))
                 try:
                     p=preds[j['game_id']]
-                    p=dict(p,checkpoint_source_provenance=dict(files=inputs.copy(),model_start_utc=doc['generated_utc'],model_code_sha=os.getenv('GITHUB_SHA'),input_timestamps_are_retrieval_not_publication=True))
+                    p=dict(p,checkpoint_scope=metadata(j,members,membership_meta,counts,scope_cut),checkpoint_source_provenance=dict(files=inputs.copy(),model_start_utc=doc['generated_utc'],model_code_sha=os.getenv('GITHUB_SHA'),input_timestamps_are_retrieval_not_publication=True))
                     row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat()),now())
                     status=append_receipt(receipts,row);emit('RECEIPT',key=j['key'],status=status,odds_status=row['odds_status'])
                 except (KeyError,ValueError) as e:emit('REJECTED',key=j['key'],error=str(e))

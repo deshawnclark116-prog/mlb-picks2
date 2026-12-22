@@ -1,7 +1,7 @@
 name: CBB event-time checkpoints
 on:
   push:
-    branches: ['fix/cbb-event-checkpoint-worker-20261222','main']
+    branches: ['fix/cbb-event-checkpoint-worker-20261222','fix/cbb-checkpoint-membership-metadata-20261222','main']
     paths: ['.github/workflows/cbb_event_checkpoints.yml']
   schedule:
     - cron: '7 * * * *'
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy pandas scipy scikit-learn pyarrow
-      - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture
+      - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture test_cbb_checkpoint_scope
       - name: Validate provider event schema using actual current season feed
         run: |
           python - <<'PY'
@@ -35,6 +35,9 @@ jobs:
             print(f[['status_type_state','status_type_name']].value_counts().to_string())
             print('VALID_SCHEDULED_EVENTS',len(events))
             assert events, 'no valid scheduled event: investigate provider schema before live deployment'
+            from cbb_checkpoint_scope import retrieve_membership
+            members, metadata = retrieve_membership(p,2027)
+            print('MEMBERSHIP_SCHEMA_CHECK',len(members),metadata)
           PY
   dispatcher:
     if: github.ref == 'refs/heads/main'
