@@ -1,7 +1,7 @@
 name: CBB event-time checkpoints
 on:
   push:
-    branches: ['fix/cbb-event-checkpoint-worker-20261222','fix/cbb-checkpoint-membership-metadata-20261222','fix/cbb-frozen-shadow-capture-20261222','main']
+    branches: ['fix/cbb-event-checkpoint-worker-20261222','fix/cbb-checkpoint-membership-metadata-20261222','fix/cbb-frozen-shadow-capture-20261222','fix/cbb-pregame-market-receipts-20261222','main']
     paths: ['.github/workflows/cbb_event_checkpoints.yml']
   schedule:
     - cron: '7 * * * *'
@@ -44,7 +44,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy pandas scipy scikit-learn pyarrow
-      - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture test_cbb_checkpoint_scope
+      - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture test_cbb_checkpoint_scope test_cbb_pregame_odds
       - name: Validate pinned shadow receipt contract
         run: cd cbb-research && python test_cbb_frozen_shadow.py
       - name: Validate provider event schema using actual current season feed
@@ -119,4 +119,7 @@ jobs:
           git -C checkpoint-state config user.name 'github-actions[bot]'
           git -C checkpoint-state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Run event-driven shadow checkpoints
+        env:
+          CBB_ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.THE_ODDS_API_KEY }}
         run: python cbb_tipoff_worker.py --state checkpoint-state --data /tmp/cbb-live-checkpoints --duration-min 62 --shadow-script cbb-research/cbb_frozen_shadow.py --shadow-research-sha 1bf5697fcaa3e11a371f8384312fce9a8bfc4e41
+
