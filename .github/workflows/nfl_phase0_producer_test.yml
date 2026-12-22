@@ -1,0 +1,24 @@
+name: NFL Phase0 producer receipt tests
+on:
+  push:
+    branches: ['fix/nfl-phase0-producer-receipts-20261222']
+  pull_request:
+    paths:
+      - 'nfl_phase0_producer_store.py'
+      - 'nfl_phase1e_live.py'
+      - 'research/nfl_v3_phase0/nfl_phase0_source_capture.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=. python tests/test_nfl_phase0_producer_store.py
+      - run: python -m py_compile nfl_phase1e_live.py nfl_phase0_producer_store.py research/nfl_v3_phase0/nfl_phase0_source_capture.py
