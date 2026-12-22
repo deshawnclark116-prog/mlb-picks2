@@ -217,7 +217,8 @@ class LiveRunner(RN.Runner):
         if getattr(self, "checkpoint_snapshot", None):
             self.checkpoint_snapshot() # persist exact sources BEFORE expensive generation
         v2 = self.log_v2(rec, season, week, hz, kick, game_ids, run_id)
-        fstore = GuardedStore(ST.Store(self.root, "forecasts"), {g: kick for g in game_ids})
+        from nfl_phase0_producer_store import ProducerStore
+        fstore = GuardedStore(ProducerStore(self.root, {g: kick for g in game_ids}), {g: kick for g in game_ids})
         bstore = ST.Store(self.root, "baselines")
         logs = self.run_context(hz, [(kick, rec, sorted(game_ids))], season, week, run_id, fstore, bstore, only_games=set(game_ids))
         import nfl_phase1e_ops as OPS
