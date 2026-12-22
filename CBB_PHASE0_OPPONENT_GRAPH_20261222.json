@@ -1,0 +1,779 @@
+{
+  "status": "EXPLORATORY_RECONSTRUCTED_NOT_PROSPECTIVE",
+  "training": {
+    "G_raw": {
+      "alpha": 0.5,
+      "validation": [
+        {
+          "alpha": 0.5,
+          "n": 6285,
+          "mse": 166.70196454373016,
+          "mae": 9.972735578712376,
+          "residual_sd": 12.856061603681463,
+          "mean_residual": 1.2041353132344346
+        },
+        {
+          "alpha": 1,
+          "n": 6285,
+          "mse": 166.76006938716293,
+          "mae": 9.943754253268278,
+          "residual_sd": 12.82608874652997,
+          "mean_residual": 1.5092023200631348
+        },
+        {
+          "alpha": 2,
+          "n": 6285,
+          "mse": 172.5648378618047,
+          "mae": 10.02945347934327,
+          "residual_sd": 12.986407361159014,
+          "mean_residual": 1.9861759564555275
+        },
+        {
+          "alpha": 4,
+          "n": 6285,
+          "mse": 187.2110844871702,
+          "mae": 10.319681087374834,
+          "residual_sd": 13.42837854377524,
+          "mean_residual": 2.6302898927892615
+        },
+        {
+          "alpha": 8,
+          "n": 6285,
+          "mse": 210.9658257892319,
+          "mae": 10.799232937385058,
+          "residual_sd": 14.13336993755905,
+          "mean_residual": 3.35342546650927
+        }
+      ],
+      "holdout": {
+        "n": 6299,
+        "mse": 169.57627463646924,
+        "mae": 10.186784187649158,
+        "residual_sd": 12.991921593528692,
+        "mean_residual": 0.9016896723293304
+      },
+      "sd": 12.991921593528692
+    },
+    "G_eff": {
+      "alpha": 0.5,
+      "validation": [
+        {
+          "alpha": 0.5,
+          "n": 6285,
+          "mse": 168.60727983399107,
+          "mae": 10.006983602563297,
+          "residual_sd": 12.915225351429397,
+          "mean_residual": 1.3530609076785893
+        },
+        {
+          "alpha": 1,
+          "n": 6285,
+          "mse": 169.37027427420634,
+          "mae": 9.99109241788881,
+          "residual_sd": 12.911313029611746,
+          "mean_residual": 1.6415827463269579
+        },
+        {
+          "alpha": 2,
+          "n": 6285,
+          "mse": 175.81659377932593,
+          "mae": 10.088258249870583,
+          "residual_sd": 13.094297281407126,
+          "mean_residual": 2.09362207947855
+        },
+        {
+          "alpha": 4,
+          "n": 6285,
+          "mse": 190.71528267457873,
+          "mae": 10.378573329508727,
+          "residual_sd": 13.543275898295104,
+          "mean_residual": 2.7063156577463405
+        },
+        {
+          "alpha": 8,
+          "n": 6285,
+          "mse": 214.08885388850422,
+          "mae": 10.84052088254433,
+          "residual_sd": 14.232871596278317,
+          "mean_residual": 3.398006983171829
+        }
+      ],
+      "holdout": {
+        "n": 6299,
+        "mse": 171.59431987258748,
+        "mae": 10.203917907448993,
+        "residual_sd": 13.054727343149544,
+        "mean_residual": 1.0933754589938893
+      },
+      "sd": 13.054727343149544
+    }
+  },
+  "metrics": {
+    "all": {
+      "A": {
+        "n": 874,
+        "wins": 668,
+        "accuracy": 0.7643020594965675,
+        "brier": 0.14713350886727689,
+        "logloss": 0.43861137493456875,
+        "margin_mae": 11.44828375286041,
+        "slope": 1.0390970464997313,
+        "intercept": -0.1818005399847784,
+        "market_n": 679,
+        "disagree_n": 119,
+        "disagree_model_wins": 46,
+        "disagree_market_wins": 73,
+        "min_margin": -13.5,
+        "max_margin": 58.7,
+        "margin_mse": 207.08219679633868
+      },
+      "G_raw": {
+        "n": 874,
+        "wins": 689,
+        "accuracy": 0.7883295194508009,
+        "brier": 0.13841046673473723,
+        "logloss": 0.41156322300168574,
+        "margin_mae": 10.636162212693336,
+        "slope": 1.0203136041201522,
+        "intercept": 0.9664658304552586,
+        "market_n": 679,
+        "disagree_n": 70,
+        "disagree_model_wins": 32,
+        "disagree_market_wins": 38,
+        "min_margin": -24.78940580395085,
+        "max_margin": 79.18796746288173,
+        "margin_mse": 183.59551634796748
+      },
+      "G_eff": {
+        "n": 874,
+        "wins": 687,
+        "accuracy": 0.7860411899313501,
+        "brier": 0.13908417121089595,
+        "logloss": 0.41437382180020854,
+        "margin_mae": 10.732609027323367,
+        "slope": 1.0451126290545008,
+        "intercept": 0.9609507531072254,
+        "market_n": 679,
+        "disagree_n": 66,
+        "disagree_model_wins": 29,
+        "disagree_market_wins": 37,
+        "min_margin": -24.8618145935854,
+        "max_margin": 73.61980226266634,
+        "margin_mse": 188.99613433070456
+      },
+      "paired": {
+        "G_raw-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.02331028521338878,
+            0.004131886585589471
+          ],
+          "accuracy_delta": [
+            0.002248663453492155,
+            0.04810519321977351
+          ]
+        },
+        "G_eff-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.022504942571561493,
+            0.0047646114424716906
+          ],
+          "accuracy_delta": [
+            0,
+            0.04579535129114515
+          ]
+        }
+      }
+    },
+    "competitive": {
+      "A": {
+        "n": 250,
+        "wins": 134,
+        "accuracy": 0.536,
+        "brier": 0.25428320256000003,
+        "logloss": 0.7022082325261588,
+        "margin_mae": 10.576799999999999,
+        "slope": 0.4055344430246315,
+        "intercept": 0.596812786063187,
+        "market_n": 250,
+        "disagree_n": 83,
+        "disagree_model_wins": 27,
+        "disagree_market_wins": 56,
+        "min_margin": -6.8,
+        "max_margin": 6.8,
+        "margin_mse": 174.33871999999997
+      },
+      "G_raw": {
+        "n": 250,
+        "wins": 152,
+        "accuracy": 0.608,
+        "brier": 0.23048925705988854,
+        "logloss": 0.6522388655700602,
+        "margin_mae": 9.617445047750456,
+        "slope": 0.7617524388085964,
+        "intercept": 0.7559685720480729,
+        "market_n": 250,
+        "disagree_n": 49,
+        "disagree_model_wins": 19,
+        "disagree_market_wins": 30,
+        "min_margin": -15.445761256846293,
+        "max_margin": 25.618903225547932,
+        "margin_mse": 142.46840216897655
+      },
+      "G_eff": {
+        "n": 250,
+        "wins": 150,
+        "accuracy": 0.6,
+        "brier": 0.2311034642352698,
+        "logloss": 0.653562227516626,
+        "margin_mae": 9.624162659124726,
+        "slope": 0.7651334636529022,
+        "intercept": 0.7591081048033709,
+        "market_n": 250,
+        "disagree_n": 49,
+        "disagree_model_wins": 18,
+        "disagree_market_wins": 31,
+        "min_margin": -14.94259012984481,
+        "max_margin": 23.075819884327853,
+        "margin_mse": 143.3117132874301
+      },
+      "paired": {
+        "G_raw-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.05287476718616007,
+            -0.0033611453710975197
+          ],
+          "accuracy_delta": [
+            0.016459218781623156,
+            0.14359042553191487
+          ]
+        },
+        "G_eff-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.05279958221669664,
+            -0.0019162218250743587
+          ],
+          "accuracy_delta": [
+            0.011536259541984735,
+            0.13636363636363635
+          ]
+        }
+      }
+    },
+    "market_balanced": {
+      "A": {
+        "n": 216,
+        "wins": 105,
+        "accuracy": 0.4861111111111111,
+        "brier": 0.27438595828703705,
+        "logloss": 0.7598257293855568,
+        "margin_mae": 10.177314814814816,
+        "slope": 0.19263849222977403,
+        "intercept": -0.9989139933505575,
+        "market_n": 216,
+        "disagree_n": 74,
+        "disagree_model_wins": 29,
+        "disagree_market_wins": 45,
+        "min_margin": -8,
+        "max_margin": 32.3,
+        "margin_mse": 160.93208333333334
+      },
+      "G_raw": {
+        "n": 216,
+        "wins": 115,
+        "accuracy": 0.5324074074074074,
+        "brier": 0.25982124575402504,
+        "logloss": 0.7177233469083959,
+        "margin_mae": 9.560040254406166,
+        "slope": 0.18435360665713754,
+        "intercept": -0.26349937163774706,
+        "market_n": 216,
+        "disagree_n": 56,
+        "disagree_model_wins": 25,
+        "disagree_market_wins": 31,
+        "min_margin": -14.729892399391375,
+        "max_margin": 14.990729993121622,
+        "margin_mse": 141.0592204453676
+      },
+      "G_eff": {
+        "n": 216,
+        "wins": 114,
+        "accuracy": 0.5277777777777778,
+        "brier": 0.2604413003622148,
+        "logloss": 0.7182969636582102,
+        "margin_mae": 9.565722762421665,
+        "slope": 0.19370912632731097,
+        "intercept": -0.2795156102834567,
+        "market_n": 216,
+        "disagree_n": 55,
+        "disagree_model_wins": 24,
+        "disagree_market_wins": 31,
+        "min_margin": -14.532144873933099,
+        "max_margin": 14.08880636106009,
+        "margin_mse": 140.58591153377233
+      },
+      "paired": {
+        "G_raw-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.044556979024308115,
+            0.007582845319797007
+          ],
+          "accuracy_delta": [
+            -0.003546732522796352,
+            0.10588430074016358
+          ]
+        },
+        "G_eff-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.04293742460282264,
+            0.0072135312815894
+          ],
+          "accuracy_delta": [
+            -0.009970133225947178,
+            0.10303030303030303
+          ]
+        }
+      }
+    },
+    "remainder": {
+      "A": {
+        "n": 624,
+        "wins": 534,
+        "accuracy": 0.8557692307692307,
+        "brier": 0.10420494568910255,
+        "logloss": 0.33300365955332284,
+        "margin_mae": 11.797435897435898,
+        "slope": 1.0366429359430862,
+        "intercept": 0.08035077885137885,
+        "market_n": 429,
+        "disagree_n": 36,
+        "disagree_model_wins": 19,
+        "disagree_market_wins": 17,
+        "min_margin": -13.5,
+        "max_margin": 58.7,
+        "margin_mse": 220.20057692307694
+      },
+      "G_raw": {
+        "n": 624,
+        "wins": 537,
+        "accuracy": 0.8605769230769231,
+        "brier": 0.10151992573908367,
+        "logloss": 0.3151386867162793,
+        "margin_mae": 11.044302102494171,
+        "slope": 1.031612465753651,
+        "intercept": 0.9388777752544717,
+        "market_n": 429,
+        "disagree_n": 21,
+        "disagree_model_wins": 13,
+        "disagree_market_wins": 8,
+        "min_margin": -24.78940580395085,
+        "max_margin": 79.18796746288173,
+        "margin_mse": 200.07272555429395
+      },
+      "G_eff": {
+        "n": 624,
+        "wins": 537,
+        "accuracy": 0.8605769230769231,
+        "brier": 0.10221746727484873,
+        "logloss": 0.3185451336125412,
+        "margin_mae": 11.17669811714654,
+        "slope": 1.0583158858212423,
+        "intercept": 0.9078078297332747,
+        "market_n": 429,
+        "disagree_n": 17,
+        "disagree_model_wins": 11,
+        "disagree_market_wins": 6,
+        "min_margin": -24.8618145935854,
+        "max_margin": 73.61980226266634,
+        "margin_mse": 207.29918763329843
+      },
+      "paired": {
+        "G_raw-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.015055619948891086,
+            0.010177279591820472
+          ],
+          "accuracy_delta": [
+            -0.013824884792626729,
+            0.02431201779784992
+          ]
+        },
+        "G_eff-A": {
+          "clusters": 19,
+          "brier_delta": [
+            -0.014064423693628068,
+            0.01060047054391425
+          ],
+          "accuracy_delta": [
+            -0.015723447106211576,
+            0.025105918265308787
+          ]
+        }
+      }
+    }
+  },
+  "deciles": {
+    "A": [
+      {
+        "n": 88,
+        "projected": -4.651136363636363,
+        "actual": -2.4545454545454546,
+        "min": -13.5,
+        "max": -1.3,
+        "residual": 2.1965909090909093,
+        "residual_sd": 13.873545891401951,
+        "home_win_rate": 0.4659090909090909,
+        "mean_home_probability": 0.36558181818181823
+      },
+      {
+        "n": 88,
+        "projected": 0.7477272727272726,
+        "actual": -0.9772727272727273,
+        "min": -1.2,
+        "max": 2.3,
+        "residual": -1.725,
+        "residual_sd": 11.809924231121368,
+        "home_win_rate": 0.45454545454545453,
+        "mean_home_probability": 0.5225568181818182
+      },
+      {
+        "n": 88,
+        "projected": 3.728409090909091,
+        "actual": 1.4090909090909092,
+        "min": 2.4,
+        "max": 5.1,
+        "residual": -2.319318181818182,
+        "residual_sd": 12.47921359475723,
+        "home_win_rate": 0.48863636363636365,
+        "mean_home_probability": 0.6114920454545454
+      },
+      {
+        "n": 88,
+        "projected": 6.1886363636363635,
+        "actual": 5.454545454545454,
+        "min": 5.1,
+        "max": 7.4,
+        "residual": -0.7340909090909093,
+        "residual_sd": 14.363794574079412,
+        "home_win_rate": 0.6363636363636364,
+        "mean_home_probability": 0.681878409090909
+      },
+      {
+        "n": 87,
+        "projected": 8.726436781609195,
+        "actual": 9.873563218390805,
+        "min": 7.4,
+        "max": 10,
+        "residual": 1.147126436781609,
+        "residual_sd": 13.73204399731857,
+        "home_win_rate": 0.7816091954022989,
+        "mean_home_probability": 0.7477724137931034
+      },
+      {
+        "n": 87,
+        "projected": 11.780459770114941,
+        "actual": 12.011494252873563,
+        "min": 10,
+        "max": 13.5,
+        "residual": 0.2310344827586208,
+        "residual_sd": 14.08513409257341,
+        "home_win_rate": 0.8505747126436781,
+        "mean_home_probability": 0.816048275862069
+      },
+      {
+        "n": 87,
+        "projected": 15.378160919540232,
+        "actual": 13.528735632183908,
+        "min": 13.5,
+        "max": 17.6,
+        "residual": -1.8494252873563222,
+        "residual_sd": 10.516309300024021,
+        "home_win_rate": 0.9195402298850575,
+        "mean_home_probability": 0.8800471264367815
+      },
+      {
+        "n": 87,
+        "projected": 20.582758620689653,
+        "actual": 24.24137931034483,
+        "min": 17.6,
+        "max": 25,
+        "residual": 3.6586206896551725,
+        "residual_sd": 16.367186058413637,
+        "home_win_rate": 0.9080459770114943,
+        "mean_home_probability": 0.9403885057471264
+      },
+      {
+        "n": 87,
+        "projected": 33.05172413793103,
+        "actual": 36.666666666666664,
+        "min": 25.5,
+        "max": 38.5,
+        "residual": 3.6149425287356323,
+        "residual_sd": 16.90257671794336,
+        "home_win_rate": 0.9885057471264368,
+        "mean_home_probability": 0.9923609195402298
+      },
+      {
+        "n": 87,
+        "projected": 45.777011494252875,
+        "actual": 45.28735632183908,
+        "min": 38.8,
+        "max": 58.7,
+        "residual": -0.4896551724137933,
+        "residual_sd": 17.476928542368654,
+        "home_win_rate": 1,
+        "mean_home_probability": 0.9995494252873564
+      }
+    ],
+    "G_raw": [
+      {
+        "n": 88,
+        "projected": -9.328178065006268,
+        "actual": -5.534090909090909,
+        "min": -24.78940580395085,
+        "max": -5.163329150625978,
+        "residual": 3.794087155915359,
+        "residual_sd": 12.139764839615085,
+        "home_win_rate": 0.3181818181818182,
+        "mean_home_probability": 0.24645368322864672
+      },
+      {
+        "n": 88,
+        "projected": -2.82599093634756,
+        "actual": -1.7954545454545454,
+        "min": -5.1447406564999465,
+        "max": -0.2725907092564466,
+        "residual": 1.030536390893014,
+        "residual_sd": 12.625345186041626,
+        "home_win_rate": 0.4659090909090909,
+        "mean_home_probability": 0.4143224415919409
+      },
+      {
+        "n": 88,
+        "projected": 1.7645883922948942,
+        "actual": 1.7727272727272727,
+        "min": -0.10466438852624904,
+        "max": 3.588558079523847,
+        "residual": 0.008138880432378799,
+        "residual_sd": 11.428586478164837,
+        "home_win_rate": 0.5909090909090909,
+        "mean_home_probability": 0.553822307202048
+      },
+      {
+        "n": 88,
+        "projected": 5.255852049503128,
+        "actual": 4.965909090909091,
+        "min": 3.5972133248524703,
+        "max": 6.846227171703946,
+        "residual": -0.28994295859403657,
+        "residual_sd": 11.099289203069757,
+        "home_win_rate": 0.6704545454545454,
+        "mean_home_probability": 0.6566827613929813
+      },
+      {
+        "n": 87,
+        "projected": 8.64456136569968,
+        "actual": 7.758620689655173,
+        "min": 6.84767954855473,
+        "max": 10.872340847831538,
+        "residual": -0.885940676044508,
+        "residual_sd": 12.848935343084946,
+        "home_win_rate": 0.7241379310344828,
+        "mean_home_probability": 0.7460895003773329
+      },
+      {
+        "n": 87,
+        "projected": 12.841974572639339,
+        "actual": 11.655172413793103,
+        "min": 10.927121039348624,
+        "max": 14.912617120939336,
+        "residual": -1.1868021588462367,
+        "residual_sd": 12.585982423524262,
+        "home_win_rate": 0.8160919540229885,
+        "mean_home_probability": 0.8375389009001306
+      },
+      {
+        "n": 87,
+        "projected": 17.2919882262678,
+        "actual": 17.666666666666668,
+        "min": 14.973371665079114,
+        "max": 20.171599777349478,
+        "residual": 0.37467844039887127,
+        "residual_sd": 13.71088966184407,
+        "home_win_rate": 0.9195402298850575,
+        "mean_home_probability": 0.9069726224083419
+      },
+      {
+        "n": 87,
+        "projected": 23.334964236735516,
+        "actual": 27.080459770114942,
+        "min": 20.199413515747175,
+        "max": 26.464488294143234,
+        "residual": 3.7454955333794233,
+        "residual_sd": 15.06506413782426,
+        "home_win_rate": 0.9885057471264368,
+        "mean_home_probability": 0.9623385180719162
+      },
+      {
+        "n": 87,
+        "projected": 30.521449771037766,
+        "actual": 34.40229885057471,
+        "min": 26.475744174429057,
+        "max": 35.433923124445606,
+        "residual": 3.8808490795369552,
+        "residual_sd": 14.070602492116253,
+        "home_win_rate": 1,
+        "mean_home_probability": 0.9894728342028429
+      },
+      {
+        "n": 87,
+        "projected": 45.23403252751315,
+        "actual": 47.11494252873563,
+        "min": 35.52111551972574,
+        "max": 79.18796746288173,
+        "residual": 1.8809100012224829,
+        "residual_sd": 17.636475890361805,
+        "home_win_rate": 1,
+        "mean_home_probability": 0.9992437848085052
+      }
+    ],
+    "G_eff": [
+      {
+        "n": 88,
+        "projected": -9.32418621257833,
+        "actual": -5.636363636363637,
+        "min": -24.8618145935854,
+        "max": -5.729114094438675,
+        "residual": 3.6878225762146926,
+        "residual_sd": 12.255297881743825,
+        "home_win_rate": 0.3181818181818182,
+        "mean_home_probability": 0.24662141482113095
+      },
+      {
+        "n": 88,
+        "projected": -2.7447131776689577,
+        "actual": -1.5909090909090908,
+        "min": -5.638550527648947,
+        "max": -0.27289774118785814,
+        "residual": 1.1538040867598671,
+        "residual_sd": 12.488828938839402,
+        "home_win_rate": 0.4772727272727273,
+        "mean_home_probability": 0.4172049815439392
+      },
+      {
+        "n": 88,
+        "projected": 1.7876358360643807,
+        "actual": 2,
+        "min": -0.20051746217585292,
+        "max": 3.4370471922077295,
+        "residual": 0.21236416393561933,
+        "residual_sd": 10.777616568666856,
+        "home_win_rate": 0.6022727272727273,
+        "mean_home_probability": 0.5542867152155282
+      },
+      {
+        "n": 88,
+        "projected": 5.287104602692457,
+        "actual": 4.363636363636363,
+        "min": 3.501421996259399,
+        "max": 6.586510853705037,
+        "residual": -0.9234682390560937,
+        "residual_sd": 12.0769990711182,
+        "home_win_rate": 0.6363636363636364,
+        "mean_home_probability": 0.6568703985104233
+      },
+      {
+        "n": 87,
+        "projected": 8.630029737276708,
+        "actual": 8.597701149425287,
+        "min": 6.712352794429317,
+        "max": 10.838951510605664,
+        "residual": -0.032328587851421134,
+        "residual_sd": 12.268147356080268,
+        "home_win_rate": 0.7701149425287356,
+        "mean_home_probability": 0.7447685361762066
+      },
+      {
+        "n": 87,
+        "projected": 12.723772947395384,
+        "actual": 11.39080459770115,
+        "min": 10.849259058087927,
+        "max": 14.704413525606755,
+        "residual": -1.3329683496942322,
+        "residual_sd": 13.23411879874394,
+        "home_win_rate": 0.7931034482758621,
+        "mean_home_probability": 0.8341814548679392
+      },
+      {
+        "n": 87,
+        "projected": 17.149194837753143,
+        "actual": 16.689655172413794,
+        "min": 14.766293519291688,
+        "max": 19.903181841415456,
+        "residual": -0.45953966533934637,
+        "residual_sd": 13.235563252748898,
+        "home_win_rate": 0.9080459770114943,
+        "mean_home_probability": 0.9040934646604322
+      },
+      {
+        "n": 87,
+        "projected": 22.791204900545747,
+        "actual": 28.32183908045977,
+        "min": 19.904764869319685,
+        "max": 25.973472218220863,
+        "residual": 5.530634179914021,
+        "residual_sd": 15.386161094088738,
+        "home_win_rate": 0.9885057471264368,
+        "mean_home_probability": 0.958328918871161
+      },
+      {
+        "n": 87,
+        "projected": 29.75380246916823,
+        "actual": 34.252873563218394,
+        "min": 25.975207294731835,
+        "max": 34.367238462638376,
+        "residual": 4.4990710940501595,
+        "residual_sd": 15.106416133208668,
+        "home_win_rate": 1,
+        "mean_home_probability": 0.9874826827062597
+      },
+      {
+        "n": 87,
+        "projected": 43.58458785639658,
+        "actual": 46.701149425287355,
+        "min": 34.36907299159878,
+        "max": 73.61980226266634,
+        "residual": 3.116561568890785,
+        "residual_sd": 17.341400855863576,
+        "home_win_rate": 1,
+        "mean_home_probability": 0.9989157661391035
+      }
+    ]
+  },
+  "source_changes": {
+    "mbb_schedule_2027.parquet": {
+      "previous": "703b571ae8f4bd55697f4bf89fd4f2b0df525872b5aecc10c1d8bd9c3990b9ed",
+      "current": "5eb40e5b85b28184098fda4d2a9f0f16b040bb12a2af8ddd465dc38f73d80f99"
+    },
+    "player_box_2027.parquet": {
+      "previous": "d69d09dde5c3a3c1cef786b1066e06ce3df25ece533bca04ab74c6d0da032a67",
+      "current": "0c097972be2e0422690d4286b8114377c8ebdee6466e6ebf438ef08f33766956"
+    },
+    "team_box_2027.parquet": {
+      "previous": "d373cb75f8c01caeeb3cdd11790a41f56026816c8f4ac775b16a2043c6a35a50",
+      "current": "58cf7e84a5c03e51dce15f3cbfbb9d71b027e5ddfaf1f612012f23685ec6fbcc"
+    }
+  },
+  "limitations": [
+    "Same 874 IDs; prior seasons verified by hash, 2027 mutable reconstruction. No fresh validation sample.",
+    "No market inputs; 2025 point margin MSE selects one L2 pseudo-observation penalty for each graph; 2026 pregame residual SD sets fixed probit. No 2027 labels used for fitting.",
+    "Fixed 3 point HCA, same 75% offseason graph prior for both; raw scores versus possession-normalized scores times projected tempo. Both use all available eligible boxscore games, not independently verified D-I-only membership; no garbage-time discount or roster data.",
+    "Pace estimated from shared boxscore possessions with prior; overtime not separately adjusted. Results only justify more testing, not deployment."
+  ]
+}
