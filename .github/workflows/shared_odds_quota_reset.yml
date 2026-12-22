@@ -1,0 +1,30 @@
+name: Shared odds quota reset (zero credit)
+on:
+  schedule:
+    - cron: '7 0 1 * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify UTC month rollover with free sports endpoint only
+        env:
+          ODDS_BROKER_TOKEN: ${{ github.token }}
+          PROVIDER_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from shared_odds_broker import Broker,Blocked
+          try:
+              print(json.dumps(Broker(os.environ.get("PROVIDER_KEY")).reset_probe(),sort_keys=True))
+          except Blocked as e:
+              print("RESET_HOLD",str(e))
+              raise SystemExit(1)
+          PY
