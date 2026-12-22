@@ -121,5 +121,6 @@ jobs:
       - name: Run event-driven shadow checkpoints
         env:
           CBB_ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.THE_ODDS_API_KEY }}
+          ODDS_BROKER_TOKEN: ${{ github.token }}
         run: python cbb_tipoff_worker.py --state checkpoint-state --data /tmp/cbb-live-checkpoints --duration-min 62 --shadow-script cbb-research/cbb_frozen_shadow.py --shadow-research-sha 1bf5697fcaa3e11a371f8384312fce9a8bfc4e41
 
