@@ -1,5 +1,5 @@
 """Best-effort live shadow dispatcher. Bootstrap is scheduled, individual job
-execution is event-time driven. No serving outputs or API quota consumption.
+execution is event-time driven. Optional capped pregame market metadata only.
 """
 import argparse,hashlib,json,os,subprocess,tempfile,time,sys
 from datetime import datetime,timedelta,timezone
@@ -8,6 +8,7 @@ import pandas as pd
 from cbb_tipoff_capture import schedule_jobs,certify,append_receipt,utc,ACCEPT_MINUTES
 from cbb_game_engine_v0 import boolean
 from cbb_checkpoint_scope import retrieve_membership,count_di_games,metadata
+from cbb_pregame_odds import fetch_batch,quote_for
 UTC=timezone.utc
 SOURCES={'mbb_schedule':'espn_mens_college_basketball_schedules','team_box':'espn_mens_college_basketball_team_boxscores','player_box':'espn_mens_college_basketball_player_boxscores'}
 def now():return datetime.now(UTC)
@@ -72,6 +73,8 @@ def run(args):
             retrieved=min(utc(inputs[f'{s}_2027.parquet']['retrieved_utc']) for s in SOURCES)
             jobs=pending(ev,now(),receipts,attempted);due=[j for j in jobs if j['status']=='due' and utc(j['start_utc'])<=retrieved]
             if not due:continue
+            odds_due=[j for j in due if members is not None and j['home_team_id'] in members and j['away_team_id'] in members]
+            odds_batch=fetch_batch(state,odds_due,emit)
             cmd=['python','cbb_game_engine_v0.py','--days','2','--out',str(folder/'forecast.json')]
             for y in range(2023,2028):
                 for src,flag in [('mbb_schedule','--schedule'),('team_box','--team-box'),('player_box','--player-box')]:cmd.extend([flag,str(folder/f'{src}_{y}.parquet')])
@@ -90,7 +93,8 @@ def run(args):
                 try:
                     p=preds[j['game_id']]
                     p=dict(p,checkpoint_scope=metadata(j,members,membership_meta,counts,scope_cut),checkpoint_source_provenance=dict(files=inputs.copy(),model_start_utc=doc['generated_utc'],model_code_sha=os.getenv('GITHUB_SHA'),input_timestamps_are_retrieval_not_publication=True))
-                    row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat()),now())
+                    quote=quote_for(j,p,*odds_batch) if odds_batch and p['checkpoint_scope'].get('di_graph_training_edge_eligible') is True else None
+                    row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat(),quote=quote),now())
                     status=append_receipt(receipts,row);emit('RECEIPT',key=j['key'],status=status,odds_status=row['odds_status'])
                     if status=='created' and p['checkpoint_scope'].get('di_graph_training_edge_eligible') is True:
                         shadow_parents.append(str(receipts/(j['key']+'.json')))
@@ -112,3 +116,4 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--state',required=True);p.add_argument('--data',required=True);p.add_argument('--duration-min',type=int,default=62);p.add_argument('--no-push',action='store_true');p.add_argument('--shadow-script');p.add_argument('--shadow-research-sha');a=p.parse_args()
     if bool(a.shadow_script)!=bool(a.shadow_research_sha):p.error('both frozen shadow arguments required')
     run(a)
+
