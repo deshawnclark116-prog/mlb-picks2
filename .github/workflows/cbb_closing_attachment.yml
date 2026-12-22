@@ -1,0 +1,55 @@
+name: CBB Closing Benchmark Attachments
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/cbb-market-attachment-20261222
+      - main
+    paths:
+      - cbb_closing_attachment.py
+      - test_cbb_closing_attachment.py
+      - .github/workflows/cbb_closing_attachment.yml
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: cbb-closing-market-attachments
+  cancel-in-progress: false
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: cbb-checkpoint-state
+          path: checkpoint-state
+      - uses: actions/checkout@v4
+        with:
+          ref: cbb-market-state
+          path: market-state
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest test_cbb_closing_attachment
+      - name: Collect explicit final closing prices
+        run: |
+          python cbb_closing_attachment.py --checkpoints checkpoint-state/cbb_checkpoints --out market-state/cbb_market/closing --report /tmp/closing-coverage.json
+      - name: Persist immutable benchmark attachments
+        run: |
+          cd market-state
+          git config user.name 'CBB market research worker'
+          git config user.email 'cbb-market-worker@users.noreply.github.com'
+          if [ -d cbb_market/closing ]; then
+            git add cbb_market/closing
+            if ! git diff --cached --quiet; then
+              git commit -m 'Append verified explicit closing market benchmarks'
+              git push origin HEAD:cbb-market-state
+            fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-closing-coverage
+          path: /tmp/closing-coverage.json
