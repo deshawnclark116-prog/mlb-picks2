@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
-      THE_ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      THE_ODDS_API_KEY: '' # unallocated consumer; shared quota reserved for NFL/CBB
     steps:
       - uses: actions/checkout@v4
 
