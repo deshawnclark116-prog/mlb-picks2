@@ -126,15 +126,29 @@ def fetch_group(key,parents,out):
         return key,status
     except Exception as e:return key,'rejected_'+type(e).__name__+':'+str(e)[:100]
 def report(groups,root,shadowdir):
-    counts=Counter();event_coverage=Counter();rows=defaultdict(list);clv=defaultdict(list)
+    counts=Counter();event_coverage=Counter();quote_coverage=Counter();rows=defaultdict(list);clv=defaultdict(list)
     for key,parents in groups.items():
         path=root/(key+'.json');result_path=root.parent/'finals'/(key+'.json')
         q=read(path) if path.exists() else None
         result=q or (read(result_path) if result_path.exists() else None)
+        # All eligible parents, including unanswered future games: missing
+        # quote reasons are a coverage metric, not a result-dependent filter.
+        for r in parents:
+            tag=r['forecast'].get('checkpoint_scope') or {}
+            if tag.get('di_graph_training_edge_eligible') is True:
+                h=r['job']['horizon'];reason=r.get('odds_capture_reason','legacy_no_reason')
+                quote_coverage[f'T{h}:eligible_parents']+=1
+                quote_coverage[f'T{h}:reason:{reason}']+=1
+                if r.get('eligible_for_market_evaluation') is True:quote_coverage[f'T{h}:matched']+=1
         if result is None:continue
         scopes={(r['forecast'].get('checkpoint_scope') or {}).get('di_graph_training_edge_eligible') for r in parents}-{None}
         scope='D_I' if scopes=={True} else 'non_D_I' if scopes=={False} else 'unverified_or_conflicting'
         event_coverage[scope+'_finals']+=1
+        if scope=='unverified_or_conflicting':
+            tags=[r['forecast'].get('checkpoint_scope') for r in parents]
+            detail='legacy_no_membership_metadata' if not any(tags) else 'conflicting_membership' if scopes=={True,False} else 'current_membership_unresolved'
+            event_coverage[detail+'_finals']+=1
+            event_coverage[detail+('_with_close' if q else '_without_close')]+=1
         if q:event_coverage[scope+'_with_close']+=1
         else:event_coverage[scope+'_without_close']+=1
         for r in parents:
@@ -157,8 +171,9 @@ def report(groups,root,shadowdir):
             entry=r.get('quote') or {};pre=None
             if r.get('eligible_for_market_evaluation') is True and r.get('odds_status')=='matched_two_way' and entry.get('provider')=='The Odds API' and entry.get('bookmaker')=='draftkings':
                 try:
-                    ph,pa=implied(entry['home_ml_american']),implied(entry['away_ml_american'])
-                    if dt(entry['retrieved_utc'])<=dt(r['model_generated_utc']):pre=ph/(ph+pa)
+                    hp,ap=float(entry['home_ml_decimal']),float(entry['away_ml_decimal'])
+                    quote_read=dt(entry['retrieved_utc']);mq=dt(entry['market_last_update_utc'])
+                    if entry.get('odds_format')=='decimal' and hp>1 and ap>1 and math.isfinite(hp) and math.isfinite(ap) and mq<=quote_read<=dt(r['model_generated_utc']) and quote_read-mq<=timedelta(minutes=30):pre=(1/hp)/(1/hp+1/ap)
                 except (KeyError,ValueError,TypeError,ZeroDivisionError):pass
             for phase,market in [('closing',q['p_home_no_vig'] if q else None),('prediction_time',pre)]:
                 if market is None:continue
@@ -179,7 +194,7 @@ def report(groups,root,shadowdir):
             pp=[(r[k],y) for r,y in pairs];n=len(pp)
             m[k]=dict(n=n,wins=sum((p>=.5)==bool(y) for p,y in pp),brier=sum((p-y)**2 for p,y in pp)/n,logloss=-sum(math.log(max(1e-15,p if y else 1-p)) for p,y in pp)/n)
         metrics[f'T{h}:{phase}:{b}']=m
-    return dict(coverage=dict(counts),unique_final_game_closing_coverage=dict(event_coverage),paired_metrics=metrics,same_book_no_vig_closing_movement={f'T{h}:{k}':dict(n=len(v),mean_probability_points=100*sum(v)/len(v)) for (h,k),v in clv.items()})
+    return dict(coverage=dict(counts),unique_final_game_closing_coverage=dict(event_coverage),prediction_time_quote_coverage=dict(quote_coverage),paired_metrics=metrics,same_book_no_vig_closing_movement={f'T{h}:{k}':dict(n=len(v),mean_probability_points=100*sum(v)/len(v)) for (h,k),v in clv.items()})
 def main():
     p=argparse.ArgumentParser();p.add_argument('--checkpoints',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
     groups=defaultdict(list);invalid=0

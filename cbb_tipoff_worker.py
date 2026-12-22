@@ -74,7 +74,7 @@ def run(args):
             jobs=pending(ev,now(),receipts,attempted);due=[j for j in jobs if j['status']=='due' and utc(j['start_utc'])<=retrieved]
             if not due:continue
             odds_due=[j for j in due if members is not None and j['home_team_id'] in members and j['away_team_id'] in members]
-            odds_batch=fetch_batch(state,odds_due,emit)
+            odds_batch,odds_reason=fetch_batch(state,odds_due,emit)
             cmd=['python','cbb_game_engine_v0.py','--days','2','--out',str(folder/'forecast.json')]
             for y in range(2023,2028):
                 for src,flag in [('mbb_schedule','--schedule'),('team_box','--team-box'),('player_box','--player-box')]:cmd.extend([flag,str(folder/f'{src}_{y}.parquet')])
@@ -94,7 +94,8 @@ def run(args):
                     p=preds[j['game_id']]
                     p=dict(p,checkpoint_scope=metadata(j,members,membership_meta,counts,scope_cut),checkpoint_source_provenance=dict(files=inputs.copy(),model_start_utc=doc['generated_utc'],model_code_sha=os.getenv('GITHUB_SHA'),input_timestamps_are_retrieval_not_publication=True))
                     quote=quote_for(j,p,*odds_batch) if odds_batch and p['checkpoint_scope'].get('di_graph_training_edge_eligible') is True else None
-                    row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat(),quote=quote),now())
+                    reason=('scope_ineligible' if p['checkpoint_scope'].get('di_graph_training_edge_eligible') is not True else 'exact_fresh_market_match' if quote else 'no_exact_fresh_market_match' if odds_batch else odds_reason)
+                    row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat(),quote=quote,odds_capture_reason=reason),now())
                     status=append_receipt(receipts,row);emit('RECEIPT',key=j['key'],status=status,odds_status=row['odds_status'])
                     if status=='created' and p['checkpoint_scope'].get('di_graph_training_edge_eligible') is True:
                         shadow_parents.append(str(receipts/(j['key']+'.json')))

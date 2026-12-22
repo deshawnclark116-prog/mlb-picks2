@@ -31,4 +31,12 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):self.attach()
     def test_conflicting_quotes(self):
         o=copy.deepcopy(self.o['items'][0]);o['homeTeamOdds']['close']['moneyLine']=-130;self.o['items'].append(o);self.assertEqual(self.attach(),(None,'no_verified_explicit_close'))
+    def test_report_legacy_scope(self):
+        a,status=self.attach()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'closing';root.mkdir()
+            append(root/(event_key(self.j)+'.json'),a)
+            r=report({event_key(self.j):[self.r]},root,Path(tmp)/'shadow')
+            self.assertEqual(r['unique_final_game_closing_coverage']['legacy_no_membership_metadata_finals'],1)
+            self.assertEqual(r['unique_final_game_closing_coverage']['legacy_no_membership_metadata_with_close'],1)
 if __name__=='__main__':unittest.main()
