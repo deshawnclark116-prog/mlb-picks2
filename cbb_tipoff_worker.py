@@ -1,7 +1,7 @@
 """Best-effort live shadow dispatcher. Bootstrap is scheduled, individual job
 execution is event-time driven. No serving outputs or API quota consumption.
 """
-import argparse,hashlib,json,os,subprocess,tempfile,time
+import argparse,hashlib,json,os,subprocess,tempfile,time,sys
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 import pandas as pd
@@ -82,6 +82,7 @@ def run(args):
             try:counts,scope_cut=count_di_games(pd.read_parquet(folder/'mbb_schedule_2027.parquet'),pd.read_parquet(folder/'team_box_2027.parquet'),members,generated)
             except Exception as e:
                 counts,scope_cut=None,None;emit('SCOPE_COUNTS_UNAVAILABLE',error=type(e).__name__)
+            shadow_parents=[]
             for j in due:
                 attempted.add(j['key'])
                 capture_at=utc(j['cutoff_utc'])-timedelta(minutes=ACCEPT_MINUTES)
@@ -91,10 +92,23 @@ def run(args):
                     p=dict(p,checkpoint_scope=metadata(j,members,membership_meta,counts,scope_cut),checkpoint_source_provenance=dict(files=inputs.copy(),model_start_utc=doc['generated_utc'],model_code_sha=os.getenv('GITHUB_SHA'),input_timestamps_are_retrieval_not_publication=True))
                     row=certify(j,dict(forecast=p,model_generated_utc=generated.isoformat(),input_retrieved_utc=retrieved.isoformat()),now())
                     status=append_receipt(receipts,row);emit('RECEIPT',key=j['key'],status=status,odds_status=row['odds_status'])
+                    if status=='created' and p['checkpoint_scope'].get('di_graph_training_edge_eligible') is True:
+                        shadow_parents.append(str(receipts/(j['key']+'.json')))
                 except (KeyError,ValueError) as e:emit('REJECTED',key=j['key'],error=str(e))
+            # Original receipt is certified and pushed BEFORE optional research work.
             if not args.no_push:checkpoint(state)
+            if shadow_parents and getattr(args,'shadow_script',None):
+                try:
+                    cmd=[sys.executable,str(Path(args.shadow_script).resolve()),'--data',str(folder.resolve()),'--out',str(state/'cbb_checkpoints'/'shadow_receipts'),'--research-sha',args.shadow_research_sha,'--parents',*shadow_parents]
+                    subprocess.run(cmd,check=True,timeout=125)
+                except Exception as e:
+                    emit('SHADOW_CAPTURE_FAILED',error=str(e)[:400])
+                # Persist any valid separate shadow receipts, even if a later target failed.
+                if not args.no_push:checkpoint(state)
         except Exception as e:
             emit('DISPATCH_ERROR',error=str(e)[:400]);raise
     emit('WORKER_FINISHED',attempted=len(attempted))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--state',required=True);p.add_argument('--data',required=True);p.add_argument('--duration-min',type=int,default=62);p.add_argument('--no-push',action='store_true');run(p.parse_args())
+    p=argparse.ArgumentParser();p.add_argument('--state',required=True);p.add_argument('--data',required=True);p.add_argument('--duration-min',type=int,default=62);p.add_argument('--no-push',action='store_true');p.add_argument('--shadow-script');p.add_argument('--shadow-research-sha');a=p.parse_args()
+    if bool(a.shadow_script)!=bool(a.shadow_research_sha):p.error('both frozen shadow arguments required')
+    run(a)

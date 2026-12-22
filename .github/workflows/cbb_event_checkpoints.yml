@@ -1,7 +1,7 @@
 name: CBB event-time checkpoints
 on:
   push:
-    branches: ['fix/cbb-event-checkpoint-worker-20261222','fix/cbb-checkpoint-membership-metadata-20261222','main']
+    branches: ['fix/cbb-event-checkpoint-worker-20261222','fix/cbb-checkpoint-membership-metadata-20261222','fix/cbb-frozen-shadow-capture-20261222','main']
     paths: ['.github/workflows/cbb_event_checkpoints.yml']
   schedule:
     - cron: '7 * * * *'
@@ -16,11 +16,37 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '1bf5697fcaa3e11a371f8384312fce9a8bfc4e41'
+          path: cbb-research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            cbb_frozen_shadow.py
+            test_cbb_frozen_shadow.py
+            cbb_game_engine_v0.py
+            cbb_neutral_challenger.py
+            cbb_probability_stress.py
+            cbb_crossover_ab.py
+            cbb_crossover_cd.py
+            cbb_cell_c_isolation.py
+            cbb_component_margin_audit.py
+            cbb_opponent_graph_v0.py
+            cbb_graph_hygiene.py
+            cbb_graph_regularization.py
+            cbb_graph_frozen_prior.py
+            cbb_graph_recency_factorial.py
+            CBB_PHASE0_RECENCY_FACTORIAL_20261222.json
+            cbb_isolation_manifest.json
+            research/cbb_crossover
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install numpy pandas scipy scikit-learn pyarrow
       - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture test_cbb_checkpoint_scope
+      - name: Validate pinned shadow receipt contract
+        run: cd cbb-research && python test_cbb_frozen_shadow.py
       - name: Validate provider event schema using actual current season feed
         run: |
           python - <<'PY'
@@ -60,6 +86,30 @@ jobs:
         with:
           ref: cbb-checkpoint-state
           path: checkpoint-state
+      - uses: actions/checkout@v4
+        with:
+          ref: '1bf5697fcaa3e11a371f8384312fce9a8bfc4e41'
+          path: cbb-research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            cbb_frozen_shadow.py
+            test_cbb_frozen_shadow.py
+            cbb_game_engine_v0.py
+            cbb_neutral_challenger.py
+            cbb_probability_stress.py
+            cbb_crossover_ab.py
+            cbb_crossover_cd.py
+            cbb_cell_c_isolation.py
+            cbb_component_margin_audit.py
+            cbb_opponent_graph_v0.py
+            cbb_graph_hygiene.py
+            cbb_graph_regularization.py
+            cbb_graph_frozen_prior.py
+            cbb_graph_recency_factorial.py
+            CBB_PHASE0_RECENCY_FACTORIAL_20261222.json
+            cbb_isolation_manifest.json
+            research/cbb_crossover
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -69,4 +119,4 @@ jobs:
           git -C checkpoint-state config user.name 'github-actions[bot]'
           git -C checkpoint-state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Run event-driven shadow checkpoints
-        run: python cbb_tipoff_worker.py --state checkpoint-state --data /tmp/cbb-live-checkpoints --duration-min 62
+        run: python cbb_tipoff_worker.py --state checkpoint-state --data /tmp/cbb-live-checkpoints --duration-min 62 --shadow-script cbb-research/cbb_frozen_shadow.py --shadow-research-sha 1bf5697fcaa3e11a371f8384312fce9a8bfc4e41
