@@ -1,0 +1,69 @@
+name: CBB event-time checkpoints
+on:
+  push:
+    branches: ['fix/cbb-event-checkpoint-worker-20261222','main']
+    paths: ['.github/workflows/cbb_event_checkpoints.yml']
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn pyarrow
+      - run: python -m unittest test_cbb_tipoff_worker test_cbb_tipoff_capture
+      - name: Validate provider event schema using actual current season feed
+        run: |
+          python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          import pandas as pd
+          from cbb_tipoff_worker import fetch,event_rows
+          with tempfile.TemporaryDirectory() as d:
+            p=Path(d); print(fetch(p,'mbb_schedule',2027))
+            f=pd.read_parquet(p/'mbb_schedule_2027.parquet')
+            events=event_rows(f)
+            print(f[['status_type_state','status_type_name']].value_counts().to_string())
+            print('VALID_SCHEDULED_EVENTS',len(events))
+            assert events, 'no valid scheduled event: investigate provider schema before live deployment'
+          PY
+  dispatcher:
+    if: github.ref == 'refs/heads/main'
+    needs: contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    permissions:
+      contents: write
+    concurrency:
+      group: cbb-event-checkpoints-live
+      cancel-in-progress: false
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cbb-checkpoint-state
+          path: checkpoint-state
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn pyarrow
+      - name: Configure durable append-only checkpoint storage
+        run: |
+          git -C checkpoint-state config user.name 'github-actions[bot]'
+          git -C checkpoint-state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Run event-driven shadow checkpoints
+        run: python cbb_tipoff_worker.py --state checkpoint-state --data /tmp/cbb-live-checkpoints --duration-min 62
