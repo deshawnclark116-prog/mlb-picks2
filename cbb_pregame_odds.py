@@ -9,10 +9,11 @@ from urllib.parse import urlencode
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from cbb_tipoff_capture import utc,decimal_price_ok
+from shared_odds_broker import Broker,Blocked
 SPORT='basketball_ncaab'
 DAILY_LIMIT=4
-MONTHLY_LIMIT=100
-RESERVE=100
+MONTHLY_LIMIT=125
+RESERVE=195
 BOOK='draftkings'
 ET=ZoneInfo('America/New_York')
 def now():return datetime.now(timezone.utc)
@@ -59,7 +60,8 @@ def peak_t15(due):
 def permitted(root,t,due):
     month=t.astimezone(timezone.utc).date().isoformat()[:7]
     day=t.astimezone(ET).date()
-    entries=sorted(root.glob('*.json'))
+    try: entries=sorted(p for p in root.glob('*.json') if json.loads(p.read_text()).get('status')!='broker_skipped')
+    except (OSError,ValueError,TypeError,AttributeError):return False,'ledger_invalid'
     month_entries=[p for p in entries if p.name.startswith(month+'-')]
     if len(month_entries)>=MONTHLY_LIMIT:return False,'monthly_cap'
     try:
@@ -92,20 +94,16 @@ def fetch_batch(state,due,emit):
     rec=dict(attempt_utc=t.isoformat(),status='attempted',game_keys=sorted(j['key'] for j in due),remaining=None,used=None,cost=None,priority='evening_T15' if peak_t15(due) else 'T15' if any(j['horizon']==15 for j in due) else 'general',odds_format='decimal',bookmakers=[BOOK])
     with p.open('x') as f:json.dump(rec,f,sort_keys=True)
     try:
-        params=urlencode(dict(apiKey=key,bookmakers=BOOK,markets='h2h',oddsFormat='decimal',dateFormat='iso'))
-        with urlopen(Request('https://api.the-odds-api.com/v4/sports/'+SPORT+'/odds?'+params,headers={'User-Agent':'CBB research capture'}),timeout=4) as resp:
-            raw=resp.read();retrieved=now();headers=resp.headers
-        for out,header in [('remaining','x-requests-remaining'),('used','x-requests-used'),('cost','x-requests-last')]:
-            try:rec[out]=int(headers.get(header))
-            except (TypeError,ValueError):pass
+        raw,quota,retrieved,_=Broker(key).call("CBB",deadline=min(utc(j["cutoff_utc"]) for j in due))
+        retrieved=utc(retrieved)
+        rec.update(quota)
         rows=json.loads(raw)
         if not isinstance(rows,list):raise ValueError('invalid slate')
         rec.update(status='retrieved',retrieved_utc=retrieved.isoformat(),response_sha256=hashlib.sha256(raw).hexdigest(),event_count=len(rows))
         return (rows,retrieved.isoformat(),rec['response_sha256']),'batch_retrieved'
-    except HTTPError as e:
-        rec.update(status='http_error',http_status=e.code)
-        if e.code in (401,403,429):rec['remaining']=0
-        return None,'http_error'
+    except Blocked as e:
+        rec.update(status='broker_skipped',skip_reason=str(e))
+        return None,str(e)
     except Exception as e:
         rec.update(status='unavailable',error_type=type(e).__name__);return None,'unavailable'
     finally:

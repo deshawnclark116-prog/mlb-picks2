@@ -29,6 +29,7 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           NFL_DATA_DIR: /tmp/nfl_data
           GITHUB_TOKEN: ${{ github.token }}
+          ODDS_BROKER_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           echo "NFL_MODEL_SOURCE_COMMIT $(git rev-parse HEAD)"
@@ -60,7 +61,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A -- docs/nfl_predictions.json docs/nfl_predictions_20??_w??.json docs/nfl_picks_log.jsonl docs/nfl_record.json docs/nfl_role_snapshot.json docs/nfl_numeric_forward_grade.json
+          git add -A -- docs/nfl_odds_cache.json docs/nfl_predictions.json docs/nfl_predictions_20??_w??.json docs/nfl_picks_log.jsonl docs/nfl_record.json docs/nfl_role_snapshot.json docs/nfl_numeric_forward_grade.json
           if git diff --cached --quiet; then
             echo "NFL_RUN_NOW_NO_CHANGED_FORECAST"
             exit 0

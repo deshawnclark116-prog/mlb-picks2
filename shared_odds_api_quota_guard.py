@@ -28,7 +28,11 @@ def the_odds_api_quota_locked(*, now=None, status_file=None):
     of invented provider-status claims, and missing telemetry is an
     operational defect that should be reported independently.
     """
-    path = Path(status_file) if status_file is not None else DEFAULT_STATUS_FILE
+    # Legacy paid consumers have no allocation in the central NFL/CBB broker.
+    # Do not allow a stale historical report or date change to re-enable them.
+    if status_file is None:
+        return True
+    path = Path(status_file)
     try:
         report = json.loads(path.read_text(encoding="utf-8"))
         if report.get("provider") != "the_odds_api":

@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      THE_ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      THE_ODDS_API_KEY: '' # no allocation in shared NFL/CBB budget
     steps:
       - uses: actions/checkout@v4
         with:
