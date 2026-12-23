@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T20:54:20+00:00",
+  "generated_at_utc": "2026-12-23T21:37:26+00:00",
   "season": 2026,
   "week": 16,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-23T20:54:19.923521+00:00",
+    "checked_at_utc": "2026-12-23T21:37:25.703227+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -127,15 +127,15 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 16,
-    "input_rows": 337,
-    "published_rows": 312,
-    "source_current_team_verified": 311,
+    "input_rows": 334,
+    "published_rows": 310,
+    "source_current_team_verified": 309,
     "source_identity_unresolved_retained_unverified": 1,
-    "removed_count": 25,
+    "removed_count": 24,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 12,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 8,
-      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 4,
+      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 3,
       "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 1
     },
     "samples": [
@@ -416,18 +416,6 @@
         "latest_team_week": 15
       },
       {
-        "player": "Darius Cooper",
-        "team": "PHI",
-        "market": "receiving_yards",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 14,
-          "team": "PHI"
-        },
-        "latest_team_week": 15
-      },
-      {
         "player": "Kendre Miller",
         "team": "DAL",
         "market": "anytime_touchdowns",
@@ -465,12 +453,12 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 103,
+        "eligible": 101,
         "in_season_sim": 26,
-        "prior_season_sim": 41,
+        "prior_season_sim": 39,
         "blended_sim": 36,
-        "no_real_line_matched": 103,
-        "fixed_line_fallback_used": 103
+        "no_real_line_matched": 101,
+        "fixed_line_fallback_used": 101
       }
     },
     "receiving_yards": {
@@ -493,12 +481,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 169,
+        "eligible": 168,
         "in_season_sim": 55,
-        "prior_season_sim": 56,
+        "prior_season_sim": 55,
         "blended_sim": 58,
-        "no_real_line_matched": 169,
-        "fixed_line_fallback_used": 169
+        "no_real_line_matched": 168,
+        "fixed_line_fallback_used": 168
       }
     },
     "sacks": {
@@ -521,8 +509,8 @@
       ]
     },
     "anytime_touchdowns": {
-      "eligible": 77,
-      "scored": 196,
+      "eligible": 76,
+      "scored": 194,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -535,7 +523,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 107,
+      "filtered_unsupported_no_line_yardage": 106,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -587,8 +575,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 175,
-      "fanduel_td_implied": 0.364,
+      "fanduel_td_odds": 170,
+      "fanduel_td_implied": 0.37,
       "kickoff_utc": "2026-12-25T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -626,35 +614,6 @@
     },
     {
       "market": "anytime_touchdowns",
-      "player_id": "00-0034844",
-      "player": "Saquon Barkley",
-      "team": "PHI",
-      "opponent": "HOU",
-      "season": 2026,
-      "week": 16,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3453,
-      "prob_over": 0.3453,
-      "games_played": 28,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.38,
-        "rz_car_last3": 1.33,
-        "gl_car_last3": 0.33,
-        "rz_tgt_last3": 0.0,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.58,
-        "implied_team_total": 14.25,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.15
-      },
-      "kickoff_utc": "2026-12-25T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
       "player_id": "00-0036912",
       "player": "DeVonta Smith",
       "team": "PHI",
@@ -663,8 +622,8 @@
       "week": 16,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3159,
-      "prob_over": 0.3159,
+      "model_prob": 0.3169,
+      "prob_over": 0.3169,
       "games_played": 26,
       "model_source": "v4_context",
       "td_context": {
@@ -675,11 +634,11 @@
         "ez_tgt_last3": 0.67,
         "def_rz_td_pg": 1.58,
         "implied_team_total": 14.25,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.15
+        "vacated_tgt": 0.19,
+        "vacated_car": 0.85
       },
-      "fanduel_td_odds": 260,
-      "fanduel_td_implied": 0.278,
+      "fanduel_td_odds": 270,
+      "fanduel_td_implied": 0.27,
       "kickoff_utc": "2026-12-25T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -719,37 +678,6 @@
     },
     {
       "market": "rushing_yards",
-      "player_id": "3929630",
-      "player": "Saquon Barkley",
-      "team": "PHI",
-      "opponent": "HOU",
-      "season": 2026,
-      "week": 16,
-      "pick": "Projected 44 yards",
-      "projected_median": 44.4,
-      "projected_mean": 44.4,
-      "projected_low": 11.7,
-      "projected_high": 103.9,
-      "games_played": 25,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 10.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 44,
-      "projection_reach_probability_measured": 0.528,
-      "safe_number": 26,
-      "safe_number_probability": 0.764,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "kickoff_utc": "2026-12-25T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
       "player_id": "4429013",
       "player": "Tank Bigsby",
       "team": "PHI",
@@ -766,13 +694,15 @@
       "unagraded": true,
       "confidence": "LOW",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 4.5,
       "yardage_model_version": "nfl_yardage_v2x",
       "whole_projection_measured": 19,
       "projection_reach_probability_measured": 0.5,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 57.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": -38.0,
       "kickoff_utc": "2026-12-25T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4872,9 +4802,9 @@
       "safe_number": 25,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 60.5,
+      "fanduel_line": 61.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -12.2,
+      "vs_fanduel": -13.2,
       "kickoff_utc": "2026-12-27T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5630,9 +5560,9 @@
       "whole_projection_measured": 12,
       "projection_reach_probability_measured": 0.512,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 15.5,
+      "fanduel_line": 11.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -3.7,
+      "vs_fanduel": 0.3,
       "kickoff_utc": "2026-12-27T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
