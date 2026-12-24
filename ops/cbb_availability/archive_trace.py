@@ -58,12 +58,12 @@ async def inspect(conf, context, out, public_request):
                     rec["bytes"]=len(body);rec["sha256"]=sha256(body).hexdigest()
                     rec["shape"]=shape(parsed)
                     # Only publicly accessed non-authenticated data responses; no secret-bearing headers.
-                    if not rec["has_authorization"] and not rec["has_cookie"]:
+                    if not rec["has_authorization"] and (not rec["has_cookie"] or any(k in r.url.lower() for k in ("/get-archive-public","/archiveaccmbb","/archiveb12mbb","/archivebig12mbb"))):
                         n=len(candidates)
                         p=out/f"{conf}_xhr_{n}.json"
                         p.write_bytes(body)
                         rec["artifact"]=p.name
-                        if q.method=="GET":
+                        if q.method=="GET" and not rec["has_cookie"]:
                             candidates.append((rec,parsed))
                         else:
                             candidates.append((None,parsed))
@@ -71,6 +71,7 @@ async def inspect(conf, context, out, public_request):
         events.append(rec)
     def on_response(r):tasks.append(asyncio.create_task(response(r)))
     page.on("response",on_response)
+    context.on("page",lambda p:p.on("response",on_response))
     page.on("pageerror",lambda e:errors.append(str(e)[:200]))
     log={}
     try:
@@ -118,6 +119,25 @@ async def inspect(conf, context, out, public_request):
             if await btn.count()==1:
                 await btn.click(timeout=3000);await page.wait_for_timeout(1800)
         await snapshot("after_selection")
+        earlier=page.get_by_role("button",name="View Seasons Prior to 2026",exact=True)
+        if await earlier.count()==1 and await earlier.is_visible():
+            await earlier.click(timeout=6000)
+            await page.wait_for_timeout(3500)
+            if len(context.pages)>1:
+                page=context.pages[-1]
+                await page.wait_for_load_state("domcontentloaded",timeout=15000)
+                await page.wait_for_timeout(3000)
+            log["older_archive_url"]=page.url if safe_url(page.url) else "[redacted]"
+            await snapshot("older_archive")
+            # Old archive may expose a season or date dropdown. Prefer the
+            # exact date if available; never invent a selector or endpoint.
+            for i in range(min(await page.locator("select").count(),8)):
+                loc=page.locator("select").nth(i)
+                opts=await loc.locator("option").evaluate_all("els=>els.map(o=>({v:o.value,t:o.text}))")
+                opt=next((o for o in opts if re.search(r"2026-02-14|02/14/2026|2/14/26|Feb(?:ruary)?\s+14|14\s+Feb",o["t"]+" "+o["v"],re.I) and o["v"]),None)
+                if opt:
+                    await loc.select_option(value=opt["v"]);await page.wait_for_timeout(1500);log["older_date_choice"]=opt;break
+            await snapshot("older_after_selection")
     except Exception as e:log["error"]=repr(e)[:400]
     finally:
         if tasks:await asyncio.gather(*tasks,return_exceptions=True)
@@ -125,7 +145,7 @@ async def inspect(conf, context, out, public_request):
     # Replay exactly observed public GET endpoints with no authenticated session.
     replay=[];seen=set()
     for rec,parsed in candidates:
-        if not rec or rec["url"] in seen or len(seen)>=6:continue
+        if not rec or rec["url"] in seen or len(seen)>=6 or rec["url"].endswith("/api/archivesecmbb"):continue
         seen.add(rec["url"])
         # Referrer/Origin are public browser context headers, never credentials.
         hdr={k:v for k,v in {"Referer":rec["public_referer"],"Origin":rec["public_origin"],"Accept":"application/json"}.items() if v}
