@@ -1,0 +1,30 @@
+name: CBB availability observer draft contract
+on:
+  pull_request:
+    paths:
+      - 'ops/cbb_availability/**'
+      - '.github/workflows/cbb_availability_observer_contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cd ops/cbb_availability && python -m unittest -v test_contract
+      - name: Probe public conference pages and their published embeds without parsing statuses
+        run: python ops/cbb_availability/probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-availability-public-source-probe
+          path: cbb_availability_probe/
+          retention-days: 14
+          if-no-files-found: error
