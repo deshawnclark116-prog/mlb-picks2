@@ -61,19 +61,10 @@ jobs:
           python cbb_game_scout_report.py \
             --predictions /tmp/cbb_pretip_predictions.json \
             --out /tmp/cbb_pretip_scout_notes.md
-      - name: Verify sole champion and all venue forecasts
-        run: |
-          python - <<'PY'
-          import json
-          j=json.load(open('/tmp/cbb_pretip_predictions.json'))
-          assert j['primary_model']=='CBB_HYBRID_V1'
-          assert j['game_predictions']
-          assert all(p['model_version']=='CBB_HYBRID_V1' and 'full_slate_shadow_challengers' not in p for p in j['game_predictions'])
-          PY
-      - name: Fetch real bookmaker event lines at most once per scheduled run
-        run: |
-          set -euo pipefail
-          python cbb_forward_receipts.py fetch-odds --out /tmp/cbb_real_odds.json
+      - name: Verify sole champion and positively bounded empty slate
+        run: python cbb_empty_slate_guard.py --forecast /tmp/cbb_pretip_predictions.json --schedule /tmp/cbb_data/mbb_schedule_2027.parquet
+      - name: No bookmaker request from unallocated legacy workflow
+        run: printf '[]\n' > /tmp/cbb_real_odds.json
       - name: Preserve original predictions in dedicated state branch and grade official finals
         run: |
           set -euo pipefail
