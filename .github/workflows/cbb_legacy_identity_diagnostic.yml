@@ -1,0 +1,39 @@
+name: CBB legacy identity and empty-slate diagnostic (read only)
+on:
+  push:
+    branches: [research/cbb-ops-diagnostic-20261224]
+    paths: ['.github/workflows/cbb_legacy_identity_diagnostic.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/cbb_legacy_identity_diagnostic.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dd5092940f098bfe12c294f1c7afdbf5d4102e36
+          path: legacy-state
+          persist-credentials: false
+          sparse-checkout: cbb_challenger_forward
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas pyarrow
+      - name: Compare exact archived identities to the legacy feed and official final summaries
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 --max-time 240 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o /tmp/mbb_schedule_2027.parquet
+          python -u research/cbb_legacy_identity_diagnostic.py --state legacy-state --schedule /tmp/mbb_schedule_2027.parquet --out /tmp/cbb_legacy_identity_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-legacy-identity-audit
+          path: /tmp/cbb_legacy_identity_audit.json
+          retention-days: 90
