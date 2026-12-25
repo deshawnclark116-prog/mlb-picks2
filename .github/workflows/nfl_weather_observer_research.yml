@@ -1,0 +1,38 @@
+name: NFL independent weather observer research
+on:
+  push:
+    branches: ['research/nfl-weather-observer-20261225']
+    paths:
+      - 'ops/nfl_weather/**'
+      - '.github/workflows/nfl_weather_observer_research.yml'
+  workflow_dispatch: {}
+  # Only the Christmas pilot on the default branch, not a new recurring all-season expense.
+  # Future season coverage requires extending the reviewed venue registry.
+  schedule:
+    - cron: '10,40 12-23 25 12 *'
+    - cron: '10,40 0-5 26 12 *'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate independent weather contract
+        run: python3 -m unittest discover -s ops/nfl_weather -v
+      - name: Capture source bytes on the actual schedule
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%Y)" != 2026 ]; then
+            echo "Christmas 2026 pilot expired"; exit 0
+          fi
+          python3 -u ops/nfl_weather/observer.py --all-today --out /tmp/nfl_weather_observer
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-weather-observer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/nfl_weather_observer
+          retention-days: 90
+          if-no-files-found: warn
