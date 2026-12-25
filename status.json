@@ -1,29 +1,31 @@
 {
  "counts_by_state": {
-  "DONE": 243,
+  "DONE": 244,
   "FAILED": 19,
   "MISSED_REAL_CUTOFF": 110,
-  "PLANNED": 91,
-  "STARTED": 1
+  "PLANNED": 91
  },
- "last_invocation_utc": "2026-12-25T01:11:12.988227Z",
+ "last_invocation_utc": "2026-12-25T01:15:51.078747Z",
  "last_operational_event": {
-  "at": "2026-12-25T00:32:50.147900Z",
-  "error": "RuntimeError: SCHEDULE_FETCH_503: https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+  "at": "2026-12-25T01:15:51.075139Z",
   "scheduler_version": "phase1e-scheduler-4",
-  "status": "FAILED"
+  "status": "OK",
+  "summary": {
+   "done": 1,
+   "expired": 0,
+   "failed": 0,
+   "missed": 0,
+   "now": "2026-12-25T00:55:29.797556Z",
+   "planned": 0,
+   "started": 1,
+   "waiting": 91
+  }
  },
  "last_schedule_probe_utc": "2026-12-25T00:55:29.797556Z",
  "last_successful_provider_retrieval_utc": "2026-12-25T01:11:11.878687Z",
  "last_successful_schedule_capture_utc": "2026-12-25T00:55:29.797556Z",
  "last_successful_source_audit_utc": "2026-10-09T18:47:05.806073Z",
  "next_cutoffs": [
-  {
-   "cutoff": "2026-12-25T01:15:00.000000Z",
-   "key": "2026_16_LA_SEA|T24|2026-12-25T01:15:00.000000Z",
-   "kickoff": "2026-12-26T01:15:00.000000Z",
-   "state": "STARTED"
-  },
   {
    "cutoff": "2026-12-25T16:30:00.000000Z",
    "key": "2026_16_GB_CHI|T90|2026-12-25T16:30:00.000000Z",
@@ -77,16 +79,21 @@
    "key": "2026_16_LAC_MIA|T24|2026-12-26T18:00:00.000000Z",
    "kickoff": "2026-12-27T18:00:00.000000Z",
    "state": "PLANNED"
+  },
+  {
+   "cutoff": "2026-12-26T18:00:00.000000Z",
+   "key": "2026_16_NE_NYJ|T24|2026-12-26T18:00:00.000000Z",
+   "kickoff": "2026-12-27T18:00:00.000000Z",
+   "state": "PLANNED"
   }
  ],
  "ops_version": "phase1e-ops-1",
  "planned_keys": 464,
  "readiness": {
   "READY": false,
-  "checked_at": "2026-12-25T01:11:12.988227Z",
+  "checked_at": "2026-12-25T01:15:51.078747Z",
   "failing": [
-   "frozen_v2_ready",
-   "fresh_successful_schedule_capture"
+   "frozen_v2_ready"
   ]
  },
  "scheduler_version": "phase1e-scheduler-4"
