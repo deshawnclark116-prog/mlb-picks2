@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T19:42:25+00:00",
+  "generated_at_utc": "2026-12-26T20:30:04+00:00",
   "season": 2026,
   "week": 16,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-26T19:42:25.347956+00:00",
+    "checked_at_utc": "2026-12-26T20:30:03.880599+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -127,9 +127,9 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 16,
-    "input_rows": 238,
-    "published_rows": 222,
-    "source_current_team_verified": 221,
+    "input_rows": 236,
+    "published_rows": 220,
+    "source_current_team_verified": 219,
     "source_identity_unresolved_retained_unverified": 1,
     "removed_count": 16,
     "removed_by_market_reason": {
@@ -357,12 +357,12 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 98,
+        "eligible": 97,
         "in_season_sim": 26,
-        "prior_season_sim": 38,
+        "prior_season_sim": 37,
         "blended_sim": 34,
-        "no_real_line_matched": 98,
-        "fixed_line_fallback_used": 98
+        "no_real_line_matched": 97,
+        "fixed_line_fallback_used": 97
       }
     },
     "receiving_yards": {
@@ -385,12 +385,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 165,
+        "eligible": 164,
         "in_season_sim": 55,
         "prior_season_sim": 53,
-        "blended_sim": 57,
-        "no_real_line_matched": 165,
-        "fixed_line_fallback_used": 165
+        "blended_sim": 56,
+        "no_real_line_matched": 164,
+        "fixed_line_fallback_used": 164
       }
     },
     "sacks": {
@@ -413,8 +413,8 @@
       ]
     },
     "anytime_touchdowns": {
-      "eligible": 72,
-      "scored": 183,
+      "eligible": 71,
+      "scored": 182,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -427,7 +427,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 102,
+      "filtered_unsupported_no_line_yardage": 101,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -435,37 +435,6 @@
   },
   "note": "sacks eligibility is stats-based and cannot see injuries/inactives for the upcoming game. rushing_yards/receiving_yards always show a real projection for every eligible player at minimum; odds/book/fair_prob/value_edge/kelly_fraction/line/model_prob fields are only present when a real book line was actually matched for that player today -- otherwise the pick is the model's own projected_median/projected_mean/projected_low/projected_high, unagraded (no line to grade a bet against).",
   "picks": [
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0038597",
-      "player": "Chase Brown",
-      "team": "CIN",
-      "opponent": "IND",
-      "season": 2026,
-      "week": 16,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.5111,
-      "prob_over": 0.5111,
-      "games_played": 31,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.5,
-        "rz_car_last3": 0.67,
-        "gl_car_last3": 0.33,
-        "rz_tgt_last3": 0.33,
-        "ez_tgt_last3": 0.0,
-        "def_rz_td_pg": 1.58,
-        "implied_team_total": 31.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": -135,
-      "fanduel_td_implied": 0.574,
-      "kickoff_utc": "2026-12-26T21:30:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
     {
       "market": "anytime_touchdowns",
       "player_id": "00-0036223",
@@ -491,8 +460,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -135,
-      "fanduel_td_implied": 0.574,
+      "fanduel_td_odds": -130,
+      "fanduel_td_implied": 0.565,
       "kickoff_utc": "2026-12-26T21:30:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -507,8 +476,8 @@
       "week": 16,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4697,
-      "prob_over": 0.4697,
+      "model_prob": 0.4561,
+      "prob_over": 0.4561,
       "games_played": 30,
       "model_source": "v4_context",
       "td_context": {
@@ -519,8 +488,8 @@
         "ez_tgt_last3": 1.67,
         "def_rz_td_pg": 1.58,
         "implied_team_total": 31.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
+        "vacated_tgt": 0.16,
+        "vacated_car": 0.51
       },
       "fanduel_td_odds": -200,
       "fanduel_td_implied": 0.667,
@@ -538,8 +507,8 @@
       "week": 16,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3774,
-      "prob_over": 0.3774,
+      "model_prob": 0.3764,
+      "prob_over": 0.3764,
       "games_played": 27,
       "model_source": "v4_context",
       "td_context": {
@@ -550,11 +519,11 @@
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.58,
         "implied_team_total": 31.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
+        "vacated_tgt": 0.16,
+        "vacated_car": 0.51
       },
-      "fanduel_td_odds": -120,
-      "fanduel_td_implied": 0.545,
+      "fanduel_td_odds": -125,
+      "fanduel_td_implied": 0.556,
       "kickoff_utc": "2026-12-26T21:30:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -625,39 +594,6 @@
     },
     {
       "market": "rushing_yards",
-      "player_id": "4362238",
-      "player": "Chase Brown",
-      "team": "CIN",
-      "opponent": "IND",
-      "season": 2026,
-      "week": 16,
-      "pick": "Projected 55 yards",
-      "projected_median": 55.4,
-      "projected_mean": 55.4,
-      "projected_low": 14.6,
-      "projected_high": 129.6,
-      "games_played": 25,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 13.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 55,
-      "projection_reach_probability_measured": 0.517,
-      "safe_number": 34,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 53.5,
-      "fanduel_over_odds": -113,
-      "vs_fanduel": 1.9,
-      "kickoff_utc": "2026-12-26T21:30:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
       "player_id": "3116389",
       "player": "Samaje Perine",
       "team": "CIN",
@@ -682,9 +618,9 @@
       "safe_number": 10,
       "safe_number_probability": 0.782,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 27.5,
+      "fanduel_line": 56.5,
       "fanduel_over_odds": -113,
-      "vs_fanduel": -5.9,
+      "vs_fanduel": -34.9,
       "kickoff_utc": "2026-12-26T21:30:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2066,9 +2002,9 @@
       "safe_number": 38,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 50.5,
+      "fanduel_line": 49.5,
       "fanduel_over_odds": -113,
-      "vs_fanduel": 10.8,
+      "vs_fanduel": 11.8,
       "kickoff_utc": "2026-12-27T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3895,9 +3831,9 @@
       "safe_number": 58,
       "safe_number_probability": 0.757,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 87.5,
+      "fanduel_line": 88.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -3.8,
+      "vs_fanduel": -4.8,
       "kickoff_utc": "2026-12-27T21:05:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4412,8 +4348,8 @@
         "vacated_tgt": 0.03,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -220,
-      "fanduel_td_implied": 0.688,
+      "fanduel_td_odds": -210,
+      "fanduel_td_implied": 0.677,
       "kickoff_utc": "2026-12-28T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
