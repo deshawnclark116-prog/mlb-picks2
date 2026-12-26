@@ -1,0 +1,21 @@
+{
+  "schema": "prop-edge-grading-health-v1",
+  "published_at_utc": "2026-12-26T22:54:03Z",
+  "mode": "SHADOW",
+  "publisher": "MANUAL_AUDIT",
+  "watchdog_delivery": "NOT_CONNECTED",
+  "sports": [
+    {"sport":"NFL","severity":"critical","scope":"Christmas recovery · 1,348 forecast rows","verified":632,"provisional":191,"unresolved":525,"legacy_graded":null,"detail":"184 of 525 have unique snap-count name candidates; 341 have no snap match. Three provisional rows have exact positive-snap ID evidence.","action":"Resolve archived player IDs and check participation before settling.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52021025518"},
+    {"sport":"NHL","severity":"warning","scope":"Dec 17–26 recovery · 148 archived forecasts","verified":122,"provisional":0,"unresolved":26,"legacy_graded":null,"detail":"Replacement outcome feed recovered 50 historical finals; tonight's 11 games detected before start. Numeric and directional counts are kept separate.","action":"Verify final boxscores and resolve 26 player IDs.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/229"},
+    {"sport":"CBB","severity":"warning","scope":"210 recovered forecasts; 1,357 existing grades preserved","verified":0,"provisional":210,"unresolved":null,"legacy_graded":1357,"detail":"52 common challenger games remain single-source provisional; Champion has only two shared game IDs.","action":"Independent outcome confirmation and cutoff parity.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"},
+    {"sport":"CFB","severity":"critical","scope":"Canonical historical ledger · 3,313 forecasts","verified":null,"provisional":null,"unresolved":659,"legacy_graded":2654,"detail":"512 missing player-stat outcomes and 147 unresolved identities. Historical accuracy bounds: 50.6–70.5%.","action":"Preserve future exact input snapshots; resolve legacy identities.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/231"},
+    {"sport":"NBA","severity":"warning","scope":"V2 recovery · numeric outcomes only","verified":0,"provisional":564,"unresolved":92,"legacy_graded":41536,"detail":"564 provisional stat rows, 92 participation unknown, 76 explicit DNP, 104 awaiting official; 2,308 pending start are outside recovery.","action":"Verify participation and conditional projection contract.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks3/pull/174"},
+    {"sport":"Soccer","severity":"critical","scope":"Frozen V2 moneyline · 82 forecasts","verified":0,"provisional":79,"unresolved":3,"legacy_graded":null,"detail":"Training/replay cohort integrity assertion failed. Historical settlement is separate; 79 outcomes remain one-source provisional.","action":"Investigate frozen cohort read-only; do not reset checksum.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks3/pull/175"},
+    {"sport":"Tennis","severity":"warning","scope":"Original ledger · 1,577 forecasts","verified":null,"provisional":1445,"unresolved":132,"legacy_graded":443,"detail":"Audit-only 1,032 moneylines absent from regular record. 75 incomplete matches, 51 identity mismatches, six ambiguous finals.","action":"Reconcile retirement policies and original player IDs.","evidence_url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/232"}
+  ],
+  "checks": [
+    {"label":"Quality gate and synthetic fault injection","status":"PASS","detail":"15 local tests; GitHub workflow qualification passed.","url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"},
+    {"label":"Live participation source qualification","status":"PASS","detail":"Read-only source capture succeeded at 5:54 PM ET on Dec 26.","url":"https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52021025518"},
+    {"label":"Durable watchdog storage and alert delivery","status":"BLOCKED","detail":"SQLite state prototype tested; no live production publisher or notification delivery yet.","url":"https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"}
+  ]
+}
