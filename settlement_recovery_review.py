@@ -44,7 +44,7 @@ def review(root, cfb_report=None):
             raise ValueError("directional rows missing disposition")
         pairs=[(x['original_prediction']['model_prob'],int(x['direction_grade']=='win')) for x in vs if x['direction_grade']!='push']
         nfl_report['directional'][model]={"verified_bounds":accuracy_bounds(wins,losses,len(rs)-len(vs),pushes),
-          "provisional_outcomes":dict(Counter(x.get('direction_grade','NOT_DIRECTIONALLY_GRADED') for x in pv)),
+          "provisional_outcomes":{label:sum(x.get('direction_grade')==label for x in pv) for label in ('win','loss','push')},
           "pending":len(rs)-len(vs)-len(pv),"metrics":probability_metrics(pairs),"reliability":reliability_bins(pairs)}
         if model=='v4_context':
             quotes=[(x['original_prediction']['fanduel_td_odds'],x['original_prediction']['model_prob'],int(x['direction_grade']=='win')) for x in vs if x['direction_grade'] not in ('push',None) and x['original_prediction'].get('fanduel_td_odds') is not None]
