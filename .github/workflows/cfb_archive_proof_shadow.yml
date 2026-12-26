@@ -1,0 +1,41 @@
+name: CFB historical archive proof (shadow only)
+on:
+  pull_request:
+    paths:
+      - cfb_archive_proof_shadow.py
+      - .github/workflows/cfb_archive_proof_shadow.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cfb-unresolved-shadow-51990279050
+          run-id: 51990279050
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cfb-original
+      - name: Verify archived prediction row exists before conservative event cutoff
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ROWS=$(find "$RUNNER_TEMP/cfb-original" -name rows.json)
+          test "$(printf '%s\n' "$ROWS" | wc -l)" -eq 1
+          python cfb_archive_proof_shadow.py --diag "$(dirname "$ROWS")" --out "$RUNNER_TEMP/cfb-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cfb-archive-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/cfb-proof
+          retention-days: 90
