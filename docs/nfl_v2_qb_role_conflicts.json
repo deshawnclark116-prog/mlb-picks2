@@ -2,12 +2,89 @@
   "all_nfl_games_scanned": true,
   "board_source": "docs/nfl_phase1_shadow.json",
   "detection_rule": "No QB with p_active >=.50 OR two QB passing medians >=10 yards; operational heuristic, not calibrated probabilities",
-  "flagged_team_horizons": 1,
-  "generated_at_utc": "2026-12-26T16:37:43.787456+00:00",
+  "flagged_team_horizons": 4,
+  "generated_at_utc": "2026-12-26T19:18:18.870809+00:00",
   "official_bets_created": 0,
   "original_forecasts_not_changed": true,
   "research_only": true,
   "role_conflicts": [
+    {
+      "automatic_starter_selection": false,
+      "flags": [
+        "NO_QB_WITH_MAJORITY_PLAY_PROBABILITY"
+      ],
+      "game_id": "2026_16_CAR_PIT",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-27T18:00:00.000000Z",
+      "quarterbacks": [
+        {
+          "p_active": 0.002,
+          "pass_yds_median": 0.0,
+          "player": "mason rudolph"
+        }
+      ],
+      "reason": "Source-certified starter role required before treating player medians as actionable",
+      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
+      "team": "PIT"
+    },
+    {
+      "automatic_starter_selection": false,
+      "flags": [
+        "NO_QB_WITH_MAJORITY_PLAY_PROBABILITY"
+      ],
+      "game_id": "2026_16_NE_NYJ",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-27T18:00:00.000000Z",
+      "quarterbacks": [
+        {
+          "p_active": 0.3672,
+          "pass_yds_median": 0.0,
+          "player": "tommy devito"
+        },
+        {
+          "p_active": 0.2796,
+          "pass_yds_median": 0.0,
+          "player": "behren morton"
+        },
+        {
+          "p_active": 0.0062,
+          "pass_yds_median": 0.0,
+          "player": "drake maye"
+        }
+      ],
+      "reason": "Source-certified starter role required before treating player medians as actionable",
+      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
+      "team": "NE"
+    },
+    {
+      "automatic_starter_selection": false,
+      "flags": [
+        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
+      ],
+      "game_id": "2026_16_TB_ATL",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-27T18:00:00.000000Z",
+      "quarterbacks": [
+        {
+          "p_active": 0.906,
+          "pass_yds_median": 132.0,
+          "player": "andy dalton"
+        },
+        {
+          "p_active": 0.6089,
+          "pass_yds_median": 31.0,
+          "player": "daniel jones"
+        },
+        {
+          "p_active": 0.0228,
+          "pass_yds_median": 0.0,
+          "player": "michael penix"
+        }
+      ],
+      "reason": "Source-certified starter role required before treating player medians as actionable",
+      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
+      "team": "ATL"
+    },
     {
       "automatic_starter_selection": false,
       "flags": [
@@ -44,5 +121,5 @@
     }
   ],
   "schema": "NFL_V2_ALL_GAMES_QB_ROLE_CONTRADICTIONS_V1",
-  "teams_horizons_with_qb_projections": 4
+  "teams_horizons_with_qb_projections": 16
 }
