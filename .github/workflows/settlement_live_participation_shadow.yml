@@ -1,0 +1,43 @@
+name: Live participation source qualification (no grade writes)
+on:
+  pull_request:
+    paths:
+      - settlement_live_participation.py
+      - settlement_watchdog_state.py
+      - tests/test_settlement_watchdog_state.py
+      - .github/workflows/settlement_live_participation_shadow.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_settlement_watchdog_state.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-settlement-shadow-51984763352
+          run-id: 51984763352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nfl-frozen
+      - name: Fetch live source evidence only
+        run: |
+          set -euo pipefail
+          GRADES=$(find "$RUNNER_TEMP/nfl-frozen" -name grades.jsonl)
+          test "$(printf '%s\n' "$GRADES" | wc -l)" -eq 1
+          python -u settlement_live_participation.py --grades "$GRADES" --out "$RUNNER_TEMP/participation-review" --date 2026-12-26
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-participation-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/participation-review
+          retention-days: 90
+          if-no-files-found: warn
