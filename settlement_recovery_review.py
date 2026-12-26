@@ -7,6 +7,9 @@ import argparse
 from collections import Counter, defaultdict
 import hashlib
 import json
+import re
+import sqlite3
+import unicodedata
 from pathlib import Path
 from statistics import mean
 from settlement_quality_gate import accuracy_bounds, probability_metrics, paired_event_metrics, archived_quote_metrics, reliability_bins
@@ -49,11 +52,64 @@ def review(root, cfb_report=None):
         if model=='v4_context':
             quotes=[(x['original_prediction']['fanduel_td_odds'],x['original_prediction']['model_prob'],int(x['direction_grade']=='win')) for x in vs if x['direction_grade'] not in ('push',None) and x['original_prediction'].get('fanduel_td_odds') is not None]
             nfl_report['directional'][model]['quote_diagnostics']=archived_quote_metrics(quotes)
+    # Name formatting can suggest a crosswalk repair but cannot authorize settlement.
+    # No inferred zero, DNP, or official provider-player-ID mapping is generated.
+    def compact_name(value):
+        return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(value).lower()).encode('ascii','ignore').decode())
+    def team(value):
+        return 'LA' if value=='LAR' else value
+    nv=defaultdict(set)
+    database=root/'nfl/nfl-recovery/nflverse_normalized.sqlite'
+    # Read-only copy of the normalized source; verify the digest without accepting
+    # an unarchived changeset. Snapshot integrity belongs to its original receipt.
+    sha[str(database)]=hashlib.sha256(database.read_bytes()).hexdigest()
+    receipt=load(root/'nfl/nfl-recovery/recovery_diff_report.json')
+    wal=Path(str(database)+'-wal')
+    if sha[str(database)]!=receipt['normalized_nflverse_sha256'] or (wal.exists() and wal.stat().st_size):
+        raise ValueError("NFLverse archive digest mismatch or uncheckpointed WAL")
+    with sqlite3.connect(database.resolve().as_uri()+'?mode=ro&immutable=1',uri=True) as db:
+        for gid,tm,n in db.execute("select game_id,team,player_name from player_games where season=2026 and week=16"):
+            if n:nv[(gid,compact_name(n))].add(team(tm))
+    espn=defaultdict(set);injuries=defaultdict(set)
+    for path in (root/'nfl/nfl-recovery/raw_espn').glob('*.json'):
+        obj=load(path)
+        if not obj.get('header'):continue
+        comp=obj['header']['competitions'][0]
+        teams={a['homeAway']:team(a['team']['abbreviation']) for a in comp['competitors']}
+        gid='2026_16_'+teams['away']+'_'+teams['home']
+        for t in obj.get('boxscore',{}).get('players',[]):
+            for g in t.get('statistics',[]):
+                for a in g.get('athletes',[]):
+                    espn[(gid,compact_name(a['athlete']['displayName']))].add(team(t['team']['abbreviation']))
+        for t in obj.get('injuries',[]):
+            for a in t.get('injuries',[]):
+                injuries[(gid,team(t['team']['abbreviation']),compact_name(a['athlete']['displayName']))].add(a.get('status'))
+    pending=[x for x in nfl if x['settlement_status']=='PARTICIPATION_UNVERIFIED']
+    diagnostic=Counter();player_games=defaultdict(set)
+    for x in pending:
+        o=x['original_prediction'];gid=x['game_id'];tm=team(o['team']);n=compact_name(o['player'])
+        observed=espn[(gid,n)]|nv[(gid,n)]
+        if tm in observed:state='SAME_TEAM_COMPACT_NAME_MATCH_REQUIRES_PLAYER_ID_CROSSWALK'
+        elif observed:state='OTHER_TEAM_COMPACT_NAME_MATCH_REQUIRES_IDENTITY_REVIEW'
+        elif injuries[(gid,tm,n)]:state='INJURY_LIST_ONLY_NOT_PARTICIPATION_PROOF'
+        else:state='NO_EXACT_COMPACT_NAME_MATCH_IN_AVAILABLE_FEEDS'
+        diagnostic[state]+=1;player_games[state].add((gid,tm,n))
+    nfl_report['participation_diagnostic']={"rows":dict(diagnostic),"unique_player_games":{k:len(v) for k,v in player_games.items()},"settlement_changed":0}
     # Directional and count-projection rows never share an accuracy denominator.
     legacy=[x for x in nhl if x['model_version']=='LEGACY_PUBLISHED']
     verified=[x for x in legacy if x['settlement_status']=='VERIFIED_FINAL']
     nhl_report={"directional_bounds":accuracy_bounds(sum(x['direction_grade']=='hit' for x in verified),sum(x['direction_grade']=='miss' for x in verified),len(legacy)-len(verified)),
                 "numeric_status":dict(Counter(x['settlement_status'] for x in nhl if x['model_version']!='LEGACY_PUBLISHED'))}
+    roster_diagnostic=Counter()
+    for item in nhl:
+        if item['settlement_status']!='PARTICIPATION_UNVERIFIED':continue
+        pid=str(item['original_prediction']['player_id'])
+        pbp=load(root/'nhl/raw'/f"{item['source_hashes']['nhl_pbp']}.json")
+        box=load(root/'nhl/raw'/f"{item['source_hashes']['nhl_box']}.json")
+        in_roster=any(str(a['playerId'])==pid for a in pbp['rosterSpots'])
+        in_box=any(str(a['playerId'])==pid for t in box['playerByGameStats'].values() for group in t.values() for a in group)
+        roster_diagnostic['original_id_in_roster_or_box' if in_roster or in_box else 'original_id_absent_from_roster_and_box']+=1
+    nhl_report['participation_diagnostic']=dict(roster_diagnostic)
     families=defaultdict(list)
     for x in cbb:
         if x['status']=='SINGLE_SOURCE_PROVISIONAL':
