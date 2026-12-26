@@ -422,3 +422,58 @@ def test_grader_ungrades_revised_start_and_postponed(tmp_path):
     assert r["record_type"] == "UNGRADED" and r["reason"] == "SCHEDULE_START_CHANGED_NO_LINKAGE"
     assert G.grade(fetcher=fake_official(77, [(11, 1, 2)]), ledger=L, grades_path=gp, log=lambda *a: None) == 0
     assert G.join(L, gp, tmp_path / "none.jsonl") == []
+
+
+def test_ledger_rolls_to_continuation_segment_with_unbroken_chain(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "SEGMENT_MAX_BYTES", 600)
+    led = F.Ledger(tmp_path / "ledger.jsonl")
+    for i in range(12):
+        led.append({"record_type": "NOTE", "i": i, "pad": "x" * 60})
+    segs = led.segments()
+    assert segs[0].name == "ledger.jsonl" and len(segs) > 2
+    assert [p.name for p in segs[1:3]] == ["ledger.part-0002.jsonl", "ledger.part-0003.jsonl"]
+    assert all(p.stat().st_size <= 600 for p in segs)
+    assert led.verify() == 12
+    assert [r["i"] for r in led.rows()] == list(range(12))
+    assert [r["seq"] for r in led.rows()] == list(range(12))
+    # the original file is never rewritten once a later segment exists
+    before = segs[0].read_bytes()
+    led.append({"record_type": "NOTE", "i": 12})
+    assert segs[0].read_bytes() == before and led.verify() == 13
+
+
+def test_tampering_in_a_continuation_segment_breaks_the_chain(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "SEGMENT_MAX_BYTES", 300)
+    led = F.Ledger(tmp_path / "ledger.jsonl")
+    for i in range(6):
+        led.append({"record_type": "NOTE", "i": i, "pad": "y" * 60})
+    last = led.segments()[-1]
+    last.write_text(last.read_text().replace('"i":5', '"i":99'))
+    import pytest
+    with pytest.raises(F.LockError):
+        led.verify()
+
+
+def test_stats_capped_at_100_rows_are_fetched_in_pages(monkeypatch):
+    total = 250
+    allrows = [{"gameId": 1 + i // 20, "playerId": 1000 + i} for i in range(total)]
+
+    def fake(fetcher, url):
+        if "limit=-1" in url:
+            return {"data": allrows[:100], "total": total}, {"sha256": "s0", "http_status": 200}, b"x"
+        start = int(url.split("start=")[1].split("&")[0])
+        assert "limit=100" in url and "sort=" in url
+        return {"data": allrows[start:start + 100], "total": total}, {"sha256": "s%d" % start, "http_status": 200}, b"x"
+    monkeypatch.setattr(F, "fetch_json", fake)
+    monkeypatch.setattr(F, "store_blob", lambda raw, sha, blobs=None: None)
+    d, metas = F.fetch_stats_paged(None, "https://api.nhle.com/stats/rest/en/skater/summary?isGame=true&limit=-1&cayenneExp=x")
+    assert d["total"] == total and d["data"] == allrows and len(metas) == 3
+
+
+def test_uncapped_stats_response_is_a_single_request(monkeypatch):
+    rows = [{"gameId": 1, "playerId": i} for i in range(40)]
+    calls = []
+    monkeypatch.setattr(F, "fetch_json", lambda f, u: (calls.append(u), ({"data": rows, "total": 40}, {"sha256": "a", "http_status": 200}, b"x"))[1])
+    monkeypatch.setattr(F, "store_blob", lambda raw, sha, blobs=None: None)
+    d, metas = F.fetch_stats_paged(None, "u?limit=-1")
+    assert d["data"] == rows and len(metas) == 1 and len(calls) == 1
