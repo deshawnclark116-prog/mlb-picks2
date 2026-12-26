@@ -68,6 +68,7 @@ def test_no_missing_player_zero_or_wrong_team_and_ambiguity():
     assert board_actual(row,{"players":[ep]},[],"g")==({"ESPN":0},None)
     assert board_actual(row,{"players":[ep,ep]},[],"g")==({},"IDENTITY_UNRESOLVED")
     assert board_actual(row,{"players":[{**ep,"team":"CHI"}]},[],"g")==({},None)
+    assert board_actual(row,{"players":[{**ep,"team":"CHI"}]},[{"game_id":"g","team":"CHI","player_name":"Alex Smith"}],"g")==({},"PARTICIPATION_UNVERIFIED")
 
 
 def test_final_score_conflict():

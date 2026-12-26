@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import shutil
+from collections import Counter
 import subprocess
 import urllib.request
 from datetime import datetime, timezone
@@ -153,6 +154,8 @@ def board_actual(row, espn_game, players, gid):
           and team(p["team"]) == team(row["team"]) and namekey(p["player_name"]) == namekey(row["player"])]
     if len(ep) > 1 or len(nv) > 1:
         return {}, "IDENTITY_UNRESOLVED"
+    if espn_game and players and not ep and not nv:
+        return {}, "PARTICIPATION_UNVERIFIED"
     result = {}
     oc = row["outcome"]
     if ep:
@@ -248,6 +251,14 @@ def main():
                 reason = None if valid else "UNVERIFIED_PREGAME_TIMESTAMP"
                 if e["status"] == "AMBIGUOUS_PLAYER_IDENTITY" or n["status"] == "AMBIGUOUS_PLAYER_IDENTITY":
                     reason = "IDENTITY_UNRESOLVED"
+                if not reason and not observations and eg and np:
+                    matching = [p for p in eg["players"] if team(p["team"]) == team(row["team"])
+                                and p["name_key"] == namekey(row["player"])]
+                    matching_nv = [p for p in np if team(p["team"]) == team(row["team"])
+                                   and (str(p["player_id"]) == str(row["player_id"])
+                                        or namekey(p["player_name"]) == namekey(row["player"]))]
+                    if not matching and not matching_nv:
+                        reason = "PARTICIPATION_UNVERIFIED"
                 # No invented thresholds. Existing explicitly recorded direction only.
                 extra = {"source_grade_statuses": {"ESPN":e["status"],"NFLVERSE":n["status"]}}
                 emit("SERVING_FIRST_SEEN:"+str(row.get("model_source")), row.get("logged_at"),
@@ -284,11 +295,53 @@ def main():
                     grade["grade_id"] = digest(canonical_bytes({k:v for k,v in grade.items() if k!="grade_id"}))
         except Exception as exc:
             errors.append({"game_id":gid,"stream":"NEW_ENGINE_PUBLISHED","reason":"RECOVERY_INPUT_ERROR","detail":str(exc)})
+    # Compare only prior grade facts from the pinned baseline; no grade replacement.
+    prior = {}
+    for filename, lane, field in (
+        ("docs/nfl_all_original_predictions_grade.json", "SERVING", "all_predictions"),
+        ("docs/nfl_v2_firstseen_real_stat_backtest.json", "NEW", "all_graded_rows"),
+    ):
+        path, receipt = snapshot(args.repo, "38369190efbfd5d8e3838ffb4119def056115586", filename, inputs)
+        proofs.append(receipt)
+        for grade in json.loads(path.read_bytes()).get(field, []):
+            if grade.get("actual") is None or grade.get("game_id") not in GAMES:
+                continue
+            if lane == "SERVING" and grade.get("status") != "GRADED":
+                continue
+            key = (lane, grade["game_id"], grade.get("forecast_id") if lane == "NEW" else
+                   str(grade.get("player_id")) + "|" + str(grade.get("market")))
+            prior.setdefault(key, []).append(grade["actual"])
+    comparison = Counter()
+    for grade in grades:
+        row = grade["original_prediction"]
+        lane = "NEW" if grade["model_version"].startswith("NEW_ENGINE:") else "SERVING"
+        key = (lane, grade["game_id"], row.get("id") if lane == "NEW" else
+               str(row.get("player_id")) + "|" + str(row.get("market")))
+        values = prior.get(key, [])
+        if grade["actual"] is None:
+            comparison["unsettled_candidate"] += 1
+        elif not values:
+            comparison["new_candidate_actual"] += 1
+        elif all(abs(v - grade["actual"]) <= 1e-8 for v in values):
+            comparison["agrees_with_existing_grade"] += 1
+        else:
+            comparison["candidate_disagrees_with_existing_grade"] += 1
+            errors.append({"game_id":grade["game_id"],"prediction_id":grade["prediction_id"],
+                           "reason":"EXISTING_GRADE_DISAGREEMENT"})
+    pending = [g for g in grades if g["settlement_status"] == "PARTICIPATION_UNVERIFIED"]
+    participation_audit = {"rows":len(pending),
+        "unique_player_games":len({(g["game_id"], team(g["original_prediction"].get("team")),
+                                    namekey(g["original_prediction"].get("player"))) for g in pending}),
+        "new_engine_p_active_at_least_075":sum(
+            (g["original_prediction"].get("p_active") or 0)>=.75 for g in pending
+            if g["model_version"].startswith("NEW_ENGINE:")),
+        "note":"No exact matched player-game observation in either available feed. Not proof of DNP or zero performance."}
     write_new(out / "grades.jsonl", b"".join(canonical_bytes(g)+b"\n" for g in grades))
     write_new(out / "source_receipts.json", canonical_bytes(vault.receipts))
     write_new(out / "pregame_manifest.json", canonical_bytes(proofs))
     report = {"schema":"NFL_SETTLEMENT_SHADOW_V1", "dry_run":True, "production_writes":False,
-        "production_grade_rows_mutated":0, "existing_grade_diff_performed":False, "generated_65_percent_hypotheticals":0, "grade_rows":len(grades),
+        "production_grade_rows_mutated":0, "existing_grade_diff_performed":True, "existing_grade_comparison":dict(comparison),
+        "participation_audit": participation_audit, "generated_65_percent_hypotheticals":0, "grade_rows":len(grades),
         "expected_games":list(GAMES), "observed_espn_final_games":list(finals),
         "populations":populations,"coverage":coverage(grades), "errors":errors,
         "espn_boxscore_errors":truth["games_missing_verifiable_boxscore"],

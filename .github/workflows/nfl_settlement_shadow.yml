@@ -27,7 +27,7 @@ jobs:
       - name: Fetch pinned immutable pregame snapshots (read-only token)
         run: |
           set -euo pipefail
-          for sha in 906f5e1c0a637e57ab4971cc58aa8ec81d47a604 3cc0d03c604c0ab69831783f7a6179871b79f327 3c5ccec3afb14e52b52342556202363f809ee1c8 efb74322464bd024fa5e0e69c826b623da35d080 6e88a7df54b5884ce743dd3a5e5cfe89fb8dea70; do
+          for sha in 38369190efbfd5d8e3838ffb4119def056115586 906f5e1c0a637e57ab4971cc58aa8ec81d47a604 3cc0d03c604c0ab69831783f7a6179871b79f327 3c5ccec3afb14e52b52342556202363f809ee1c8 efb74322464bd024fa5e0e69c826b623da35d080 6e88a7df54b5884ce743dd3a5e5cfe89fb8dea70; do
             git fetch --depth=1 origin "$sha"
           done
           # Existing grade artifacts stay in immutable Git; hash available NFL inputs without editing them.
