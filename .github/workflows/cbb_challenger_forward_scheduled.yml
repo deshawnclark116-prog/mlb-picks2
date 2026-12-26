@@ -24,6 +24,12 @@ jobs:
         with:
           ref: 4cb57c1c52f1af07f1c7596ed9593ce6fa2d67c4
           fetch-depth: 1
+      - name: Overlay final-only grading repair from workflow commit
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth 1 origin "$GITHUB_SHA"
+          git show FETCH_HEAD:ops/cbb_legacy_grade/cbb_challenger_forward_grade.py > cbb_challenger_forward_grade.py
+          git show FETCH_HEAD:ops/cbb_legacy_grade/cbb_legacy_final_identity.py > cbb_legacy_final_identity.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -1,0 +1,36 @@
+name: CBB operational patch contract
+on:
+  pull_request:
+    paths:
+      - 'ops/cbb_legacy_grade/**'
+      - 'cbb_empty_slate_guard.py'
+      - '.github/workflows/cbb_ops_patch_contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: aa6a9541dd6750aa708897a1c13d5453a027e130
+          path: frozen
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            cbb_forward_receipts.py
+            cbb_exact_forward_audit.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy pyarrow
+      - run: |
+          set -euo pipefail
+          cp frozen/cbb_forward_receipts.py frozen/cbb_exact_forward_audit.py cbb_empty_slate_guard.py ops/cbb_legacy_grade/
+          cd ops/cbb_legacy_grade
+          python cbb_challenger_forward_grade.py --self-test
+          python cbb_distinct_forward_grade.py --self-test
+          python cbb_independent_forward_grade.py --self-test
+          python -m unittest -v test_cbb_ops_patch

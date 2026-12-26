@@ -1,0 +1,53 @@
+name: CBB archived champion and challenger settlement shadow
+on:
+  pull_request:
+    paths:
+      - cbb_settlement_shadow.py
+      - .github/workflows/cbb_settlement_shadow.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: fba80f814b930ac3862b8d9dcaf1ab6e5989628f
+          path: champion
+          fetch-depth: 300
+          sparse-checkout: cbb_forward/champion_v1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dd5092940f098bfe12c294f1c7afdbf5d4102e36
+          path: challengers
+          fetch-depth: 300
+          sparse-checkout: cbb_challenger_forward
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy pyarrow
+      - name: Validate recovery identity handling
+        working-directory: code
+        run: PYTHONPATH=. python tests/test_cbb_settlement_shadow.py
+      - name: Download final schedule only, no model dataset or forecasts
+        run: |
+          curl -fLsS --retry 3 --max-time 180 https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet -o "$RUNNER_TEMP/cbb-schedule.parquet"
+      - name: Audit original grade coverage and recover row-isolated candidates
+        run: |
+          python -u code/cbb_settlement_shadow.py --champion champion --challengers challengers --schedule "$RUNNER_TEMP/cbb-schedule.parquet" --out "$RUNNER_TEMP/cbb-shadow"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-settlement-shadow-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/cbb-shadow
+            ${{ runner.temp }}/cbb-schedule.parquet
+          retention-days: 90
+          if-no-files-found: error
