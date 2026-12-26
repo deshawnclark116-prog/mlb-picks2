@@ -1,0 +1,30 @@
+name: CFB grading input preservation contract
+on:
+  pull_request:
+    paths:
+      - cfb_settlement_input_snapshot.py
+      - tests/test_cfb_settlement_input_snapshot.py
+      - .github/workflows/cfb_settlement_snapshot_contract.yml
+      - .github/workflows/all_sports_predictions.yml
+      - .github/workflows/cfb_pregame_refresh.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            cfb_settlement_input_snapshot.py
+            cfb_grade_record_a.py
+            tests/test_cfb_settlement_input_snapshot.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prove exact historical replay, stale-record isolation and hash guard
+        run: PYTHONPATH=. python -B -u tests/test_cfb_settlement_input_snapshot.py

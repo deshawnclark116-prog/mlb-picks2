@@ -288,6 +288,29 @@ jobs:
             --record docs/cfb_record.json \
             --out docs/cfb_moneyline_probability_audit.json
 
+      # Preserve the exact ephemeral schedule and player outcomes used by the
+      # existing CFB grader. No forecast generation or historical writes.
+      - name: Capture CFB grading input evidence
+        id: cfb_settlement_evidence
+        if: always() && steps.cfb.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          python -B -u cfb_settlement_input_snapshot.py \
+            --out "$RUNNER_TEMP/cfb-settlement-inputs" \
+            --git-commit "$(git rev-parse HEAD)"
+          python -B -u cfb_settlement_input_snapshot.py \
+            --out "$RUNNER_TEMP/cfb-settlement-inputs" --verify
+      - name: Preserve CFB grading evidence artifact
+        id: cfb_settlement_upload
+        if: always() && steps.cfb.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-settlement-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cfb-settlement-inputs
+          retention-days: 90
+          if-no-files-found: error
+
       - name: Tennis pipeline
         id: tennis
         continue-on-error: true
@@ -390,6 +413,9 @@ jobs:
           if [ "${{ steps.cfb.outcome }}" = "failure" ]; then
             echo "::error::CFB pipeline failed"; status=1
           fi
+          if [ "${{ steps.cfb_settlement_evidence.outcome }}" = "failure" ] || [ "${{ steps.cfb_settlement_upload.outcome }}" = "failure" ]; then
+            echo "::error::CFB_GRADING_EVIDENCE_FAILED"; status=1
+          fi
           if [ "${{ steps.tennis.outcome }}" = "failure" ]; then
             echo "::error::Tennis pipeline failed"; status=1
           fi
@@ -397,3 +423,4 @@ jobs:
             echo "::error::NHL pipeline failed"; status=1
           fi
           exit $status
+
