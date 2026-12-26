@@ -1,6 +1,6 @@
 {
   "schema": "prop-edge-grading-health-v1",
-  "published_at_utc": "2026-12-26T23:06:52Z",
+  "published_at_utc": "2026-12-26T23:10:54Z",
   "mode": "SHADOW",
   "publisher": "MANUAL_AUDIT",
   "watchdog_delivery": "NOT_CONNECTED",
@@ -25,9 +25,9 @@
       "provisional": 0,
       "unresolved": 26,
       "legacy_graded": null,
-      "detail": "50 historical finals verified; all 26 missing IDs checked against official season rosters and exact game logs: 13 season-roster only, 13 absent from both. None has a matching game-log entry. Tonight's 11 games were still pre-start at 6:06 PM ET.",
+      "detail": "50 historical finals verified. 26 historical player IDs have no exact game-log record; 13 season-roster only, 13 absent from both. First live Dec 26 game passed 40-player PBP/box roster parity; 10 games awaiting start.",
       "action": "Obtain explicit game-specific participation or scratch evidence from an independent source; do not infer DNP.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022477820"
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022924978"
     },
     {
       "sport": "CBB",
@@ -49,9 +49,9 @@
       "provisional": null,
       "unresolved": 659,
       "legacy_graded": 2654,
-      "detail": "512 missing player-stat outcomes and 147 unresolved identities. Historical accuracy bounds: 50.6–70.5%.",
-      "action": "Preserve future exact input snapshots; resolve legacy identities.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/231"
+      "detail": "659 canonical unresolved: 512 missing player stats, 147 event IDs. All 90 exact raw outcome candidates across 31 events have matching pregame archive rows; canonical membership and independent quorum still unproven.",
+      "action": "Verify second outcome source and canonical historical membership before appending grades.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022925122"
     },
     {
       "sport": "NBA",
@@ -100,14 +100,20 @@
     {
       "label": "Live participation source qualification",
       "status": "PASS",
-      "detail": "Read-only live source capture and 26 historical NHL player checks succeeded at 6:06 PM ET on Dec 26.",
-      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022477820"
+      "detail": "Read-only NHL live game roster parity and public participation source capture succeeded at 6:10 PM ET on Dec 26.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022924978"
     },
     {
       "label": "Durable watchdog storage and alert delivery",
       "status": "BLOCKED",
       "detail": "SQLite state prototype tested; no live production publisher or notification delivery yet.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
+    },
+    {
+      "label": "CFB pregame archive proof",
+      "status": "PASS",
+      "detail": "90/90 raw outcome candidates exactly match pregame archives. No canonical grade authorization.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52022925122"
     }
   ]
 }
