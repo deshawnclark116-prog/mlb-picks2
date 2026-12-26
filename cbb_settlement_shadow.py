@@ -67,8 +67,14 @@ def align(game,official,sched):
     source=[official["home_team_id"],official["away_team_id"]]
     if str(game["game_id"])!=official["game_id"] or len(set(original))!=2 or set(original)!=set(source):
         raise ValueError("TEAM_ID_MISMATCH")
-    if stamp(game["tip_utc"])!=stamp(official["tip_utc"]):raise ValueError("TIP_TIME_MISMATCH")
-    if not official["completed"]:return None,None
+    original_tip=stamp(game["tip_utc"]); official_tip=stamp(official["tip_utc"])
+    delay=(official_tip-original_tip).total_seconds()/60
+    # A later same-event tip revision does not move the frozen pregame
+    # receipt or permit leakage. Require agreement from the schedule and
+    # summary, exact teams and a bounded delay; never repair earlier starts.
+    if delay and (delay<0 or delay>180 or not sched):
+        raise ValueError("TIP_TIME_MISMATCH")
+    if not official["completed"]:return None,None,None
     scores=dict(zip(source,[official["home_score"],official["away_score"]]))
     reverse=original!=source
     if reverse:
@@ -76,15 +82,15 @@ def align(game,official,sched):
             raise ValueError("NEUTRAL_REVERSAL_UNVERIFIED")
         for row in sched:
             rs={row["home_team_id"]:row["home_score"],row["away_team_id"]:row["away_score"]}
-            if not row["neutral_site"] or stamp(row["tip_utc"])!=stamp(game["tip_utc"]) or rs!=scores:
+            if not row["neutral_site"] or stamp(row["tip_utc"])!=official_tip or rs!=scores:
                 raise ValueError("NEUTRAL_REVERSAL_SCHEDULE_DISAGREEMENT")
     # Sportsdataverse is ESPN-derived, not a second independent provider.
     if sched:
         for row in sched:
             rs={row["home_team_id"]:row["home_score"],row["away_team_id"]:row["away_score"]}
-            if stamp(row["tip_utc"])!=stamp(game["tip_utc"]) or rs!=scores:
+            if stamp(row["tip_utc"])!=official_tip or rs!=scores:
                 raise ValueError("SOURCE_DISAGREEMENT")
-    return (scores[original[0]],scores[original[1]]),reverse
+    return (scores[original[0]],scores[original[1]]),reverse,delay
 
 def receipt_grade(row,h,a):
     if "game" in row:
@@ -145,11 +151,12 @@ def main():
                         if fetched is None:result["status"]="PROVIDER_SCHEMA_ERROR"
                         else:
                             official,h,at=fetched;result.update(source_sha256_official=h,retrieved_at_utc=at)
-                            scores,reverse=align(g,official,table.get(gid,[]))
+                            scores,reverse,delay=align(g,official,table.get(gid,[]))
                             if scores is None:result["status"]="AWAITING_OFFICIAL"
                             else:
                                 result.update(status="SINGLE_SOURCE_PROVISIONAL",home_score=scores[0],away_score=scores[1],
-                                              neutral_orientation_corrected=reverse,grades=receipt_grade(row,*scores))
+                                              neutral_orientation_corrected=reverse,tip_delay_minutes=delay,
+                                              original_tip_utc=g["tip_utc"],official_tip_utc=official["tip_utc"],grades=receipt_grade(row,*scores))
             except (KeyError,TypeError,ValueError,OverflowError) as exc:
                 reason=str(exc);result["status"]="SOURCE_DISAGREEMENT" if "DISAGREEMENT" in reason else "IDENTITY_UNRESOLVED"
                 result["reason"]=reason
@@ -159,6 +166,7 @@ def main():
           "schedule_sha256":sha(a.schedule.read_bytes()),"status_by_family":{n:dict(c) for n,c in statuses.items()},
           "new_candidate_grades":sum(x["status"]=="SINGLE_SOURCE_PROVISIONAL" for x in details),
           "verified_neutral_orientation_repairs":sum(x.get("neutral_orientation_corrected") is True for x in details),
+          "verified_delayed_tip_repairs":sum(bool(x.get("tip_delay_minutes")) for x in details),
           "unresolved_reasons":dict(collections.Counter(x.get("reason",x["status"]) for x in details if x["status"] in ("IDENTITY_UNRESOLVED","SOURCE_DISAGREEMENT","UNVERIFIED_PREGAME_TIMESTAMP"))),
           "source_errors":errors,"existing_rows_changed":0,"note":"ESPN and sportsdataverse ESPN-derived schedule are one provider; candidate grades are provisional, not independent-source verified."}
     write(out/"manifest.json",manifest);write(out/"grade_candidates.json",details);write(out/"report.json",report)
