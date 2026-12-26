@@ -1,0 +1,49 @@
+name: Tennis original ledger regular record and independent audit reconciliation
+on:
+  pull_request:
+    paths:
+      - tennis_settlement_reconcile.py
+      - tests/test_tennis_settlement_reconcile.py
+      - .github/workflows/tennis_settlement_reconcile.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tennis_settlement_reconcile.py
+            tennis_firstseen_production_backtest.py
+            tests/test_tennis_settlement_reconcile.py
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a7e8f2988f05d842cb21e7deafda575d0a2ad126
+          path: original
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/tennis_picks_log.jsonl
+            docs/tennis_record.json
+            docs/tennis_firstseen_production_backtest.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test original projection identity and non-destructive legacy conflict handling
+        working-directory: code
+        run: PYTHONPATH=. python -B tests/test_tennis_settlement_reconcile.py
+      - name: Reconcile archived rows and recheck unresolved source finals
+        run: python -B -u code/tennis_settlement_reconcile.py --repo original --out "$RUNNER_TEMP/tennis-settlement-shadow"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-settlement-reconcile-${{ github.run_id }}
+          path: ${{ runner.temp }}/tennis-settlement-shadow
+          if-no-files-found: error
+          retention-days: 90
