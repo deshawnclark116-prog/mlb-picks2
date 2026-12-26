@@ -1,0 +1,50 @@
+name: NHL December frozen forecast settlement shadow
+on:
+  pull_request:
+    paths:
+      - nhl_december_recovery.py
+      - nhl_recovery_checkpoints.json
+      - .github/workflows/nhl_settlement_shadow.yml
+      - tests/test_nhl_december_recovery.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          ref: cd527224792cac93b9b2c354659eca68c29597cb
+          path: original
+          fetch-depth: 1
+          sparse-checkout: |
+            nhl_models/nhl_player_outcome_v2/phase1a_sog_forward/ledger*.jsonl
+            nhl_models/nhl_player_outcome_v2/phase1a_sog_forward/graded*.jsonl
+          sparse-checkout-cone-mode: false
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run isolated settlement tests
+        run: |
+          cd code
+          PYTHONPATH=. python tests/test_nhl_december_recovery.py
+      - name: Fetch pinned authentic legacy publication (read-only)
+        working-directory: code
+        run: git fetch --depth=1 origin ee057b753539fcc0555369a4607b60ac524edbd6
+      - name: Recover original NHL outcomes, never regenerate forecasts
+        run: python -u code/nhl_december_recovery.py --repo code --v2 original --out "$RUNNER_TEMP/nhl-recovery"
+      - name: Preserve raw provider payloads and grade evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-settlement-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/nhl-recovery
+          retention-days: 90
+          if-no-files-found: error
