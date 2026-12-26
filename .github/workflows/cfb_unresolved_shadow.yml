@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - cfb_unresolved_shadow.py
+      - cfb_canonical_reconciliation.py
       - tests/test_cfb_unresolved_shadow.py
       - .github/workflows/cfb_unresolved_shadow.yml
   workflow_dispatch:
@@ -24,6 +25,8 @@ jobs:
           sparse-checkout: |
             docs/cfb_picks_log.jsonl
             docs/cfb_record.json
+            cfb_grade_record_a.py
+            cfb_models/cfb_model.sqlite
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -32,6 +35,9 @@ jobs:
         working-directory: code
         run: PYTHONPATH=. python tests/test_cfb_unresolved_shadow.py
       - run: python -u code/cfb_unresolved_shadow.py --repo original --out "$RUNNER_TEMP/cfb-diagnostic"
+      - name: Reconcile historical canonical population
+        if: always()
+        run: python -B -u code/cfb_canonical_reconciliation.py --repo original --out "$RUNNER_TEMP/cfb-diagnostic"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
