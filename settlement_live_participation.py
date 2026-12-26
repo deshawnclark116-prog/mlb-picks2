@@ -84,12 +84,50 @@ def nhl(vault,day):
         except Exception as e:out.append(dict(game_id=gid,state=state,diagnostic='PROVIDER_OR_SCHEMA_ERROR',error=str(e)))
     return dict(day=day,game_count=len(out),games=out)
 
+def nhl_historical(vault,grades):
+    """Official NHL same-provider diagnostics; roster or log absence is never a void."""
+    host='https://api-web.nhle.com/v1/'
+    logs={};rosters={};results=[];counts=Counter()
+    for row in grades:
+        if row.get('settlement_status')!='PARTICIPATION_UNVERIFIED':continue
+        o=row['original_prediction'];pid=str(o.get('player_id') or '');team=o.get('team')
+        gid=str(row['game_id']);season='20262027'
+        if not pid.isdigit() or not team:
+            status='IDENTITY_UNRESOLVED'
+        else:
+            if pid not in logs:
+                try:
+                    payload=vault.json(host+f'player/{pid}/game-log/{season}/2')
+                    if not isinstance(payload.get('gameLog'),list):raise ValueError('gameLog schema')
+                    logs[pid]=('OK',payload['gameLog'])
+                except Exception as exc:logs[pid]=('HTTP_404' if getattr(exc,'code',None)==404 else 'PROVIDER_ERROR',[])
+            if team not in rosters:
+                try:
+                    payload=vault.json(host+f'roster/{team}/{season}')
+                    if not all(isinstance(payload.get(k),list) for k in ('forwards','defensemen','goalies')):raise ValueError('roster schema')
+                    rosters[team]=('OK',{str(a['id']) for k in ('forwards','defensemen','goalies') for a in payload[k]})
+                except Exception:rosters[team]=('PROVIDER_ERROR',set())
+            log_status,games=logs[pid];roster_status,ids=rosters[team]
+            found=[g for g in games if str(g.get('gameId'))==gid]
+            if len(found)==1:status='EXACT_GAME_LOG_ENTRY_REQUIRES_RECONCILIATION'
+            elif len(found)>1:status='AMBIGUOUS_GAME_LOG'
+            elif log_status=='HTTP_404':status='PLAYER_ID_404_UNRESOLVED'
+            elif log_status!='OK' or roster_status!='OK':status='PROVIDER_ERROR'
+            elif pid in ids:status='SEASON_ROSTER_ONLY_NO_GAME_LOG_NOT_DNP'
+            else:status='NO_SEASON_ROSTER_OR_GAME_LOG_NOT_DNP'
+        counts[status]+=1
+        results.append(dict(prediction_id=row['prediction_id'],game_id=gid,original_player_id=pid,model_version=row['model_version'],diagnostic=status))
+    return dict(counts=dict(counts),rows=results,settlement_changed=0,source_quorum='SAME_PROVIDER_ONLY')
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--grades',type=Path,required=True);p.add_argument('--date',default='2026-12-26');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--grades',type=Path,required=True);p.add_argument('--date',default='2026-12-26');p.add_argument('--nhl-grades',type=Path);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False);v=Vault(a.out);report={'shadow':True,'production_writes':False}
     for sport,fn in [('nfl',lambda:nfl(v,[json.loads(x) for x in a.grades.read_text().splitlines()])),('nhl',lambda:nhl(v,a.date))]:
         try:report[sport]=fn()
         except Exception as e:report[sport]={'error':str(e)}
+    if a.nhl_grades:
+        try:report['nhl_historical']=nhl_historical(v,[json.loads(x) for x in a.nhl_grades.read_text().splitlines()])
+        except Exception as exc:report['nhl_historical']={'error':str(exc)}
     (a.out/'report.json').write_text(json.dumps(report,indent=2))
     (a.out/'receipts.json').write_text(json.dumps(v.receipts,indent=2))
     print(json.dumps({k:{x:y for x,y in z.items() if x!='rows'} if isinstance(z,dict) else z for k,z in report.items()},indent=2))

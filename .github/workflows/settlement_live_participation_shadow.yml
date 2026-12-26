@@ -28,12 +28,20 @@ jobs:
           run-id: 51984763352
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/nfl-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: nhl-settlement-shadow-51989204940
+          run-id: 51989204940
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nhl-frozen
       - name: Fetch live source evidence only
         run: |
           set -euo pipefail
           GRADES=$(find "$RUNNER_TEMP/nfl-frozen" -name grades.jsonl)
           test "$(printf '%s\n' "$GRADES" | wc -l)" -eq 1
-          python -u settlement_live_participation.py --grades "$GRADES" --out "$RUNNER_TEMP/participation-review" --date 2026-12-26
+          NHL_GRADES=$(find "$RUNNER_TEMP/nhl-frozen" -name grade_events.jsonl)
+          test "$(printf '%s\n' "$NHL_GRADES" | wc -l)" -eq 1
+          python -u settlement_live_participation.py --grades "$GRADES" --nhl-grades "$NHL_GRADES" --out "$RUNNER_TEMP/participation-review" --date 2026-12-26
       - uses: actions/upload-artifact@v4
         if: always()
         with:
