@@ -1,0 +1,68 @@
+name: NFL settlement recovery shadow pilot
+on:
+  pull_request:
+    paths:
+      - settlement_spine.py
+      - nfl_christmas_settlement.py
+      - tests/test_settlement_spine.py
+      - .github/workflows/nfl_settlement_shadow.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test settlement safeguards and existing NFL grading
+        run: |
+          python -m pip install pytest numpy
+          python -m pytest -q tests/test_settlement_spine.py tests/test_nfl_grade_all_pregame_predictions.py
+      - name: Fetch pinned immutable pregame snapshots (read-only token)
+        run: |
+          set -euo pipefail
+          for sha in 38369190efbfd5d8e3838ffb4119def056115586 906f5e1c0a637e57ab4971cc58aa8ec81d47a604 3cc0d03c604c0ab69831783f7a6179871b79f327 3c5ccec3afb14e52b52342556202363f809ee1c8 efb74322464bd024fa5e0e69c826b623da35d080 6e88a7df54b5884ce743dd3a5e5cfe89fb8dea70; do
+            git fetch --depth=1 origin "$sha"
+          done
+          # Existing grade artifacts stay in immutable Git; hash available NFL inputs without editing them.
+          mkdir -p "$RUNNER_TEMP/settlement-baseline"
+          git rev-parse HEAD > "$RUNNER_TEMP/settlement-baseline/git-commit.txt"
+          for f in docs/nfl_picks_log.jsonl docs/nfl_record.json docs/nfl_all_original_predictions_grade.json docs/nfl_v2_firstseen_real_stat_backtest.json docs/nfl_all_game_grade_summary.json; do
+            if [ -f "$f" ]; then
+              sha256sum "$f" >> "$RUNNER_TEMP/settlement-baseline/sha256.txt"
+            else
+              echo "$f MISSING" >> "$RUNNER_TEMP/settlement-baseline/sha256.txt"
+            fi
+          done
+      - name: Fetch independent NFLverse normalized player-game source
+        id: nflverse
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -u nfl_player_games_foundation_a.py --season 2025 2026 --db "$RUNNER_TEMP/nfl-final-source.sqlite"
+      - name: Recover Christmas NFL original predictions in shadow
+        env:
+          NFLVERSE_STATUS: ${{ steps.nflverse.outcome }}
+        run: |
+          args=()
+          if [ "$NFLVERSE_STATUS" = success ]; then
+            args+=(--db "$RUNNER_TEMP/nfl-final-source.sqlite")
+          fi
+          python -u nfl_christmas_settlement.py --repo . --out "$RUNNER_TEMP/nfl-recovery" "${args[@]}"
+      - name: Keep evidence even when source gaps fail the job
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-settlement-shadow-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/nfl-recovery
+            ${{ runner.temp }}/settlement-baseline
+          retention-days: 90
+          if-no-files-found: error
