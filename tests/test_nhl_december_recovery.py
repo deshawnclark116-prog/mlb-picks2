@@ -38,7 +38,7 @@ class Recovery(unittest.TestCase):
         self.assertIn(("1","shots_on_goal"),verify_pbp(s,pbp,p))
     def test_espn_box_missing_and_exact_stat(self):
         self.assertEqual(dict(espn_players({})),{})
-        d={"boxscore":{"players":[{"team":{"abbreviation":"BUF"},"statistics":[{"labels":["SOG","PTS"],"athletes":[{"athlete":{"displayName":"Player One"},"stats":["2","1"]}]}]}]}}
+        d={"boxscore":{"players":[{"team":{"abbreviation":"BUF"},"statistics":[{"labels":["S","SOG","G","A"],"keys":["shotsTotal","shootoutGoals","goals","assists"],"athletes":[{"athlete":{"displayName":"Player One"},"stats":["2","0","1","0"]}]}]}]}}
         self.assertEqual(espn_players(d)[("BUF","playerone")],[{"shots_on_goal":2,"points":1}])
 
 if __name__=="__main__":unittest.main(verbosity=2)

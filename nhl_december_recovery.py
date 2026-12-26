@@ -185,18 +185,22 @@ def espn_players(payload):
     for block in payload.get("boxscore",{}).get("players",[]):
         club=team(block["team"]["abbreviation"])
         for group in block.get("statistics",[]):
-            labels=group.get("labels") or group.get("keys") or []
+            # ESPN hockey display label SOG actually means shootoutGoals.
+            # Only documented machine keys observed in the real payload are
+            # accepted; never interpret a display abbreviation alone.
+            keys=group.get("keys") or []
             for row in group.get("athletes",[]):
                 a=row.get("athlete",{}); name=a.get("displayName") or a.get("fullName"); vals=row.get("stats") or []
-                if not name or len(labels)!=len(vals):continue
-                stats={}
-                for key,value in zip(labels,vals):
-                    label=norm(key)
-                    market={"sog":"shots_on_goal","shotsongoal":"shots_on_goal","shots":"shots_on_goal",
-                            "pts":"points","points":"points","sv":"goalie_saves","saves":"goalie_saves"}.get(label)
-                    if market:
-                        try:stats[market]=integer(value)
+                if not name or not keys or len(keys)!=len(vals) or len(set(keys))!=len(keys):continue
+                stats={}; values=dict(zip(keys,vals))
+                for key,market in (("shotsTotal","shots_on_goal"),("shotsOnGoal","shots_on_goal"),
+                                    ("points","points"),("saves","goalie_saves")):
+                    if key in values:
+                        try:stats[market]=integer(values[key])
                         except ValueError:pass
+                if "points" not in stats and "goals" in values and "assists" in values:
+                    try:stats["points"]=integer(values["goals"])+integer(values["assists"])
+                    except ValueError:pass
                 if stats:result[(club,norm(name))].append(stats)
     return result
 
