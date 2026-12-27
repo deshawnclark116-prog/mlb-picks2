@@ -1,7 +1,7 @@
 """Second-pass identity gate: CI push receipts, position parity, explicit snap absence.
 No canonical identity writes, no grade changes, no inferred participation or zeros.
 """
-import argparse,collections,gzip,json,re
+import argparse,collections,gzip,json,re,os,urllib.request
 from pathlib import Path
 from nfl_archived_identity_shadow import GAMES,REPO,rawfile,retry_get,records,csvrows,sha,utc,row_hash,club,compact,names
 
@@ -29,9 +29,20 @@ def log_receipt(raw,commit,kickoff):
             hits.append((m.group(1),line,lines[i+1]))
     if len(hits)!=1:raise ValueError("exact pregame CI successful-push evidence not unique")
     return {"ci_push_utc":hits[0][0],"ci_push_lines":list(hits[0][1:]),"log_sha256":sha(raw)}
+def fetch_ci_log(job):
+    # GitHub redirects job logs to a presigned storage URL. Never forward the
+    # GitHub bearer token to storage; the URL itself authorizes that download.
+    url=f"https://api.github.com/repos/{REPO}/actions/jobs/{job}/logs"
+    req=urllib.request.Request(url,headers={"User-Agent":"PropEdge-Identity-Shadow","Accept":"application/vnd.github+json"})
+    req.add_unredirected_header("Authorization","Bearer "+os.environ["GITHUB_TOKEN"])
+    with urllib.request.urlopen(req,timeout=45) as response:
+        raw=response.read(20_000_001)
+    if len(raw)>20_000_000:raise ValueError("CI log too large")
+    return raw
+
 def checkpoint(game,horizon,arch,out):
     commit,run,job=CHECKPOINTS[(game,horizon)]
-    raw=retry_get(f"https://api.github.com/repos/{REPO}/actions/jobs/{job}/logs",True)
+    raw=fetch_ci_log(job)
     proof=log_receipt(raw,commit,GAMES[game])
     proof.update(commit=commit,run_id=run,job_id=job)
     dispatch=rawfile(commit,"dispatch_ledger.jsonl")

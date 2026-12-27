@@ -19,3 +19,9 @@ class TestGate(unittest.TestCase):
         c="abcdef1234567890";raw=f"2026-12-24T18:00:18Z checkpoint rc=0 {c} To https://github.com/deshawnclark116-prog/mlb-picks2\n2026-12-24T18:00:18Z    1234567..abcdef1  HEAD -> nfl-shadow-state".encode()
         self.assertEqual(log_receipt(raw,c,"2026-12-25T18:00:00Z")["ci_push_utc"],"2026-12-24T18:00:18Z")
         with self.assertRaises(ValueError):log_receipt(raw,c,"2026-12-24T18:00:00Z")
+
+class TestNHLGoalie(unittest.TestCase):
+    def test_dressed_backup_not_played(self):
+        from settlement_live_participation import goalie_participation
+        box={"playerByGameStats":{"homeTeam":{"goalies":[{"playerId":1,"toi":"00:00"},{"playerId":2,"toi":"60:00"},{"playerId":3,"toi":None}]}}}
+        self.assertEqual([r["status"] for r in goalie_participation(box)],["ZERO_TOI_DRESSED_NO_PLAY_EVIDENCE","POSITIVE_TOI","TOI_MISSING_OR_INVALID"])

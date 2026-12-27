@@ -65,6 +65,18 @@ def nfl(vault,grades):
         items.append(dict(prediction_id=row['prediction_id'],game_id=row['game_id'],status=status,previous_status=row['settlement_status'],roster_statuses=rindex.get((tm,str(pid)),[]),snap_evidence=evidence))
     return dict(status_counts={a+'|'+b:n for (a,b),n in counts.items()},rows=items,settlement_changed=0)
 
+def goalie_participation(box):
+    """Same-provider TOI evidence only; zero TOI is not sportsbook void proof."""
+    rows=[]
+    for side,groups in box["playerByGameStats"].items():
+        for g in groups["goalies"]:
+            toi=g.get("toi")
+            m=re.fullmatch(r"(\d+):([0-5]\d)",str(toi or ""))
+            sec=int(m[1])*60+int(m[2]) if m else None
+            status="POSITIVE_TOI" if sec is not None and sec>0 else "ZERO_TOI_DRESSED_NO_PLAY_EVIDENCE" if sec==0 else "TOI_MISSING_OR_INVALID"
+            rows.append(dict(side=side,player_id=g["playerId"],toi=toi,status=status))
+    return rows
+
 def nhl(vault,day):
     host='https://api-web.nhle.com/v1/'
     score=vault.json(host+'score/'+day)
@@ -80,7 +92,7 @@ def nhl(vault,day):
             if box['id']!=gid or pbp['id']!=gid:raise ValueError('event identity')
             ids={str(a['playerId']) for a in pbp['rosterSpots']}
             boxids={str(a['playerId']) for side in box['playerByGameStats'].values() for group in side.values() for a in group}
-            out.append(dict(game_id=gid,state=state,roster_count=len(ids),box_count=len(boxids),box_ids_not_in_roster=sorted(boxids-ids),roster_only_ids=sorted(ids-boxids),diagnostic='SAME_PROVIDER_DIAGNOSTIC_ONLY'))
+            out.append(dict(game_id=gid,state=state,roster_count=len(ids),box_count=len(boxids),box_ids_not_in_roster=sorted(boxids-ids),roster_only_ids=sorted(ids-boxids),goalie_participation_counts=dict(Counter(g["status"] for g in goalie_participation(box))),diagnostic='SAME_PROVIDER_DIAGNOSTIC_ONLY'))
         except Exception as e:out.append(dict(game_id=gid,state=state,diagnostic='PROVIDER_OR_SCHEMA_ERROR',error=str(e)))
     return dict(day=day,game_count=len(out),games=out)
 
