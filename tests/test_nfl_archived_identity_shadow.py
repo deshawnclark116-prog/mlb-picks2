@@ -16,3 +16,22 @@ class TestIdentity(unittest.TestCase):
         self.s[0]["offense_snaps"]="0";self.assertEqual(self.runcheck(),"ARCHIVED_ID_ZERO_SNAPS_REVIEW_NOT_DNP")
     def test_ambiguous(self):
         self.r.append(dict(self.r[0],gsis_id="2"));self.p.append(dict(self.p[0],gsis_id="2",pfr_id="S2"));self.assertEqual(self.runcheck(),"ARCHIVED_ROSTER_NAME_AMBIGUOUS")
+class TestArchiveRetrieval(unittest.TestCase):
+    def test_binary_uses_pinned_git_blob(self):
+        import base64,json
+        from unittest.mock import patch
+        import nfl_archived_identity_shadow as mod
+        mod.TREE_CACHE.clear()
+        data=b"example";blob="deadbeef"
+        replies=[json.dumps({"truncated":False,"tree":[{"type":"blob","path":"x.gz","sha":blob}]}).encode(),json.dumps({"encoding":"base64","sha":blob,"size":len(data),"content":base64.b64encode(data).decode()}).encode()]
+        with patch.object(mod,"retry_get",side_effect=replies) as request:
+            self.assertEqual(mod.rawfile("pinned","x.gz"),data)
+            self.assertIn("git/trees/pinned",request.call_args_list[0].args[0])
+            self.assertIn("git/blobs/deadbeef",request.call_args_list[1].args[0])
+    def test_absent_blob_fails_closed(self):
+        import json
+        from unittest.mock import patch
+        import nfl_archived_identity_shadow as mod
+        mod.TREE_CACHE.clear()
+        with patch.object(mod,"retry_get",return_value=json.dumps({"truncated":False,"tree":[]}).encode()):
+            with self.assertRaises(ValueError):mod.rawfile("pinned","x.gz")

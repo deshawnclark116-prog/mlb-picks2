@@ -1,5 +1,5 @@
 """Read-only archival NFL player-ID bridge. Never settles or infers zero/DNP."""
-import argparse,csv,gzip,io,json,collections,datetime,urllib.parse
+import argparse,base64,csv,gzip,io,json,collections,datetime,time,urllib.error,urllib.parse
 from pathlib import Path
 from cfb_archive_proof_shadow import REPO,request,sha,utc,row_hash
 from settlement_live_participation import compact,club
@@ -16,7 +16,31 @@ def csvrows(raw,required):
     return rows
 def names(r):
     return {compact(v) for v in [*(r.get(k) for k in NAMES), " ".join([r.get("first_name") or "",r.get("last_name") or ""])] if v and compact(v)}
-def rawfile(commit,path):return request(f"https://raw.githubusercontent.com/{REPO}/{commit}/{path}")
+TREE_CACHE={}
+def retry_get(url,api=False):
+    for attempt in range(3):
+        try:return request(url,api)
+        except (urllib.error.HTTPError,urllib.error.URLError) as exc:
+            if isinstance(exc,urllib.error.HTTPError) and exc.code not in (429,500,502,503,504):raise
+            if attempt==2:raise
+            time.sleep(2**attempt)
+def rawfile(commit,path):
+    # Binary CAS chunks may be unavailable through the raw CDN. Resolve the
+    # exact pinned Git tree and Git blob, never a moving branch or new data.
+    if not path.endswith(".gz"):
+        try:return retry_get(f"https://raw.githubusercontent.com/{REPO}/{commit}/{path}")
+        except (urllib.error.HTTPError,urllib.error.URLError):pass
+    if commit not in TREE_CACHE:
+        tree=json.loads(retry_get(f"https://api.github.com/repos/{REPO}/git/trees/{commit}?recursive=1",True))
+        if tree.get("truncated"):raise ValueError("historical Git tree truncated")
+        TREE_CACHE[commit]={e["path"]:e["sha"] for e in tree["tree"] if e["type"]=="blob"}
+    blobsha=TREE_CACHE[commit].get(path)
+    if not blobsha:raise ValueError("file absent from pinned tree: "+path)
+    data=json.loads(retry_get(f"https://api.github.com/repos/{REPO}/git/blobs/{blobsha}",True))
+    if data["encoding"]!="base64" or data["sha"]!=blobsha:raise ValueError("Git blob receipt mismatch")
+    raw=base64.b64decode(data["content"])
+    if len(raw)!=data["size"]:raise ValueError("Git blob byte size mismatch")
+    return raw
 def archived_blob(commit,receipt,out):
     key=receipt["sha256"];path=f"durable_blobs/cas/{key}"
     manifest=json.loads(rawfile(commit,path+"/manifest.json"))
@@ -34,7 +58,7 @@ def archived_blob(commit,receipt,out):
 def snapshots(game,out):
     kickoff=utc(GAMES[game])
     query=urllib.parse.urlencode({"sha":STATE,"path":"dispatch_ledger.jsonl","until":(kickoff-datetime.timedelta(seconds=1)).isoformat(),"per_page":1})
-    raw=request(f"https://api.github.com/repos/{REPO}/commits?{query}",True)
+    raw=retry_get(f"https://api.github.com/repos/{REPO}/commits?{query}",True)
     (out/(game+"-commit-proof.json")).write_bytes(raw)
     commits=json.loads(raw)
     if not commits:raise ValueError("no pregame dispatch commit")
@@ -116,4 +140,5 @@ def main():
     if len(result)!=len(targets):raise ValueError("target count mismatch")
     report={"shadow":True,"production_writes":False,"grade_changes":0,"snap_source_sha256":ss[0]["sha256"],"archive_errors":errors,"target_rows":len(result),"counts":dict(collections.Counter(r["diagnostic"] for r in result)),"by_prior":dict(collections.Counter(r["prior_status"]+"|"+r["diagnostic"] for r in result)),"rows":result}
     (a.out/"report.json").write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k!="rows"},indent=2))
+    if errors:raise SystemExit(1)
 if __name__=="__main__":main()
