@@ -2,8 +2,8 @@
   "all_nfl_games_scanned": true,
   "board_source": "docs/nfl_phase1_shadow.json",
   "detection_rule": "No QB with p_active >=.50 OR two QB passing medians >=10 yards; operational heuristic, not calibrated probabilities",
-  "flagged_team_horizons": 5,
-  "generated_at_utc": "2026-12-27T00:42:12.809848+00:00",
+  "flagged_team_horizons": 4,
+  "generated_at_utc": "2026-12-27T04:24:34.258664+00:00",
   "official_bets_created": 0,
   "original_forecasts_not_changed": true,
   "research_only": true,
@@ -26,6 +26,30 @@
       "reason": "Source-certified starter role required before treating player medians as actionable",
       "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
       "team": "PIT"
+    },
+    {
+      "automatic_starter_selection": false,
+      "flags": [
+        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
+      ],
+      "game_id": "2026_16_JAX_DAL",
+      "horizon": "T24",
+      "kickoff_utc": "2026-12-28T01:20:00.000000Z",
+      "quarterbacks": [
+        {
+          "p_active": 0.9331,
+          "pass_yds_median": 108.2858,
+          "player": "trevor lawrence"
+        },
+        {
+          "p_active": 0.8742,
+          "pass_yds_median": 87.7586,
+          "player": "quinn ewers"
+        }
+      ],
+      "reason": "Source-certified starter role required before treating player medians as actionable",
+      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
+      "team": "JAX"
     },
     {
       "automatic_starter_selection": false,
@@ -84,76 +108,8 @@
       "reason": "Source-certified starter role required before treating player medians as actionable",
       "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
       "team": "ATL"
-    },
-    {
-      "automatic_starter_selection": false,
-      "flags": [
-        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
-      ],
-      "game_id": "2026_16_WAS_MIN",
-      "horizon": "T24",
-      "kickoff_utc": "2026-12-27T01:00:00.000000Z",
-      "quarterbacks": [
-        {
-          "p_active": 0.9568,
-          "pass_yds_median": 113.2858,
-          "player": "kirk cousins"
-        },
-        {
-          "p_active": 0.8605,
-          "pass_yds_median": 67.2858,
-          "player": "carson wentz"
-        },
-        {
-          "p_active": 0.4983,
-          "pass_yds_median": 0.0,
-          "player": "kyler murray"
-        },
-        {
-          "p_active": 0.1542,
-          "pass_yds_median": 0.0,
-          "player": "max brosmer"
-        }
-      ],
-      "reason": "Source-certified starter role required before treating player medians as actionable",
-      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "MIN"
-    },
-    {
-      "automatic_starter_selection": false,
-      "flags": [
-        "MULTIPLE_QBS_PROJECTED_FOR_SUBSTANTIVE_PASSING"
-      ],
-      "game_id": "2026_16_WAS_MIN",
-      "horizon": "T90",
-      "kickoff_utc": "2026-12-27T01:00:00.000000Z",
-      "quarterbacks": [
-        {
-          "p_active": 0.9728,
-          "pass_yds_median": 112.0,
-          "player": "kirk cousins"
-        },
-        {
-          "p_active": 0.7913,
-          "pass_yds_median": 54.0,
-          "player": "carson wentz"
-        },
-        {
-          "p_active": 0.5808,
-          "pass_yds_median": 0.0,
-          "player": "kyler murray"
-        },
-        {
-          "p_active": 0.4875,
-          "pass_yds_median": 0.0,
-          "player": "max brosmer"
-        }
-      ],
-      "reason": "Source-certified starter role required before treating player medians as actionable",
-      "source_evidence_type": "PUBLISHED_ORIGINAL_FORECAST_ONLY_NOT_CONFIRMED_DEPTH_CHART",
-      "team": "MIN"
     }
   ],
   "schema": "NFL_V2_ALL_GAMES_QB_ROLE_CONTRADICTIONS_V1",
-  "teams_horizons_with_qb_projections": 20
+  "teams_horizons_with_qb_projections": 18
 }
