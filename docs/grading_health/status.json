@@ -1,6 +1,6 @@
 {
   "schema": "prop-edge-grading-health-v1",
-  "published_at_utc": "2026-12-27T01:39:34.863Z",
+  "published_at_utc": "2026-12-27T01:56:07.687Z",
   "mode": "SHADOW",
   "publisher": "MANUAL_AUDIT",
   "watchdog_delivery": "NOT_CONNECTED",
@@ -13,9 +13,9 @@
       "provisional": 191,
       "unresolved": 525,
       "legacy_graded": null,
-      "detail": "713 targeted rows: 376 archived unique roster/PFR matches have positive game snaps (190 participation-unverified, 186 provisional). 331 have archived IDs but no unique snap record; one no roster name match; five no linked engine archive. No grade changes.",
-      "action": "Bind archived candidate IDs to original forecast identity and independently corroborate actual market stats; no absent-row zero/DNP.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52039115844"
+      "detail": "Four exact pregame CI push receipts verified. 707/713 match archived team/week, dual-source archived names and position group; 376 have positive snaps. 331 have published game snap tables but no matching player row; completeness not proven. Six have no linked candidate. No grades changed.",
+      "action": "Corroborate exact game/player market stats and complete game participation; hold canonical map and correction lock.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
     },
     {
       "sport": "NHL",
@@ -25,9 +25,9 @@
       "provisional": 0,
       "unresolved": 26,
       "legacy_graded": null,
-      "detail": "Historical: 26 unresolved player IDs. Latest Dec 26 shadow: all 11 exact NHL–ESPN event matches; eight live 40-player PBP/box rosters matched; three not started. All 11 awaiting two-source finals.",
-      "action": "Obtain explicit game-specific participation or scratch evidence from an independent source; do not infer DNP.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52038968784"
+      "detail": "Dec 26: 11 exact NHL–ESPN event matches; one two-source final score and ten awaiting final. Eight roster parity checks; 16 zero-TOI dressed goalie entries and 16 positive TOI. Historical 26 unresolved unchanged.",
+      "action": "Require positive TOI or explicit participation evidence; do not infer DNP or grade from roster membership.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900733"
     },
     {
       "sport": "CBB",
@@ -61,7 +61,7 @@
       "provisional": 564,
       "unresolved": 92,
       "legacy_graded": 41536,
-      "detail": "564 provisional stat rows, 92 participation unknown, 76 explicit DNP, 104 awaiting official; 2,308 pending start are outside recovery.",
+      "detail": "564 provisional stat rows, 92 participation unknown, 76 explicit DNP, 104 awaiting official; 2,308 pending start are outside recovery. Explicit DNP share 76/836 (9.1%) within this recovery cohort; not a Top-4 DNP-rate estimate.",
       "action": "Verify participation and conditional projection contract.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks3/pull/174"
     },
@@ -85,16 +85,16 @@
       "provisional": 1445,
       "unresolved": 132,
       "legacy_graded": 443,
-      "detail": "Audit-only 1,032 moneylines absent from regular record. 75 incomplete matches, 51 identity mismatches, six ambiguous finals.",
-      "action": "Reconcile retirement policies and original player IDs.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/232"
+      "detail": "Missingness audit: all 1,032 audit-only rows are moneylines (594 WTA, 438 ATP). Shared 413 are solely ATP: 232 set betting and 181 totals. Tournament tier not recorded; 132 unresolved unchanged.",
+      "action": "Investigate regular-ledger market fan-out; reconcile all moneylines without rewriting historical record.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
     }
   ],
   "checks": [
     {
       "label": "Quality gate and synthetic fault injection",
       "status": "PASS",
-      "detail": "23 local tests pass; GitHub quality-gate and archived ID qualification workflows succeeded.",
+      "detail": "33 local tests passed; NFL CI receipt and Tennis missingness workflow succeeded.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
     },
     {
@@ -132,6 +132,24 @@
       "status": "PASS",
       "detail": "Pinned historical archive retry succeeded, with 376 positive-snap identity candidates. Candidate matches are not canonical settlement; 337 remain without positive-snap evidence.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52039115844"
+    },
+    {
+      "label": "NFL pregame CI receipt and identity-position gate",
+      "status": "PASS",
+      "detail": "4/4 successful pregame pushes, 707 name/team/week/position candidates, 376 positive-snap candidates. 331 absence rows remain unverified.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
+    },
+    {
+      "label": "Tennis market-cohort missingness",
+      "status": "PASS",
+      "detail": "All 1,032 audit-only forecasts are moneylines; 413 shared are ATP sets and totals. No regular-record accuracy comparison.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
+    },
+    {
+      "label": "NHL goalie time-on-ice separation",
+      "status": "PASS",
+      "detail": "8 live/final game boxes, 16 zero-TOI and 16 positive-TOI goalie entries; zero TOI not a void decision.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900733"
     }
   ]
 }
