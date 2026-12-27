@@ -1,6 +1,6 @@
 {
   "schema": "prop-edge-grading-health-v1",
-  "published_at_utc": "2026-12-27T01:38:07.391Z",
+  "published_at_utc": "2026-12-27T01:39:34.863Z",
   "mode": "SHADOW",
   "publisher": "MANUAL_AUDIT",
   "watchdog_delivery": "NOT_CONNECTED",
@@ -13,9 +13,9 @@
       "provisional": 191,
       "unresolved": 525,
       "legacy_graded": null,
-      "detail": "713 outstanding provisional/unresolved rows targeted by archived ID qualification. First run blocked on HTTP 503 for 708 engine rows; five serving rows have no linked engine archive. Original 632/191/525 split unchanged.",
-      "action": "Retry immutable Git blob retrieval; no DNP or grade inferred.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52038968856"
+      "detail": "713 targeted rows: 376 archived unique roster/PFR matches have positive game snaps (190 participation-unverified, 186 provisional). 331 have archived IDs but no unique snap record; one no roster name match; five no linked engine archive. No grade changes.",
+      "action": "Bind archived candidate IDs to original forecast identity and independently corroborate actual market stats; no absent-row zero/DNP.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52039115844"
     },
     {
       "sport": "NHL",
@@ -94,7 +94,7 @@
     {
       "label": "Quality gate and synthetic fault injection",
       "status": "PASS",
-      "detail": "15 local tests; GitHub workflow qualification passed.",
+      "detail": "23 local tests pass; GitHub quality-gate and archived ID qualification workflows succeeded.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
     },
     {
@@ -129,9 +129,9 @@
     },
     {
       "label": "NFL archived roster identity qualification",
-      "status": "BLOCKED",
-      "detail": "First attempt retrieved pregame dispatch evidence, but archive retrieval hit HTTP 503; retry with pinned Git blob path underway.",
-      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52038968856"
+      "status": "PASS",
+      "detail": "Pinned historical archive retry succeeded, with 376 positive-snap identity candidates. Candidate matches are not canonical settlement; 337 remain without positive-snap evidence.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52039115844"
     }
   ]
 }
