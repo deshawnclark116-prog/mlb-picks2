@@ -1,6 +1,6 @@
 {
   "schema": "prop-edge-grading-health-v1",
-  "published_at_utc": "2026-12-28T17:33:49.433Z",
+  "published_at_utc": "2026-12-28T17:34:26.971Z",
   "mode": "SHADOW",
   "publisher": "MANUAL_AUDIT",
   "watchdog_delivery": "NOT_CONNECTED",
@@ -25,9 +25,9 @@
       "provisional": 0,
       "unresolved": 26,
       "legacy_graded": null,
-      "detail": "Dec 28 preflight: all 11 Dec 26 finals agreed NHL–ESPN; seven Dec 28 events (six awaiting finals, one unresolved identity). Historical 26 player rows unchanged; no player-stat promotion.",
+      "detail": "Dec 28 preflight: all 11 Dec 26 finals agreed (9 regulation, 1 OT, 1 SO). Seven Dec 28 events: six exact identities awaiting finals, SJS–WPG start-time disagreement (NHL 00:00Z vs ESPN 01:00Z Dec 29). No forced match or player-stat promotion.",
       "action": "Investigate unresolved Dec 28 event ID and refresh after finals; require TOI and exclude shootout effects for individual markets.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348612217"
     },
     {
       "sport": "CBB",
@@ -49,7 +49,7 @@
       "provisional": null,
       "unresolved": 659,
       "legacy_graded": 2654,
-      "detail": "Historical audit (Dec 26; not a current settlement refresh): 90 exact raw candidates have pregame archive proof; second NCAA source unavailable for all 90. Canonical membership and independent outcome quorum remain unproven; 659 unresolved unchanged.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): 90 exact raw candidates have pregame archive proof; second NCAA source unavailable for all 90. Canonical membership and independent outcome quorum remain unproven; 659 unresolved unchanged. Input archive preservation PR #231 remains draft, not live.",
       "action": "Verify second outcome source and canonical historical membership before appending grades.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52038968784"
     },
@@ -160,13 +160,13 @@
     {
       "label": "NHL Dec 26 final score refresh",
       "status": "PASS",
-      "detail": "11/11 final scores agreed across NHL and ESPN; current Dec 28 preflight has one unresolved event.",
-      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
+      "detail": "11/11 finals agreed; 9 REG, 1 OT, 1 SO. Dec 28 SJS–WPG has one-hour source time disagreement; identity held.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348612217"
     },
     {
       "label": "Synthetic Git watchdog persistence",
       "status": "PASS",
-      "detail": "Two remote journal commits, verified readback, fresh local replay opens breaker and produces one undelivered synthetic alert. Not live notification delivery.",
+      "detail": "Two remote journal commits, verified readback, fresh local replay opens breaker and produces one undelivered synthetic alert. Not live notification delivery. Two additional journal integrity tests also passed on CI.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/state/grading-health-shadow/docs/grading_health/watchdog_shadow_journal.jsonl"
     }
   ]
