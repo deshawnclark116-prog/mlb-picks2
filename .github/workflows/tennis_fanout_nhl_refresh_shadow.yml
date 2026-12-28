@@ -5,6 +5,8 @@ on:
       - tennis_regular_fanout_shadow.py
       - nhl_refresh_shadow.py
       - tests/test_tennis_regular_fanout_shadow.py
+      - settlement_watchdog_git_shadow.py
+      - tests/test_settlement_watchdog_git_shadow.py
       - .github/workflows/tennis_fanout_nhl_refresh_shadow.yml
   workflow_dispatch:
 permissions:
@@ -22,6 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_tennis_regular_fanout_shadow.py' -v
+      - run: python -m unittest discover -s tests -p 'test_settlement_watchdog_git_shadow.py' -v
       - uses: actions/download-artifact@v4
         with:
           name: tennis-settlement-reconcile-51992606106

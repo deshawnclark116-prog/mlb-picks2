@@ -25,12 +25,16 @@ def nhl_cross(vault,day):
         gid=g['id'];state=g['gameState'];row={'game_id':gid,'state':state}
         try:
             clubs=(club(g['awayTeam']['abbrev']),club(g['homeTeam']['abbrev']))
-            matches=[]
+            matches=[];same_clubs=[]
+            row.update(nhl_teams=list(clubs),nhl_start_utc=g['startTimeUTC'],nhl_last_period_type=(g.get('gameOutcome') or {}).get('lastPeriodType') or (g.get('periodDescriptor') or {}).get('periodType'))
             for e in espn['events']:
                 c=e['competitions'][0];s={x['homeAway']:x for x in c['competitors']}
                 if set(s)!={'away','home'}:continue
-                if tuple(club(s[x]['team']['abbreviation']) for x in ('away','home'))==clubs and utc(e['date'])==utc(g['startTimeUTC']):matches.append((e,s))
-            if len(matches)!=1:status='IDENTITY_UNRESOLVED'
+                if tuple(club(s[x]['team']['abbreviation']) for x in ('away','home'))==clubs:
+                    same_clubs.append({'espn_event_id':e['id'],'start_utc':e['date']})
+                    if utc(e['date'])==utc(g['startTimeUTC']):matches.append((e,s))
+            if len(matches)!=1:
+                row['same_team_pair_candidates']=same_clubs;status='IDENTITY_UNRESOLVED'
             else:
                 e,s=matches[0];row['espn_event_id']=e['id']
                 if state not in ('FINAL','OFF') or e['status']['type']['completed'] is not True:status='AWAITING_BOTH_FINAL'
