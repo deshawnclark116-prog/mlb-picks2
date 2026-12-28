@@ -1,0 +1,58 @@
+name: Tennis regular fan-out and NHL refresh (shadow)
+on:
+  pull_request:
+    paths:
+      - tennis_regular_fanout_shadow.py
+      - nhl_refresh_shadow.py
+      - tests/test_tennis_regular_fanout_shadow.py
+      - .github/workflows/tennis_fanout_nhl_refresh_shadow.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  tennis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_tennis_regular_fanout_shadow.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: tennis-settlement-reconcile-51992606106
+          run-id: 51992606106
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tennis
+      - name: Test actual legacy code and append shadow fan-out
+        run: |
+          set -euo pipefail
+          ROWS=$(find "$RUNNER_TEMP/tennis" -name reconciled_rows.json)
+          python -u tennis_regular_fanout_shadow.py --legacy tennis_grade_record_a.py --rows "$ROWS" --out "$RUNNER_TEMP/fanout"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-regular-fanout-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/fanout
+          retention-days: 90
+  nhl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u nhl_refresh_shadow.py --dates 2026-12-26 2026-12-28 --out "$RUNNER_TEMP/nhl-refresh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-refresh-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/nhl-refresh
+          retention-days: 90
