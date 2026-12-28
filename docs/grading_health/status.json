@@ -1,6 +1,6 @@
 {
   "schema": "prop-edge-grading-health-v1",
-  "published_at_utc": "2026-12-27T01:56:07.687Z",
+  "published_at_utc": "2026-12-28T17:33:49.433Z",
   "mode": "SHADOW",
   "publisher": "MANUAL_AUDIT",
   "watchdog_delivery": "NOT_CONNECTED",
@@ -13,7 +13,7 @@
       "provisional": 191,
       "unresolved": 525,
       "legacy_graded": null,
-      "detail": "Four exact pregame CI push receipts verified. 707/713 match archived team/week, dual-source archived names and position group; 376 have positive snaps. 331 have published game snap tables but no matching player row; completeness not proven. Six have no linked candidate. No grades changed.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): Four exact pregame CI push receipts verified. 707/713 match archived team/week, dual-source archived names and position group; 376 have positive snaps. 331 have published game snap tables but no matching player row; completeness not proven. Six have no linked candidate. No grades changed.",
       "action": "Corroborate exact game/player market stats and complete game participation; hold canonical map and correction lock.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
     },
@@ -25,9 +25,9 @@
       "provisional": 0,
       "unresolved": 26,
       "legacy_graded": null,
-      "detail": "Dec 26: 11 exact NHL–ESPN event matches; one two-source final score and ten awaiting final. Eight roster parity checks; 16 zero-TOI dressed goalie entries and 16 positive TOI. Historical 26 unresolved unchanged.",
-      "action": "Require positive TOI or explicit participation evidence; do not infer DNP or grade from roster membership.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900733"
+      "detail": "Dec 28 preflight: all 11 Dec 26 finals agreed NHL–ESPN; seven Dec 28 events (six awaiting finals, one unresolved identity). Historical 26 player rows unchanged; no player-stat promotion.",
+      "action": "Investigate unresolved Dec 28 event ID and refresh after finals; require TOI and exclude shootout effects for individual markets.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
     },
     {
       "sport": "CBB",
@@ -37,7 +37,7 @@
       "provisional": 210,
       "unresolved": null,
       "legacy_graded": 1357,
-      "detail": "52 common challenger games remain single-source provisional; Champion has only two shared game IDs.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): 52 common challenger games remain single-source provisional; Champion has only two shared game IDs.",
       "action": "Independent outcome confirmation and cutoff parity.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
     },
@@ -49,7 +49,7 @@
       "provisional": null,
       "unresolved": 659,
       "legacy_graded": 2654,
-      "detail": "90 exact raw candidates have pregame archive proof; second NCAA source unavailable for all 90. Canonical membership and independent outcome quorum remain unproven; 659 unresolved unchanged.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): 90 exact raw candidates have pregame archive proof; second NCAA source unavailable for all 90. Canonical membership and independent outcome quorum remain unproven; 659 unresolved unchanged.",
       "action": "Verify second outcome source and canonical historical membership before appending grades.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52038968784"
     },
@@ -61,7 +61,7 @@
       "provisional": 564,
       "unresolved": 92,
       "legacy_graded": 41536,
-      "detail": "564 provisional stat rows, 92 participation unknown, 76 explicit DNP, 104 awaiting official; 2,308 pending start are outside recovery. Explicit DNP share 76/836 (9.1%) within this recovery cohort; not a Top-4 DNP-rate estimate.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): 564 provisional stat rows, 92 participation unknown, 76 explicit DNP, 104 awaiting official; 2,308 pending start are outside recovery. Explicit DNP share 76/836 (9.1%) within this recovery cohort; not a Top-4 DNP-rate estimate.",
       "action": "Verify participation and conditional projection contract.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks3/pull/174"
     },
@@ -73,7 +73,7 @@
       "provisional": 79,
       "unresolved": 3,
       "legacy_graded": null,
-      "detail": "Training/replay cohort integrity assertion failed. Historical settlement is separate; 79 outcomes remain one-source provisional.",
+      "detail": "Historical audit (Dec 26; not a current settlement refresh): Training/replay cohort integrity assertion failed. Historical settlement is separate; 79 outcomes remain one-source provisional.",
       "action": "Investigate frozen cohort read-only; do not reset checksum.",
       "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks3/pull/175"
     },
@@ -85,16 +85,16 @@
       "provisional": 1445,
       "unresolved": 132,
       "legacy_graded": 443,
-      "detail": "Missingness audit: all 1,032 audit-only rows are moneylines (594 WTA, 438 ATP). Shared 413 are solely ATP: 232 set betting and 181 totals. Tournament tier not recorded; 132 unresolved unchanged.",
-      "action": "Investigate regular-ledger market fan-out; reconcile all moneylines without rewriting historical record.",
-      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900718"
+      "detail": "Dec 28: actual legacy writer synthetic probe dropped both ATP/WTA moneylines, emitted both set-betting rows. Shadow fan-out retained all four. 1,577 historical rows appended (1,445 provisional candidates; 132 quarantined), repeat append zero duplicates. No regular record writes.",
+      "action": "Complete independent outcomes and pregame receipt proof; authorize versioned fan-out integration before next season.",
+      "evidence_url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
     }
   ],
   "checks": [
     {
       "label": "Quality gate and synthetic fault injection",
       "status": "PASS",
-      "detail": "33 local tests passed; NFL CI receipt and Tennis missingness workflow succeeded.",
+      "detail": "38 local tests passed; Tennis fan-out and NHL refresh workflows succeeded.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
     },
     {
@@ -106,7 +106,7 @@
     {
       "label": "Durable watchdog storage and alert delivery",
       "status": "BLOCKED",
-      "detail": "SQLite state prototype tested; no live production publisher or notification delivery yet.",
+      "detail": "Git-backed synthetic journal persisted two observations on separate writes with blob-SHA lease, replay opened breaker and produced one pending alert. Automated production storage and dashboard delivery remain disconnected.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/pull/233"
     },
     {
@@ -150,6 +150,24 @@
       "status": "PASS",
       "detail": "8 live/final game boxes, 16 zero-TOI and 16 positive-TOI goalie entries; zero TOI not a void decision.",
       "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52040900733"
+    },
+    {
+      "label": "Tennis regular writer shadow fan-out",
+      "status": "PASS",
+      "detail": "Actual unchanged regular writer drops ML on both tours but emits both set markets; versioned shadow candidate ledger retains 1,577 rows, repeat append 0 duplicates. No grade writes.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
+    },
+    {
+      "label": "NHL Dec 26 final score refresh",
+      "status": "PASS",
+      "detail": "11/11 final scores agreed across NHL and ESPN; current Dec 28 preflight has one unresolved event.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/actions/runs/52348280534"
+    },
+    {
+      "label": "Synthetic Git watchdog persistence",
+      "status": "PASS",
+      "detail": "Two remote journal commits, verified readback, fresh local replay opens breaker and produces one undelivered synthetic alert. Not live notification delivery.",
+      "url": "https://github.com/deshawnclark116-prog/mlb-picks2/blob/state/grading-health-shadow/docs/grading_health/watchdog_shadow_journal.jsonl"
     }
   ]
 }
