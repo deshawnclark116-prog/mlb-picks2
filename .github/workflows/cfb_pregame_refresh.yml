@@ -47,12 +47,36 @@ jobs:
           if [ "$target" -gt "$now" ]; then sleep $((target-now)); fi
 
       - name: CFB refresh (same existing steps; no model change)
+        id: cfb
         run: |
           set -e
           python -u cfb_espn_live_foundation_a.py --season 2026 --db cfb_models/cfb_model.sqlite
           python -u cfb_serving_builder_a.py
           python -u cfb_live_readiness_a.py --out docs/cfb_live_readiness.json || echo "CFB readiness: NOT READY (see docs/cfb_live_readiness.json failing_checks)"
           python -u cfb_grade_record_a.py
+
+      # Preserve the exact ephemeral schedule and player outcomes used by the
+      # existing CFB grader. No forecast generation or historical writes.
+      - name: Capture CFB grading input evidence
+        id: cfb_settlement_evidence
+        if: always() && steps.cfb.outcome != 'skipped'
+        continue-on-error: true
+        run: |
+          python -B -u cfb_settlement_input_snapshot.py \
+            --out "$RUNNER_TEMP/cfb-settlement-inputs" \
+            --git-commit "$(git rev-parse HEAD)"
+          python -B -u cfb_settlement_input_snapshot.py \
+            --out "$RUNNER_TEMP/cfb-settlement-inputs" --verify
+      - name: Preserve CFB grading evidence artifact
+        id: cfb_settlement_upload
+        if: always() && steps.cfb.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-settlement-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cfb-settlement-inputs
+          retention-days: 90
+          if-no-files-found: error
 
       - name: Commit docs
         if: always()
@@ -70,3 +94,13 @@ jobs:
           done
           echo "::error::git push failed after 5 attempts"
           exit 1
+
+
+
+      - name: Report CFB grading evidence failure after publication
+        if: always()
+        run: |
+          if [ "${{ steps.cfb_settlement_evidence.outcome }}" = "failure" ] || [ "${{ steps.cfb_settlement_upload.outcome }}" = "failure" ]; then
+            echo "::error::CFB_GRADING_EVIDENCE_FAILED"
+            exit 1
+          fi
