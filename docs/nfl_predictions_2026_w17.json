@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T00:10:04+00:00",
+  "generated_at_utc": "2026-12-29T00:19:49+00:00",
   "season": 2026,
   "week": 17,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-29T00:10:04.247742+00:00",
+    "checked_at_utc": "2026-12-29T00:19:49.005148+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -127,16 +127,16 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 17,
-    "input_rows": 316,
+    "input_rows": 318,
     "published_rows": 304,
     "source_current_team_verified": 302,
     "source_identity_unresolved_retained_unverified": 2,
-    "removed_count": 12,
+    "removed_count": 14,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 2,
-      "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 4,
+      "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 5,
       "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 5,
-      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 1
+      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 2
     },
     "samples": [
       {
@@ -172,6 +172,18 @@
           "season": 2026,
           "week": 7,
           "team": "PHI"
+        },
+        "latest_team_week": 16
+      },
+      {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "market": "rushing_yards",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 15,
+          "team": "CIN"
         },
         "latest_team_week": 16
       },
@@ -272,6 +284,18 @@
         "latest_team_week": 16
       },
       {
+        "player": "Chase Brown",
+        "team": "CIN",
+        "market": "anytime_touchdowns",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 15,
+          "team": "CIN"
+        },
+        "latest_team_week": 16
+      },
+      {
         "player": "Kendre Miller",
         "team": "DAL",
         "market": "anytime_touchdowns",
@@ -309,12 +333,12 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 100,
+        "eligible": 101,
         "in_season_sim": 30,
-        "prior_season_sim": 37,
+        "prior_season_sim": 38,
         "blended_sim": 33,
-        "no_real_line_matched": 100,
-        "fixed_line_fallback_used": 100
+        "no_real_line_matched": 101,
+        "fixed_line_fallback_used": 101
       }
     },
     "receiving_yards": {
@@ -337,12 +361,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 163,
+        "eligible": 164,
         "in_season_sim": 57,
         "prior_season_sim": 54,
-        "blended_sim": 52,
-        "no_real_line_matched": 163,
-        "fixed_line_fallback_used": 163
+        "blended_sim": 53,
+        "no_real_line_matched": 164,
+        "fixed_line_fallback_used": 164
       }
     },
     "sacks": {
@@ -365,8 +389,8 @@
       ]
     },
     "anytime_touchdowns": {
-      "eligible": 70,
-      "scored": 185,
+      "eligible": 71,
+      "scored": 186,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -379,7 +403,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 103,
+      "filtered_unsupported_no_line_yardage": 104,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -397,8 +421,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4637,
-      "prob_over": 0.4637,
+      "model_prob": 0.4851,
+      "prob_over": 0.4851,
       "games_played": 31,
       "model_source": "v4_context",
       "td_context": {
@@ -409,8 +433,8 @@
         "ez_tgt_last3": 0.67,
         "def_rz_td_pg": 2.08,
         "implied_team_total": 29.5,
-        "vacated_tgt": 0.11,
-        "vacated_car": 0.36
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
       },
       "fanduel_td_odds": -145,
       "fanduel_td_implied": 0.592,
@@ -451,37 +475,6 @@
     },
     {
       "market": "anytime_touchdowns",
-      "player_id": "00-0033526",
-      "player": "Samaje Perine",
-      "team": "CIN",
-      "opponent": "BAL",
-      "season": 2026,
-      "week": 17,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3806,
-      "prob_over": 0.3806,
-      "games_played": 30,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.49,
-        "rz_car_last3": 3.67,
-        "gl_car_last3": 1.0,
-        "rz_tgt_last3": 0.33,
-        "ez_tgt_last3": 0.33,
-        "def_rz_td_pg": 2.08,
-        "implied_team_total": 29.5,
-        "vacated_tgt": 0.11,
-        "vacated_car": 0.36
-      },
-      "fanduel_td_odds": 115,
-      "fanduel_td_implied": 0.465,
-      "kickoff_utc": "2027-01-01T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
       "player_id": "00-0036410",
       "player": "Tee Higgins",
       "team": "CIN",
@@ -490,8 +483,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3797,
-      "prob_over": 0.3797,
+      "model_prob": 0.3793,
+      "prob_over": 0.3793,
       "games_played": 28,
       "model_source": "v4_context",
       "td_context": {
@@ -502,11 +495,42 @@
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 2.08,
         "implied_team_total": 29.5,
-        "vacated_tgt": 0.11,
-        "vacated_car": 0.36
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
       },
       "fanduel_td_odds": 110,
       "fanduel_td_implied": 0.476,
+      "kickoff_utc": "2027-01-01T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0033526",
+      "player": "Samaje Perine",
+      "team": "CIN",
+      "opponent": "BAL",
+      "season": 2026,
+      "week": 17,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.3663,
+      "prob_over": 0.3663,
+      "games_played": 30,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.49,
+        "rz_car_last3": 3.67,
+        "gl_car_last3": 1.0,
+        "rz_tgt_last3": 0.33,
+        "ez_tgt_last3": 0.33,
+        "def_rz_td_pg": 2.08,
+        "implied_team_total": 29.5,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 115,
+      "fanduel_td_implied": 0.465,
       "kickoff_utc": "2027-01-01T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2135,8 +2159,8 @@
         "vacated_tgt": 0.07,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 140,
-      "fanduel_td_implied": 0.417,
+      "fanduel_td_odds": 145,
+      "fanduel_td_implied": 0.408,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5241,8 +5265,8 @@
         "vacated_tgt": 0.05,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -320,
-      "fanduel_td_implied": 0.762,
+      "fanduel_td_odds": -330,
+      "fanduel_td_implied": 0.767,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
