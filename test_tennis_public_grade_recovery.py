@@ -88,6 +88,24 @@ class PublicRecoveryTest(unittest.TestCase):
         for changed in ({"results":[]},{"results":[{**record["results"][0],"result":"miss"}]}):
             with self.assertRaises(ValueError): public.verify_no_regression(changed,a["results"])
 
+    def test_unknown_market_fails_even_if_not_final(self):
+        p = original("aces", "OVER 4")
+        with self.assertRaisesRegex(ValueError, "unhandled_market"):
+            public.build_verified_record(grade([p]), [p])
+
+    def test_legacy_migration_retains_every_row_and_is_immutable(self):
+        p=original("moneyline","Player One ML")
+        r=public.build_verified_record(grade([p]),[p])
+        matched={**r["results"][0]}
+        absent={**matched,"pick":"Player Two ML","result":"miss"}
+        prior={"results":[matched,absent],"last_updated":"previous"}
+        m=public.migrate_legacy(prior,r)
+        self.assertEqual(m["counts"],{"SUPERSEDED_BY_VERIFIED_SAME_OUTCOME":1,
+                         "QUARANTINED_NO_STRICT_VERIFIED_MATCH":1})
+        self.assertEqual(m["rows"][1]["original_legacy_row"],absent)
+        r["legacy_migration"]=m
+        self.assertEqual(public.migrate_legacy(r,{"results":[]}),m)
+
     def test_reconciliation_blocks_inconsistent_count(self):
         p=original("moneyline","Player One ML"); a=grade([p]); a["scored"]=2
         with self.assertRaises(ValueError): public.build_verified_record(a,[p])
