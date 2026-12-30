@@ -304,6 +304,7 @@ jobs:
           python -u tennis_serving_builder_a.py \
             --db tennis_models/tennis_model.sqlite \
             --out docs/tennis_predictions.json
+          python -m unittest -q test_tennis_public_grade_recovery.py
           python -u tennis_grade_record_a.py
 
       - name: NHL pipeline
