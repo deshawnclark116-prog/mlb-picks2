@@ -1,0 +1,19 @@
+name: NFL unassigned kickoff boundary
+on:
+  pull_request:
+    paths:
+      - nfl_phase1d_schedule.py
+      - test_nfl_week18_tbd.py
+      - .github/workflows/nfl_week18_tbd_ci.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas pyarrow
+      - run: python -m unittest -q test_nfl_week18_tbd.py
