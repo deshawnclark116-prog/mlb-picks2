@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T21:40:44+00:00",
+  "generated_at_utc": "2026-12-30T22:31:28+00:00",
   "season": 2026,
   "week": 17,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2026-12-30T21:40:44.244173+00:00",
+    "checked_at_utc": "2026-12-30T22:31:28.167711+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -127,18 +127,42 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 17,
-    "input_rows": 335,
+    "input_rows": 337,
     "published_rows": 303,
     "source_current_team_verified": 301,
     "source_identity_unresolved_retained_unverified": 2,
-    "removed_count": 32,
+    "removed_count": 34,
     "removed_by_market_reason": {
-      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
+      "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 8,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 7,
       "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 13,
       "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 6
     },
     "samples": [
+      {
+        "player": "Tavius Robinson",
+        "team": "BAL",
+        "market": "sacks",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 6,
+          "team": "BAL"
+        },
+        "latest_team_week": 16
+      },
+      {
+        "player": "Mike Green",
+        "team": "BAL",
+        "market": "sacks",
+        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
+        "last_source": {
+          "season": 2026,
+          "week": 15,
+          "team": "BAL"
+        },
+        "latest_team_week": 16
+      },
       {
         "player": "Patrick Jones II",
         "team": "CAR",
@@ -474,30 +498,6 @@
           "team": "SF"
         },
         "latest_team_week": 16
-      },
-      {
-        "player": "Chase Brown",
-        "team": "CIN",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 15,
-          "team": "CIN"
-        },
-        "latest_team_week": 16
-      },
-      {
-        "player": "Kendre Miller",
-        "team": "DAL",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 13,
-          "team": "DAL"
-        },
-        "latest_team_week": 16
       }
     ],
     "no_model_centers_or_probabilities_changed": true,
@@ -536,8 +536,8 @@
     "receiving_yards": {
       "eligible": 67,
       "platt": {
-        "a": 1.1367501626648535,
-        "b": 0.1072433234236026
+        "a": 1.1367501626648533,
+        "b": 0.10724332342360259
       },
       "calibration_pool": {
         "policy": "rolling",
@@ -553,12 +553,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 169,
+        "eligible": 168,
         "in_season_sim": 57,
         "prior_season_sim": 59,
-        "blended_sim": 53,
-        "no_real_line_matched": 169,
-        "fixed_line_fallback_used": 169
+        "blended_sim": 52,
+        "no_real_line_matched": 168,
+        "fixed_line_fallback_used": 168
       }
     },
     "sacks": {
@@ -595,7 +595,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 107,
+      "filtered_unsupported_no_line_yardage": 106,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -613,8 +613,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4912,
-      "prob_over": 0.4912,
+      "model_prob": 0.4875,
+      "prob_over": 0.4875,
       "games_played": 31,
       "model_source": "v4_context",
       "td_context": {
@@ -644,8 +644,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3872,
-      "prob_over": 0.3872,
+      "model_prob": 0.3895,
+      "prob_over": 0.3895,
       "games_played": 28,
       "model_source": "v4_context",
       "td_context": {
@@ -661,6 +661,37 @@
       },
       "fanduel_td_odds": -120,
       "fanduel_td_implied": 0.545,
+      "kickoff_utc": "2027-01-01T01:15:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0033526",
+      "player": "Samaje Perine",
+      "team": "CIN",
+      "opponent": "BAL",
+      "season": 2026,
+      "week": 17,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.381,
+      "prob_over": 0.381,
+      "games_played": 30,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.49,
+        "rz_car_last3": 3.67,
+        "gl_car_last3": 1.0,
+        "rz_tgt_last3": 0.33,
+        "ez_tgt_last3": 0.33,
+        "def_rz_td_pg": 2.08,
+        "implied_team_total": 31.5,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 115,
+      "fanduel_td_implied": 0.465,
       "kickoff_utc": "2027-01-01T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -692,37 +723,6 @@
       },
       "fanduel_td_odds": 120,
       "fanduel_td_implied": 0.455,
-      "kickoff_utc": "2027-01-01T01:15:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0033526",
-      "player": "Samaje Perine",
-      "team": "CIN",
-      "opponent": "BAL",
-      "season": 2026,
-      "week": 17,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3794,
-      "prob_over": 0.3794,
-      "games_played": 30,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.49,
-        "rz_car_last3": 3.67,
-        "gl_car_last3": 1.0,
-        "rz_tgt_last3": 0.33,
-        "ez_tgt_last3": 0.33,
-        "def_rz_td_pg": 2.08,
-        "implied_team_total": 31.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": 115,
-      "fanduel_td_implied": 0.465,
       "kickoff_utc": "2027-01-01T01:15:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2081,8 +2081,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4444,
-      "prob_over": 0.4444,
+      "model_prob": 0.4375,
+      "prob_over": 0.4375,
       "games_played": 32,
       "model_source": "v4_context",
       "td_context": {
@@ -2092,7 +2092,7 @@
         "rz_tgt_last3": 1.0,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.61,
-        "implied_team_total": 17.5,
+        "implied_team_total": 17.25,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -2112,8 +2112,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.411,
-      "prob_over": 0.411,
+      "model_prob": 0.4142,
+      "prob_over": 0.4142,
       "games_played": 27,
       "model_source": "v4_context",
       "td_context": {
@@ -2123,7 +2123,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 2.14,
-        "implied_team_total": 23.5,
+        "implied_team_total": 24.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -2185,7 +2185,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 1.76,
-        "implied_team_total": 23.0,
+        "implied_team_total": 23.25,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -2464,7 +2464,7 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 2.14,
-        "implied_team_total": 23.5,
+        "implied_team_total": 24.0,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -2722,6 +2722,37 @@
     },
     {
       "market": "anytime_touchdowns",
+      "player_id": "00-0040128",
+      "player": "Tyler Warren",
+      "team": "IND",
+      "opponent": "CLE",
+      "season": 2026,
+      "week": 17,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.3348,
+      "prob_over": 0.3348,
+      "games_played": 30,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.29,
+        "rz_car_last3": 0.0,
+        "gl_car_last3": 0.0,
+        "rz_tgt_last3": 0.67,
+        "ez_tgt_last3": 0.67,
+        "def_rz_td_pg": 1.61,
+        "implied_team_total": 17.25,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 330,
+      "fanduel_td_implied": 0.233,
+      "kickoff_utc": "2027-01-03T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
       "player_id": "00-0039491",
       "player": "Jalen Coker",
       "team": "CAR",
@@ -2747,37 +2778,6 @@
       },
       "fanduel_td_odds": 250,
       "fanduel_td_implied": 0.286,
-      "kickoff_utc": "2027-01-03T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0040128",
-      "player": "Tyler Warren",
-      "team": "IND",
-      "opponent": "CLE",
-      "season": 2026,
-      "week": 17,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.332,
-      "prob_over": 0.332,
-      "games_played": 30,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.29,
-        "rz_car_last3": 0.0,
-        "gl_car_last3": 0.0,
-        "rz_tgt_last3": 0.67,
-        "ez_tgt_last3": 0.67,
-        "def_rz_td_pg": 1.61,
-        "implied_team_total": 17.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": 330,
-      "fanduel_td_implied": 0.233,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2865,7 +2865,7 @@
         "rz_tgt_last3": 0.67,
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 2.1,
-        "implied_team_total": 21.0,
+        "implied_team_total": 21.5,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -2927,12 +2927,43 @@
         "rz_tgt_last3": 0.0,
         "ez_tgt_last3": 0.0,
         "def_rz_td_pg": 1.76,
-        "implied_team_total": 23.0,
+        "implied_team_total": 23.25,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": 170,
       "fanduel_td_implied": 0.37,
+      "kickoff_utc": "2027-01-03T18:00:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0037239",
+      "player": "Chris Olave",
+      "team": "NO",
+      "opponent": "ATL",
+      "season": 2026,
+      "week": 17,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.3089,
+      "prob_over": 0.3089,
+      "games_played": 31,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.28,
+        "rz_car_last3": 0.0,
+        "gl_car_last3": 0.0,
+        "rz_tgt_last3": 0.33,
+        "ez_tgt_last3": 0.33,
+        "def_rz_td_pg": 2.14,
+        "implied_team_total": 24.0,
+        "vacated_tgt": 0.0,
+        "vacated_car": 0.0
+      },
+      "fanduel_td_odds": 145,
+      "fanduel_td_implied": 0.408,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -2958,43 +2989,12 @@
         "rz_tgt_last3": 0.33,
         "ez_tgt_last3": 0.33,
         "def_rz_td_pg": 1.76,
-        "implied_team_total": 23.0,
+        "implied_team_total": 23.25,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
       "fanduel_td_odds": 185,
       "fanduel_td_implied": 0.351,
-      "kickoff_utc": "2027-01-03T18:00:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
-      "player_id": "00-0037239",
-      "player": "Chris Olave",
-      "team": "NO",
-      "opponent": "ATL",
-      "season": 2026,
-      "week": 17,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.306,
-      "prob_over": 0.306,
-      "games_played": 31,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.28,
-        "rz_car_last3": 0.0,
-        "gl_car_last3": 0.0,
-        "rz_tgt_last3": 0.33,
-        "ez_tgt_last3": 0.33,
-        "def_rz_td_pg": 2.14,
-        "implied_team_total": 23.5,
-        "vacated_tgt": 0.0,
-        "vacated_car": 0.0
-      },
-      "fanduel_td_odds": 145,
-      "fanduel_td_implied": 0.408,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3113,7 +3113,7 @@
         "rz_tgt_last3": 1.0,
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.76,
-        "implied_team_total": 23.0,
+        "implied_team_total": 23.25,
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
@@ -3504,9 +3504,9 @@
       "safe_number": 38,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 81.5,
+      "fanduel_line": 84.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -19.3,
+      "vs_fanduel": -22.3,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3570,9 +3570,9 @@
       "safe_number": 31,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 61.5,
+      "fanduel_line": 58.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -10.9,
+      "vs_fanduel": -7.9,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -3954,9 +3954,9 @@
       "safe_number": 31,
       "safe_number_probability": 0.76,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 51.5,
+      "fanduel_line": 53.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -0.2,
+      "vs_fanduel": -2.2,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4020,9 +4020,9 @@
       "safe_number": 13,
       "safe_number_probability": 0.782,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 30.5,
+      "fanduel_line": 31.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": -1.6,
+      "vs_fanduel": -2.6,
       "kickoff_utc": "2027-01-03T18:00:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -4035,11 +4035,11 @@
       "opponent": "NO",
       "season": 2026,
       "week": 17,
-      "pick": "Projected 36 yards",
-      "projected_median": 36.3,
-      "projected_mean": 36.3,
-      "projected_low": 0.9,
-      "projected_high": 93.7,
+      "pick": "Projected 37 yards",
+      "projected_median": 36.9,
+      "projected_mean": 36.9,
+      "projected_low": 1.0,
+      "projected_high": 95.4,
       "games_played": 13,
       "model_source": "v2_context",
       "unagraded": true,
@@ -4049,7 +4049,7 @@
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 36,
+      "whole_projection_measured": 37,
       "projection_reach_probability_measured": 0.468,
       "safe_number": 19,
       "safe_number_probability": 0.764,
@@ -4877,7 +4877,7 @@
       "projected_median": 9.3,
       "projected_mean": 9.3,
       "projected_low": 0.2,
-      "projected_high": 24.1,
+      "projected_high": 23.9,
       "games_played": 8,
       "model_source": "v2_context",
       "unagraded": true,
@@ -4903,10 +4903,10 @@
       "season": 2026,
       "week": 17,
       "pick": "Projected 20 yards",
-      "projected_median": 20.1,
-      "projected_mean": 20.1,
+      "projected_median": 20.4,
+      "projected_mean": 20.4,
       "projected_low": 0.5,
-      "projected_high": 52.0,
+      "projected_high": 52.8,
       "games_played": 8,
       "model_source": "v2_context",
       "unagraded": true,
@@ -5661,8 +5661,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": -290,
-      "fanduel_td_implied": 0.744,
+      "fanduel_td_odds": -270,
+      "fanduel_td_implied": 0.73,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5723,8 +5723,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 115,
-      "fanduel_td_implied": 0.465,
+      "fanduel_td_odds": 105,
+      "fanduel_td_implied": 0.488,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5847,8 +5847,8 @@
         "vacated_tgt": 0.0,
         "vacated_car": 0.0
       },
-      "fanduel_td_odds": 190,
-      "fanduel_td_implied": 0.345,
+      "fanduel_td_odds": 185,
+      "fanduel_td_implied": 0.351,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5909,8 +5909,8 @@
         "vacated_tgt": 0.06,
         "vacated_car": 0.47
       },
-      "fanduel_td_odds": 320,
-      "fanduel_td_implied": 0.238,
+      "fanduel_td_odds": 310,
+      "fanduel_td_implied": 0.244,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
