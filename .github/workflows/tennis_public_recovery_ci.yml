@@ -1,0 +1,38 @@
+name: Tennis public verified recovery validation
+on:
+  pull_request:
+    paths:
+      - tennis_grade_record_a.py
+      - test_tennis_public_grade_recovery.py
+      - .github/workflows/tennis_public_recovery_ci.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy requests
+      - run: python -m unittest -v test_tennis_public_grade_recovery.py
+      - name: Replay pinned archive and preserve every legacy row
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import tennis_grade_record_a as g
+          p=Path("docs")
+          ledger=[json.loads(x) for x in (p/"tennis_picks_log.jsonl").read_text().splitlines() if x.strip()]
+          audit=json.loads((p/"tennis_firstseen_production_backtest.json").read_text())
+          prior=json.loads((p/"tennis_record.json").read_text())
+          record=g.build_verified_record(audit,ledger)
+          g.verify_no_regression(record,audit["results"])
+          receipt=g.migrate_legacy(prior,record)
+          assert len(receipt["rows"])==sum(receipt["counts"].values())
+          if prior.get("schema")!="TENNIS_VERIFIED_PUBLIC_RECORD_V2":
+              assert [x["original_legacy_row"] for x in receipt["rows"]]==prior["results"]
+          print("OFFLINE_REPLAY",record["summary"],record["by_market"],receipt["counts"])
+          PY
