@@ -5,6 +5,8 @@ functions for compatibility; the production entry point uses the strict audit.
 Forecast outcomes are not certified sportsbook bets. Never rewrite the ledger.
 """
 import json
+from collections import Counter, defaultdict
+from hashlib import sha256
 import re
 import sys
 from datetime import datetime, timezone
@@ -133,8 +135,56 @@ def _summary(rows):
             "hit_rate": round(100 * hits / n, 1) if n else 0}
 
 
+SUPPORTED_MARKETS = frozenset(("moneyline", "total_games", "set_betting"))
+
+
+def validate_markets(ledger):
+    unsupported = {str(p.get("market")) for p in ledger
+                   if p.get("market") not in SUPPORTED_MARKETS}
+    if unsupported:
+        raise ValueError(f"unhandled_market: {sorted(unsupported)}")
+
+
+def _legacy_signature(row):
+    return (row.get("tour"), row.get("market"), row.get("player1"),
+            row.get("player2"), row.get("pick"),
+            strict.moment(row.get("start_time_utc") or row.get("scheduled_start_original")))
+
+
+def migrate_legacy(prior, current):
+    """Preserve each legacy grade verbatim, but never use it as verified truth."""
+    if prior.get("schema") == "TENNIS_VERIFIED_PUBLIC_RECORD_V2":
+        return prior.get("legacy_migration", {"rows": [], "counts": {}})
+    index = defaultdict(list)
+    for row in current["results"]:
+        index[_legacy_signature(row)].append(row)
+    receipts = []
+    for ordinal, row in enumerate(prior.get("results", [])):
+        signature = _legacy_signature(row)
+        matches = index.get(signature, []) if signature[-1] is not None else []
+        if len(matches) == 1 and row.get("result") == matches[0]["result"]:
+            state = "SUPERSEDED_BY_VERIFIED_SAME_OUTCOME"
+        elif len(matches) == 1:
+            state = "QUARANTINED_CONFLICTING_PRIOR_OUTCOME"
+        elif len(matches) > 1:
+            state = "QUARANTINED_AMBIGUOUS_VERIFIED_MATCH"
+        else:
+            state = "QUARANTINED_NO_STRICT_VERIFIED_MATCH"
+        receipt = {"legacy_ordinal": ordinal, "state": state,
+                   "legacy_row_sha256": sha256(json.dumps(row,sort_keys=True,ensure_ascii=False,
+                       separators=(",",":")).encode()).hexdigest(),
+                   "original_legacy_row": row}
+        if len(matches) == 1:
+            receipt["verified_event_key"] = list(_key(matches[0]))
+        receipts.append(receipt)
+    return {"source_last_updated": prior.get("last_updated"),
+            "counts": dict(Counter(r["state"] for r in receipts)),
+            "rows": receipts}
+
+
 def build_verified_record(report, ledger):
     """Translate the audited source-only grades into the public record schema."""
+    validate_markets(ledger)
     if report.get("unavailable_scoreboard_groups"):
         raise ValueError("source fetch failed; retain prior public record")
     if report["scored"] + sum(report["excluded_by_reason"].values()) != len(ledger):
@@ -184,6 +234,7 @@ def main():
     # original participants, retirement/walkover, line and push semantics.
     # Reuse it here; do not duplicate the historical grader's unsafe filtering.
     ledger = [json.loads(line) for line in LOG_DEFAULT.read_text().splitlines() if line.strip()]
+    validate_markets(ledger)
     prior = json.loads(OUT_DEFAULT.read_text()) if OUT_DEFAULT.exists() else {}
     if not ledger and prior.get("results"):
         raise ValueError("empty ledger would erase existing grades")
@@ -210,6 +261,7 @@ def main():
         verify_no_regression(record, existing["results"])
     elif prior.get("results") and prior.get("schema") != "TENNIS_VERIFIED_PUBLIC_RECORD_V2":
         raise ValueError("legacy migration requires independently verified audit witness")
+    record["legacy_migration"] = migrate_legacy(prior, record)
     OUT_DEFAULT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUT_DEFAULT.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
