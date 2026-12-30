@@ -1,0 +1,87 @@
+name: Seven-sport grading artifact watchdog
+on:
+  pull_request:
+    paths:
+      - grading_watchdog_live.py
+      - test_grading_watchdog_live.py
+      - .github/workflows/grading_watchdog_live.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/grading_watchdog_live.yml
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: grading-watchdog-live-v1
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -q test_grading_watchdog_live.py
+      - name: Observe source artifacts without changing grading
+        run: |
+          set -e
+          state_ref=$(git ls-remote --heads origin refs/heads/state/grading-watchdog-live-v1)
+          if [ -n "$state_ref" ]; then
+            git fetch --no-tags --depth=1 origin state/grading-watchdog-live-v1
+            git worktree add --detach /tmp/wd-state FETCH_HEAD
+          else
+            git worktree add --detach /tmp/wd-state HEAD
+          fi
+          python grading_watchdog_live.py --previous /tmp/wd-state/docs/grading_watchdog/live_state.json --out /tmp/wd-observation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grading-watchdog-observation
+          path: /tmp/wd-observation.json
+      - name: Deliver new failing transitions, then persist verified state
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          d=json.load(open('/tmp/wd-observation.json'));repo=os.environ['GITHUB_REPOSITORY']
+          def gh(*args):
+              return subprocess.check_output(['gh',*args],text=True)
+          def issues():
+              return json.loads(gh('api','--paginate','--slurp',f'repos/{repo}/issues?state=all&per_page=100'))
+          for x in d['transitions']:
+              sport=x['sport'];seq=x['seq']
+              if x['status']=='FAIL':
+                  marker=f'grading-watchdog-v1:{sport}:{seq}'
+                  # Exact marker, not search indexing; recover if an earlier run
+                  # delivered a GitHub issue but was interrupted before git push.
+                  existing=[i for page in issues() for i in page if marker in (i.get('body') or '').splitlines() and 'pull_request' not in i]
+                  if not existing:
+                      body=marker+'\n\nRead-only source artifact contract failed. No grades or forecasts were changed.\n\n'+json.dumps(x['observation'],indent=2)
+                      print(gh('issue','create','--repo',repo,'--title',f'Grading watchdog: {sport} source contract failure','--body',body))
+              elif x['previous']=='FAIL':
+                  marker=f'grading-watchdog-v1:{sport}:{seq-1}'
+                  for page in issues():
+                      for i in page:
+                          if marker in (i.get('body') or '').splitlines() and i['state']=='open' and 'pull_request' not in i:
+                              print(gh('issue','close',str(i['number']),'--repo',repo,'--comment','Source artifact contract recovered; no model promotion or actual verification implied.'))
+          p=Path('/tmp/wd-state/docs/grading_watchdog/live_state.json');p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(d['state'],indent=2,sort_keys=True)+'\n')
+          PY
+          cd /tmp/wd-state
+          git add docs/grading_watchdog/live_state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'grading-watchdog[bot]'
+          git config user.email 'grading-watchdog[bot]@users.noreply.github.com'
+          git commit -m 'Persist grading artifact state transition or count progress [skip ci]'
+          git push origin HEAD:refs/heads/state/grading-watchdog-live-v1
