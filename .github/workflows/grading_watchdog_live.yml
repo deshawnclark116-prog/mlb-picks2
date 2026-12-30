@@ -5,6 +5,10 @@ on:
       - grading_watchdog_live.py
       - test_grading_watchdog_live.py
       - .github/workflows/grading_watchdog_live.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/grading_watchdog_live.yml
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch: {}
