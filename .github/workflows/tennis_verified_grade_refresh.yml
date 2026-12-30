@@ -1,0 +1,42 @@
+name: Tennis verified grading-only refresh
+on:
+  pull_request:
+    paths:
+      - .github/workflows/tennis_verified_grade_refresh.yml
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tennis_verified_grade_refresh.yml
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('tennis-verify-{0}', github.run_id) || 'nfl-production-publisher' }}
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy xgboost
+      - run: python -m unittest -q test_tennis_public_grade_recovery.py
+      - name: Fetch current independent final results and verify original rows
+        run: python -u tennis_grade_record_a.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-tennis-public-record
+          path: docs/tennis_record.json
+      - name: Publish only verified record, never the original ledger or forecasts
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name 'tennis-grade[bot]'
+          git config user.email 'tennis-grade[bot]@users.noreply.github.com'
+          git add docs/tennis_record.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Tennis: publish verified first-seen grades only'
+          git push origin HEAD:main
