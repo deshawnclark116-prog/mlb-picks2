@@ -1,0 +1,45 @@
+name: CFB independent pregame schedule archive
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11,41 * * * *'
+  pull_request:
+    paths:
+      - cfb_pregame_schedule_archive.py
+      - test_cfb_pregame_schedule_archive.py
+      - .github/workflows/cfb_pregame_schedule_archive.yml
+permissions:
+  contents: write
+concurrency:
+  group: cfb-pregame-schedule-archive-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -q test_cfb_pregame_schedule_archive.py
+      - run: python cfb_pregame_schedule_archive.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cfb-pregame-schedule-receipts
+          path: docs/cfb_pregame_schedule_archive/
+          if-no-files-found: warn
+      - name: Publish immutable schedule observations only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "cfb-schedule-archive[bot]"
+          git config user.email "cfb-schedule-archive[bot]@users.noreply.github.com"
+          git add docs/cfb_pregame_schedule_archive
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "CFB immutable pregame schedule receipts"
+          for n in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1
