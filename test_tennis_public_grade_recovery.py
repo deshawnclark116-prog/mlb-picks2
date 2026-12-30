@@ -76,6 +76,27 @@ class PublicRecoveryTest(unittest.TestCase):
         r=public.build_verified_record(grade([p]),[p])
         self.assertEqual(r["ungraded"],1)
 
+    def test_perth_and_sydney_offset_and_strict_actual_start(self):
+        # Same absolute instants, independently expressed in host-local offsets.
+        for local, utc, past, late in [
+            ("2027-01-01T10:00:00+08:00", "2027-01-01T02:00:00Z",
+             "2026-12-31T20:59:59-05:00", "2026-12-31T21:00:00-05:00"),
+            ("2027-01-02T10:30:00+11:00", "2027-01-01T23:30:00Z",
+             "2027-01-01T18:29:59-05:00", "2027-01-01T18:30:00-05:00"),
+        ]:
+            with self.subTest(local=local):
+                self.assertEqual(strict.moment(local), strict.moment(utc))
+                p=original("moneyline","Player One ML")
+                p["start_time_utc"]=utc
+                p["logged_at"]=past
+                c=final(); c["date"]=local
+                self.assertEqual(grade([p],c)["scored"],1)
+                p["logged_at"]=late
+                self.assertEqual(grade([p],c)["scored"],0)
+                # A later original timestamp cannot rescue a provider-poststart row.
+                p["start_time_utc"]="2027-01-03T00:00:00Z"
+                self.assertEqual(grade([p],c)["scored"],0)
+
     def test_failed_source_blocks_publication(self):
         p=original("moneyline","Player One ML")
         a=grade([p]); a["unavailable_scoreboard_groups"]=[("atp","20261230")]
