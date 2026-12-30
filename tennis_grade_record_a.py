@@ -1,46 +1,8 @@
 #!/usr/bin/env python3
-"""
-TENNIS_GRADE_RECORD_A
-
-Grades every logged tennis pick (docs/tennis_picks_log.jsonl, appended to
-by tennis_serving_builder_a.py's PICKS_LOG_PATH) against real final
-results from ESPN's public tennis scoreboard API, and writes
-docs/tennis_record.json in the same summary/results shape MLB/NFL/CFB's
-record.json files use (api.py's update_record()/nfl_record()/cfb_record()),
-segmented by market instead of by_prop -- mirrors nfl_grade_record_a.py's
-overall design; see that file for the fuller rationale.
-
-Both served tennis markets are graded here:
-
-  total_games   real market line the pick was made against (logged
-                verbatim) vs. the real final total games (sum of every
-                completed set's games, both players). Same OVER/UNDER-
-                line parse NFL/CFB use.
-
-  set_betting   an unagraded model PROJECTION (no real market exists to
-                grade it against -- see tennis_serving_builder_a.py's
-                docstring), but it's still a concrete, checkable claim
-                ("Player X 3-1"): a hit means the model's single most
-                likely exact score was the actual final score, winner
-                and set count both. Graded here so the projection's real
-                track record is visible even though no book line backs
-                it -- "unagraded" (no confidence tier, no odds) is not
-                the same as "not gradable".
-
-A pick is gradable once ESPN's scoreboard for its logged espn_date shows
-that competition_id as STATUS_FINAL ("post"/completed) -- that only
-happens once the real match has actually finished, so no separate
-schedule check is needed. Not-yet-final picks (match still scheduled/in
-progress, or ESPN hasn't posted a result yet) are silently skipped, not
-counted as a miss. One ESPN scoreboard fetch per (tour, espn_date) pair
-actually present in the ledger, not one fetch per pick.
-
-Read-only against ESPN's API and the ledger; only ever writes
-docs/tennis_record.json.
-
-Run
----
-python -u tennis_grade_record_a.py
+"""Scheduled public tennis grader: publish strictly verified first-seen
+moneyline, exact-score and totals forecast outcomes. Retain legacy helper
+functions for compatibility; the production entry point uses the strict audit.
+Forecast outcomes are not certified sportsbook bets. Never rewrite the ledger.
 """
 import json
 import re
@@ -49,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tennis_serving_builder_a import fetch_espn_schedule, SINGLES_GROUPING
+import tennis_firstseen_production_backtest as strict
 
 try:
     sys.stdout.reconfigure(line_buffering=True)
@@ -156,87 +119,102 @@ def grade_set_betting(pick, winner_name, winner_sets, loser_sets):
     return ("hit" if exact_score_correct else "miss"), winner_correct
 
 
-def main():
-    print("TENNIS_GRADE_RECORD_A\n======================")
-    ledger = load_ledger(LOG_DEFAULT)
-    print(f"ledger: {len(ledger)} logged picks")
-    if not ledger:
-        OUT_DEFAULT.parent.mkdir(parents=True, exist_ok=True)
-        OUT_DEFAULT.write_text(json.dumps({**_EMPTY_RECORD, "last_updated": now_utc()}, indent=2))
-        print(f"no ledger entries yet -- wrote empty record to {OUT_DEFAULT}")
-        return 0
+def _key(row):
+    return (row["tour"], str(row["competition_id"]), row["market"])
 
-    groups = {(p.get("tour"), p.get("espn_date")) for p in ledger}
-    comps_by_group = {}
-    for tour, espn_date in sorted(groups):
-        if not tour or not espn_date:
-            continue
-        comps_by_group[(tour, espn_date)] = fetch_finalized_by_competition_id(tour, espn_date)
-    total_final = sum(len(v) for v in comps_by_group.values())
-    print(f"fetched {len(comps_by_group)} (tour, date) scoreboards, "
-          f"{total_final} finalized singles matches total")
 
-    results = []
-    ungraded = 0
+def _summary(rows):
+    hits = sum(r["result"] == "hit" for r in rows)
+    misses = sum(r["result"] == "miss" for r in rows)
+    pushes = sum(r["result"] == "push" for r in rows)
+    n = hits + misses
+    return {"total": len(rows), "hits": hits, "misses": misses,
+            "pushes": pushes, "settled": n,
+            "hit_rate": round(100 * hits / n, 1) if n else 0}
+
+
+def build_verified_record(report, ledger):
+    """Translate the audited source-only grades into the public record schema."""
+    if report.get("unavailable_scoreboard_groups"):
+        raise ValueError("source fetch failed; retain prior public record")
+    if report["scored"] + sum(report["excluded_by_reason"].values()) != len(ledger):
+        raise ValueError("ledger accounting mismatch")
+    originals = {}
     for p in ledger:
-        comp = comps_by_group.get((p.get("tour"), p.get("espn_date")), {}).get(
-            str(p.get("competition_id")))
-        if comp is None:
-            ungraded += 1
-            continue
-        actual = actual_from_competition(comp)
-        if actual is None:
-            ungraded += 1
-            continue
-        winner_name, winner_sets, loser_sets, total_games = actual
-
-        market = p.get("market")
-        base = {
-            "tour": p.get("tour"), "tourney": p.get("tourney"),
-            "surface": p.get("surface"), "market": market,
-            "player1": p.get("player1"), "player2": p.get("player2"),
-            "pick": p.get("pick"), "model_prob": p.get("model_prob"),
-            "start_time_utc": p.get("start_time_utc"),
-            "actual": f"{winner_name} {winner_sets}-{loser_sets} ({total_games} games)",
-        }
-        if market == "total_games":
-            result = grade_total_games(p, total_games)
-            if result is None:
-                continue
-            results.append({**base, "line": p.get("line"), "result": result})
-        elif market == "set_betting":
-            result, winner_correct = grade_set_betting(p, winner_name, winner_sets, loser_sets)
-            if result is None:
-                continue
-            results.append({**base, "unagraded": True, "winner_correct": winner_correct,
-                             "result": result})
-        else:
-            continue
-
-    print(f"graded: {len(results)}  ungraded (not yet final/ESPN result missing): {ungraded}")
-
-    total = len(results)
-    hits = sum(1 for r in results if r["result"] == "hit")
-    by_market = {}
-    for r in results:
-        mk = r["market"]
-        by_market.setdefault(mk, {"hits": 0, "total": 0})
-        by_market[mk]["total"] += 1
-        by_market[mk]["hits"] += 1 if r["result"] == "hit" else 0
-
-    record = {
-        "summary": {"total": total, "hits": hits, "misses": total - hits,
-                     "hit_rate": round(hits / total * 100, 1) if total else 0},
-        "by_market": {
-            k: {**v, "hit_rate": round(v["hits"] / v["total"] * 100, 1) if v["total"] else 0}
-            for k, v in by_market.items()
-        },
-        "results": sorted(results, key=lambda r: r.get("start_time_utc") or "", reverse=True),
+        originals.setdefault(_key(p), p)
+    rows = []
+    for r in report["results"]:
+        p = originals[_key(r)]
+        row = {**r, "start_time_utc": r["scheduled_start_original"],
+               "surface": p.get("surface"),
+               "result": {"WIN": "hit", "LOSS": "miss", "PUSH": "push"}[r["result"]],
+               "unagraded": True}
+        if r["market"] == "set_betting":
+            row["winner_correct"] = strict.norm(r["pick"].rsplit(" ", 1)[0]) == strict.norm(r["winner"])
+        rows.append(row)
+    if len(rows) != report["scored"] or len({_key(r) for r in rows}) != len(rows):
+        raise ValueError("duplicate or missing grade rows")
+    return {
+        "schema": "TENNIS_VERIFIED_PUBLIC_RECORD_V2",
+        "status": "MODEL_FORECAST_OUTCOMES_NOT_CERTIFIED_BOOK_BETS",
+        "summary": _summary(rows),
+        "by_market": {m: _summary([r for r in rows if r["market"] == m])
+                      for m in ("moneyline", "total_games", "set_betting")},
+        "ledger_entries": len(ledger),
+        "ungraded": len(ledger) - len(rows),
+        "excluded_by_reason": report["excluded_by_reason"],
+        "results": rows,
         "last_updated": now_utc(),
     }
+
+
+def verify_no_regression(record, previous_rows):
+    """Never silently erase or change an already verified historical outcome."""
+    current = {_key(r): r["result"] for r in record["results"]}
+    mapping = {"WIN": "hit", "LOSS": "miss", "PUSH": "push"}
+    for old in previous_rows:
+        k = _key(old)
+        expected = mapping.get(old["result"], old["result"])
+        if current.get(k) != expected:
+            raise ValueError(f"verified result missing or changed: {k}")
+
+
+def main():
+    # The separate first-seen audit already verifies timestamp, exact event and
+    # original participants, retirement/walkover, line and push semantics.
+    # Reuse it here; do not duplicate the historical grader's unsafe filtering.
+    ledger = [json.loads(line) for line in LOG_DEFAULT.read_text().splitlines() if line.strip()]
+    prior = json.loads(OUT_DEFAULT.read_text()) if OUT_DEFAULT.exists() else {}
+    if not ledger and prior.get("results"):
+        raise ValueError("empty ledger would erase existing grades")
+    groups = sorted({(p["tour"], str(p["espn_date"])) for p in ledger})
+    scoreboards, failed = {}, set()
+    for tour, day in groups:
+        try:
+            scoreboards[(tour, day)] = strict.finalized_by_id(strict.fetch(tour, day), tour)
+        except Exception as exc:
+            print(f"ESPN source failed {tour}/{day}: {exc}", file=sys.stderr)
+            failed.add((tour, day))
+    report = strict.audit(ledger, scoreboards, failed_sources=failed)
+    report["unavailable_scoreboard_groups"] = list(failed)
+    record = build_verified_record(report, ledger)
+    if prior.get("schema") == "TENNIS_VERIFIED_PUBLIC_RECORD_V2":
+        verify_no_regression(record, prior["results"])
+    # Migration guard: the existing independently graded archive is an
+    # additional witness. Never publish a smaller or contradictory recovery.
+    witness = DOCS / "tennis_firstseen_production_backtest.json"
+    if witness.exists():
+        existing = json.loads(witness.read_text())
+        if existing.get("schema") != strict.SCHEMA:
+            raise ValueError("unexpected audit witness schema")
+        verify_no_regression(record, existing["results"])
+    elif prior.get("results") and prior.get("schema") != "TENNIS_VERIFIED_PUBLIC_RECORD_V2":
+        raise ValueError("legacy migration requires independently verified audit witness")
     OUT_DEFAULT.parent.mkdir(parents=True, exist_ok=True)
-    OUT_DEFAULT.write_text(json.dumps(record, indent=2))
-    print(f"\n{hits}/{total} ({record['summary']['hit_rate']}%) written to {OUT_DEFAULT}")
+    temporary = OUT_DEFAULT.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+    temporary.replace(OUT_DEFAULT)
+    print(f"Verified {record['summary']['total']}/{len(ledger)}; {record['ungraded']} explicitly excluded")
     return 0
 
 
