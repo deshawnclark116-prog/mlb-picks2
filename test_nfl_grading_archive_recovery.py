@@ -23,7 +23,8 @@ class Recovery(unittest.TestCase):
         r=calc()
         self.assertEqual(r["recovered_legacy_numeric"],1)
         self.assertEqual(r["recovered_legacy_rows"][0]["actual"],0)
-        self.assertEqual(r["distinct_current_plus_recovered"],1)
+        self.assertEqual(r["historical_recovered_verified_count_admitted_by_this_report"],0)
+        self.assertEqual(r["legacy_recovery_market_metrics"]["rushing_yards"]["pinball_loss_tau_0_50"],10)
     def test_unverified_actual_never_becomes_zero(self):
         r=calc(a={**A,"status":"NO_VERIFIED_PLAYER_MARKET_ACTUAL_NOT_ZERO","actual":None})
         self.assertEqual(r["recovered_legacy_numeric"],0)
@@ -42,6 +43,15 @@ class Recovery(unittest.TestCase):
         r=calc(p=p,f=f)
         self.assertEqual(r["future_kickoff_pending"],1)
         self.assertEqual(r["past_kickoff_pending"],0)
+    def test_pending_current_collision_not_recovered(self):
+        live={**P,"kickoff_utc":"2026-10-04T17:00:00Z"}
+        f={**F,"first_seen_count":1}
+        archive={"schema":"NFL_FIRST_SEEN_ALL_SERVED_PREDICTIONS_GRADE_V1",
+                 "asof_utc":"2026-10-04T23:00:00Z","all_predictions":[A]}
+        r=reconcile([P,live],f,archive)
+        self.assertEqual(r["recovered_legacy_numeric"],0)
+        self.assertEqual(r["full_current_key_collision_count"],1)
+
     def test_snapshot_count_mismatch(self):
         with self.assertRaises(ValueError):
             calc(f={**F,"first_seen_count":1})
