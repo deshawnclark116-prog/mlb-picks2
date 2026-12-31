@@ -35,6 +35,7 @@ def sanitize(raw, now=None):
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=[*FIELDS, 'result'], lineterminator='\n'); w.writeheader()
     corrections = 0
+    unassigned = 0
     for r in rows:
         # Apply a narrowly primary-source-verified CURRENT kickoff revision
         # to the sanitized future source only. Never mutate the raw download,
@@ -42,13 +43,30 @@ def sanitize(raw, now=None):
         corrected,proof=reconcile_shadow_source_row(r)
         if proof and not proof["already_correct"]:
             corrections += 1
+        # Never pass an unfinished fixture's unassigned time into the frozen
+        # historical parser (which defaults missing time to 13:00).
+        # Preserve historical completed rows and original raw bytes.
+        if corrected.get('game_type') == 'REG' and corrected.get('result') in ('', 'NA', None):
+            local_time = (corrected.get('gametime') or '').strip()
+            try:
+                parsed = datetime.strptime(local_time, '%H:%M')
+            except ValueError:
+                unassigned += 1
+                continue
+            if str(corrected.get('week')) == '18' and parsed.hour == 0 and parsed.minute == 0:
+                unassigned += 1
+                continue
+            if not corrected.get('gameday'):
+                unassigned += 1
+                continue
         completed = (r.get('result') not in ('', 'NA', None) and
                      P1.kickoff_utc(r['gameday'], r['gametime']) + timedelta(hours=24) <= now)
         w.writerow({**{k: corrected.get(k, "") for k in FIELDS},
                     'result': 'COMPLETED' if completed else ''})
     return (out.getvalue().encode(),hashlib.sha256(raw).hexdigest(),
             'live_schedule_metadata_v1+historical_completion_boolean'
-            + ('+'+OFFICIAL_REVISION if corrections else ''))
+            + ('+'+OFFICIAL_REVISION if corrections else '')
+            + (f'+unassigned_regular_fixtures_excluded={unassigned}' if unassigned else ''))
 
 
 def fetch():
