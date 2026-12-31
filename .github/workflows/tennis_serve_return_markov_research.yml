@@ -19,6 +19,13 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy scipy scikit-learn
       - run: python -m unittest test_tennis_markov_research -v
+      - name: Fetch pinned WTA historical archive (noncommercial research)
+        run: |
+          mkdir -p /tmp/tennis_raw
+          for y in 2022 2023 2024 2025 2026; do
+            curl -fLsS --retry 3 "https://raw.githubusercontent.com/Aneeshers/tennis-sackmann-archive/83733587353df8a41f2fd4f516147d5aa83f5a8d/wta/wta_matches_$y.csv" -o "/tmp/tennis_raw/wta_matches_$y.csv"
+            head -1 "/tmp/tennis_raw/wta_matches_$y.csv" | grep -q 'w_svpt'
+          done
       - run: python -u tennis_player_matches_foundation_a.py --seasons 2022 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
       - run: python tennis_serve_return_markov_research.py --db /tmp/tennis.sqlite --record docs/tennis_record.json --ledger docs/tennis_picks_log.jsonl --out /tmp/tennis_markov_research.json
       - uses: actions/upload-artifact@v4

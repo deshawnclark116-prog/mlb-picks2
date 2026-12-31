@@ -129,7 +129,7 @@ def run(db,record,ledger):
     for t in ("atp","wta"):
         subsets[t]=[r for r in rows if r[4]==t]
         subsets[t+"_confirmed_hard"]=[r for r in rows if r[4]==t and r[5]=="Hard" and r[6]]
-    return {"grades":len(grades),"matched":len(rows),"excluded":dict(excluded),"scores":{k:score(v) for k,v in subsets.items() if v},
+    return {"source_coverage":[dict(zip(("tour","stats_pairs","last_tournament_date"),row)) for row in con.execute("SELECT m.tour,COUNT(*),MAX(m.match_date) FROM matches m JOIN player_matches w ON m.match_id=w.match_id AND w.is_winner=1 JOIN player_matches l ON m.match_id=l.match_id AND l.is_winner=0 WHERE w.serve_points>0 AND l.serve_points>0 AND w.first_serve_won IS NOT NULL AND w.second_serve_won IS NOT NULL AND l.first_serve_won IS NOT NULL AND l.second_serve_won IS NOT NULL GROUP BY m.tour")],"wta_source":"Jeff Sackmann archive, CC BY-NC-SA, https://github.com/Aneeshers/tennis-sackmann-archive/tree/83733587353df8a41f2fd4f516147d5aa83f5a8d/wta","grades":len(grades),"matched":len(rows),"excluded":dict(excluded),"scores":{k:score(v) for k,v in subsets.items() if v},
             "historical_only":True,"promotion_eligible":False,"embargo_days":21,"fatigue_available":False,
             "source_date_is_tournament_start":True,"surface_assumptions_segregated":True}
 def main():
