@@ -19,6 +19,7 @@ from collections import Counter,defaultdict
 from datetime import datetime,timezone
 import argparse,json,math,re,sqlite3,unicodedata
 from pathlib import Path
+from statistics import median
 
 SCHEMA="NFL_NUMERICAL_FIRST_SEEN_FORWARD_GRADE_V1"
 MARKET_COLUMNS={
@@ -127,6 +128,16 @@ def grade(log_path,con,now=None):
     exact,names=actual_index(con,originals)
     outcomes=[]
     pending=Counter()
+    pending_by_recorded_kickoff=Counter()
+    pending_by_player_game=defaultdict(set)
+    def unresolved(p,reason):
+        pending[reason]+=1
+        # Ledger time is not proof of actual kickoff or final status.
+        timing=("recorded_kickoff_future" if utc(p["kickoff_utc"])>current
+                else "recorded_kickoff_elapsed")
+        pending_by_recorded_kickoff[timing]+=1
+        key=(p["season"],p["week"],p["team"],p["opponent"],p["player_id"])
+        pending_by_player_game[key].add(timing)
     for p in originals:
         key=(p["season"],p["week"],p["player_id"],p["team"])
         real=exact.get(key)
@@ -135,13 +146,13 @@ def grade(log_path,con,now=None):
             candidates=names.get((p["season"],p["week"],name_key(p["player"]),p["team"]),[])
             if len(candidates)==1:real=candidates[0];basis="UNIQUE_SAME_TEAM_NAME_FALLBACK"
             elif len(candidates)>1:
-                pending["AMBIGUOUS_NAME_MATCH_NOT_SCORED"]+=1;continue
+                unresolved(p,"AMBIGUOUS_NAME_MATCH_NOT_SCORED");continue
         if real is None:
-            pending["NO_COMPLETED_PLAYER_GAME_OR_UNRESOLVED_ID"]+=1
+            unresolved(p,"NO_COMPLETED_PLAYER_GAME_OR_UNRESOLVED_ID")
             continue
         value=real["actual"][p["market"]]
         if value is None or not isinstance(value,(int,float)) or not math.isfinite(value):
-            pending["ACTUAL_STAT_UNAVAILABLE"]+=1
+            unresolved(p,"ACTUAL_STAT_UNAVAILABLE")
             continue
         # Negative yardage is a REAL football outcome (e.g. a rush for a
         # loss or a completed pass behind the line), not corrupt stats.
@@ -162,8 +173,21 @@ def grade(log_path,con,now=None):
     for market in MARKET_COLUMNS:
         rows=[r for r in outcomes if r["market"]==market]
         if not rows:continue
+        residuals=[r["median_original"]-r["actual"] for r in rows]
+        n=len(residuals)
+        above=sum(e<0 for e in residuals)
+        equal=sum(e==0 for e in residuals)
+        below=n-above-equal
         by_market[market]={
-            "n":len(rows),
+            "n":n,
+            "median_pinball_loss_tau_0_50":round(sum(abs(e) for e in residuals)/(2*n),6),
+            "median_signed_residual":round(median(residuals),6),
+            "mean_signed_residual_of_median":round(sum(residuals)/n,6),
+            "actual_above_median_count":above,
+            "actual_equal_median_count":equal,
+            "actual_below_median_count":below,
+            "actual_strictly_above_median_rate":round(above/n,6),
+            "median_quantile_tie_aware_interval":[round(above/n,6),round((above+equal)/n,6)],
             "median_mae":round(sum(r["absolute_error"] for r in rows)/len(rows),3),
             "median_bias":round(sum(r["median_error_signed"] for r in rows)/len(rows),3),
             "overproject_10_rate":round(sum(r["overprojected_by_10_plus"] for r in rows)/len(rows),4),
@@ -191,6 +215,12 @@ def grade(log_path,con,now=None):
                 "diagnostic_only":True,
             })
     at_risk.sort(key=lambda r:(-r["overprojected_by_10_count"],r["market"],r["player_id"]))
+    assert len(originals)==len(outcomes)+sum(pending.values())
+    assert sum(pending.values())==sum(pending_by_recorded_kickoff.values())
+    player_game_timing=Counter(
+        next(iter(v)) if len(v)==1 else "conflicting_recorded_kickoffs"
+        for v in pending_by_player_game.values()
+    )
     return {
         "schema":SCHEMA,
         "status":"NUMERIC_OUTCOME_TRACKING_NO_AUTO_MODEL_CHANGE",
@@ -200,6 +230,17 @@ def grade(log_path,con,now=None):
         "skipped_unverifiable_first_seen":reasons,
         "ungraded":dict(pending),
         "metrics_by_market":by_market,
+        "metric_definitions":{
+            "median_bias":"LEGACY FIELD: mean of rounded signed median residuals; not median residual or calibration",
+            "median_signed_residual":"median(predicted median - observed actual)",
+            "median_quantile_tie_aware_interval":"[P(actual > predicted median), P(actual >= predicted median)]; 0.5 within interval is descriptive, not a statistical test",
+        },
+        "ungraded_timing_triage":{
+            "forecast_rows_by_recorded_kickoff":dict(pending_by_recorded_kickoff),
+            "distinct_player_week_team_opponent_keys_by_recorded_kickoff":dict(player_game_timing),
+            "timing_basis":"IMMUTABLE_RECORDED_KICKOFF_ONLY_NOT_VERIFIED_ACTUAL_START_OR_FINAL",
+            "graded_rows_with_recorded_kickoff_not_elapsed":sum(utc(r["kickoff_utc"])>current for r in outcomes),
+        },
         "recent_repeated_overprojections":at_risk,
         "results":sorted(outcomes,key=lambda r:(r["season"],r["week"],r["market"],r["player_id"])),
         "model_automatic_learning":False,

@@ -119,6 +119,34 @@ class NumericForwardTests(unittest.TestCase):
         self.assertEqual(result["results"][0]["actual"],-3)
         self.assertNotIn("INVALID_NEGATIVE_ACTUAL",result["ungraded"])
 
+    def test_median_diagnostics_distinguish_skew_and_ties(self):
+        self.write([event(1),event(2),event(3),event(4)])
+        for week,actual in ((1,20),(2,30),(3,40),(4,80)):
+            self.record(week,actual)
+        m=grade(self.ledger,self.con,self.now)["metrics_by_market"]["receiving_yards"]
+        self.assertEqual(m["median_pinball_loss_tau_0_50"],8.75)
+        self.assertEqual(m["median_signed_residual"],-5)
+        self.assertEqual(m["mean_signed_residual_of_median"],-12.5)
+        self.assertEqual(m["actual_above_median_count"],2)
+        self.assertEqual(m["actual_equal_median_count"],1)
+        self.assertEqual(m["actual_below_median_count"],1)
+        self.assertEqual(m["median_quantile_tie_aware_interval"],[.5,.75])
+
+    def test_pending_timing_conserves_rows_without_declaring_final_or_zero(self):
+        future=event(11)
+        future["logged_at"]="2026-11-22T14:00:00Z"
+        self.write([event(1),event(2),event(2,market="rushing_yards"),future])
+        self.record(1,30)
+        d=grade(self.ledger,self.con,self.now)
+        self.assertEqual(d["first_seen_count"],4)
+        self.assertEqual(d["graded_count"],1)
+        triage=d["ungraded_timing_triage"]
+        self.assertEqual(triage["forecast_rows_by_recorded_kickoff"],
+                         {"recorded_kickoff_elapsed":2,"recorded_kickoff_future":1})
+        self.assertEqual(triage["distinct_player_week_team_opponent_keys_by_recorded_kickoff"],
+                         {"recorded_kickoff_elapsed":1,"recorded_kickoff_future":1})
+        self.assertEqual(triage["graded_rows_with_recorded_kickoff_not_elapsed"],0)
+
     def test_real_gsis_id_matches_only_correct_team(self):
         self.write([event(1,pid="GSIS7"),event(1,pid="GSIS8",player="Test Receiver",team="BUF")])
         self.record(1,9,pid="GSIS7")
