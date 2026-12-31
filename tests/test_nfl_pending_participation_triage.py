@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timezone
-from nfl_pending_participation_triage import reconcile
+from nfl_pending_participation_triage import reconcile, second_pass
 
 NOW=datetime(2026,12,31,12,tzinfo=timezone.utc)
 def forecast(pid,market="rushing_yards",week=16,freeze="2026-12-26T14:00:00Z",kick="2026-12-26T18:00:00Z"):
@@ -47,5 +47,29 @@ class TriageTests(unittest.TestCase):
     def test_duplicate_schedule_fails_closed(self):
         out=reconcile([forecast("Played")],[],[game(),game()],[snap("Played")],NOW)
         self.assertEqual(out["rows"][0]["status"],"SCHEDULE_MISSING_OR_AMBIGUOUS")
+    def test_exact_crosswalk_and_explicit_zero_distinct_from_missing(self):
+        a,b,c=forecast("101"),forecast("102"),forecast("103")
+        a["player"]="Name A"; b["player"]="Name B"; c["player"]="Name C"
+        snaps=[snap("Name A"),snap("Name B"),snap("Name C")]
+        for i,x in enumerate(snaps): x["pfr_player_id"]=f"pfr{i}"
+        out=reconcile([a,b,c],[],[game()],snaps,NOW)
+        players=[{"gsis_id":f"gs{i}","espn_id":str(101+i),"pfr_id":f"pfr{i}"} for i in range(3)]
+        stats=[{"season":"2026","week":"16","season_type":"REG","team":"KC",
+                "opponent_team":"DEN","player_id":"gs0","rushing_yards":"0"},
+               {"season":"2026","week":"16","season_type":"REG","team":"KC",
+                "opponent_team":"BUF","player_id":"gs1","rushing_yards":"40"}]
+        second_pass(out,players,stats,snaps)
+        self.assertEqual(out["identity_outcome_evidence_counts"],{
+            "EXACT_ID_POSITIVE_SNAPS_EXPLICIT_STAT_CANDIDATE":1,
+            "EXACT_ID_POSITIVE_SNAPS_STAT_NOT_ESTABLISHED":2})
+        self.assertEqual(out["rows"][0]["id_outcome_evidence"]["explicit_source_actual"],0)
+        self.assertNotIn("explicit_source_actual",out["rows"][1]["id_outcome_evidence"])
+        self.assertEqual(out["new_grades"],0)
+    def test_normalized_name_does_not_override_provider_id(self):
+        d=forecast("100");d["player"]="Played"
+        snaps=[snap("Played")]
+        out=reconcile([d],[],[game()],snaps,NOW)
+        second_pass(out,[{"gsis_id":"other","espn_id":"999","pfr_id":"Played00"}],[],snaps)
+        self.assertEqual(out["rows"][0]["id_outcome_evidence"]["status"],"FORECAST_ID_UNMAPPED_OR_AMBIGUOUS")
 if __name__=="__main__":
     unittest.main()

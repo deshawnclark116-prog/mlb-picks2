@@ -24,9 +24,11 @@ jobs:
           set -euo pipefail
           curl -fLsS --retry 2 --max-time 90 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv' -o /tmp/nfl_schedule.csv
           curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv' -o /tmp/nfl_snaps.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv' -o /tmp/nfl_players.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv' -o /tmp/nfl_stats.csv
       - name: Reconcile pending immutable first-seen forecast rows (no publication)
         run: |
-          python nfl_pending_participation_triage.py --schedule /tmp/nfl_schedule.csv --snaps /tmp/nfl_snaps.csv --out /tmp/nfl_pending_participation_triage.json
+          python nfl_pending_participation_triage.py --schedule /tmp/nfl_schedule.csv --snaps /tmp/nfl_snaps.csv --players /tmp/nfl_players.csv --stats /tmp/nfl_stats.csv --out /tmp/nfl_pending_participation_triage.json
       - uses: actions/upload-artifact@v4
         with:
           name: nfl-pending-participation-evidence

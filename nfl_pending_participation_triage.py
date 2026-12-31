@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -144,6 +145,97 @@ def reconcile(originals, graded, schedules, snaps, now):
                            "Official gamebook, independently matched player identity and outcome evidence required for settlement."],
             "rows":details}
 
+def evidence_id(v):
+    # Source ID fields can be serialized as integer-looking decimal values.
+    x=str(v or "").strip()
+    return x[:-2] if x.endswith(".0") and x[:-2].isdigit() else x
+
+def second_pass(report, players, stats, snaps):
+    """Use unique, provider-mapped immutable IDs, NOT fuzzy player names.
+    Explicit numeric stats are evidence candidates; never infer missing as zero.
+    """
+    ids=defaultdict(list)
+    for p in players:
+        gsis=evidence_id(p.get("gsis_id"))
+        if not gsis:
+            continue
+        for pid in {gsis,evidence_id(p.get("espn_id"))}-{""}:
+            ids[pid].append(p)
+    stat_idx=defaultdict(list)
+    for st in stats:
+        if st.get("season_type")!="REG":
+            continue
+        try:
+            k=(int(st["season"]),int(st["week"]),team(st["team"]),
+               team(st["opponent_team"]),evidence_id(st["player_id"]))
+        except (ValueError,KeyError):
+            continue
+        stat_idx[k].append(st)
+    snap_idx=defaultdict(list)
+    for sn in snaps:
+        if sn.get("game_type")=="REG" and evidence_id(sn.get("pfr_player_id")):
+            snap_idx[(str(sn["game_id"]),team(sn["team"]),evidence_id(sn["pfr_player_id"]))].append(sn)
+    columns={"rushing_yards":"rushing_yards","receiving_yards":"receiving_yards",
+             "passing_yards":"passing_yards","receptions":"receptions",
+             "rushing_attempts":"carries","passing_completions":"completions"}
+    counts=Counter()
+    for d in report["rows"]:
+        if d["status"] not in {"POSITIVE_SNAP_PARTICIPATION_CANDIDATE","SNAP_SOURCE_ABSENT",
+                               "EXPLICIT_ZERO_SNAPS_NOT_INACTIVE_PROOF","SNAP_IDENTITY_AMBIGUOUS"}:
+            d["id_outcome_evidence"]={"status":"NOT_ELIGIBLE_FOR_ID_OUTCOME_REVIEW"}
+            counts["NOT_ELIGIBLE_FOR_ID_OUTCOME_REVIEW"]+=1
+            continue
+        matches=ids.get(evidence_id(d["player_id"]),[])
+        proof={}
+        if len(matches)!=1:
+            status="FORECAST_ID_UNMAPPED_OR_AMBIGUOUS"
+        else:
+            p=matches[0]
+            gsis=evidence_id(p["gsis_id"])
+            pfr=evidence_id(p.get("pfr_id"))
+            proof.update({"gsis_id":gsis,"pfr_id":pfr,
+                          "id_basis":"EXACT_GSIS_OR_ESPN_ID_IN_PLAYERS_CROSSWALK"})
+            sn=snap_idx.get((d["canonical_game_id"],team(d["team"]),pfr),[])
+            v=None
+            if len(sn)==1:
+                row=sn[0]
+                try:
+                    same=(int(row["season"])==d["season"] and int(row["week"])==d["week"]
+                          and team(row["opponent"])==team(d.get("opponent")))
+                except (KeyError,ValueError,TypeError):
+                    same=False
+                v=snap_values(row) if same else None
+            if v is not None:
+                proof["verified_id_snaps"]=v
+            ss=stat_idx.get((d["season"],d["week"],team(d["team"]),team(d.get("opponent")),gsis),[])
+            actual=None
+            if len(ss)==1:
+                try:
+                    n=float(ss[0][columns[d["market"]]])
+                    if math.isfinite(n):
+                        actual=n
+                except (TypeError,ValueError,KeyError):
+                    pass
+            if actual is not None:
+                proof["explicit_source_actual"]=actual
+            if actual is not None and v is not None and sum(v)>0:
+                status="EXACT_ID_POSITIVE_SNAPS_EXPLICIT_STAT_CANDIDATE"
+            elif v is not None and sum(v)>0:
+                status="EXACT_ID_POSITIVE_SNAPS_STAT_NOT_ESTABLISHED"
+            elif actual is not None:
+                status="EXACT_ID_EXPLICIT_STAT_PARTICIPATION_NOT_ESTABLISHED"
+            elif v is not None and sum(v)==0:
+                status="EXACT_ID_ZERO_SNAPS_NOT_INACTIVE_PROOF"
+            else:
+                status="EXACT_ID_NO_TERMINAL_OUTCOME_EVIDENCE"
+        proof["status"]=status
+        d["id_outcome_evidence"]=proof
+        counts[status]+=1
+    if sum(counts.values())!=report["pending_rows"]:
+        raise ValueError("SECOND_PASS_CONSERVATION_FAILED")
+    report["identity_outcome_evidence_counts"]=dict(counts)
+    return report
+
 def load_csv(path, required):
     raw = Path(path).read_bytes()
     with Path(path).open(newline="",encoding="utf-8-sig") as f:
@@ -161,6 +253,8 @@ def main():
     p.add_argument("--ledger",default="docs/nfl_picks_log.jsonl")
     p.add_argument("--schedule",required=True)
     p.add_argument("--snaps",required=True)
+    p.add_argument("--players",required=True)
+    p.add_argument("--stats",required=True)
     p.add_argument("--out",required=True)
     a = p.parse_args()
     now = datetime.now(timezone.utc)
@@ -172,7 +266,10 @@ def main():
     schedule, sr = load_csv(a.schedule, ["game_id","game_type","season","week","home_team","away_team","gameday","gametime","home_score","away_score"])
     snaps, pr = load_csv(a.snaps, ["game_id","game_type","season","week","team","opponent","player","offense_snaps","defense_snaps","st_snaps"])
     out = reconcile(originals,report["results"],schedule,snaps,now)
-    out["source_receipts"] = {"schedule":sr,"snap_counts":pr,"ledger_sha256":hashlib.sha256(Path(a.ledger).read_bytes()).hexdigest()}
+    players, ir = load_csv(a.players, ["gsis_id","espn_id","pfr_id"])
+    stats, ar = load_csv(a.stats, ["season","week","season_type","team","opponent_team","player_id","rushing_yards","receiving_yards"])
+    second_pass(out,players,stats,snaps)
+    out["source_receipts"] = {"schedule":sr,"snap_counts":pr,"players":ir,"stats_player":ar,"ledger_sha256":hashlib.sha256(Path(a.ledger).read_bytes()).hexdigest()}
     out["excluded_source_rows"] = skipped
     Path(a.out).write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
     print("NFL_PENDING_TRIAGE",json.dumps({k:v for k,v in out.items() if k!="rows"},sort_keys=True))
