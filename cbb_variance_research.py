@@ -92,7 +92,7 @@ def run(root,schedules,boxes,player_boxes):
             fit=fit_variance([s["x"] for s in prior],[s["actual"]-s["mu"] for s in prior]) if len(prior)>=120 else None;last_date=stamp
         if fit is None:continue
         sd=predict_sd(r["x"],fit);rows.append({**r,"variance":float(ndtr(r["mu"]/sd)),"constant_sigma":float(ndtr(r["mu"]/fit[3]))})
-    if not rows:raise ValueError("no eligible forward diagnostic")
+    if not rows:raise ValueError(json.dumps({"error":"no eligible forward diagnostic","source_receipts":len(paths),"matched_with_features":len(data),"exclusions":dict(missing),"completed_schedule":len(games),"teams_with_history":len(hist),"team_box_columns":list(team_boxes.columns),"schedule_columns":list(schedule.columns),"sample_game_keys":list(games)[:5]}))
     comp=[r for r in rows if .5<=max(r["incumbent"],1-r["incumbent"])<=.8]
     conf=[r for r in comp if r["conference"] is True]
     return {"source_receipts":len(paths),"matched_with_features":len(data),"evaluation":len(rows),"excluded":dict(missing),
