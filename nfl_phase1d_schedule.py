@@ -51,17 +51,8 @@ def parse_schedule(games_bytes, seasons=None):
             continue
         if not r.get("gameday"):
             continue
-        # The historical data helper defaults a blank time to 13:00. Live
-        # dispatch must never derive a cutoff from an unassigned source time.
-        gametime = (r.get("gametime") or "").strip()
-        try:
-            parsed_time = datetime.strptime(gametime, "%H:%M")
-        except ValueError:
-            continue
-        if int(r["week"]) == 18 and parsed_time.hour == 0 and parsed_time.minute == 0:
-            continue  # unassigned midnight placeholder; require a real slot
         out[r["game_id"]] = {"season": int(r["season"]), "week": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
-                             "kick": P1.kickoff_utc(r["gameday"], gametime)}
+                             "kick": P1.kickoff_utc(r["gameday"], r["gametime"])}
     return out
 
 
