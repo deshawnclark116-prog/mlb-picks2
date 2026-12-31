@@ -1,0 +1,51 @@
+import unittest
+from datetime import datetime,timezone
+from nfl_pending_participation_triage import reconcile
+
+NOW=datetime(2026,12,31,12,tzinfo=timezone.utc)
+def forecast(pid,market="rushing_yards",week=16,freeze="2026-12-26T14:00:00Z",kick="2026-12-26T18:00:00Z"):
+    return {"season":2026,"week":week,"player_id":pid,"team":"KC","opponent":"DEN",
+            "player":pid,"market":market,"first_seen_at_utc":freeze,"kickoff_utc":kick}
+def game(week=16,day="2026-12-26",time="13:00",score="20"):
+    return {"game_type":"REG","season":"2026","week":str(week),"game_id":f"game{week}",
+            "home_team":"KC","away_team":"DEN","gameday":day,"gametime":time,
+            "home_score":score,"away_score":score}
+def snap(name,off=3):
+    return {"game_type":"REG","season":"2026","week":"16","game_id":"game16",
+            "team":"KC","opponent":"DEN","player":name,
+            "offense_snaps":str(off),"defense_snaps":"0","st_snaps":"0",
+            "pfr_player_id":name+"00"}
+class TriageTests(unittest.TestCase):
+    def test_positive_zero_missing_duplicate_and_row_conservation(self):
+        rows=[forecast("Played"),forecast("Played","receiving_yards"),forecast("Zero"),
+              forecast("Missing"),forecast("Duplicate"),forecast("Already")]
+        out=reconcile(rows,[rows[-1]],[game()],
+                      [snap("Played"),snap("Zero",0),snap("Duplicate"),snap("Duplicate")],NOW)
+        self.assertEqual(out["pending_rows"],5)
+        self.assertEqual(out["distinct_pending_player_event_keys"],4)
+        self.assertEqual(out["forecast_rows_by_status"],{
+            "POSITIVE_SNAP_PARTICIPATION_CANDIDATE":2,"EXPLICIT_ZERO_SNAPS_NOT_INACTIVE_PROOF":1,
+            "SNAP_SOURCE_ABSENT":1,"SNAP_IDENTITY_AMBIGUOUS":1})
+        self.assertEqual(out["new_grades"],0)
+        self.assertTrue(all(not r["forecast_eligible_for_new_grade"] for r in out["rows"]))
+    def test_schedule_conflict_precedence_and_future(self):
+        rows=[forecast("Early"),forecast("Late",freeze="2026-12-26T17:00:00Z"),
+              forecast("Future",week=17,freeze="2026-12-31T11:00:00Z",kick="2027-01-03T18:00:00Z"),
+              forecast("TBD",week=18,freeze="2026-12-31T11:00:00Z",kick="2027-01-10T18:00:00Z")]
+        out=reconcile(rows,[],[game(time="11:00"),game(17,"2027-01-03",score=""),
+                               game(18,"2027-01-10","00:00",score="")],[],NOW)
+        self.assertEqual([r["status"] for r in out["rows"]],[
+          "SCHEDULE_REVISION_REQUIRES_REVIEW","SOURCE_KICKOFF_PRECEDES_OR_EQUALS_FORECAST",
+          "FUTURE_SCHEDULED","SCHEDULE_TIME_UNASSIGNED"])
+    def test_no_final_no_snap_claim(self):
+        out=reconcile([forecast("Played")],[],[game(score="")],[snap("Played")],NOW)
+        self.assertEqual(out["rows"][0]["status"],"SOURCE_FINAL_SCORE_UNAVAILABLE")
+    def test_cross_team_or_bad_context_never_candidate(self):
+        wrong=snap("Played");wrong["opponent"]="BUF"
+        out=reconcile([forecast("Played")],[],[game()],[wrong],NOW)
+        self.assertEqual(out["rows"][0]["status"],"SNAP_GAME_CONTEXT_CONFLICT")
+    def test_duplicate_schedule_fails_closed(self):
+        out=reconcile([forecast("Played")],[],[game(),game()],[snap("Played")],NOW)
+        self.assertEqual(out["rows"][0]["status"],"SCHEDULE_MISSING_OR_AMBIGUOUS")
+if __name__=="__main__":
+    unittest.main()

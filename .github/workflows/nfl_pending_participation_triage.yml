@@ -1,0 +1,35 @@
+name: NFL unresolved participation evidence audit
+on:
+  pull_request:
+    paths:
+      - nfl_pending_participation_triage.py
+      - tests/test_nfl_pending_participation_triage.py
+      - .github/workflows/nfl_pending_participation_triage.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fail-closed evidence and row conservation
+        run: python -m unittest discover -s tests -p test_nfl_pending_participation_triage.py -v
+      - name: Retrieve independent nflverse schedule and snap-count snapshots
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 --max-time 90 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv' -o /tmp/nfl_schedule.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv' -o /tmp/nfl_snaps.csv
+      - name: Reconcile pending immutable first-seen forecast rows (no publication)
+        run: |
+          python nfl_pending_participation_triage.py --schedule /tmp/nfl_schedule.csv --snaps /tmp/nfl_snaps.csv --out /tmp/nfl_pending_participation_triage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-pending-participation-evidence
+          path: /tmp/nfl_pending_participation_triage.json
+          if-no-files-found: error
+          retention-days: 30
