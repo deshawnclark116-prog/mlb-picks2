@@ -1,0 +1,40 @@
+name: CBB heteroskedastic margin research
+on:
+  pull_request:
+    paths:
+      - cbb_variance_research.py
+      - test_cbb_variance_research.py
+      - .github/workflows/cbb_variance_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn pyarrow
+      - run: python -m unittest test_cbb_variance_research -v
+      - run: |
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/cbb-state FETCH_HEAD
+          mkdir -p /tmp/cbb
+          args=()
+          for y in 2027; do
+            for spec in "espn_mens_college_basketball_team_boxscores team_box team-box" "espn_mens_college_basketball_player_boxscores player_box player-box" "espn_mens_college_basketball_schedules mbb_schedule schedule"; do
+              read -r tag stem arg <<< "$spec"
+              file="${stem}_${y}.parquet"
+              curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+              args+=(--"$arg" "/tmp/cbb/$file")
+            done
+          done
+          python cbb_variance_research.py "${args[@]}" --receipts /tmp/cbb-state/cbb_challenger_forward/v4_fixed_nine/receipts --out /tmp/cbb_variance_research.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-heteroskedastic-research
+          path: /tmp/cbb_variance_research.json
+          if-no-files-found: error
