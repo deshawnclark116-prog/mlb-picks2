@@ -236,6 +236,47 @@ def second_pass(report, players, stats, snaps):
     report["identity_outcome_evidence_counts"]=dict(counts)
     return report
 
+def sensitivity(report, graded):
+    """Exact per-market bounds under arbitrary outcomes for the 346 eligible
+    pending rows; no independence assumption or inferred actuals."""
+    eligible={"EXACT_ID_POSITIVE_SNAPS_STAT_NOT_ESTABLISHED","EXACT_ID_NO_TERMINAL_OUTCOME_EVIDENCE",
+              "EXACT_ID_POSITIVE_SNAPS_EXPLICIT_STAT_CANDIDATE",
+              "EXACT_ID_EXPLICIT_STAT_PARTICIPATION_NOT_ESTABLISHED",
+              "EXACT_ID_ZERO_SNAPS_NOT_INACTIVE_PROOF","FORECAST_ID_UNMAPPED_OR_AMBIGUOUS"}
+    pending=[r for r in report["rows"] if r["id_outcome_evidence"]["status"] in eligible]
+    by_market={}
+    for market in sorted({r["market"] for r in graded+pending}):
+        g=[r for r in graded if r["market"]==market]
+        p=[r for r in pending if r["market"]==market]
+        confirmed=[r for r in p if sum(r["id_outcome_evidence"].get("verified_id_snaps",[]))>0]
+        n=len(g); m=len(p)
+        above=sum(r["actual"]>r["median_original"] for r in g)
+        ties=sum(r["actual"]==r["median_original"] for r in g)
+        hypothetical_above=sum(0>r["median_original"] for r in confirmed)
+        hypothetical_ties=sum(0==r["median_original"] for r in confirmed)
+        den=n+m
+        zden=n+len(confirmed)
+        if not den or not zden:
+            continue
+        by_market[market]={"graded":n,"strict_above":above,"ties":ties,"pending_scope":m,
+            "exact_id_positive_snap":len(confirmed),
+            "positive_snap_offensive":sum(r["id_outcome_evidence"]["verified_id_snaps"][0]>0 for r in confirmed),
+            "positive_snap_no_offense":sum(r["id_outcome_evidence"]["verified_id_snaps"][0]==0 for r in confirmed),
+            "strict_exceedance_bounds_all_pending_played":[above/den,(above+m)/den],
+            "tie_aware_outer_bounds_all_pending_played":[above/den,(above+ties+m)/den],
+            "hypothetical_confirmed_zero_only":{"n":zden,"strict_above":above+hypothetical_above,
+                "ties":ties+hypothetical_ties,"strict_rate":(above+hypothetical_above)/zden,
+                "tie_aware_interval":[(above+hypothetical_above)/zden,
+                    (above+hypothetical_above+ties+hypothetical_ties)/zden]}}
+    report["sensitivity"]={"scope_pending":len(pending),"by_market":by_market,
+        "assumption":"All scoped pending records are played for bound denominators; unknown outcomes may fall either side. Conditional zero scenario is not an actual grade. Future games and schedule conflicts excluded.",
+        "not_a_significance_test":True}
+    conflicts=Counter((r["canonical_game_id"],r["kickoff_utc"],r.get("source_scheduled_kickoff_utc"))
+        for r in report["rows"] if r["status"]=="SCHEDULE_REVISION_REQUIRES_REVIEW")
+    report["schedule_discrepancy_groups"]=[{"game_id":k[0],"recorded":k[1],"source_scheduled":k[2],"rows":v}
+        for k,v in sorted(conflicts.items())]
+    return report
+
 def load_csv(path, required):
     raw = Path(path).read_bytes()
     with Path(path).open(newline="",encoding="utf-8-sig") as f:
@@ -269,6 +310,7 @@ def main():
     players, ir = load_csv(a.players, ["gsis_id","espn_id","pfr_id"])
     stats, ar = load_csv(a.stats, ["season","week","season_type","team","opponent_team","player_id","rushing_yards","receiving_yards"])
     second_pass(out,players,stats,snaps)
+    sensitivity(out,report["results"])
     out["source_receipts"] = {"schedule":sr,"snap_counts":pr,"players":ir,"stats_player":ar,"ledger_sha256":hashlib.sha256(Path(a.ledger).read_bytes()).hexdigest()}
     out["excluded_source_rows"] = skipped
     Path(a.out).write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")

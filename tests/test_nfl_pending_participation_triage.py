@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timezone
-from nfl_pending_participation_triage import reconcile, second_pass
+from nfl_pending_participation_triage import reconcile, second_pass, sensitivity
 
 NOW=datetime(2026,12,31,12,tzinfo=timezone.utc)
 def forecast(pid,market="rushing_yards",week=16,freeze="2026-12-26T14:00:00Z",kick="2026-12-26T18:00:00Z"):
@@ -71,5 +71,19 @@ class TriageTests(unittest.TestCase):
         out=reconcile([d],[],[game()],snaps,NOW)
         second_pass(out,[{"gsis_id":"other","espn_id":"999","pfr_id":"Played00"}],[],snaps)
         self.assertEqual(out["rows"][0]["id_outcome_evidence"]["status"],"FORECAST_ID_UNMAPPED_OR_AMBIGUOUS")
+    def test_sensitivity_uses_actual_market_split_and_ties(self):
+        graded=[{"market":"rushing_yards","actual":5,"median_original":4},
+                {"market":"rushing_yards","actual":3,"median_original":3}]
+        pending=[{"market":"rushing_yards","median_original":0,"status":"POSITIVE_SNAP_PARTICIPATION_CANDIDATE",
+                  "id_outcome_evidence":{"status":"EXACT_ID_POSITIVE_SNAPS_STAT_NOT_ESTABLISHED","verified_id_snaps":[2,0,0]}},
+                 {"market":"rushing_yards","median_original":2,"status":"SNAP_SOURCE_ABSENT",
+                  "id_outcome_evidence":{"status":"EXACT_ID_NO_TERMINAL_OUTCOME_EVIDENCE"}}]
+        report={"rows":pending}
+        sensitivity(report,graded)
+        m=report["sensitivity"]["by_market"]["rushing_yards"]
+        self.assertEqual(m["strict_exceedance_bounds_all_pending_played"],[.25,.75])
+        self.assertEqual(m["tie_aware_outer_bounds_all_pending_played"],[.25,1.0])
+        self.assertEqual(m["hypothetical_confirmed_zero_only"]["ties"],2)
+        self.assertEqual(m["hypothetical_confirmed_zero_only"]["strict_rate"],1/3)
 if __name__=="__main__":
     unittest.main()
