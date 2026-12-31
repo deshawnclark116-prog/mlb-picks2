@@ -1,0 +1,28 @@
+name: Tennis serve return Markov research
+on:
+  pull_request:
+    paths:
+      - tennis_serve_return_markov_research.py
+      - test_tennis_markov_research.py
+      - .github/workflows/tennis_serve_return_markov_research.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - run: python -m unittest test_tennis_markov_research -v
+      - run: python -u tennis_player_matches_foundation_a.py --seasons 2022 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
+      - run: python tennis_serve_return_markov_research.py --db /tmp/tennis.sqlite --record docs/tennis_record.json --ledger docs/tennis_picks_log.jsonl --out /tmp/tennis_markov_research.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-serve-return-markov-research
+          path: /tmp/tennis_markov_research.json
+          if-no-files-found: error
