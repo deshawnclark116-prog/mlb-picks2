@@ -1,0 +1,51 @@
+name: NFL unresolved participation evidence audit
+on:
+  pull_request:
+    paths:
+      - nfl_pending_participation_triage.py
+      - tests/test_nfl_pending_participation_triage.py
+      - nfl_pending_zero_evidence.py
+      - tests/test_nfl_pending_zero_evidence.py
+      - nfl_independent_boxscore_probe.py
+      - tests/test_nfl_independent_boxscore_probe.py
+      - .github/workflows/nfl_pending_participation_triage.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fail-closed evidence and row conservation
+        run: |
+          python -m unittest discover -s tests -p 'test_nfl_pending*.py' -v
+          python -m unittest discover -s tests -p 'test_nfl_independent_boxscore_probe.py' -v
+      - name: Retrieve independent nflverse schedule and snap-count snapshots
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 --max-time 90 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv' -o /tmp/nfl_schedule.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv' -o /tmp/nfl_snaps.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv' -o /tmp/nfl_players.csv
+          curl -fLsS --retry 2 --max-time 90 'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv' -o /tmp/nfl_stats.csv
+          curl -fLsS --retry 2 --max-time 120 'https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz' -o /tmp/nfl_pbp.csv.gz
+      - name: Reconcile pending immutable first-seen forecast rows (no publication)
+        run: |
+          python nfl_pending_participation_triage.py --schedule /tmp/nfl_schedule.csv --snaps /tmp/nfl_snaps.csv --players /tmp/nfl_players.csv --stats /tmp/nfl_stats.csv --out /tmp/nfl_pending_participation_triage.json
+      - name: Scan exact-ID positive-snap players in game-final PBP (no settlement)
+        run: python nfl_pending_zero_evidence.py --triage /tmp/nfl_pending_participation_triage.json --schedule /tmp/nfl_schedule.csv --stats /tmp/nfl_stats.csv --pbp /tmp/nfl_pbp.csv.gz --out /tmp/nfl_pending_zero_evidence.json
+      - name: Probe independent ESPN final boxscores and exact athlete evidence
+        run: python nfl_independent_boxscore_probe.py --triage /tmp/nfl_pending_participation_triage.json --pbp-audit /tmp/nfl_pending_zero_evidence.json --schedule /tmp/nfl_schedule.csv --players /tmp/nfl_players.csv --out /tmp/nfl_independent_boxscore_probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-pending-participation-evidence
+          path: |
+            /tmp/nfl_pending_participation_triage.json
+            /tmp/nfl_pending_zero_evidence.json
+            /tmp/nfl_independent_boxscore_probe.json
+          if-no-files-found: error
+          retention-days: 30
