@@ -122,7 +122,7 @@ def run(grade,schedule,players,snaps,stats):
         x=feat(dict(pid=pid,t=t,o=o),k,m,cutoff)
         if x is None:ex['missing_capture_time_history']+=1;continue
         if abs(float(r['actual'])-act)>1e-6:ex['outcome_disagrees']+=1;continue
-        targets[m].append((capture,gid,x,act,float(r['median_original'])))
+        targets[m].append((capture,gid,x,act,float(r['median_original']),pid,t))
     out={};role_counts=collections.Counter();fallback=collections.Counter()
     def role(x):
         if x[4]:return 'RB'
@@ -160,7 +160,7 @@ def run(grade,schedule,players,snaps,stats):
                 f=HistGradientBoostingRegressor(loss='quantile',quantile=.5,max_iter=100,max_leaf_nodes=12,min_samples_leaf=40,l2_regularization=15,random_state=11)
                 f.fit([r[j] for r in tt],[r[3] for r in tt]);fitted.append(f)
             role_models=roles_fit(tt) if m=='rushing_yards' else {}
-            for k,gid,x,y,p in rr:
+            for k,gid,x,y,p,pid,t in rr:
                 a,b=[max(0.,float(model.predict([x[j]])[0])) for j,model in enumerate(fitted)]
                 pred=dict(incumbent=p,trailing_median=x[0][0],learned_yards=a,workload=b,workload_blend50=.5*p+.5*b)
                 if m=='rushing_yards':
@@ -175,8 +175,29 @@ def run(grade,schedule,players,snaps,stats):
                     else:
                         fallback[label]+=1;direct_y=b;med=b
                     pred.update(role_direct=direct_y,two_stage_role=med,two_stage_blend50=.5*p+.5*med)
-                result.append(dict(game=gid,actual=y,pred=pred))
-        if result:out[m]=fit_score(result)
+                result.append(dict(game=gid,actual=y,pred=pred,pid=pid,team=t,role=role(x[0]),prior_opportunity=x[1][8],prior_snaps=x[1][9],prior_snap_share=x[1][10],prior_efficiency=x[1][12],prior_opponent_efficiency=x[1][17],rest=x[1][18]))
+        if result:
+            out[m]=fit_score(result)
+            # Descriptive residual discovery on all matched rows, not selected
+            # misses alone. No inferred current lineup, pressure or coverage.
+            # Estimate error direction with a game-clustered paired bootstrap.
+            abs_err=np.array([abs(r['pred']['incumbent']-r['actual']) for r in result])
+            q1,q3=np.quantile(abs_err,[.25,.75]);tail_cut=float(q3+1.5*(q3-q1))
+            strata=collections.defaultdict(list)
+            for r in result:
+                bins={'role':r['role'],'prior_opportunity':'<2' if r['prior_opportunity']<2 else '2-5' if r['prior_opportunity']<5 else '5-10' if r['prior_opportunity']<10 else '10+',
+                       'prior_snap_share':'<.30' if r['prior_snap_share']<.30 else '.30-.65' if r['prior_snap_share']<.65 else '.65+',
+                       'rest':'short' if r['rest']<6 else 'normal' if r['rest']<=8 else 'extended'}
+                for name,val in bins.items():strata[name,val].append(r)
+            audit={}
+            for (name,val),ss in strata.items():
+                err=np.array([r['pred']['incumbent']-r['actual'] for r in ss]);d=np.array([r['game'] for r in ss]);games=sorted(set(d));ci=None
+                if len(ss)>=30 and len(games)>=5:
+                    z=np.array([[sum(err[d==g]),sum(d==g)] for g in games]);boot=z[np.random.default_rng(17).integers(len(games),size=(2000,len(games)))].sum(1)
+                    ci=np.quantile(boot[:,0]/boot[:,1],[.025,.975]).tolist()
+                audit.setdefault(name,{})[val]=dict(n=len(ss),games=len(games),players=len({r['pid'] for r in ss}),teams=len({r['team'] for r in ss}),
+                    signed_error=float(err.mean()),median_residual=float(np.median(err)),pinball=float(.5*np.abs(err).mean()),extreme_misses=int((np.abs(err)>tail_cut).sum()),mean_signed_residual_game_ci=ci)
+            out[m]['diagnostic_miss_clusters']=dict(absolute_error_tail_cut=tail_cut,strata=audit,not_calibration_test=True)
     return dict(original_graded=len(orig),markets=out,exclusions=dict(ex),source_exclusions=dict(source_skip),historical_feature_rows={k:len(v) for k,v in train.items()},
                 training_prior_opportunity_floor=.5,rushing_role_counts=dict(role_counts),rushing_role_model_fallback=dict(fallback),role_two_stage_independent_count_rate_proxy=True,no_missing_stat_zero_imputation=True,offensive_snaps_prior_history_only=True,verified_current_injury_or_route_data=False,promotion_eligible=False)
 if __name__=='__main__':
