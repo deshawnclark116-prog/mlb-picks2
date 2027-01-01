@@ -44,17 +44,21 @@ def baseline(root,event):
     return dict(status="BASELINE_PREKICKOFF_EVIDENCE_ONLY",rows=len(rows),sha256=hashlib.sha256(raw).hexdigest(),source_snapshot_utc=r["source_snapshot_utc"],active_certified=r.get("team_roster_active_verified",False),history_publication_verified=r.get("historical_snap_publication_timing_verified",False))
 def run(a):
     t=now();end=t+dt.timedelta(hours=36)
-    url=URL+"?dates="+t.astimezone(ET).strftime("%Y%m%d")+"-"+end.astimezone(ET).strftime("%Y%m%d")+"&limit=100"
-    status={"checked_at_utc":t.isoformat(),"window_end_utc":end.isoformat(),"schedule_source":url,"status":"BLOCKED_NO_INPUTS","live_receiving_challenger_rows":0,"not_predictions":True,"production_changed":False}
+    day=t.astimezone(ET).date();last=end.astimezone(ET).date();urls=[URL+"?dates="+(day+dt.timedelta(days=i)).strftime("%Y%m%d")+"&limit=100" for i in range((last-day).days+1)]
+    status={"checked_at_utc":t.isoformat(),"window_end_utc":end.isoformat(),"schedule_sources":urls,"status":"BLOCKED_NO_INPUTS","live_receiving_challenger_rows":0,"not_predictions":True,"production_changed":False}
     try:
-        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"PropEdgeReceivingShadowReadiness/1.0"}),timeout=25) as r:raw=r.read()
+        upcoming=[];hashes=[]
+        for url in urls:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"PropEdgeReceivingShadowReadiness/1.0"}),timeout=25) as r:raw=r.read()
+            hashes.append(hashlib.sha256(raw).hexdigest())
+            upcoming.extend(events(json.loads(raw),t))
         fetched=now()
-        upcoming=events(json.loads(raw),t)
+        if len({e["game_id"] for e in upcoming})!=len(upcoming):raise ValueError("duplicate schedule across day sources")
         for e in upcoming:
             e["baseline"]=baseline(Path(a.baseline),e)
             e["challenger_state"]="BLOCKED_NO_VERIFIED_LIVE_WORKLOAD_ADAPTER"
             e["promotion_held"]=True
-        status.update(schedule_sha256=hashlib.sha256(raw).hexdigest(),schedule_retrieved_at_utc=fetched.isoformat(),scheduled_pregame_games=len(upcoming),games=upcoming)
+        status.update(schedule_sha256=hashlib.sha256("|".join(hashes).encode()).hexdigest(),schedule_source_sha256=hashes,schedule_retrieved_at_utc=fetched.isoformat(),scheduled_pregame_games=len(upcoming),games=upcoming)
         if not upcoming:status["status"]="NO_36H_PREGAME_WINDOW"
     except Exception as ex:status.update(status="BLOCKED_SOURCE_OR_VALIDATION",error=type(ex).__name__+": "+str(ex)[:400])
     p=Path(a.out);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(status,sort_keys=True)+"\n");print("NFL_RECEIVING_SHADOW_INPUT_GATE",json.dumps(status,sort_keys=True))
