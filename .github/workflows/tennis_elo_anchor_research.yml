@@ -1,0 +1,44 @@
+name: Tennis fresh same-source Elo anchored point model
+on:
+  pull_request:
+    paths:
+      - tennis_elo_anchor_research.py
+      - .github/workflows/tennis_elo_anchor_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - name: Public TML download manifest (personal noncommercial research; no raw publication)
+        run: |
+          mkdir -p /tmp/tennis_raw
+          python - <<'PY'
+          import urllib.request,json,hashlib,pathlib
+          from urllib.parse import urlparse
+          doc=json.load(urllib.request.urlopen('https://stats.tennismylife.org/api/data-files',timeout=45))
+          files={f['name']:f['url'] for f in doc['files']}
+          for y in (2023,2024,2025,2026):
+              for t in ('atp','wta'):
+                  name=f'{y}.csv' if t=='atp' else f'{y}_wta.csv'
+                  u=files[name]
+                  if urlparse(u).scheme!='https':raise ValueError('non HTTPS source')
+                  raw=urllib.request.urlopen(u,timeout=60).read()
+                  if b'w_svpt' not in raw.splitlines()[0]:raise ValueError('schema')
+                  pathlib.Path(f'/tmp/tennis_raw/{t}_matches_{y}.csv').write_bytes(raw)
+                  print('TML_SOURCE_SHA256',name,hashlib.sha256(raw).hexdigest())
+          PY
+          python -u tennis_player_matches_foundation_a.py --seasons 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
+      - run: python tennis_elo_anchor_research.py --db /tmp/tennis.sqlite --out /tmp/tennis_elo_anchor.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-elo-anchor
+          path: /tmp/tennis_elo_anchor.json
