@@ -57,7 +57,7 @@ def run(db):
       JOIN player_matches l ON m.match_id=l.match_id AND l.is_winner=0
       WHERE m.is_incomplete=0 ORDER BY m.match_date,m.match_id""").fetchall()
     rows=[r for r in rows if r[3] and r[4] and r[2] and r[5] in (3,5) and r[9] and r[11] and r[8] is not None and r[10] is not None and 0<=r[8]<=r[9] and 0<=r[10]<=r[11]]
-    latest={t:max(r[0] for r in rows if r[1]==t) for t in ('atp','wta')};state=Ratings()
+    latest={t:max((r[0] for r in rows if r[1]==t),default=None) for t in ('atp','wta')};state=Ratings()
     elo=collections.defaultdict(lambda:1500.);surface=collections.defaultdict(lambda:1500.);n=collections.Counter();last={};i=0;out=collections.defaultdict(list);ex=collections.Counter()
     def ep(t,s,p,q):return 1/(1+10**((.65*(elo[t,q]-elo[t,p])+.35*(surface[t,s,q]-surface[t,s,p]))/400))
     for r in rows:
@@ -83,7 +83,7 @@ def run(db):
             arms[k]=dict(p=win(v),crps=float(np.sum((cdf-(g>=total))**2)),total_error=abs(float(g@pmf)-total),set_ll=-math.log(max(sp,1e-8)))
         if abs(arms['elo_anchor100']['p']-e)>3e-5:raise ValueError('anchor mass parity')
         out[t].append(dict(d=d,y=int(w>l),arms=arms))
-    return dict(latest=latest,tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
+    return dict(latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
                 source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
                 source_dates_are_tournaments=True,promotion_eligible=False)
 if __name__=='__main__':
