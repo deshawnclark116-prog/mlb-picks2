@@ -1,0 +1,37 @@
+name: NFL causal snap workload median challenger
+on:
+  pull_request:
+    paths:
+      - nfl_workload_research.py
+      - .github/workflows/nfl_workload_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scikit-learn
+      - run: |
+          curl -fLsS --retry 2 --max-time 90 https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o /tmp/schedule.csv
+          curl -fLsS --retry 2 --max-time 90 https://github.com/nflverse/nflverse-data/releases/download/players/players.csv -o /tmp/players.csv
+          args=()
+          for y in 2024 2025 2026; do
+            curl -fLsS --retry 2 --max-time 90 "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${y}.csv" -o "/tmp/snaps_${y}.csv"
+            curl -fLsS --retry 2 --max-time 90 "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${y}.csv" -o "/tmp/stats_${y}.csv"
+            args+=(--snaps "/tmp/snaps_${y}.csv" --stats "/tmp/stats_${y}.csv")
+          done
+          python nfl_workload_research.py --grade docs/nfl_numeric_forward_grade.json --schedule /tmp/schedule.csv --players /tmp/players.csv "${args[@]}" --out /tmp/nfl_workload.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nfl-workload-research
+          path: /tmp/nfl_workload.json
