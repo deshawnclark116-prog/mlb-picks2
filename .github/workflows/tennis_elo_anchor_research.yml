@@ -40,6 +40,7 @@ jobs:
                   normalized=[]
                   omitted=0
                   seen=set()
+                  duplicate_keys=set()
                   for r in rows:
                       d=str(r.get('tourney_date','')).strip()
                       if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d):d=d.replace('-','')
@@ -54,9 +55,11 @@ jobs:
                               continue
                           r['match_num']='key_'+hashlib.sha256('|'.join([str(r['round']),str(r['winner_id']),str(r['loser_id'])]).encode()).hexdigest()[:20]
                       key=(r['tourney_id'],r['match_num'])
-                      if key in seen:raise ValueError('duplicate normalized match identity '+name)
+                      if key in seen:duplicate_keys.add(key)
                       seen.add(key)
                       normalized.append(r)
+                  normalized=[r for r in normalized if (r['tourney_id'],r['match_num']) not in duplicate_keys]
+                  print('TML_DUPLICATE_KEYS_QUARANTINED',name,len(duplicate_keys))
                   if 'match_num' not in fields:fields=fields+['match_num']
                   f=pathlib.Path(f'/tmp/tennis_raw/{t}_matches_{y}.csv')
                   with f.open('w',newline='') as out:
