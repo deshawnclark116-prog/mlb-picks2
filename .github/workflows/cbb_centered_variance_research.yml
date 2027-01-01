@@ -1,0 +1,42 @@
+name: CBB centered relative variance reconstruction
+on:
+  pull_request:
+    paths:
+      - cbb_centered_variance_research.py
+      - .github/workflows/cbb_centered_variance_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy scikit-learn pyarrow
+      - run: |
+          python - <<'PY'
+          from cbb_centered_variance_research import adjusted
+          assert abs(adjusted(.73,1)-.73)<1e-12
+          assert .5<adjusted(.73,1.2)<.73
+          assert .73<adjusted(.73,.8)<1
+          PY
+          git fetch --no-tags --depth 1 origin cbb-challenger-forward-state
+          git worktree add --detach /tmp/cbb-state FETCH_HEAD
+          mkdir -p /tmp/cbb
+          for y in 2026 2027; do
+          for spec in "espn_mens_college_basketball_team_boxscores team_box" "espn_mens_college_basketball_player_boxscores player_box" "espn_mens_college_basketball_schedules mbb_schedule"; do
+            read -r tag stem <<< "$spec"
+            file="${stem}_${y}.parquet"
+            curl -fLsS --retry 3 --max-time 240 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/$tag/$file" -o "/tmp/cbb/$file"
+          done
+          done
+          python cbb_centered_variance_research.py --schedule /tmp/cbb/mbb_schedule_2026.parquet --schedule /tmp/cbb/mbb_schedule_2027.parquet --boxes /tmp/cbb/team_box_2026.parquet --boxes /tmp/cbb/team_box_2027.parquet --players /tmp/cbb/player_box_2026.parquet --players /tmp/cbb/player_box_2027.parquet --receipts /tmp/cbb-state/cbb_challenger_forward/v4_fixed_nine/receipts --out /tmp/cbb_centered_variance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbb-centered-variance
+          path: /tmp/cbb_centered_variance.json
