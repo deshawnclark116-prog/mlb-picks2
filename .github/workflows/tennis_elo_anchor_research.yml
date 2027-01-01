@@ -1,0 +1,82 @@
+name: Tennis fresh same-source Elo anchored point model
+on:
+  pull_request:
+    paths:
+      - tennis_elo_anchor_research.py
+      - .github/workflows/tennis_elo_anchor_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy scikit-learn
+      - name: Public TML download manifest (personal noncommercial research; no raw publication)
+        run: |
+          mkdir -p /tmp/tennis_raw
+          python - <<'PY'
+          import urllib.request,json,hashlib,pathlib,csv,io,re,datetime
+          from urllib.parse import urlparse
+          doc=json.load(urllib.request.urlopen('https://stats.tennismylife.org/api/data-files',timeout=45))
+          files={f['name']:f['url'] for f in doc['files']}
+          for y in (2023,2024,2025,2026):
+              for t in ('atp','wta'):
+                  name=f'{y}.csv' if t=='atp' else f'{y}_wta.csv'
+                  u=files[name]
+                  if urlparse(u).scheme!='https':raise ValueError('non HTTPS source')
+                  raw=urllib.request.urlopen(u,timeout=60).read()
+                  if b'w_svpt' not in raw.splitlines()[0]:raise ValueError('schema')
+                  rr=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+                  fields=rr.fieldnames
+                  print('TML_SCHEMA',name,fields)
+                  rows=list(rr)
+                  normalized=[]
+                  omitted=0
+                  seen=set()
+                  duplicate_keys=set()
+                  for r in rows:
+                      d=str(r.get('tourney_date','')).strip()
+                      if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d):d=d.replace('-','')
+                      if re.fullmatch(r'\d{8}\.0',d):d=d[:-2]
+                      if not re.fullmatch(r'\d{8}',d) or not r.get('tourney_id') or not r.get('winner_id') or not r.get('loser_id'):
+                          omitted+=1
+                          continue
+                      r['tourney_date']=d
+                      if not r.get('match_num'):
+                          if not r.get('round'):
+                              omitted+=1
+                              continue
+                          r['match_num']='key_'+hashlib.sha256('|'.join([str(r['round']),str(r['winner_id']),str(r['loser_id'])]).encode()).hexdigest()[:20]
+                      key=(r['tourney_id'],r['match_num'])
+                      if key in seen:duplicate_keys.add(key)
+                      seen.add(key)
+                      normalized.append(r)
+                  normalized=[r for r in normalized if (r['tourney_id'],r['match_num']) not in duplicate_keys]
+                  print('TML_DUPLICATE_KEYS_QUARANTINED',name,len(duplicate_keys))
+                  if 'match_num' not in fields:fields=fields+['match_num']
+                  f=pathlib.Path(f'/tmp/tennis_raw/{t}_matches_{y}.csv')
+                  with f.open('w',newline='') as out:
+                      w=csv.DictWriter(out,fieldnames=fields)
+                      w.writeheader()
+                      w.writerows(normalized)
+                  print('TML_NORMALIZED',name,len(rows),len(normalized),omitted)
+                  print('TML_SOURCE_SHA256',name,hashlib.sha256(raw).hexdigest())
+          PY
+          python -u tennis_player_matches_foundation_a.py --seasons 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
+      - run: |
+          git fetch origin main --depth=1
+          git rev-parse FETCH_HEAD
+          git show FETCH_HEAD:docs/tennis_record.json > /tmp/tennis_v2_record.json
+          sha256sum /tmp/tennis_v2_record.json
+          python tennis_elo_anchor_research.py --db /tmp/tennis.sqlite --v2-record /tmp/tennis_v2_record.json --out /tmp/tennis_elo_anchor.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tennis-elo-anchor
+          path: /tmp/tennis_elo_anchor.json
