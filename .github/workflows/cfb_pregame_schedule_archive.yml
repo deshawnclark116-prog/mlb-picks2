@@ -1,6 +1,9 @@
 name: CFB independent pregame schedule archive
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cfb_pregame_schedule_archive.py', 'test_cfb_pregame_schedule_archive.py', '.github/workflows/cfb_pregame_schedule_archive.yml']
   schedule:
     - cron: '11,41 * * * *'
   pull_request:
