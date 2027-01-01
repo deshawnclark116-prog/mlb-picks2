@@ -1,0 +1,36 @@
+name: CFB causal EPA competitive margin research
+on:
+  pull_request:
+    paths:
+      - cfb_epa_margin_research.py
+      - .github/workflows/cfb_epa_margin_research.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy pandas scikit-learn pyarrow
+      - run: |
+          args=()
+          for y in 2024 2025 2026; do
+            curl -fLsS --retry 2 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_schedules/cfb_schedules_${y}.parquet" -o "/tmp/cfb_schedule_${y}.parquet"
+            curl -fLsS --retry 2 --max-time 180 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_${y}.parquet" -o "/tmp/cfb_pbp_${y}.parquet"
+            sha256sum "/tmp/cfb_schedule_${y}.parquet" "/tmp/cfb_pbp_${y}.parquet"
+            args+=(--schedule "/tmp/cfb_schedule_${y}.parquet" --pbp "/tmp/cfb_pbp_${y}.parquet")
+          done
+          python cfb_epa_margin_research.py "${args[@]}" --out /tmp/cfb_epa.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-epa
+          path: /tmp/cfb_epa.json
