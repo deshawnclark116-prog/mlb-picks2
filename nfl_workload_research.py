@@ -6,6 +6,10 @@ import argparse,collections,datetime as dt,json,math
 from pathlib import Path
 import numpy as np,pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import PoissonRegressor,Ridge
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from scipy.stats import poisson
 from zoneinfo import ZoneInfo
 ALIASES={'LAR':'LA','JAC':'JAX','WSH':'WAS','OAK':'LV'}
 def team(x):return ALIASES.get(str(x).upper(),str(x).upper())
@@ -91,7 +95,7 @@ def run(grade,schedule,players,snaps,stats):
                 x=feat(r,k,m,cutoff)
                 if x is None:continue
                 feature_keys[(gid,r['pid'],r['t'],m)]=(k,x,r['vals'][j])
-                train[m].append((k,*x,r['vals'][j]))
+                train[m].append((k,*x,r['vals'][j],r['vals'][j+2]))
         old.append((k,rr))
     # Populate remaining historical rows, then reconstruct each target's own
     # receipt-time cutoff below; no current-game participation feature.
@@ -119,7 +123,26 @@ def run(grade,schedule,players,snaps,stats):
         if x is None:ex['missing_capture_time_history']+=1;continue
         if abs(float(r['actual'])-act)>1e-6:ex['outcome_disagrees']+=1;continue
         targets[m].append((capture,gid,x,act,float(r['median_original'])))
-    out={}
+    out={};role_counts=collections.Counter();fallback=collections.Counter()
+    def role(x):
+        if x[4]:return 'RB'
+        if x[7]:return 'QB'
+        if x[5]:return 'WR'
+        return 'OTHER'
+    def roles_fit(tt):
+        result={}
+        for label in ('RB','QB','WR','OTHER'):
+            rs=[r for r in tt if role(r[1])==label]
+            if len(rs)<100:continue
+            X=np.array([r[2] for r in rs]);yards=np.array([r[3] for r in rs]);opp=np.array([r[4] for r in rs]);ok=opp>0
+            if ok.sum()<60:continue
+            direct=HistGradientBoostingRegressor(loss='quantile',quantile=.5,max_iter=100,max_leaf_nodes=10,min_samples_leaf=30,l2_regularization=20,random_state=11).fit(X,yards)
+            count=make_pipeline(StandardScaler(),PoissonRegressor(alpha=1.,max_iter=300)).fit(X,opp)
+            rate=make_pipeline(StandardScaler(),Ridge(alpha=100)).fit(X[ok],np.clip(yards[ok]/opp[ok],-4,20),ridge__sample_weight=np.sqrt(opp[ok]))
+            # Empirical rate residual spread is diagnostic, not calibrated tail.
+            resid=np.clip(yards[ok]/opp[ok],-4,20)-rate.predict(X[ok])
+            result[label]=(direct,count,rate,np.quantile(resid,np.linspace(.05,.95,19)))
+        return result
     for m,rs in targets.items():
         blocks=collections.defaultdict(list)
         for r in rs:blocks[(r[0].date()-dt.timedelta(days=r[0].weekday()))].append(r)
@@ -136,12 +159,26 @@ def run(grade,schedule,players,snaps,stats):
             for j in (1,2):
                 f=HistGradientBoostingRegressor(loss='quantile',quantile=.5,max_iter=100,max_leaf_nodes=12,min_samples_leaf=40,l2_regularization=15,random_state=11)
                 f.fit([r[j] for r in tt],[r[3] for r in tt]);fitted.append(f)
+            role_models=roles_fit(tt) if m=='rushing_yards' else {}
             for k,gid,x,y,p in rr:
                 a,b=[max(0.,float(model.predict([x[j]])[0])) for j,model in enumerate(fitted)]
-                result.append(dict(game=gid,actual=y,pred=dict(incumbent=p,trailing_median=x[0][0],learned_yards=a,workload=b,workload_blend50=.5*p+.5*b)))
+                pred=dict(incumbent=p,trailing_median=x[0][0],learned_yards=a,workload=b,workload_blend50=.5*p+.5*b)
+                if m=='rushing_yards':
+                    label=role(x[0]);role_counts[label]+=1
+                    if label in role_models:
+                        direct,count,rate,resid=role_models[label]
+                        direct_y=max(0.,float(direct.predict([x[1]])[0]))
+                        mu=float(np.clip(count.predict([x[1]])[0],.01,45))
+                        ypc=float(np.clip(rate.predict([x[1]])[0],-2,12))
+                        counts=poisson.ppf(np.linspace(.025,.975,39),mu)
+                        med=max(0.,float(np.median(counts[:,None]*np.clip(ypc+resid[None,:],-4,20))))
+                    else:
+                        fallback[label]+=1;direct_y=b;med=b
+                    pred.update(role_direct=direct_y,two_stage_role=med,two_stage_blend50=.5*p+.5*med)
+                result.append(dict(game=gid,actual=y,pred=pred))
         if result:out[m]=fit_score(result)
     return dict(original_graded=len(orig),markets=out,exclusions=dict(ex),source_exclusions=dict(source_skip),historical_feature_rows={k:len(v) for k,v in train.items()},
-                training_prior_opportunity_floor=.5,no_missing_stat_zero_imputation=True,offensive_snaps_prior_history_only=True,verified_current_injury_or_route_data=False,promotion_eligible=False)
+                training_prior_opportunity_floor=.5,rushing_role_counts=dict(role_counts),rushing_role_model_fallback=dict(fallback),role_two_stage_independent_count_rate_proxy=True,no_missing_stat_zero_imputation=True,offensive_snaps_prior_history_only=True,verified_current_injury_or_route_data=False,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('grade','schedule','players','out'):p.add_argument('--'+k,required=True)
