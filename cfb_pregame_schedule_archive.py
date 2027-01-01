@@ -63,8 +63,41 @@ def preserve(receipts,dest):
             if fp.read_bytes()!=content:raise ValueError("immutable receipt collision")
     return n
 
+def schedule_revisions(archive,dest):
+    # Exact event/competition only. Never infer replacements from team names.
+    groups={}
+    for f in sorted(archive.glob("*.json")):
+        raw=f.read_bytes();r=json.loads(raw)
+        if r.get("schema")!="CFB_PREGAME_SCHEDULE_INPUT_V1":raise ValueError("invalid source receipt")
+        if hashlib.sha256(canonical(r["source_event"])).hexdigest()!=r["event_sha256"]:raise ValueError("source hash mismatch")
+        matches=[c for c in r["source_event"]["competitions"] if str(c["id"])==r["competition_id"]]
+        if len(matches)!=1:raise ValueError("competition mismatch")
+        teams={x["homeAway"]:str(x["team"]["id"]) for x in matches[0]["competitors"]}
+        key=(r["event_id"],r["competition_id"])
+        groups.setdefault(key,[]).append((r,hashlib.sha256(raw).hexdigest(),teams))
+    dest.mkdir(parents=True,exist_ok=True);saved=[]
+    for (eid,cid),rs in groups.items():
+        rs.sort(key=lambda x:utc(x[0]["captured_at_utc"]))
+        for (old,oldsha,ot),(new,newsha,nt) in zip(rs,rs[1:]):
+            if ot!=nt:raise ValueError("stable event team identity changed")
+            before=old["original_scheduled_kickoff_utc"];after=new["original_scheduled_kickoff_utc"]
+            if before==after:continue
+            observed=utc(new["captured_at_utc"])
+            if observed is None or utc(after) is None or observed>=utc(after):raise ValueError("invalid revision capture")
+            doc={"schema":"CFB_SCHEDULE_REVISION_V1","event_id":eid,"competition_id":cid,"old_scheduled_kickoff_utc":before,"revised_scheduled_kickoff_utc":after,
+                 "observed_at_utc":new["captured_at_utc"],"old_receipt_sha256":oldsha,"new_receipt_sha256":newsha,
+                 "old_event_sha256":old["event_sha256"],"new_event_sha256":new["event_sha256"],"source_url":new["source_url"],
+                 "not_a_prediction":True,"requires_new_pregame_model_snapshot":True,"do_not_grade_at_old_kickoff":True}
+            fp=dest/(eid+"-"+cid+"-"+oldsha[:12]+"-"+newsha[:12]+".json");data=canonical(doc)+b"\n"
+            try:
+                with fp.open("xb") as f:f.write(data)
+                saved.append(doc)
+            except FileExistsError:
+                if fp.read_bytes()!=data:raise ValueError("immutable revision collision")
+    return saved
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,default=Path("docs/cfb_pregame_schedule_archive"));a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,default=Path("docs/cfb_pregame_schedule_archive"));p.add_argument("--revisions",type=Path,default=Path("docs/cfb_pregame_schedule_revisions"));a=p.parse_args()
     now=datetime.now(timezone.utc)
     n=0
     for d in [now.date(),(now+timedelta(days=1)).date()]:
@@ -73,5 +106,7 @@ def main():
         with urllib.request.urlopen(req,timeout=30) as resp: payload=json.load(resp)
         received=datetime.now(timezone.utc)
         n+=preserve(capture(payload,received,url),a.out)
+    revised=schedule_revisions(a.out,a.revisions)
+    print("CFB_SCHEDULE_REVISIONS",json.dumps(revised,sort_keys=True))
     print(f"CFB verified pregame schedule observations saved: {n}; not predictions or complete model input snapshots")
 if __name__=="__main__":main()
