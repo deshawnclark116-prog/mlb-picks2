@@ -138,7 +138,20 @@ def binary_metrics(rs):
         if len(dd)>=5:
             z=loss['point_form_mixture'][good]-lc;dg=dates[good];a=np.array([[sum(z[dg==day]),sum(dg==day)] for day in dd]);b=a[np.random.default_rng(42).integers(len(dd),size=(2000,len(dd)))].sum(1)
             control['form_delta_vs_cal_date_ci']=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
-    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci,murphy=decomp,past_only_v2_calibration_control=control)
+    # Diagnostic only: inspect event polarity and format without changing
+    # original model probabilities, cohorts, or any fitted parameters.
+    def slice_metrics(rows):
+        labels=np.array([r['y'] for r in rows]);metrics={}
+        for name in rows[0]['p']:
+            p=np.clip([r['p'][name] for r in rows],1e-8,1-1e-8)
+            metrics[name]={'mean_p':float(p.mean()),'ll':float((-labels*np.log(p)-(1-labels)*np.log1p(-p)).mean()),'auc':float(roc_auc_score(labels,p)) if len(set(labels))>1 else None}
+        auc=metrics['V2']['auc']
+        return dict(n=len(rows),hit_rate=float(labels.mean()),scores=metrics,V2_complement_auc_diagnostic=(1-auc if auc is not None else None))
+    by_side_format=collections.defaultdict(list)
+    for r in rs:
+        by_side_format[str(r['best_of'])+'_'+r['side']].append(r)
+    orientation=dict(overall=slice_metrics(rs),by_format_and_side={k:slice_metrics(v) for k,v in by_side_format.items()},market_odds_available=False,complement_is_not_a_challenger=True)
+    return dict(orientation_diagnostic=orientation,n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci,murphy=decomp,past_only_v2_calibration_control=control)
 def run(db,v2_path=None):
     con=sqlite3.connect(f'file:{db}?mode=ro',uri=True)
     rows=con.execute("""SELECT m.match_date,m.tour,m.surface,m.winner_id,m.loser_id,m.best_of,m.tourney_name,m.match_id,
@@ -236,7 +249,7 @@ def run(db,v2_path=None):
                 result=int(event(w,l,total))
             if result!=int(g['result']=='hit'):v2_ex['grade_event_disagreement']+=1;continue
             probs={'V2':p0,**{k:sum(pr for (aa,bb,gg),pr in v.items() if event(aa,bb,gg)) for k,v in dist.items()}}
-            v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs))
+            v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs,best_of=bo,side=(side if g['market']=='total_games' else 'SET_PICK')))
     if v2_path and sum(map(len,v2_rows.values()))!=279:raise ValueError('frozen 279 derived-row cohort changed')
     return dict(form_fit_summary={t:{k:float(np.mean([r[k] for r in v])) for k in v[0]} for t,v in form_summary.items()},latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
                 v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),v2_derived_evaluated=sum(map(len,v2_rows.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
