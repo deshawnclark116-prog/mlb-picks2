@@ -70,7 +70,12 @@ jobs:
                   print('TML_SOURCE_SHA256',name,hashlib.sha256(raw).hexdigest())
           PY
           python -u tennis_player_matches_foundation_a.py --seasons 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
-      - run: python tennis_elo_anchor_research.py --db /tmp/tennis.sqlite --out /tmp/tennis_elo_anchor.json
+      - run: |
+          git fetch origin main --depth=1
+          git rev-parse FETCH_HEAD
+          git show FETCH_HEAD:docs/tennis_record.json > /tmp/tennis_v2_record.json
+          sha256sum /tmp/tennis_v2_record.json
+          python tennis_elo_anchor_research.py --db /tmp/tennis.sqlite --v2-record /tmp/tennis_v2_record.json --out /tmp/tennis_elo_anchor.json
       - uses: actions/upload-artifact@v4
         with:
           name: tennis-elo-anchor
