@@ -16,11 +16,27 @@ def profile(h,t,co):
     a=np.array(rr);w=.90**np.arange(len(a)-1,-1,-1)
     return w@a/w.sum()
 def score(rs):
-    y=np.array([r['y'] for r in rs]);out={}
+    y=np.array([r['y'] for r in rs]);out={};losses={}
     for k in rs[0]['p']:
         p=np.clip([r['p'][k] for r in rs],1e-6,1-1e-6);m=np.array([r['m'][k] for r in rs])
-        out[k]=dict(ll=float(np.mean(-y*np.log(p)-(1-y)*np.log1p(-p))),brier=float(np.mean((p-y)**2)),margin_MAE=float(np.mean(abs(m-np.array([r['actual'] for r in rs])))))
-    return dict(n=len(rs),dates=len({r['day'] for r in rs}),scores=out)
+        losses[k]=-y*np.log(p)-(1-y)*np.log1p(-p)
+        out[k]=dict(ll=float(np.mean(losses[k])),brier=float(np.mean((p-y)**2)),margin_MAE=float(np.mean(abs(m-np.array([r['actual'] for r in rs])))))
+    dates=np.array([r['day'] for r in rs]);u=sorted(set(dates));ci={}
+    control=next(iter(losses))
+    if len(u)>=5:
+        b=np.random.default_rng(9).integers(len(u),size=(2000,len(u)))
+        for k in losses:
+            if k==control:continue
+            v=losses[k]-losses[control];z=np.array([[v[dates==d].sum(),sum(dates==d)] for d in u]);q=z[b].sum(1)
+            ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
+    return dict(n=len(rs),dates=len(u),scores=out,control=control,paired_ll_delta_date_ci=ci)
+def bands(rs,control):
+    out={}
+    for name,lo,hi in [('50_65',.5,.65),('65_80',.65,.8),('80_plus',.8,1.000001)]:
+        part=[r for r in rs if lo<=max(r['p'][control],1-r['p'][control])<hi]
+        out[name]=score(part) if part else None
+    assert sum(v['n'] for v in out.values() if v)==len(rs)
+    return out
 def run(receipts,schedules,boxes,players):
     s=pd.concat([pd.read_parquet(v) for v in schedules],ignore_index=True).drop_duplicates('game_id',keep='last')
     s['tip']=pd.to_datetime(s['game_date_time'],utc=True,errors='coerce')
@@ -131,7 +147,7 @@ def run(receipts,schedules,boxes,players):
             pp={k:float(ndtr(mm[k]/fm[j][1])) for j,k in enumerate(mm)}
             broad.append(dict(day=r[0].isoformat(),y=int(r[4]>0),actual=r[4],p=pp,m=mm))
     comp=[r for r in matched if .5<=max(r['p']['R4'],1-r['p']['R4'])<=.8]
-    return dict(historical_training=len(training),broad_reconstructed=score(broad) if broad else None,matched_R4=score(matched) if matched else None,
+    return dict(historical_training=len(training),broad_reconstructed=score(broad) if broad else None,broad_bands=bands(broad,'baseline'),matched_R4=score(matched) if matched else None,R4_bands=bands(matched,'R4'),
                 competitive_R4=score(comp) if comp else None,conference_competitive=score([r for r in comp if r['conf']]) if any(r['conf'] for r in comp) else None,
                 exclusions=dict(skip),source_exclusions=dict(ex),availability_not_verified=True,continuity_proxy_only=True,scale_match='R4 implied probit scale, fail closed if unidentified',promotion_eligible=False)
 if __name__=='__main__':
