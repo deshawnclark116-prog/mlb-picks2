@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T21:50:51+00:00",
+  "generated_at_utc": "2027-01-01T22:29:08+00:00",
   "season": 2026,
   "week": 17,
   "scheduled_games": [
@@ -88,7 +88,7 @@
   "league_injury_source_receipt": {
     "schema": "NFL_ESPN_LEAGUE_INJURY_ASOF_V1",
     "status": "EMPTY_SOURCE_NO_INJURY_REPORTS",
-    "checked_at_utc": "2027-01-01T21:50:51.029996+00:00",
+    "checked_at_utc": "2027-01-01T22:29:08.412739+00:00",
     "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
     "season_verified": true,
     "source_records": 0,
@@ -127,16 +127,16 @@
     "version": "NFL_PREGAME_CURRENT_TEAM_PARTICIPATION_V1",
     "season": 2026,
     "week": 17,
-    "input_rows": 303,
+    "input_rows": 299,
     "published_rows": 276,
-    "source_current_team_verified": 274,
-    "source_identity_unresolved_retained_unverified": 2,
-    "removed_count": 27,
+    "source_current_team_verified": 273,
+    "source_identity_unresolved_retained_unverified": 3,
+    "removed_count": 23,
     "removed_by_market_reason": {
       "sacks|MISSED_LATEST_COMPLETED_TEAM_GAME": 5,
       "rushing_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 6,
-      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 11,
-      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 5
+      "receiving_yards|MISSED_LATEST_COMPLETED_TEAM_GAME": 9,
+      "anytime_touchdowns|MISSED_LATEST_COMPLETED_TEAM_GAME": 3
     },
     "samples": [
       {
@@ -296,30 +296,6 @@
         "latest_team_week": 16
       },
       {
-        "player": "Mike Evans",
-        "team": "SF",
-        "market": "receiving_yards",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 15,
-          "team": "SF"
-        },
-        "latest_team_week": 16
-      },
-      {
-        "player": "Deebo Samuel Sr.",
-        "team": "SF",
-        "market": "receiving_yards",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 15,
-          "team": "SF"
-        },
-        "latest_team_week": 16
-      },
-      {
         "player": "Tank Dell",
         "team": "HOU",
         "market": "receiving_yards",
@@ -416,18 +392,6 @@
         "latest_team_week": 16
       },
       {
-        "player": "Mike Evans",
-        "team": "SF",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 15,
-          "team": "SF"
-        },
-        "latest_team_week": 16
-      },
-      {
         "player": "Kendre Miller",
         "team": "DAL",
         "market": "anytime_touchdowns",
@@ -436,18 +400,6 @@
           "season": 2026,
           "week": 13,
           "team": "DAL"
-        },
-        "latest_team_week": 16
-      },
-      {
-        "player": "Deebo Samuel Sr.",
-        "team": "SF",
-        "market": "anytime_touchdowns",
-        "reason": "MISSED_LATEST_COMPLETED_TEAM_GAME",
-        "last_source": {
-          "season": 2026,
-          "week": 15,
-          "team": "SF"
         },
         "latest_team_week": 16
       },
@@ -489,12 +441,12 @@
         "NFL_RUSHING_YARDS_WALKFORWARD_STABLE_READY_FOR_LIVE_WIRING"
       ],
       "real_odds": {
-        "eligible": 102,
+        "eligible": 101,
         "in_season_sim": 29,
-        "prior_season_sim": 39,
+        "prior_season_sim": 38,
         "blended_sim": 34,
-        "no_real_line_matched": 102,
-        "fixed_line_fallback_used": 102
+        "no_real_line_matched": 101,
+        "fixed_line_fallback_used": 101
       }
     },
     "receiving_yards": {
@@ -517,12 +469,12 @@
         "NFL_RECEIVING_YARDS_ROLLING_CALIBRATION_FIXES_2025_HOLDOUT"
       ],
       "real_odds": {
-        "eligible": 165,
+        "eligible": 166,
         "in_season_sim": 57,
-        "prior_season_sim": 55,
-        "blended_sim": 53,
-        "no_real_line_matched": 165,
-        "fixed_line_fallback_used": 165
+        "prior_season_sim": 57,
+        "blended_sim": 52,
+        "no_real_line_matched": 166,
+        "fixed_line_fallback_used": 166
       }
     },
     "sacks": {
@@ -545,8 +497,8 @@
       ]
     },
     "anytime_touchdowns": {
-      "eligible": 77,
-      "scored": 188,
+      "eligible": 75,
+      "scored": 185,
       "model": "v4_context",
       "platt": {
         "a": 0.7205113563455994,
@@ -559,7 +511,7 @@
     },
     "v2_recent_opportunity_guard": {
       "version": "training_serving_opportunity_parity_v1",
-      "filtered_unsupported_no_line_yardage": 104,
+      "filtered_unsupported_no_line_yardage": 103,
       "rushing_min_last3_carries": 5.0,
       "receiving_min_last3_targets": 3.0,
       "other_models_and_markets_unchanged": true
@@ -1014,6 +966,64 @@
       "kickoff_utc": "2027-01-02T21:30:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
+    },
+    {
+      "market": "receiving_yards",
+      "player_id": "3886598",
+      "player": "Jauan Jennings",
+      "team": "WAS",
+      "opponent": "JAX",
+      "season": 2026,
+      "week": 17,
+      "pick": "Projected 8 yards",
+      "projected_median": 8.0,
+      "projected_mean": 10.7,
+      "projected_low": 0.0,
+      "projected_high": 26.0,
+      "games_played": 25,
+      "model_source": "in_season_sim",
+      "unagraded": true,
+      "confidence": "LOW",
+      "confidence_basis": "projection_tightness",
+      "whole_projection": 8,
+      "projection_reach_probability": 0.5084,
+      "projection_within_10_probability": 0.7824,
+      "nba_style_whole_mean_projection": 11,
+      "nba_style_reach_probability": 0.353,
+      "nba_style_probability_event": "P_YARDS_AT_LEAST_ROUNDED_PUBLISHED_MEAN",
+      "projection_simulation_n": 10000,
+      "projection_probability_source": "UNCALIBRATED_HISTORICAL_USAGE_BOOTSTRAP",
+      "nfl_model_target_grid": {
+        "schema": "nfl_meaningful_yardage_targets_v1",
+        "simulation_n": 10000,
+        "minimum_absolute_yards": 25,
+        "minimum_relative_mean_fraction": 0.55,
+        "required_wilson_lower_95": 0.6,
+        "grid_step_yards": 5,
+        "conditional_on_modeled_opportunities": true,
+        "forward_calibrated": false,
+        "official_active_status_verified": false,
+        "chosen_target": null,
+        "grid": [
+          {
+            "yards": 25,
+            "probability": 0.1229,
+            "wilson_lower_95": 0.1176
+          },
+          {
+            "yards": 30,
+            "probability": 0.0786,
+            "wilson_lower_95": 0.0743
+          }
+        ]
+      },
+      "nfl_model_target": null,
+      "nfl_model_target_event": "P_YARDS_AT_LEAST_FIXED_MEANINGFUL_THRESHOLD",
+      "fanduel_line": 5.5,
+      "fanduel_over_odds": -113,
+      "vs_fanduel": 2.5,
+      "kickoff_utc": "2027-01-02T21:30:00Z",
+      "current_team_role_source": "UNVERIFIED_SOURCE_IDENTITY"
     },
     {
       "market": "sacks",
@@ -4804,8 +4814,8 @@
         "vacated_tgt": 0.24,
         "vacated_car": 0.3
       },
-      "fanduel_td_odds": -230,
-      "fanduel_td_implied": 0.697,
+      "fanduel_td_odds": -220,
+      "fanduel_td_implied": 0.688,
       "kickoff_utc": "2027-01-03T21:05:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5140,8 +5150,8 @@
       "week": 17,
       "line": 0.5,
       "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.4097,
-      "prob_over": 0.4097,
+      "model_prob": 0.4098,
+      "prob_over": 0.4098,
       "games_played": 26,
       "model_source": "v4_context",
       "td_context": {
@@ -5152,8 +5162,8 @@
         "ez_tgt_last3": 1.0,
         "def_rz_td_pg": 1.91,
         "implied_team_total": 27.0,
-        "vacated_tgt": 0.2,
-        "vacated_car": 0.49
+        "vacated_tgt": 0.45,
+        "vacated_car": 0.52
       },
       "fanduel_td_odds": 125,
       "fanduel_td_implied": 0.444,
@@ -5225,37 +5235,6 @@
     },
     {
       "market": "anytime_touchdowns",
-      "player_id": "00-0030279",
-      "player": "Keenan Allen",
-      "team": "SF",
-      "opponent": "PHI",
-      "season": 2026,
-      "week": 17,
-      "line": 0.5,
-      "pick": "Scores a TD (OVER 0.5)",
-      "model_prob": 0.3345,
-      "prob_over": 0.3345,
-      "games_played": 32,
-      "model_source": "v4_context",
-      "td_context": {
-        "xtd_season": 0.31,
-        "rz_car_last3": 0.0,
-        "gl_car_last3": 0.0,
-        "rz_tgt_last3": 1.0,
-        "ez_tgt_last3": 0.33,
-        "def_rz_td_pg": 1.91,
-        "implied_team_total": 27.0,
-        "vacated_tgt": 0.2,
-        "vacated_car": 0.49
-      },
-      "fanduel_td_odds": 195,
-      "fanduel_td_implied": 0.339,
-      "kickoff_utc": "2027-01-03T21:25:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "anytime_touchdowns",
       "player_id": "00-0040735",
       "player": "Luther Burden III",
       "team": "CHI",
@@ -5281,6 +5260,37 @@
       },
       "fanduel_td_odds": 155,
       "fanduel_td_implied": 0.392,
+      "kickoff_utc": "2027-01-03T21:25:00Z",
+      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
+      "starter_verified": false
+    },
+    {
+      "market": "anytime_touchdowns",
+      "player_id": "00-0030279",
+      "player": "Keenan Allen",
+      "team": "SF",
+      "opponent": "PHI",
+      "season": 2026,
+      "week": 17,
+      "line": 0.5,
+      "pick": "Scores a TD (OVER 0.5)",
+      "model_prob": 0.332,
+      "prob_over": 0.332,
+      "games_played": 32,
+      "model_source": "v4_context",
+      "td_context": {
+        "xtd_season": 0.31,
+        "rz_car_last3": 0.0,
+        "gl_car_last3": 0.0,
+        "rz_tgt_last3": 1.0,
+        "ez_tgt_last3": 0.33,
+        "def_rz_td_pg": 1.91,
+        "implied_team_total": 27.0,
+        "vacated_tgt": 0.45,
+        "vacated_car": 0.52
+      },
+      "fanduel_td_odds": 190,
+      "fanduel_td_implied": 0.345,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5409,37 +5419,6 @@
       "fanduel_line": 83.5,
       "fanduel_over_odds": -114,
       "vs_fanduel": -5.8,
-      "kickoff_utc": "2027-01-03T21:25:00Z",
-      "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
-      "starter_verified": false
-    },
-    {
-      "market": "rushing_yards",
-      "player_id": "00-0033280",
-      "player": "Christian McCaffrey",
-      "team": "SF",
-      "opponent": "PHI",
-      "season": 2026,
-      "week": 17,
-      "pick": "Projected 62 yards",
-      "projected_median": 62.2,
-      "projected_mean": 62.2,
-      "projected_low": 16.4,
-      "projected_high": 145.5,
-      "games_played": 15,
-      "model_source": "v2_context",
-      "unagraded": true,
-      "confidence": "HIGH",
-      "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
-      "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
-      "safe_line_90": 15.5,
-      "yardage_model_version": "nfl_yardage_v2x",
-      "whole_projection_measured": 62,
-      "projection_reach_probability_measured": 0.517,
-      "safe_number": 38,
-      "safe_number_probability": 0.76,
-      "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -5788,7 +5767,6 @@
       "unagraded": true,
       "confidence": "HIGH",
       "confidence_basis": "projection_tightness",
-      "note": "no real book line matched for this player today (odds fetch failed/exhausted quota, or not offered) -- this is the model's own real projection, not a bet against any line, real or fixed. confidence here reflects how consistent this player's real recent workload is (a tight simulated range), not a probability of winning a bet.",
       "projection_probability_source": "UNAVAILABLE_V2_CONTEXT_NO_MATCHED_DISTRIBUTION",
       "safe_line_90": 0.5,
       "yardage_model_version": "nfl_yardage_v2x",
@@ -5797,6 +5775,9 @@
       "safe_number": 19,
       "safe_number_probability": 0.764,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
+      "fanduel_line": 50.5,
+      "fanduel_over_odds": -114,
+      "vs_fanduel": -14.2,
       "kickoff_utc": "2027-01-03T21:25:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
@@ -6213,9 +6194,9 @@
       "safe_number": 11,
       "safe_number_probability": 0.763,
       "safe_number_source": "MEASURED_WALK_FORWARD_NFL_YARDAGE_V2_NO_SPORTSBOOK_LINE",
-      "fanduel_line": 18.5,
+      "fanduel_line": 19.5,
       "fanduel_over_odds": -114,
-      "vs_fanduel": 6.4,
+      "vs_fanduel": 5.4,
       "kickoff_utc": "2027-01-04T01:20:00Z",
       "current_team_role_source": "PRIOR_COMPLETED_TEAM_GAME",
       "starter_verified": false
