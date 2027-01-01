@@ -74,15 +74,30 @@ def run(receipts,schedules,boxes,players):
         delayed.append((d,h,a,y,neu))
     # Existing R4 receipts all share one capture day in the prior audit. Build
     # receipt-time features rather than reusing game-date features if dates differ.
-    matched=[];cache={};skip=collections.Counter()
+    matched=[];cache={};rating_cache={};skip=collections.Counter()
     for file in sorted(Path(receipts).glob('*.json')):
         rec=json.loads(file.read_text());g=rec['game'];gid=str(g['game_id']);v=test.get(gid)
         if v is None:skip['missing_features']+=1;continue
         d,h,a,mu,ff,y,neu=v;stamp=pd.Timestamp(rec['captured_utc']);tip=pd.Timestamp(g['tip_utc'])
         if stamp>=tip or stamp>=games[gid]['tip'] or h!=str(g['home_team_id']) or a!=str(g['away_team_id']):skip['identity_time']+=1;continue
-        # Fail closed rather than allow a more recent historical feature snapshot.
-        if stamp.date()!=d:skip['capture_day_differs_from_tip']+=1;continue
         co=stamp.date()-dt.timedelta(days=2)
+        # Recompute each feature at the archived receipt cutoff. No game-day
+        # feature reuse if the receipt predates tip by multiple days.
+        if co not in rating_cache:
+            rr=collections.defaultdict(float);ss=None
+            for ud,uh,ua,uy,un in delayed:
+                if ud>co:break
+                s0=ud.year+int(ud.month>=7)
+                if ss!=s0:rr.clear();ss=s0
+                err=np.clip(uy-(rr[uh]-rr[ua]+(0 if un else 3)),-30,30)
+                rr[uh]+=.10*err;rr[ua]-=.10*err
+            rating_cache[co]=(rr,ss)
+        rr,ss=rating_cache[co];hh,aa=profile(hist,h,co),profile(hist,a,co)
+        if hh is None or aa is None or ss!=d.year+int(d.month>=7):
+            skip['missing_capture_time_features']+=1;continue
+        base=rr[h]-rr[a]+(0 if neu else 3)
+        mu=[base,float(neu),float(hh[0]-aa[0])]
+        ff=mu+list(hh[:5]-aa[:5])+list(aa[6:11]-hh[6:11])+[float((hh[5]+aa[5])/2),float(hh[12]-aa[12]),float(hh[13]-aa[13])]
         try:p0=float(g['models']['graph_margin']['p_home_win']);m0=float(g['score_models']['graph_margin']['home_margin'])
         except (ValueError,TypeError,KeyError):skip['snapshot_fields']+=1;continue
         if not 0<p0<1 or not math.isfinite(m0):skip['invalid_probability']+=1;continue
