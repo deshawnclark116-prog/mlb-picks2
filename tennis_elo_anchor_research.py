@@ -151,6 +151,25 @@ def binary_metrics(rs):
     for r in rs:
         by_side_format[str(r['best_of'])+'_'+r['side']].append(r)
     orientation=dict(overall=slice_metrics(rs),by_format_and_side={k:slice_metrics(v) for k,v in by_side_format.items()},market_odds_available=False,complement_is_not_a_challenger=True)
+    # AUC complement identity holds only on identical match-line observations.
+    # The chosen-side samples are not a paired complement test.
+    totals=[r for r in rs if r['side'] in ('OVER','UNDER')]
+    if totals:
+        keys=collections.defaultdict(lambda:collections.defaultdict(list))
+        for r in totals:keys[(r['match_id'],r['line'])][r['side']].append(r)
+        overlap=[(a['OVER'][0],a['UNDER'][0]) for a in keys.values() if len(a['OVER'])==len(a['UNDER'])==1]
+        n_both=sum(bool(x['OVER'] and x['UNDER']) for x in keys.values())
+        normalized=[]
+        for r in totals:
+            normalized.append(dict(y=r['y'] if r['side']=='OVER' else 1-r['y'],p={k:v if r['side']=='OVER' else 1-v for k,v in r['p'].items()}))
+        norm_metrics=slice_metrics(normalized)
+        pair_error={k:max((abs(a['p'][k]+b['p'][k]-1) for a,b in overlap),default=None) for k in totals[0]['p']}
+        orientation['same_match_line_overlap']=dict(n_total_rows=len(totals),n_unique_match_lines=len(keys),n_distinct_matches=len({r['match_id'] for r in totals}),
+            over_match_lines=sum(bool(x['OVER']) for x in keys.values()),under_match_lines=sum(bool(x['UNDER']) for x in keys.values()),
+            both_sides_match_lines=n_both,unique_one_each_pairs=len(overlap),duplicates_same_side=sum(max(0,len(z)-1) for x in keys.values() for z in x.values()),
+            paired_outcome_complement_errors=sum(a['y']+b['y']!=1 for a,b in overlap),max_paired_probability_sum_error=pair_error,
+            half_integer_lines_only=all(r['line']%1==.5 for r in totals),observed_material_pushes=0,
+            selection_conditioned_all_rows_reoriented_to_over=norm_metrics)
     return dict(orientation_diagnostic=orientation,n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci,murphy=decomp,past_only_v2_calibration_control=control)
 def run(db,v2_path=None):
     con=sqlite3.connect(f'file:{db}?mode=ro',uri=True)
@@ -249,7 +268,7 @@ def run(db,v2_path=None):
                 result=int(event(w,l,total))
             if result!=int(g['result']=='hit'):v2_ex['grade_event_disagreement']+=1;continue
             probs={'V2':p0,**{k:sum(pr for (aa,bb,gg),pr in v.items() if event(aa,bb,gg)) for k,v in dist.items()}}
-            v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs,best_of=bo,side=(side if g['market']=='total_games' else 'SET_PICK')))
+            v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs,best_of=bo,side=(side if g['market']=='total_games' else 'SET_PICK'),match_id=str(mid),line=(line if g['market']=='total_games' else None)))
     if v2_path and sum(map(len,v2_rows.values()))!=279:raise ValueError('frozen 279 derived-row cohort changed')
     return dict(form_fit_summary={t:{k:float(np.mean([r[k] for r in v])) for k in v[0]} for t,v in form_summary.items()},latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
                 v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),v2_derived_evaluated=sum(map(len,v2_rows.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
