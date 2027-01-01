@@ -18,6 +18,33 @@ def anchor(a,b,p,bo,tb):
     shift=brentq(lambda s:win(distribution(s))-np.clip(p,1e-6,1-1e-6),-4,4,xtol=1e-5)
     return {name:distribution(v*shift) for name,v in [('point_markov',0.),('elo_anchor50',.5),('elo_anchor75',.75),('elo_anchor100',1.)]}
 
+def latent_form(a,b,bo,tb,prior):
+    # Symmetric point-rate residuals from earlier, out-of-time predictions.
+    # Subtract approximate finite-point binomial variance before estimating
+    # match-level latent form. Fixed prior shrinkage, not a tuned eval grid.
+    if len(prior)<100:
+        return None
+    errors=np.array([r[0] for r in prior]);noise=np.array([r[1] for r in prior])
+    errors=np.clip(errors,-1.5,1.5)
+    one=np.r_[errors[:,0],errors[:,1]]
+    mu=float(np.clip(one.sum()/(len(one)+400),-.15,.15))
+    diag=float(np.mean((one-mu)**2)-np.mean(noise))
+    cov=float(np.mean((errors[:,0]-mu)*(errors[:,1]-mu)))
+    # Admit both common serve environment and differential player form.
+    weight=len(prior)/(len(prior)+400)
+    vals=np.clip(weight*np.array([diag+cov,diag-cov]),0,.16)
+    center=np.array([logit(a)+mu,logit(b)+mu])
+    def d(x):return match_distribution(*map(float,expit(x)),bo,tb)
+    location=d(center)
+    mixed=collections.defaultdict(float)
+    for key,v in location.items():mixed[key]+=v/3.
+    for direction,var in zip((np.array([1.,1.])/np.sqrt(2),np.array([1.,-1.])/np.sqrt(2)),vals):
+        step=direction*np.sqrt(3*var)
+        for sign in (-1,1):
+            for key,v in d(center+sign*step).items():mixed[key]+=v/6.
+    if not math.isclose(sum(mixed.values()),1.,abs_tol=1e-9):raise ValueError('latent distribution mass')
+    return location,dict(mixed),dict(n=len(prior),location_logit=mu,common_variance=float(vals[0]),differential_variance=float(vals[1]))
+
 def parse_score(score,bo):
     if not score:return None
     tokens=score.split()
@@ -47,7 +74,15 @@ def metrics(rs):
         if k=='elo':continue
         v=losses[k]-losses['elo'];a=np.array([[sum(v[dates==d]),sum(dates==d)] for d in unique]);q=a[b].sum(1)
         ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
-    return dict(n=len(rs),dates=len(unique),scores=out,ll_delta_vs_elo_tournament_date_ci=ci)
+    derived_ci={}
+    for k in ('point_location','point_form_mixture'):
+        if k not in out:continue
+        derived_ci[k]={}
+        for metric in ('crps','set_ll'):
+            v=np.array([r['arms'][k][metric]-r['arms']['point_markov'][metric] for r in rs])
+            a=np.array([[sum(v[dates==d]),sum(dates==d)] for d in unique]);q=a[b].sum(1)
+            derived_ci[k][metric]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
+    return dict(n=len(rs),dates=len(unique),scores=out,ll_delta_vs_elo_tournament_date_ci=ci,derived_delta_vs_point_markov_date_ci=derived_ci)
 
 def norm(s):
     return ''.join(c for c in unicodedata.normalize('NFKD',str(s)).casefold() if c.isalnum())
@@ -65,7 +100,13 @@ def binary_metrics(rs):
             if k=='V2':continue
             z=loss[k]-loss['V2'];a=np.array([[z[dates==d].sum(),sum(dates==d)] for d in u]);q=a[ix].sum(1)
             ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
-    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci)
+    markov_ci={}
+    if len(u)>=5:
+        for k in ('point_location','point_form_mixture'):
+            if k not in loss:continue
+            z=loss[k]-loss['point_markov'];a=np.array([[z[dates==d].sum(),sum(dates==d)] for d in u]);q=a[ix].sum(1)
+            markov_ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
+    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci)
 def run(db,v2_path=None):
     con=sqlite3.connect(f'file:{db}?mode=ro',uri=True)
     rows=con.execute("""SELECT m.match_date,m.tour,m.surface,m.winner_id,m.loser_id,m.best_of,m.tourney_name,m.match_id,
@@ -98,7 +139,7 @@ def run(db,v2_path=None):
                 v2_ex['outcome_disagreement']+=1;continue
             v2_match[match[7]].append(g)
     latest={t:max((r[0] for r in rows if r[1]==t),default=None) for t in ('atp','wta')};state=Ratings()
-    elo=collections.defaultdict(lambda:1500.);surface=collections.defaultdict(lambda:1500.);n=collections.Counter();last={};i=0;out=collections.defaultdict(list);ex=collections.Counter()
+    past_form=collections.defaultdict(list);form_summary=collections.defaultdict(list);elo=collections.defaultdict(lambda:1500.);surface=collections.defaultdict(lambda:1500.);n=collections.Counter();last={};i=0;out=collections.defaultdict(list);ex=collections.Counter()
     def ep(t,s,p,q):return 1/(1+10**((.65*(elo[t,q]-elo[t,p])+.35*(surface[t,s,q]-surface[t,s,p]))/400))
     for r in rows:
         d,t,s,p,q,bo,name,mid,a,na,b,nb,score,wname,lname=r;co=(dt.date.fromisoformat(d)-dt.timedelta(days=21)).isoformat()
@@ -107,6 +148,13 @@ def run(db,v2_path=None):
             state.update(tt,ss,pp,qq,aa,nn,bb,mm)
             delta=24*(1-ep(tt,ss,pp,qq));elo[tt,pp]+=delta;elo[tt,qq]-=delta;surface[tt,ss,pp]+=delta;surface[tt,ss,qq]-=delta
             n[tt,pp]+=1;n[tt,qq]+=1;last[tt]=u
+        # Generate causal point predictions for historical residual calibration
+        # before any current result enters Ratings through the 21-day queue.
+        if min(n[t,p],n[t,q])>=5 and t in last:
+            pa,pb=state.prob(t,s,p,q),state.prob(t,s,q,p)
+            err=np.array([(a/na-pa)/(pa*(1-pa)),(b/nb-pb)/(pb*(1-pb))])
+            var=np.array([1/(na*pa*(1-pa)),1/(nb*pb*(1-pb))])
+            past_form[t].append((d,s,err,var))
         if d<'2026-08-01':continue
         if min(n[t,p],n[t,q])<5 or t not in last or (dt.date.fromisoformat(d)-dt.date.fromisoformat(last[t])).days>45:ex[t+'_history_or_freshness']+=1;continue
         actual=parse_score(score,bo)
@@ -115,7 +163,17 @@ def run(db,v2_path=None):
         flipped=int(hashlib.sha256(str(mid).encode()).hexdigest(),16)%2
         if flipped:p,q=q,p;w,l=l,w
         e=ep(t,s,p,q);major=any(k in (name or '').lower() for k in ('australian open','roland garros','french open','wimbledon','us open'))
-        dist=anchor(state.prob(t,s,p,q),state.prob(t,s,q,p),e,bo,10 if major else 7)
+        ap,bp=state.prob(t,s,p,q),state.prob(t,s,q,p);tb=10 if major else 7
+        dist=anchor(ap,bp,e,bo,tb)
+        prior=[(err,var) for day,ss,err,var in past_form[t] if day<=co and ss==s][-1000:]
+        if len(prior)<100:prior=[(err,var) for day,ss,err,var in past_form[t] if day<=co][-2000:]
+        form=latent_form(ap,bp,bo,tb,prior)
+        if form is None:
+            dist['point_location']=dist['point_markov'];dist['point_form_mixture']=dist['point_markov']
+            ex[t+'_form_fallback']+=1
+        else:
+            dist['point_location'],dist['point_form_mixture'],stats=form
+            form_summary[t].append(stats)
         arms={'elo':{'p':e}}
         for k,v in dist.items():
             pmf=np.zeros(bo*13+1)
@@ -147,9 +205,11 @@ def run(db,v2_path=None):
             if result!=int(g['result']=='hit'):v2_ex['grade_event_disagreement']+=1;continue
             probs={'V2':p0,**{k:sum(pr for (aa,bb,gg),pr in v.items() if event(aa,bb,gg)) for k,v in dist.items()}}
             v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs))
-    return dict(latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
+    if v2_path and sum(map(len,v2_rows.values()))!=279:raise ValueError('frozen 279 derived-row cohort changed')
+    return dict(form_fit_summary={t:{k:float(np.mean([r[k] for r in v])) for k in v[0]} for t,v in form_summary.items()},latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
                 v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),v2_derived_evaluated=sum(map(len,v2_rows.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
                 source_dates_are_tournaments=True,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);p.add_argument('--v2-record');a=p.parse_args()
     r=run(a.db,a.v2_record);Path(a.out).write_text(json.dumps(r,indent=2));print('TENNIS_ELO_ANCHOR',json.dumps(r,sort_keys=True))
+
