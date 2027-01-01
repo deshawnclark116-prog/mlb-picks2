@@ -10,7 +10,8 @@ from scipy.special import ndtr,ndtri
 from cbb_variance_research import features,fit_variance,report
 
 def feat(hist,h,a,cutoff,neutral):
-    h,a=features(hist[h],cutoff),features(hist[a],cutoff)
+    start=cutoff-dt.timedelta(days=90)
+    h,a=features([r for r in hist[h] if r[0]>=start],cutoff),features([r for r in hist[a] if r[0]>=start],cutoff)
     if min(h[-1],a[-1])<4:return None
     return [(h[j]+a[j])/2 for j in range(6)]+[abs(h[0]-a[0]),float(neutral)]
 
@@ -24,10 +25,10 @@ def adjusted(p,m):
     return float(ndtr(ndtri(p)/m))
 
 def run(receipts,schedule,boxes,players):
-    s=pd.read_parquet(schedule);s['tip']=pd.to_datetime(s['game_date_time'],utc=True,errors='coerce')
+    s=pd.concat([pd.read_parquet(v) for v in schedule],ignore_index=True);s['tip']=pd.to_datetime(s['game_date_time'],utc=True,errors='coerce')
     s=s.drop_duplicates('game_id',keep='last')
     games={str(r['game_id']):r for r in s.to_dict('records') if pd.notna(r['tip']) and str(r.get('status_type_completed')).lower()=='true'}
-    b=pd.read_parquet(boxes);p=pd.read_parquet(players);roster=collections.defaultdict(dict)
+    b=pd.concat([pd.read_parquet(v) for v in boxes],ignore_index=True);p=pd.concat([pd.read_parquet(v) for v in players],ignore_index=True);roster=collections.defaultdict(dict)
     for gid,tid,pid,m in p[['game_id','team_id','athlete_id','minutes']].itertuples(index=False,name=None):
         try:
             if float(m)>0:roster[str(gid),str(tid)][str(pid)]=float(m)
@@ -55,15 +56,17 @@ def run(receipts,schedule,boxes,players):
     # learn relative residual variance. Do not present as R4 training evidence.
     sorted_games=[(g['tip'].date(),parse(g)) for g in sorted(games.values(),key=lambda z:z['tip'])]
     sorted_games=[(d,r) for d,r in sorted_games if r is not None]
-    ratings=collections.defaultdict(float);train=[];idx=0
+    ratings=collections.defaultdict(float);train=[];idx=0;season=None
     for d,(h,a,y,neu) in sorted_games:
         cutoff=d-dt.timedelta(days=2)
         while idx<len(sorted_games) and sorted_games[idx][0]<=cutoff:
-            _,(hh,aa,yy,nn)=sorted_games[idx];idx+=1
+            ud,(hh,aa,yy,nn)=sorted_games[idx];idx+=1
+            useason=ud.year+int(ud.month>=7)
+            if season!=useason:ratings.clear();season=useason
             err=np.clip(yy-(ratings[hh]-ratings[aa]+(0 if nn else 3)), -30,30)
             ratings[hh]+=.10*err;ratings[aa]-=.10*err
         x=feat(hist,h,a,cutoff,neu)
-        if x is not None:train.append((d,x,y-(ratings[h]-ratings[a]+(0 if neu else 3))))
+        if x is not None and season==d.year+int(d.month>=7):train.append((d,x,y-(ratings[h]-ratings[a]+(0 if neu else 3))))
     data=[];ex=collections.Counter();cached={};seen=set()
     for path in sorted(Path(receipts).glob('*.json')):
         r=json.loads(path.read_text());g=r['game'];gid=str(g['game_id']);f=games.get(gid)
@@ -100,5 +103,6 @@ def run(receipts,schedule,boxes,players):
         no_availability_features=True,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    for k in ('receipts','schedule','boxes','players','out'):p.add_argument('--'+k,required=True)
+    for k in ('receipts','out'):p.add_argument('--'+k,required=True)
+    for k in ('schedule','boxes','players'):p.add_argument('--'+k,action='append',required=True)
     a=p.parse_args();r=run(a.receipts,a.schedule,a.boxes,a.players);Path(a.out).write_text(json.dumps(r,indent=2));print('CBB_CENTERED_VARIANCE',json.dumps(r,sort_keys=True))
