@@ -1,10 +1,10 @@
 {
  "collector_health": {
   "gap_before_this_invocation_exceeded_stale_threshold": true,
-  "gap_before_this_invocation_min": 302.03,
+  "gap_before_this_invocation_min": 70.57,
   "healthy": true,
   "last_event_type": "schedule",
-  "last_invocation_utc": "2027-01-01T20:56:03.133494Z",
+  "last_invocation_utc": "2027-01-01T22:06:37.533553Z",
   "minutes_since_last_invocation": 0.0,
   "stale_after_minutes": 35
  },
@@ -31,41 +31,36 @@
   },
   "T90": {
    "COMPLETE_VALID": 95,
-   "MISSED_HORIZON_CUTOFF": 539,
-   "OPEN": 50
+   "MISSED_HORIZON_CUTOFF": 540,
+   "OPEN": 49
   }
  },
  "distinct_game_dates_with_truth": 86,
  "groups_processed": 1,
  "horizon_status": "BLOCKER_INSUFFICIENT_LIVE_TIMING_EVIDENCE",
  "invocation_provenance": {
-  "delay_from_intended_slot_min": 9.34,
-  "intended_slot_utc": "2027-01-01T20:26:00.000000Z",
-  "invoker": "watchdog",
-  "run_id": "53195955283",
-  "scheduled_cron": "11,26,41,56 * * * *",
+  "delay_from_intended_slot_min": 14.58,
+  "intended_slot_utc": "2027-01-01T21:52:00.000000Z",
+  "invoker": "primary",
+  "run_id": "53206782705",
+  "scheduled_cron": "7,22,37,52 * * * *",
   "scheduled_event_timestamp_available": false,
   "workflow_event_name": "schedule"
  },
- "last_invocation_utc": "2027-01-01T20:56:03.133491Z",
+ "last_invocation_utc": "2027-01-01T22:06:37.533549Z",
  "minimum_horizon_evaluation_sample_exists": true,
  "most_recent_schedule_retrieval": {
   "blob_stored": false,
   "http_status": 200,
   "n_games": 54,
   "new_keys": 0,
-  "retrieval_completed_at": "2027-01-01T20:56:00.234424Z",
-  "retrieval_started_at": "2027-01-01T20:56:00.000147Z",
-  "schedule_sha256": "2375d975ad59244ac999958a3b0c8a5c0cfffd09f478172d08396b6549950aa3",
+  "retrieval_completed_at": "2027-01-01T22:06:35.161545Z",
+  "retrieval_started_at": "2027-01-01T22:06:35.005637Z",
+  "schedule_sha256": "4af4b662e0102e1fea86ac0fb16c00c120fd76ddfa12e406daea73c8f2597f2b",
   "url": "https://api-web.nhle.com/v1/schedule/now"
  },
  "new_keys": 0,
  "next_planned_cutoffs": [
-  {
-   "cutoff": "2027-01-01T21:30:00.000000Z",
-   "horizon": "T90",
-   "key": "2026020654|T90|2027-01-01T23:00:00.000000Z"
-  },
   {
    "cutoff": "2027-01-01T22:30:00.000000Z",
    "horizon": "T30",
@@ -110,6 +105,11 @@
    "cutoff": "2027-01-02T00:00:00.000000Z",
    "horizon": "T24H",
    "key": "2026020662|T24H|2027-01-03T00:00:00.000000Z"
+  },
+  {
+   "cutoff": "2027-01-02T00:00:00.000000Z",
+   "horizon": "T24H",
+   "key": "2026020663|T24H|2027-01-03T00:00:00.000000Z"
   }
  ],
  "planned_keys": 3420,
@@ -122,5 +122,5 @@
  },
  "recommended_horizon": null,
  "revised_keys": 0,
- "state_blob_bytes": 12971622
+ "state_blob_bytes": 12971685
 }
