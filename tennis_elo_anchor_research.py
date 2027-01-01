@@ -2,7 +2,7 @@
 Elo anchor operates on opposing serve logits so every arm has one coherent
 moneyline / total games / set distribution. Fixed shrinkage, not eval fitting.
 """
-import argparse,collections,datetime as dt,hashlib,json,math,re,sqlite3
+import argparse,collections,datetime as dt,hashlib,json,math,re,sqlite3,unicodedata
 from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
@@ -49,21 +49,56 @@ def metrics(rs):
         ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
     return dict(n=len(rs),dates=len(unique),scores=out,ll_delta_vs_elo_tournament_date_ci=ci)
 
-def run(db):
+def norm(s):
+    return ''.join(c for c in unicodedata.normalize('NFKD',str(s)).casefold() if c.isalnum())
+def utc(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(dt.timezone.utc)
+def binary_metrics(rs):
+    y=np.array([r['y'] for r in rs]);out={};loss={}
+    for k in rs[0]['p']:
+        p=np.clip([r['p'][k] for r in rs],1e-8,1-1e-8)
+        loss[k]=-y*np.log(p)-(1-y)*np.log1p(-p)
+        out[k]=dict(ll=float(loss[k].mean()),brier=float(np.mean((p-y)**2)))
+    dates=np.array([r['day'] for r in rs]);u=sorted(set(dates));ci={}
+    if len(u)>=5:
+        ix=np.random.default_rng(17).integers(len(u),size=(2000,len(u)))
+        for k in loss:
+            if k=='V2':continue
+            z=loss[k]-loss['V2'];a=np.array([[z[dates==d].sum(),sum(dates==d)] for d in u]);q=a[ix].sum(1)
+            ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
+    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci)
+def run(db,v2_path=None):
     con=sqlite3.connect(f'file:{db}?mode=ro',uri=True)
     rows=con.execute("""SELECT m.match_date,m.tour,m.surface,m.winner_id,m.loser_id,m.best_of,m.tourney_name,m.match_id,
-      w.first_serve_won+w.second_serve_won,w.serve_points,l.first_serve_won+l.second_serve_won,l.serve_points,m.score
+      w.first_serve_won+w.second_serve_won,w.serve_points,l.first_serve_won+l.second_serve_won,l.serve_points,m.score,m.winner_name,m.loser_name
       FROM matches m JOIN player_matches w ON m.match_id=w.match_id AND w.is_winner=1
       JOIN player_matches l ON m.match_id=l.match_id AND l.is_winner=0
       WHERE m.is_incomplete=0 ORDER BY m.match_date,m.match_id""").fetchall()
     rows=[r for r in rows if r[3] and r[4] and r[2] and r[5] in (3,5) and r[9] and r[11] and r[8] is not None and r[10] is not None and 0<=r[8]<=r[9] and 0<=r[10]<=r[11]]
+    v2_ex=collections.Counter();v2_rows=collections.defaultdict(list);v2_match=collections.defaultdict(list)
+    if v2_path:
+        rec=json.loads(Path(v2_path).read_text())
+        lookup=collections.defaultdict(list)
+        for r in rows:lookup[(r[1],tuple(sorted([norm(r[-2]),norm(r[-1])])) )].append(r)
+        for g in rec['results']:
+            if g['market'] not in ('total_games','set_betting'):continue
+            try:cap=utc(g['logged_at']);tip=utc(g['provider_start_now']);oldtip=utc(g['scheduled_start_original'])
+            except (KeyError,ValueError):v2_ex['timestamp']+=1;continue
+            if cap>=min(tip,oldtip):v2_ex['post_start_receipt']+=1;continue
+            candidates=[r for r in lookup[(g['tour'],tuple(sorted([norm(g['player1']),norm(g['player2'])])))] if 0<=(tip.date()-dt.date.fromisoformat(r[0])).days<=21]
+            if len(candidates)!=1:v2_ex['no_unique_same_players_tournament_window']+=1;continue
+            match=candidates[0]
+            if dt.date.fromisoformat(match[0])>cap.date():v2_ex['capture_before_tournament_date']+=1;continue
+            actual=parse_score(match[12],match[5])
+            if actual is None or norm(g['winner'])!=norm(match[-2]) or float(g['actual_games'])!=actual[2]:
+                v2_ex['outcome_disagreement']+=1;continue
+            v2_match[match[7]].append(g)
     latest={t:max((r[0] for r in rows if r[1]==t),default=None) for t in ('atp','wta')};state=Ratings()
     elo=collections.defaultdict(lambda:1500.);surface=collections.defaultdict(lambda:1500.);n=collections.Counter();last={};i=0;out=collections.defaultdict(list);ex=collections.Counter()
     def ep(t,s,p,q):return 1/(1+10**((.65*(elo[t,q]-elo[t,p])+.35*(surface[t,s,q]-surface[t,s,p]))/400))
     for r in rows:
-        d,t,s,p,q,bo,name,mid,a,na,b,nb,score=r;co=(dt.date.fromisoformat(d)-dt.timedelta(days=21)).isoformat()
+        d,t,s,p,q,bo,name,mid,a,na,b,nb,score,wname,lname=r;co=(dt.date.fromisoformat(d)-dt.timedelta(days=21)).isoformat()
         while i<len(rows) and rows[i][0]<=co:
-            u,tt,ss,pp,qq,_,__,___,aa,nn,bb,mm,____=rows[i];i+=1
+            u,tt,ss,pp,qq,_,__,___,aa,nn,bb,mm,____,_____,______=rows[i];i+=1
             state.update(tt,ss,pp,qq,aa,nn,bb,mm)
             delta=24*(1-ep(tt,ss,pp,qq));elo[tt,pp]+=delta;elo[tt,qq]-=delta;surface[tt,ss,pp]+=delta;surface[tt,ss,qq]-=delta
             n[tt,pp]+=1;n[tt,qq]+=1;last[tt]=u
@@ -72,7 +107,8 @@ def run(db):
         actual=parse_score(score,bo)
         if actual is None:ex[t+'_nonstandard_score']+=1;continue
         w,l,total,_=actual
-        if int(hashlib.sha256(str(mid).encode()).hexdigest(),16)%2:p,q=q,p;w,l=l,w
+        flipped=int(hashlib.sha256(str(mid).encode()).hexdigest(),16)%2
+        if flipped:p,q=q,p;w,l=l,w
         e=ep(t,s,p,q);major=any(k in (name or '').lower() for k in ('australian open','roland garros','french open','wimbledon','us open'))
         dist=anchor(state.prob(t,s,p,q),state.prob(t,s,q,p),e,bo,10 if major else 7)
         arms={'elo':{'p':e}}
@@ -83,9 +119,32 @@ def run(db):
             arms[k]=dict(p=win(v),crps=float(np.sum((cdf-(g>=total))**2)),total_error=abs(float(g@pmf)-total),set_ll=-math.log(max(sp,1e-8)))
         if abs(arms['elo_anchor100']['p']-e)>3e-5:raise ValueError('anchor mass parity')
         out[t].append(dict(d=d,y=int(w>l),arms=arms))
+        for g in v2_match.get(mid,[]):
+            try:p0=float(g['model_prob'])
+            except (KeyError,ValueError,TypeError):v2_ex['invalid_probability']+=1;continue
+            if not 0<=p0<=1:v2_ex['invalid_probability']+=1;continue
+            if g['market']=='total_games':
+                try:line=float(g['line']);side=g['side'].upper()
+                except (KeyError,ValueError,TypeError):v2_ex['unsupported_total']+=1;continue
+                if side not in ('OVER','UNDER') or line%1!=.5:v2_ex['unsupported_total']+=1;continue
+                def event(aa,bb,gg):return gg>line if side=='OVER' else gg<line
+                result=int(event(w,l,total))
+            else:
+                m=re.fullmatch(r'(.+) (\d+)-(\d+)',g['pick'])
+                if not m:v2_ex['unsupported_set_pick']+=1;continue
+                who,sa,sb=norm(m[1]),int(m[2]),int(m[3])
+                a_name,b_name=(lname,wname) if flipped else (wname,lname)
+                if who not in (norm(a_name),norm(b_name)) or sa!=bo//2+1 or sb>=sa:
+                    v2_ex['unsupported_set_pick']+=1;continue
+                expected=(sa,sb) if who==norm(a_name) else (sb,sa)
+                def event(aa,bb,gg):return (aa,bb)==expected
+                result=int(event(w,l,total))
+            if result!=int(g['result']=='hit'):v2_ex['grade_event_disagreement']+=1;continue
+            probs={'V2':p0,**{k:sum(pr for (aa,bb,gg),pr in v.items() if event(aa,bb,gg)) for k,v in dist.items()}}
+            v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs))
     return dict(latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
-                source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
+                v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
                 source_dates_are_tournaments=True,promotion_eligible=False)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);a=p.parse_args()
-    r=run(a.db);Path(a.out).write_text(json.dumps(r,indent=2));print('TENNIS_ELO_ANCHOR',json.dumps(r,sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);p.add_argument('--v2-record');a=p.parse_args()
+    r=run(a.db,a.v2_record);Path(a.out).write_text(json.dumps(r,indent=2));print('TENNIS_ELO_ANCHOR',json.dumps(r,sort_keys=True))
