@@ -87,7 +87,12 @@ def run(db,v2_path=None):
             candidates=[r for r in lookup[(g['tour'],tuple(sorted([norm(g['player1']),norm(g['player2'])])))] if 0<=(tip.date()-dt.date.fromisoformat(r[0])).days<=21]
             if len(candidates)!=1:v2_ex['no_unique_same_players_tournament_window']+=1;continue
             match=candidates[0]
-            if dt.date.fromisoformat(match[0])>cap.date():v2_ex['capture_before_tournament_date']+=1;continue
+            # The source date is tournament start, not match time. A receipt
+            # can precede it, as long as the forecast's 21-day history cutoff
+            # is at least two days before the actual archived capture.
+            source_cutoff=dt.date.fromisoformat(match[0])-dt.timedelta(days=21)
+            if source_cutoff>cap.date()-dt.timedelta(days=2):v2_ex['history_cutoff_after_receipt_embargo']+=1;continue
+            if norm(g.get('surface',''))!=norm(match[2]):v2_ex['surface_mismatch']+=1;continue
             actual=parse_score(match[12],match[5])
             if actual is None or norm(g['winner'])!=norm(match[-2]) or float(g['actual_games'])!=actual[2]:
                 v2_ex['outcome_disagreement']+=1;continue
@@ -143,7 +148,7 @@ def run(db,v2_path=None):
             probs={'V2':p0,**{k:sum(pr for (aa,bb,gg),pr in v.items() if event(aa,bb,gg)) for k,v in dist.items()}}
             v2_rows[t+'_'+g['market']].append(dict(day=d,y=result,p=probs))
     return dict(latest=latest,unavailable_tours=[t for t,v in latest.items() if v is None],tour_scores={t:metrics(rs) for t,rs in out.items() if len(rs)>50},excluded=dict(ex),
-                v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
+                v2_derived_market_match={k:binary_metrics(v) for k,v in v2_rows.items() if v},v2_derived_exclusions=dict(v2_ex),v2_derived_matched_before_feature_filter=sum(map(len,v2_match.values())),v2_derived_evaluated=sum(map(len,v2_rows.values())),source='TennisMyLife.com personal noncommercial research',fixed_anchor_weights=[.5,.75,1.],no_market_odds=True,not_exact_v2=True,
                 source_dates_are_tournaments=True,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--db',required=True);p.add_argument('--out',required=True);p.add_argument('--v2-record');a=p.parse_args()
