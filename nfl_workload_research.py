@@ -126,7 +126,11 @@ def run(grade,schedule,players,snaps,stats):
         result=[]
         for w,rr in sorted(blocks.items()):
             cutoff=dt.datetime.combine(w,dt.time.min,tzinfo=dt.timezone.utc)-dt.timedelta(hours=48)
-            tt=[r for r in train[m] if r[0]<=cutoff]
+            # The initial all-role training pool was dominated by non-rushers
+            # and non-receivers. Fit the workload head on historically relevant
+            # roles, based solely on prior opportunities, retaining every
+            # evaluation key and never conditioning on current actual touches.
+            tt=[r for r in train[m] if r[0]<=cutoff and r[2][8]>=.5]
             if len(tt)<500:ex['train_short']+=len(rr);continue
             fitted=[]
             for j in (1,2):
@@ -137,7 +141,7 @@ def run(grade,schedule,players,snaps,stats):
                 result.append(dict(game=gid,actual=y,pred=dict(incumbent=p,trailing_median=x[0][0],learned_yards=a,workload=b,workload_blend50=.5*p+.5*b)))
         if result:out[m]=fit_score(result)
     return dict(original_graded=len(orig),markets=out,exclusions=dict(ex),source_exclusions=dict(source_skip),historical_feature_rows={k:len(v) for k,v in train.items()},
-                no_missing_stat_zero_imputation=True,offensive_snaps_prior_history_only=True,verified_current_injury_or_route_data=False,promotion_eligible=False)
+                training_prior_opportunity_floor=.5,no_missing_stat_zero_imputation=True,offensive_snaps_prior_history_only=True,verified_current_injury_or_route_data=False,promotion_eligible=False)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('grade','schedule','players','out'):p.add_argument('--'+k,required=True)
