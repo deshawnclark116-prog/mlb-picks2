@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p /tmp/tennis_raw
           python - <<'PY'
-          import urllib.request,json,hashlib,pathlib
+          import urllib.request,json,hashlib,pathlib,csv,io,re,datetime
           from urllib.parse import urlparse
           doc=json.load(urllib.request.urlopen('https://stats.tennismylife.org/api/data-files',timeout=45))
           files={f['name']:f['url'] for f in doc['files']}
@@ -33,7 +33,37 @@ jobs:
                   if urlparse(u).scheme!='https':raise ValueError('non HTTPS source')
                   raw=urllib.request.urlopen(u,timeout=60).read()
                   if b'w_svpt' not in raw.splitlines()[0]:raise ValueError('schema')
-                  pathlib.Path(f'/tmp/tennis_raw/{t}_matches_{y}.csv').write_bytes(raw)
+                  rr=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+                  fields=rr.fieldnames
+                  print('TML_SCHEMA',name,fields)
+                  rows=list(rr)
+                  normalized=[]
+                  omitted=0
+                  seen=set()
+                  for r in rows:
+                      d=str(r.get('tourney_date','')).strip()
+                      if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d):d=d.replace('-','')
+                      if re.fullmatch(r'\d{8}\.0',d):d=d[:-2]
+                      if not re.fullmatch(r'\d{8}',d) or not r.get('tourney_id') or not r.get('winner_id') or not r.get('loser_id'):
+                          omitted+=1
+                          continue
+                      r['tourney_date']=d
+                      if not r.get('match_num'):
+                          if not r.get('round'):
+                              omitted+=1
+                              continue
+                          r['match_num']='key_'+hashlib.sha256('|'.join([str(r['round']),str(r['winner_id']),str(r['loser_id'])]).encode()).hexdigest()[:20]
+                      key=(r['tourney_id'],r['match_num'])
+                      if key in seen:raise ValueError('duplicate normalized match identity '+name)
+                      seen.add(key)
+                      normalized.append(r)
+                  if 'match_num' not in fields:fields=fields+['match_num']
+                  f=pathlib.Path(f'/tmp/tennis_raw/{t}_matches_{y}.csv')
+                  with f.open('w',newline='') as out:
+                      w=csv.DictWriter(out,fieldnames=fields)
+                      w.writeheader()
+                      w.writerows(normalized)
+                  print('TML_NORMALIZED',name,len(rows),len(normalized),omitted)
                   print('TML_SOURCE_SHA256',name,hashlib.sha256(raw).hexdigest())
           PY
           python -u tennis_player_matches_foundation_a.py --seasons 2023 2024 2025 2026 --tours atp wta --raw-dir /tmp/tennis_raw --db /tmp/tennis.sqlite
