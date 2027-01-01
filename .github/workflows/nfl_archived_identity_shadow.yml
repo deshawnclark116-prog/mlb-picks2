@@ -1,0 +1,49 @@
+name: NFL archived identity qualification (shadow)
+on:
+  pull_request:
+    paths:
+      - nfl_archived_identity_shadow.py
+      - tests/test_nfl_archived_identity_shadow.py
+      - .github/workflows/nfl_archived_identity_shadow.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_nfl_archived_identity_shadow.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-settlement-shadow-51984763352
+          run-id: 51984763352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nfl-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: live-participation-shadow-52021025518
+          run-id: 52021025518
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/participation
+      - name: Verify pregame archives and qualify identities
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GRADES=$(find "$RUNNER_TEMP/nfl-frozen" -name grades.jsonl)
+          PREV=$(find "$RUNNER_TEMP/participation" -name report.json)
+          python -u nfl_archived_identity_shadow.py --grades "$GRADES" --participation "$(dirname "$PREV")" --out "$RUNNER_TEMP/nfl-identity"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-archived-identity-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/nfl-identity
+          retention-days: 90

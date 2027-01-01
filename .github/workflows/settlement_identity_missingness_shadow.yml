@@ -1,0 +1,85 @@
+name: NFL CI identity proof and Tennis missingness (shadow)
+on:
+  pull_request:
+    paths:
+      - nfl_identity_gate_shadow.py
+      - tennis_missingness_shadow.py
+      - tests/test_nfl_identity_gate_shadow.py
+      - tests/test_tennis_missingness_shadow.py
+      - .github/workflows/settlement_identity_missingness_shadow.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  nfl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_nfl_identity_gate_shadow.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-settlement-shadow-51984763352
+          run-id: 51984763352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nfl-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: live-participation-shadow-52021025518
+          run-id: 52021025518
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/participation
+      - uses: actions/download-artifact@v4
+        with:
+          name: nfl-archived-identity-shadow-52039115844
+          run-id: 52039115844
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/archive
+      - name: Verify CI push receipts and position agreement
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GRADES=$(find "$RUNNER_TEMP/nfl-frozen" -name grades.jsonl)
+          PREV=$(find "$RUNNER_TEMP/participation" -name report.json)
+          ARCHIVE=$(find "$RUNNER_TEMP/archive" -name report.json)
+          python -u nfl_identity_gate_shadow.py --grades "$GRADES" --participation "$(dirname "$PREV")" --archive "$(dirname "$ARCHIVE")" --out "$RUNNER_TEMP/identity-gate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-identity-gate-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/identity-gate
+          retention-days: 90
+  tennis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_tennis_missingness_shadow.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: tennis-settlement-reconcile-51992606106
+          run-id: 51992606106
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tennis
+      - run: |
+          set -euo pipefail
+          ROWS=$(find "$RUNNER_TEMP/tennis" -name reconciled_rows.json)
+          python -u tennis_missingness_shadow.py --rows "$ROWS" --out "$RUNNER_TEMP/tennis-missingness"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tennis-missingness-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/tennis-missingness
+          retention-days: 90

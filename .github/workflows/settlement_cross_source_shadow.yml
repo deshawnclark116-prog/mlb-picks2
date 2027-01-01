@@ -1,0 +1,47 @@
+name: Cross-source NHL and CFB score qualification
+on:
+  pull_request:
+    paths:
+      - settlement_cross_source_shadow.py
+      - tests/test_settlement_cross_source_shadow.py
+      - .github/workflows/settlement_cross_source_shadow.yml
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_settlement_cross_source_shadow.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: cfb-unresolved-shadow-51990279050
+          run-id: 51990279050
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cfb-diag
+      - uses: actions/download-artifact@v4
+        with:
+          name: cfb-archive-proof-52022925122
+          run-id: 52022925122
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cfb-proof
+      - name: Capture cross-source score evidence
+        run: |
+          set -euo pipefail
+          DIAG=$(find "$RUNNER_TEMP/cfb-diag" -name rows.json)
+          PROOF=$(find "$RUNNER_TEMP/cfb-proof" -name report.json)
+          python -u settlement_cross_source_shadow.py --diag "$(dirname "$DIAG")" --proof "$(dirname "$PROOF")" --out "$RUNNER_TEMP/cross-source" --date 2026-12-26
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-cross-source-shadow-${{ github.run_id }}
+          path: ${{ runner.temp }}/cross-source
+          retention-days: 90
