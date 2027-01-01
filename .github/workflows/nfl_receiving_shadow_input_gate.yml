@@ -1,0 +1,82 @@
+name: NFL receiving challenger input readiness
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['nfl_receiving_shadow_input_gate.py','.github/workflows/nfl_receiving_shadow_input_gate.yml']
+  push:
+    branches: [main]
+    paths: ['nfl_receiving_shadow_input_gate.py','.github/workflows/nfl_receiving_shadow_input_gate.yml']
+  schedule:
+    - cron: '13,43 0-7,13-23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nfl-receiving-input-gate-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact event and eligibility contract
+        run: |
+          python - <<'PY'
+          from nfl_receiving_shadow_input_gate import *
+          t=utc("2027-01-01T20:00:00Z")
+          e=dict(id="abc",season={"year":2026},week={"number":17},competitions=[dict(id="abc",date="2027-01-02T21:30:00Z",status={"type":{"state":"pre","name":"STATUS_SCHEDULED"}},competitors=[dict(homeAway="away",team={"abbreviation":"WSH"}),dict(homeAway="home",team={"abbreviation":"JAX"})])])
+          d=dict(leagues=[{}],events=[e]);r=events(d,t)
+          assert len(r)==1 and r[0]["game_id"]=="2026_17_WAS_JAX"
+          assert baseline(Path("/tmp/nonexistent-input"),r[0])["status"]=="MISSING_BASELINE"
+          assert not events(d,utc("2027-01-02T22:00:00Z"))
+          print("NFL_RECEIVING_GATE_CONTRACT_PASS")
+          PY
+      - id: observe
+        run: |
+          set +e
+          python nfl_receiving_shadow_input_gate.py --out /tmp/nfl_receiving_gate.json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-receiving-live-input-status
+          path: /tmp/nfl_receiving_gate.json
+          if-no-files-found: error
+      - name: Open one durable readiness incident, no duplicate alerts
+        if: github.event_name != 'pull_request' && steps.observe.outputs.exit_code == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs');
+            const m=JSON.parse(fs.readFileSync('/tmp/nfl_receiving_gate.json','utf8'));
+            const marker='[nfl-receiving-shadow-input-gate]';
+            const open=await github.paginate(github.rest.issues.listForRepo,{owner:context.repo.owner,repo:context.repo.repo,state:'open',per_page:100});
+            if (!open.some(i=>!i.pull_request && i.title.includes(marker))) {
+              await github.rest.issues.create({owner:context.repo.owner,repo:context.repo.repo,
+                title:marker+' '+m.status,
+                body:'Independent feed check at '+m.checked_at_utc+' did not establish a verified live workload receiving challenger input. This is a shadow readiness incident; serving forecasts are unchanged. Existing V6B baseline is not this challenger. State is not auto-closed merely because the slate ends.\n\nScheduled pregame games: '+(m.scheduled_pregame_games??'unknown')+'\nRun: '+context.serverUrl+'/'+context.repo.owner+'/'+context.repo.repo+'/actions/runs/'+context.runId});
+            }
+      - name: Explicit live blocked status (PR only checks real source schema)
+        if: always()
+        env:
+          IS_PR: ${{ github.event_name == 'pull_request' }}
+          EXIT: ${{ steps.observe.outputs.exit_code }}
+        run: |
+          if [ "$IS_PR" = true ]; then
+            python - <<'PY'
+          import json
+          d=json.load(open('/tmp/nfl_receiving_gate.json'))
+          assert d['status'] in ('BLOCKED_NO_INPUTS','NO_36H_PREGAME_WINDOW'),d
+          assert 'schedule_sha256' in d and d['live_receiving_challenger_rows']==0,d
+          PY
+          else
+            test "$EXIT" = 0
+          fi
