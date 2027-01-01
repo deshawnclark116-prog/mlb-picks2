@@ -8,6 +8,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import expit,logit
 from sklearn.metrics import roc_auc_score
+from sklearn.linear_model import LogisticRegression
 from tennis_serve_return_markov_research import Ratings,match_distribution
 
 def win(dist):return sum(v for (a,b,_),v in dist.items() if a>b)
@@ -106,7 +107,38 @@ def binary_metrics(rs):
             if k not in loss:continue
             z=loss[k]-loss['point_markov'];a=np.array([[z[dates==d].sum(),sum(dates==d)] for d in u]);q=a[ix].sum(1)
             markov_ci[k]=np.quantile(q[:,0]/q[:,1],[.025,.975]).tolist()
-    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci)
+    # Fixed probability bins, exact decomposition including within-bin residual.
+    decomp={}
+    for name in loss:
+        p=np.clip([r['p'][name] for r in rs],1e-8,1-1e-8);base=float(y.mean())
+        rel=res=0.;bins=[]
+        for j in range(5):
+            use=(np.minimum((p*5).astype(int),4)==j);n=int(use.sum())
+            if not n:continue
+            avg=float(p[use].mean());obs=float(y[use].mean())
+            rel+=n/len(y)*(avg-obs)**2;res+=n/len(y)*(obs-base)**2
+            bins.append(dict(bin=j,n=n,p=avg,y=obs))
+        unc=base*(1-base);brier=float(np.mean((p-y)**2))
+        decomp[name]=dict(reliability=rel,resolution=res,uncertainty=unc,within_bin_residual=brier-(rel-res+unc),bins=bins,auc=float(roc_auc_score(y,p)) if len(set(y))>1 else None)
+    # Honest time-forward incumbent calibration control with fixed ridge.
+    # Tournament dates are coarse, so retain a 21-day embargo. Evaluate
+    # all arms on identical later rows, never fit on the 140 evaluated outcomes.
+    v2=np.clip([r['p']['V2'] for r in rs],1e-8,1-1e-8);x=logit(v2);cal=np.full(len(rs),np.nan)
+    for day in u:
+        cutoff=(dt.date.fromisoformat(day)-dt.timedelta(days=21)).isoformat()
+        train=dates<=cutoff;test=dates==day
+        if train.sum()<30 or min(y[train].sum(),sum(train)-y[train].sum())<8:continue
+        model=LogisticRegression(C=.5,max_iter=1000).fit(x[train,None],y[train])
+        cal[test]=model.predict_proba(x[test,None])[:,1]
+    good=np.isfinite(cal);control={'n':int(good.sum()),'warmup':int((~good).sum()),'days':len(set(dates[good]))}
+    if good.any():
+        p=np.clip(cal[good],1e-8,1-1e-8);lc=-y[good]*np.log(p)-(1-y[good])*np.log1p(-p)
+        control.update(V2_cal_ll=float(lc.mean()),V2_raw_ll=float(loss['V2'][good].mean()),point_markov_ll=float(loss['point_markov'][good].mean()),point_form_mixture_ll=float(loss['point_form_mixture'][good].mean()))
+        dd=sorted(set(dates[good]))
+        if len(dd)>=5:
+            z=loss['point_form_mixture'][good]-lc;dg=dates[good];a=np.array([[sum(z[dg==day]),sum(dg==day)] for day in dd]);b=a[np.random.default_rng(42).integers(len(dd),size=(2000,len(dd)))].sum(1)
+            control['form_delta_vs_cal_date_ci']=np.quantile(b[:,0]/b[:,1],[.025,.975]).tolist()
+    return dict(n=len(rs),dates=len(u),scores=out,paired_ll_delta_vs_V2_cluster_ci=ci,paired_ll_delta_vs_point_markov_cluster_ci=markov_ci,murphy=decomp,past_only_v2_calibration_control=control)
 def run(db,v2_path=None):
     con=sqlite3.connect(f'file:{db}?mode=ro',uri=True)
     rows=con.execute("""SELECT m.match_date,m.tour,m.surface,m.winner_id,m.loser_id,m.best_of,m.tourney_name,m.match_id,
