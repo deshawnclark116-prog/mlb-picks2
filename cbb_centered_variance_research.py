@@ -88,7 +88,7 @@ def run(receipts,schedule,boxes,players):
         m=mult(x,fit);cf=next((f[k] for k in ('conference_game','conference_competition','is_conference_game') if k in f and pd.notna(f[k])),None)
         data.append(dict(date=f['tip'].date().isoformat(),y=int(y>0),incumbent=p,constant_sigma=p,variance=adjusted(p,m),
                          training_n=n,multiplier=m,margin_probability_direction_agrees=(mu>=0)==(p>=.5),conference=None if cf is None else str(cf).lower() in ('true','1','1.0')))
-    if not data:raise ValueError('no centered multiplier evaluations')
+    if not data:return dict(completed_schedule_games=len(games),historical_variance_training=len(train),matched_R4=0,excluded=dict(ex),training_by_cutoff={str(k):v[1] for k,v in cached.items()},promotion_eligible=False,reason='no eligible causal matched evaluation')
     competitive=[r for r in data if .5<=max(r['incumbent'],1-r['incumbent'])<=.8];conf=[r for r in competitive if r['conference'] is True]
     return dict(completed_schedule_games=len(games),historical_variance_training=len(train),matched_R4=len(data),excluded=dict(ex),
         training_n_min=min(r['training_n'] for r in data),training_n_max=max(r['training_n'] for r in data),
