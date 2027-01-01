@@ -61,16 +61,16 @@ def run(grade,schedule,players,snaps,stats):
         bygame[gid].append(dict(pid=pid,t=t,o=o,pos=pos,vals=vals,snap=ns,pct=pct))
     hist=collections.defaultdict(list);defense=collections.defaultdict(list);teamvol=collections.defaultdict(list);old=[];idx=0
     train=collections.defaultdict(list);feature_keys={};seen=set()
-    def feat(r,k,market):
-        h=[z for z in hist[r['pid']] if z['t']==r['t']][-8:]
+    def feat(r,k,market,cutoff):
+        h=[z for z in hist[r['pid']] if z['t']==r['t'] and z['kick']<=cutoff][-8:]
         if len(h)<3:return None
         a=np.array([z['vals']+[z['snap'],z['pct']] for z in h]);w=.85**np.arange(len(a)-1,-1,-1);avg=w@a/w.sum()
         si=0 if market=='rushing_yards' else 1;wi=2+si
         rest=min(21,(k-h[-1]['kick']).days)
-        opp=defense[r['o']][-8:];tv=teamvol[r['t']][-8:]
+        opp=[v for day,v in defense[r['o']] if day<=cutoff][-8:];tv=[v for day,v in teamvol[r['t']] if day<=cutoff][-8:]
         if len(opp)<3 or len(tv)<3:return None
         ov=np.mean(opp,axis=0);vol=np.mean(tv,axis=0)
-        base=[np.median(a[:,si]),avg[si],float(np.std(a[:,si])),len(a),float(r['pos']=='RB'),float(r['pos']=='WR'),float(r['pos']=='TE'),float(r['pos']=='QB')]
+        base=[np.median(a[:,si]),avg[si],float(np.std(a[:,si])),len(a),float(h[-1]['pos']=='RB'),float(h[-1]['pos']=='WR'),float(h[-1]['pos']=='TE'),float(h[-1]['pos']=='QB')]
         work=base+[avg[wi],avg[4],avg[5],avg[wi]/max(avg[4],1),avg[si]/max(avg[wi],.5),
                    float(np.mean(a[-3:,wi])),float(np.mean(a[-3:,5])),vol[wi],avg[wi]/max(vol[wi],1),ov[si]/max(ov[wi],1),rest]
         return base,work
@@ -81,32 +81,44 @@ def run(grade,schedule,players,snaps,stats):
             grouped=collections.defaultdict(list)
             for z in rr:hist[z['pid']].append({**z,'kick':oldk});grouped[z['t']].append(z)
             for t,zz in grouped.items():
-                v=np.sum([z['vals'] for z in zz],axis=0);teamvol[t].append(v);defense[zz[0]['o']].append(v)
+                v=np.sum([z['vals'] for z in zz],axis=0);teamvol[t].append((oldk,v));defense[zz[0]['o']].append((oldk,v))
         rr=bygame[gid];seen=set()
         for r in rr:
             key=(gid,r['pid'],r['t'])
             if key in seen:raise ValueError('duplicate stat player game')
             seen.add(key)
             for j,m in enumerate(('rushing_yards','receiving_yards')):
-                x=feat(r,k,m)
+                x=feat(r,k,m,cutoff)
                 if x is None:continue
                 feature_keys[(gid,r['pid'],r['t'],m)]=(k,x,r['vals'][j])
                 train[m].append((k,*x,r['vals'][j]))
         old.append((k,rr))
+    # Populate remaining historical rows, then reconstruct each target's own
+    # receipt-time cutoff below; no current-game participation feature.
+    while idx<len(old):
+        oldk,rr=old[idx];idx+=1
+        grouped=collections.defaultdict(list)
+        for z in rr:hist[z['pid']].append({**z,'kick':oldk});grouped[z['t']].append(z)
+        for t,zz in grouped.items():
+            v=np.sum([z['vals'] for z in zz],axis=0)
+            teamvol[t].append((oldk,v));defense[zz[0]['o']].append((oldk,v))
     orig=json.loads(Path(grade).read_text())['results'];targets=collections.defaultdict(list);ex=collections.Counter()
     for r in orig:
         m=r['market']
         if m not in train:continue
         try:
             pid,=ids[eid(r['player_id'])];t,o=team(r['team']),team(r['opponent']);gid,=event[r['season'],r['week'],t,o]
-            k,x,act=feature_keys[(gid,pid,t,m)]
+            k,_,act=feature_keys[(gid,pid,t,m)]
         except (KeyError,ValueError,TypeError):ex['missing_exact_workload_context']+=1;continue
         if utc(r['first_seen_at_utc'])>=k or utc(r['kickoff_utc'])!=k:ex['schedule_or_time_conflict']+=1;continue
         # Workload features were cut at kickoff-48h; if first receipt precedes
         # that time, it could use information unavailable at capture.
-        if utc(r['first_seen_at_utc'])<k-dt.timedelta(hours=48):ex['capture_precedes_feature_cutoff']+=1;continue
+        capture=utc(r['first_seen_at_utc'])
+        cutoff=min(k-dt.timedelta(hours=48),capture-dt.timedelta(hours=48))
+        x=feat(dict(pid=pid,t=t,o=o),k,m,cutoff)
+        if x is None:ex['missing_capture_time_history']+=1;continue
         if abs(float(r['actual'])-act)>1e-6:ex['outcome_disagrees']+=1;continue
-        targets[m].append((k,gid,x,act,float(r['median_original'])))
+        targets[m].append((capture,gid,x,act,float(r['median_original'])))
     out={}
     for m,rs in targets.items():
         blocks=collections.defaultdict(list)
