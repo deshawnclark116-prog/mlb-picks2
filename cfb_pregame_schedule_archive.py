@@ -88,7 +88,7 @@ def schedule_revisions(archive,dest):
                  "observed_at_utc":new["captured_at_utc"],"old_receipt_sha256":oldsha,"new_receipt_sha256":newsha,
                  "old_event_sha256":old["event_sha256"],"new_event_sha256":new["event_sha256"],"source_url":new["source_url"],
                  "not_a_prediction":True,"requires_new_pregame_model_snapshot":True,"do_not_grade_at_old_kickoff":True}
-            fp=dest/(eid+"-"+cid+"-"+oldsha[:12]+"-"+newsha[:12]+".json");data=canonical(doc)+b"\\n"
+            fp=dest/(eid+"-"+cid+"-"+oldsha[:12]+"-"+newsha[:12]+".json");data=canonical(doc)+b"\n"
             try:
                 with fp.open("xb") as f:f.write(data)
                 saved.append(doc)
