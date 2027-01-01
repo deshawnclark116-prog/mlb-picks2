@@ -75,7 +75,12 @@ def run(schedules,plays):
             allv=[summarize(x) for x in sides];comp=[summarize(x[x.competitive]) for x in sides]
             if any(v is None for v in allv+comp):ex['insufficient_valid_plays']+=1;continue
             contexts[gid]=(np.r_[allv[0],allv[1]],np.r_[allv[1],allv[0]],np.r_[comp[0],comp[1]],np.r_[comp[1],comp[0]])
-    hist=collections.defaultdict(list);rating=collections.defaultdict(float);ready=[];idx=0;rows=[]
+    hist=collections.defaultdict(list);adjusted=collections.defaultdict(list);global_hist=[];rating=collections.defaultdict(float);ready=[];idx=0;rows=[];adj_count=0;adj_fallback=0
+    def prior_from(source,t,cut):
+        rr=[v for v in source[t] if 0<=(cut-v[0]).days<=450][-14:]
+        if len(rr)<4:return None
+        w=np.exp(-np.array([(cut-v[0]).days for v in rr])/150)
+        return [np.average([v[j] for v in rr],axis=0,weights=w) for j in (1,2)]
     for gid,g in sorted(games.items(),key=lambda kv:kv[1]['kick']):
         d=g['kick'].date();cut=d-dt.timedelta(days=2);h,a=key(g['home_id']),key(g['away_id']);neutral=truth(g.get('neutral_site'))
         season=int(g['season']);target=float(g['home_points'])-float(g['away_points'])
@@ -85,29 +90,42 @@ def run(schedules,plays):
             rh,ra=rating[hh],rating[aa];err=np.clip(yy-(rh-ra+(0 if neu else 3)),-35,35)
             rating[hh]+=0.09*err;rating[aa]-=0.09*err
             if ctx is not None:
+                # Opponent context and league center must themselves predate
+                # the underlying historical game, not merely the target game.
+                past_cut=dd-dt.timedelta(days=2)
+                hp,ap=prior_from(hist,hh,past_cut),prior_from(hist,aa,past_cut)
+                eligible=[v for gd,v in global_hist if gd<=past_cut][-500:]
+                if hp is not None and ap is not None and len(eligible)>=100:
+                    center=np.mean(eligible,axis=0)
+                    # Center is estimated only on earlier competitive plays.
+                    # Apply fixed 50% shrinkage to historical opponent strength.
+                    def adj(v,op):
+                        return np.r_[v[:6]-.5*(op[6:]-center[:6]),v[6:]-.5*(op[:6]-center[6:])]
+                    ah,ab=adj(ctx[2],ap[1]),adj(ctx[3],hp[1]);adj_count+=1
+                else:
+                    ah,ab=ctx[2],ctx[3];adj_fallback+=1
+                adjusted[hh].append((dd,ah,ah));adjusted[aa].append((dd,ab,ab))
+                global_hist.extend([(dd,ctx[2]),(dd,ctx[3])])
                 hist[hh].append((dd,ctx[0],ctx[2]));hist[aa].append((dd,ctx[1],ctx[3]))
-        def prior(t):
-            rr=[v for v in hist[t] if (cut-v[0]).days<=450][-14:]
-            if len(rr)<4:return None
-            w=np.exp(-np.array([(cut-v[0]).days for v in rr])/150)
-            return [np.average([v[j] for v in rr],axis=0,weights=w) for j in (1,2)]
-        ph,pa=prior(h),prior(a)
+        ph,pa=prior_from(hist,h,cut),prior_from(hist,a,cut)
+        ah,aa=prior_from(adjusted,h,cut),prior_from(adjusted,a,cut)
         base=[rating[h]-rating[a],float(neutral)]
         if ph is not None and pa is not None:
             # Every vector contains prior offense and defense rates; current game
             # EPA is never a feature. Same keys for all ablations.
             ff=[base+list(ph[i][:6]-pa[i][:6])+list(pa[i][6:]-ph[i][6:]) for i in (0,1)]
-            rows.append((d,gid,base,ff[0],ff[1],target,neutral,str(g.get('season_type','')).lower() in ('postseason','3','3.0'),season))
+            adj=base+list(ah[1][:6]-aa[1][:6])+list(aa[1][6:]-ah[1][6:]) if ah is not None and aa is not None else ff[1]
+            rows.append((d,gid,base,ff[0],ff[1],target,neutral,str(g.get('season_type','')).lower() in ('postseason','3','3.0'),season,adj))
         ready.append((d,season,h,a,target,neutral,contexts.get(gid)))
     byweek=collections.defaultdict(list)
     for r in rows:
-        if r[-1]==2026:byweek[r[0]-dt.timedelta(days=r[0].weekday())].append(r)
+        if r[8]==2026:byweek[r[0]-dt.timedelta(days=r[0].weekday())].append(r)
     out=[];folds={}
     for w,rr in sorted(byweek.items()):
         tr=[x for x in rows if x[0]<=w-dt.timedelta(days=2)]
         if len(tr)<400:continue
         fits={}
-        for k,j in [('margin_baseline',2),('all_epa',3),('competitive_epa',4)]:
+        for k,j in [('margin_baseline',2),('all_epa',3),('competitive_epa',4),('opponent_adjusted_competitive_epa',9)]:
             fit=make_pipeline(StandardScaler(),Ridge(alpha=150)).fit([r[j] for r in tr],[r[5] for r in tr])
             sd=max(6.,float(np.std(np.array([r[5] for r in tr])-fit.predict([r[j] for r in tr]))))
             fits[k]=(fit.predict([r[j] for r in rr]),sd)
@@ -119,7 +137,7 @@ def run(schedules,plays):
     comp=[r for r in out if max(r[4]['margin_baseline'],1-r[4]['margin_baseline'])<=.8]
     return dict(schedule_final_fbs_games=len(games),matched_pbp_games=len(contexts),features=len(rows),folds=folds,exclusions=dict(ex),
         all=metric(out),competitive=metric(comp),neutral_competitive=metric([r for r in comp if r[5]]),
-        postseason=metric([r for r in out if r[6]]),no_verified_portal_or_optouts=True,source='sportsdataverse cfbfastR',
+        postseason=metric([r for r in out if r[6]]),opponent_adjustment_historical_games=adj_count,opponent_adjustment_fallback_games=adj_fallback,opponent_adjustment='historical-game 48-hour embargo, fixed 50% shrinkage toward prior-only league average',no_verified_portal_or_optouts=True,source='sportsdataverse cfbfastR',
         research_only=True,promotion_eligible=False,market='team win and margin; not existing CFB player props',scoring_drive_feature_not_implemented=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--schedule',action='append',required=True);ap.add_argument('--pbp',action='append',required=True);ap.add_argument('--out',required=True);a=ap.parse_args()
